@@ -612,7 +612,19 @@
   });
   window.addEventListener('hashchange', () => { closeSheet(); route(); window.scrollTo(0, 0); });
 
-  window.Platedex = { get save() { return save; }, persist, route, esc, plateArt, collect, sightAgain, showPlate, has, toastMsg, GRID,
+  // Reveal a secret plate for good. Returns the hit, or null if it was already open.
+  function unlockSecret(id) {
+    const i = (catalog.secret || []).findIndex((x) => x.plate.id === id);
+    if (i < 0) return null;
+    const hit = catalog.secret.splice(i, 1)[0];
+    hit.state.plates.push(hit.plate);
+    plateIndex[id] = hit;
+    save.secrets = [...new Set([...(save.secrets || []), id])];
+    persist();
+    return hit;
+  }
+
+  window.Platedex = { get save() { return save; }, persist, unlockSecret, route, esc, plateArt, collect, sightAgain, showPlate, has, toastMsg, GRID,
     onEvent: (fn) => eventHooks.push(fn), get app() { return app; }, get plateIndex() { return plateIndex; }, get catalog() { return catalog; } };
 
   // ---------- Boot ----------
@@ -639,6 +651,12 @@
     .then((r) => r.json())
     .then((data) => {
       catalog = data;
+      // Secret plates stay out of the dex until a crew goal unlocks them (save.secrets).
+      catalog.secret = [];
+      const open = new Set(save.secrets || []);
+      for (const s of catalog.states) {
+        s.plates = s.plates.filter((p) => { if (p.secret && !open.has(p.id)) { catalog.secret.push({ plate: p, state: s }); return false; } return true; });
+      }
       for (const s of catalog.states) for (const p of s.plates) plateIndex[p.id] = { plate: p, state: s };
       route();
       if (!save.seenIntro) showIntro();

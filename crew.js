@@ -266,6 +266,10 @@
     }
     const { data: rx } = await sb.from('reactions').select('spot_user, plate_id, from_id, kind, created_at').order('created_at', { ascending: false }).limit(300);
     reactions = Array.isArray(rx) ? rx : [];
+    // Crew goal: enough states between you and your friends reveals the secret shiny for good.
+    if (crewStates().size >= SECRET.goal && P().unlockSecret(SECRET.id)) {
+      setTimeout(() => { P().toastMsg('Crew goal reached! A secret shiny is hiding in Washington, D.C.'); if (window.Trip) window.Trip.confetti(); }, 700);
+    }
     suggestions = Array.isArray(sug) ? sug : [];
     requests = Array.isArray(req) ? req : [];
     trips = Array.isArray(tr) ? tr : [];
@@ -413,6 +417,31 @@
       <ul class="feed">${trips.map((t) => { const b = t.best && plateIndex[t.best]; return `<li><b>${esc(t.user_id === me ? 'You' : (names[t.user_id] || 'Someone'))}</b> spotted ${t.spotted} plate${t.spotted === 1 ? '' : 's'} from ${t.states.length} state${t.states.length === 1 ? '' : 's'} in ${dur(t.started_at, t.ended_at)}${b ? `. Best find: ${esc(b.state.name)} ${esc(b.plate.name)}${b.plate.rarity === 'shiny' ? ' &#9733;' : ''}` : ''} <small>${new Date(t.ended_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</small></li>`; }).join('')}</ul>`;
   }
 
+  // ---------- Crew goal: secret shiny ----------
+  const SECRET = { id: 'dc-diplomat', goal: 25 };
+  function crewStates() {
+    const { plateIndex } = P();
+    return new Set(board.spots.map((x) => plateIndex[x.plate_id]).filter(Boolean).map((h) => h.state.id));
+  }
+  function crewGoalHtml() {
+    const hit = P().plateIndex[SECRET.id];
+    if (hit) {
+      const got = P().has(SECRET.id);
+      return `<div class="card goal-card won">
+        <span class="cg-k">Crew goal reached</span>
+        <a class="goal-plate" href="#/state/${esc(hit.state.id)}">${P().plateArt(hit.plate, hit.state, { mask: !got })}</a>
+        <p>${got ? 'You found the secret shiny. Diplomatic immunity not included.' : `Secret shiny unlocked: the <b>${esc(hit.plate.name)}</b> plate. It&rsquo;s under ${esc(hit.state.name)}. ${esc(hit.plate.spot)}`}</p>
+      </div>`;
+    }
+    const n = Math.min(SECRET.goal, crewStates().size);
+    return `<div class="card goal-card">
+      <span class="cg-k">Crew goal</span>
+      <div class="goal-row"><div class="secret-plate" aria-hidden="true"><b>?</b></div>
+        <p>Spot plates from <b>${SECRET.goal} different states</b> between you and your crew to reveal a <b>secret shiny</b> for everyone.</p></div>
+      <div class="cg-bar"><i style="width:${Math.round((n / SECRET.goal) * 100)}%"></i><span>${n} / ${SECRET.goal} states</span></div>
+    </div>`;
+  }
+
   // ---------- Name safety ----------
   function reportBtn(kind, id, label = 'Report name') {
     if (!id || id === founderId) return '';
@@ -466,6 +495,7 @@
           <div class="inline"><input id="crew-friend" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" required placeholder="ABC-123"><button class="btn primary" type="submit"${busy ? ' disabled' : ''}>Add</button></div>
         </form>
       </div>
+      ${crewGoalHtml()}
       ${clubHtml(me)}
       ${requests.length ? `
       <h2 class="section-title">Crew requests</h2>

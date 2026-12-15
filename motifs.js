@@ -906,6 +906,10 @@ window.PLATE_MOTIFS = (() => {
  <rect width="200" height="100" fill="url(#mtbs)"/>
  <path d="M0 80 L20 64 L34 70 L56 52 L74 64 L96 50 L120 66 L146 54 L170 66 L200 58 V100 H0 Z" fill="#E8EEF6" stroke="#9AB0CC" stroke-width="1"/>
  <path d="M0 88 C60 84 140 90 200 86 V100 H0 Z" fill="#fff"/>`,
+    'diplomat': `<rect width="200" height="100" fill="#fff"/><rect width="200" height="24" fill="#1C3A7A"/><rect y="24" width="200" height="2" fill="#C8202A"/><rect y="78" width="200" height="22" fill="#C8202A"/><rect y="76" width="200" height="2" fill="#1C3A7A"/>
+ <g transform="translate(14 12)"><circle r="9" fill="#fff" stroke="#C9A646" stroke-width="1.4"/><circle r="6.2" fill="none" stroke="#1C3A7A" stroke-width=".7"/><path transform="scale(1.3)" fill="#1C3A7A" d="M0 -2.4 l.7 1.6 1.8 .2 -1.4 1.2 .4 1.8 -1.5 -.9 -1.5 .9 .4 -1.8 -1.4 -1.2 1.8 -.2Z"/></g>
+ <g transform="translate(186 12)"><circle r="9" fill="#fff" stroke="#C9A646" stroke-width="1.4"/><path transform="translate(-3.5 -2) scale(.6)" fill="#C8202A" d="M0 -2.4 l.7 1.6 1.8 .2 -1.4 1.2 .4 1.8 -1.5 -.9 -1.5 .9 .4 -1.8 -1.4 -1.2 1.8 -.2Z"/><path transform="translate(3.5 -2) scale(.6)" fill="#C8202A" d="M0 -2.4 l.7 1.6 1.8 .2 -1.4 1.2 .4 1.8 -1.5 -.9 -1.5 .9 .4 -1.8 -1.4 -1.2 1.8 -.2Z"/><path transform="translate(0 3) scale(.6)" fill="#C8202A" d="M0 -2.4 l.7 1.6 1.8 .2 -1.4 1.2 .4 1.8 -1.5 -.9 -1.5 .9 .4 -1.8 -1.4 -1.2 1.8 -.2Z"/></g>
+ <text x="14" y="58" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="26" fill="#1C3A7A">D</text>`,
     'tn-blue': `<rect width="200" height="100" fill="#1B2A5C"/>
  <rect x="3" y="3" width="194" height="94" rx="6" fill="none" stroke="#fff" stroke-width="1.2"/>
  <path d="M60 7 H143 L141 10 L147 13 L144 26 H54 L57 18 L55 14 Z" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>

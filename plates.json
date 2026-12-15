@@ -1820,6 +1820,37 @@
        "color": "#1F3FA8"
       }
      }
+    },
+    {
+     "id": "dc-diplomat",
+     "name": "Diplomat",
+     "rarity": "shiny",
+     "secret": true,
+     "look": "Issued by the U.S. Department of State to foreign diplomats. White with a blue band on top and a red band on the bottom, small seals in the top corners, and a letter code: D for diplomat, C for consul, S for staff, A for the U.N.",
+     "spot": "Red, white and blue bands with a big D, C, S or A up front. Most common around D.C. and New York City.",
+     "unlock": "Your crew spotted plates from 25 different states together.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "diplomat",
+      "shift": "right",
+      "state": {
+       "text": "DIPLOMAT",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#1C3A7A",
+       "font": "tall sm",
+       "text": "1MMUN3"
+      },
+      "slogan": {
+       "text": "Department of State",
+       "style": "caps xs",
+       "color": "#FFFFFF"
+      }
+     }
     }
    ]
   },

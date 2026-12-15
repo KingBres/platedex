@@ -693,3 +693,15 @@ button.bingo-cell { color: var(--ink); cursor: pointer; width: 100%; }
 .club-mem .linkish.report, .club-mem .reported { margin-left: 6px; font-weight: 400; }
 .reports-card { border-left: 4px solid var(--accent, #c8102e); margin-top: 14px; }
 .reports-card .req-btns .btn { padding: 6px 10px; font-size: 0.85em; }
+
+/* Crew goal: secret shiny */
+.goal-card { margin-top: 14px; }
+.goal-card .cg-k { background: var(--ink); }
+.goal-card.won .cg-k { background: #B8892A; }
+.goal-row { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+.goal-row p { margin: 0; font-size: 15px; }
+.secret-plate { flex: 0 0 86px; height: 44px; border: 2px dashed var(--ink-soft); border-radius: 6px; display: grid; place-items: center;
+  background: repeating-linear-gradient(135deg, #f3efe4 0 6px, #e9e3d3 6px 12px); }
+.secret-plate b { font-family: var(--cond); font-weight: 800; font-size: 26px; color: var(--ink-soft); }
+.goal-plate { text-decoration: none; color: inherit; display: block; max-width: 260px; margin: 10px auto 8px; }
+.goal-card p { font-size: 15px; margin: 6px 0 0; }
