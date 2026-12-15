@@ -213,7 +213,9 @@
         } catch (err) {
           message = kind === 'code' ? 'That code didn’t work. Check it and try again.'
             : kind === 'name' ? 'Couldn’t save that name. Try another.'
-            : 'Couldn’t send the code. Wait a minute and try again.';
+            : (err && (err.status === 429 || /rate limit/i.test(err.message || '')))
+              ? 'Too many codes sent recently. Try again in a little while.'
+              : `Couldn’t send the code${err && err.message ? ` (${err.message})` : ''}. Try again in a minute.`;
         }
         busy = false; board = null; rerender();
       };
