@@ -145,7 +145,7 @@
     if (!pendingEmail) {
       return `
         <div class="card crew-card">
-          <p class="crew-lede">Sign in to share your dex with the crew and get on the leaderboard. We&rsquo;ll email you a 6-digit code.</p>
+          <p class="crew-lede">Sign in to share your dex with the crew and get on the leaderboard. We&rsquo;ll email you a sign-in code.</p>
           <form data-crew-form="email">
             <label for="crew-email">Email</label>
             <input id="crew-email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
@@ -157,8 +157,8 @@
       <div class="card crew-card">
         <p class="crew-lede">We sent a code to <b>${esc(pendingEmail)}</b>. It can take a minute.</p>
         <form data-crew-form="code">
-          <label for="crew-code">6-digit code</label>
-          <input id="crew-code" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,8}" maxlength="8" required placeholder="123456">
+          <label for="crew-code">Code from the email</label>
+          <input id="crew-code" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,8}" maxlength="8" required placeholder="12345678">
           <button class="btn primary" type="submit"${busy ? ' disabled' : ''}>${busy ? 'Checking&hellip;' : 'Sign in'}</button>
         </form>
         <button class="btn quiet" data-crew="restart" style="margin-top:10px;width:100%">Use a different email</button>
