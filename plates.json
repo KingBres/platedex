@@ -3140,6 +3140,701 @@
      }
     }
    ]
+  },
+  {
+   "id": "WI",
+   "name": "Wisconsin",
+   "region": "Midwest",
+   "plates": [
+    {
+     "id": "wi-std",
+     "name": "America's Dairyland",
+     "rarity": "common",
+     "look": "White plate with bold red italic 'WISCONSIN' on top beside a little scene of a sunset, sailboat, lake and red barn, and red 'America's Dairyland' at the bottom.",
+     "spot": "Red italic WISCONSIN with a tiny barn and lake.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "wi-std",
+      "state": {
+       "text": "Wisconsin",
+       "style": "caps bold",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#1D2F5C",
+       "font": "tall sm",
+       "text": "CH33SE"
+      },
+      "slogan": {
+       "text": "America's Dairyland",
+       "style": "caps",
+       "color": "#C8202A"
+      }
+     }
+    },
+    {
+     "id": "wi-black",
+     "name": "Blackout",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "The optional all-black Wisconsin plate with white lettering.",
+     "spot": "All-black with white letters.",
+     "art": {
+      "v": 2,
+      "bg": "#111111",
+      "scene": "wi-black",
+      "state": {
+       "text": "Wisconsin",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "BRATZ"
+      },
+      "slogan": {
+       "text": "America's Dairyland",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "MN",
+   "name": "Minnesota",
+   "region": "Midwest",
+   "plates": [
+    {
+     "id": "mn-white",
+     "name": "Minnesota",
+     "rarity": "common",
+     "look": "Plain white plate with a thin black border and 'Minnesota' in black serif.",
+     "spot": "Plain white with Minnesota in black.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "mn-white",
+      "state": {
+       "text": "Minnesota",
+       "style": "serif bold",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "UFF DA"
+      },
+      "slogan": {
+       "text": "10,000 lakes",
+       "style": "serif",
+       "color": "#111111"
+      }
+     }
+    },
+    {
+     "id": "mn-black",
+     "name": "10,000 Lakes (black)",
+     "rarity": "uncommon",
+     "look": "Black plate with a white Minnesota outline in the middle, white 'Minnesota' and '10,000 lakes'.",
+     "spot": "Black with a small white state outline.",
+     "art": {
+      "v": 2,
+      "bg": "#111111",
+      "scene": "mn-black",
+      "state": {
+       "text": "Minnesota",
+       "style": "serif bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "H0TD1SH"
+      },
+      "slogan": {
+       "text": "10,000 lakes",
+       "style": "serif",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "mn-loon",
+     "name": "Critical Habitat: Loon",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "A common loon on calm water at left, fall leaves in the corner and a gold glow behind the numbers, 'Minnesota' on top and 'CRITICAL HABITAT' at the bottom.",
+     "spot": "A loon floating at left, autumn leaves top right.",
+     "art": {
+      "v": 2,
+      "bg": "#F6D6A0",
+      "scene": "mn-loon",
+      "state": {
+       "text": "Minnesota",
+       "style": "serif bold",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "DDDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "L00N3Y"
+      },
+      "slogan": {
+       "text": "Critical Habitat",
+       "style": "caps",
+       "color": "#FFFFFF"
+      },
+      "shift": "right"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IA",
+   "name": "Iowa",
+   "region": "Midwest",
+   "plates": [
+    {
+     "id": "ia-sky",
+     "name": "Skyline and grass",
+     "rarity": "common",
+     "years": "2018-now",
+     "look": "White plate with a teal sky band showing a city skyline and a wind turbine, 'IOWA' in white, and tall green grass along the bottom.",
+     "spot": "Teal skyline on top, green grass on the bottom.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ia-sky",
+      "state": {
+       "text": "Iowa",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "C0RN"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#111111"
+      }
+     }
+    },
+    {
+     "id": "ia-farm",
+     "name": "Farm and city",
+     "rarity": "common",
+     "years": "2010-2018",
+     "look": "Sky fading to white with a faint city skyline and a faint farm with a silo, 'IOWA' in black serif.",
+     "spot": "A faint gray farm and silo behind the numbers.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ia-farm",
+      "state": {
+       "text": "Iowa",
+       "style": "serif bold upper",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "F13LD"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#111111"
+      }
+     }
+    },
+    {
+     "id": "ia-black",
+     "name": "Blackout",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "The famous all-black Iowa plate with white 'IOWA'. Iowa's best seller, so you'll see plenty.",
+     "spot": "All-black with white IOWA.",
+     "art": {
+      "v": 2,
+      "bg": "#111111",
+      "scene": "ia-black",
+      "state": {
+       "text": "Iowa",
+       "style": "serif bold upper",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "H4WK"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "MO",
+   "name": "Missouri",
+   "region": "Midwest",
+   "plates": [
+    {
+     "id": "mo-seal",
+     "name": "State seal",
+     "rarity": "common",
+     "years": "2024-now",
+     "look": "White plate with red and blue wavy lines top and bottom, a faint gray state seal in the middle, and 'MISSOURI · SHOW-ME STATE' on top.",
+     "spot": "Faint seal in the middle, wavy red and blue lines.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "mo-seal",
+      "state": {
+       "text": "Missouri",
+       "style": "caps bold",
+       "color": "#1F3FA8"
+      },
+      "serial": {
+       "pattern": "LLD LLD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "SH0W M3"
+      },
+      "slogan": {
+       "text": "Show-Me State",
+       "style": "caps",
+       "color": "#1F3FA8"
+      }
+     }
+    },
+    {
+     "id": "mo-bird",
+     "name": "Bluebird",
+     "rarity": "common",
+     "years": "2008-2024",
+     "look": "White fading to blue with a blue Missouri outline and a bluebird at its bottom, 'Missouri' in navy script.",
+     "spot": "A thin state outline with a bluebird.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "mo-bird",
+      "state": {
+       "text": "Missouri",
+       "style": "script",
+       "color": "#1F2F8A"
+      },
+      "serial": {
+       "pattern": "LLD LLD",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "T04ST"
+      },
+      "slogan": {
+       "text": "Show-Me State",
+       "style": "caps",
+       "color": "#1F2F8A"
+      }
+     }
+    },
+    {
+     "id": "mo-1998",
+     "name": "Show-Me State",
+     "rarity": "rare",
+     "years": "1997-2008",
+     "look": "White fading to light blue and green, with green 'MISSOURI' and a blue wave on top and navy 'SHOW-ME STATE' at the bottom.",
+     "spot": "Green MISSOURI with a wavy line under it.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "mo-1998",
+      "state": {
+       "text": "Missouri",
+       "style": "caps bold",
+       "color": "#2E8A4A"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "GATEWY"
+      },
+      "slogan": {
+       "text": "Show-Me State",
+       "style": "caps",
+       "color": "#1F2F8A"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "AR",
+   "name": "Arkansas",
+   "region": "Southeast",
+   "plates": [
+    {
+     "id": "ar-std",
+     "name": "The Natural State",
+     "rarity": "common",
+     "look": "White plate with 'Arkansas' on top, a faint diamond in the middle (from Crater of Diamonds State Park) and 'The Natural State' at the bottom. Drawn from memory.",
+     "spot": "White with a tiny diamond in the middle.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ar-std",
+      "state": {
+       "text": "Arkansas",
+       "style": "serif bold",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "W00 P1G"
+      },
+      "slogan": {
+       "text": "The Natural State",
+       "style": "serif",
+       "color": "#1F2F8A"
+      }
+     }
+    },
+    {
+     "id": "ar-bear",
+     "name": "Black bear",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "A black bear and cub in front of misty green hills and woods, red 'Arkansas' and 'The Natural State'.",
+     "spot": "A black bear and cub on the right.",
+     "art": {
+      "v": 2,
+      "bg": "#B5CC9A",
+      "scene": "ar-bear",
+      "state": {
+       "text": "Arkansas",
+       "style": "serif bold",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "ZZZ"
+      },
+      "slogan": {
+       "text": "The Natural State",
+       "style": "serif",
+       "color": "#FFFFFF"
+      },
+      "shift": "left"
+     }
+    }
+   ]
+  },
+  {
+   "id": "LA",
+   "name": "Louisiana",
+   "region": "Southeast",
+   "plates": [
+    {
+     "id": "la-std",
+     "name": "Louisiana",
+     "rarity": "common",
+     "look": "White plate with a navy rim and red 'Louisiana' in loopy script.",
+     "spot": "White with red script and a navy border.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "la-std",
+      "state": {
+       "text": "Louisiana",
+       "style": "script",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "G00MB0"
+      },
+      "slogan": {
+       "text": "Sportsman's Paradise",
+       "style": "script",
+       "color": "#1F2F8A"
+      }
+     }
+    },
+    {
+     "id": "la-pelican",
+     "name": "Sportsman's Paradise",
+     "rarity": "uncommon",
+     "years": "2004-2015",
+     "look": "A brown pelican standing at right against a yellow-to-orange sunset, red 'Louisiana' script and 'Sportsman's Paradise'.",
+     "spot": "A big pelican on the right and a sunset.",
+     "art": {
+      "v": 2,
+      "bg": "#F7C24A",
+      "scene": "la-pelican",
+      "state": {
+       "text": "Louisiana",
+       "style": "script",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "B30UX"
+      },
+      "slogan": {
+       "text": "Sportsman's Paradise",
+       "style": "script",
+       "color": "#C8202A"
+      },
+      "shift": "left"
+     }
+    },
+    {
+     "id": "la-nola",
+     "name": "New Orleans 300",
+     "rarity": "rare",
+     "years": "2015-2018",
+     "look": "White plate with a navy rim, red 'LOUISIANA' in caps and a blue Jackson statue badge at left marking New Orleans' anniversary.",
+     "spot": "A small blue horse-and-rider badge on the left.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "la-nola",
+      "state": {
+       "text": "Louisiana",
+       "style": "caps bold",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "N0LA"
+      },
+      "slogan": {
+       "text": "www.LouisianaTravel.com",
+       "style": "caps",
+       "color": "#1F2F8A"
+      },
+      "shift": "right"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TX",
+   "name": "Texas",
+   "region": "Southeast",
+   "plates": [
+    {
+     "id": "tx-flag",
+     "name": "Lone Star",
+     "rarity": "common",
+     "years": "2016-now",
+     "look": "White plate with navy 'TEXAS', a waving Texas flag at top right, a tiny red Texas in the middle, and 'THE LONE STAR STATE'.",
+     "spot": "White with a little red Texas in the middle.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "tx-flag",
+      "state": {
+       "text": "Texas",
+       "style": "caps bold",
+       "color": "#1F2F8A"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "DNTM3SS"
+      },
+      "slogan": {
+       "text": "The Lone Star State",
+       "style": "caps",
+       "color": "#1F2F8A"
+      }
+     }
+    },
+    {
+     "id": "tx-sky",
+     "name": "Big sky",
+     "rarity": "uncommon",
+     "years": "2009-2016",
+     "look": "A big blue sky with clouds, a red banner with a white star sweeping across the top left, and navy hills reading 'The Lone Star State'.",
+     "spot": "Big blue sky with a red star banner top left.",
+     "art": {
+      "v": 2,
+      "bg": "#BFE0F6",
+      "scene": "tx-sky",
+      "state": {
+       "text": "Texas",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "BBQ"
+      },
+      "slogan": {
+       "text": "The Lone Star State",
+       "style": "script",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "tx-old",
+     "name": "Space shuttle and cowboy",
+     "rarity": "rare",
+     "years": "2000-2009",
+     "look": "White with a navy sky band showing a space shuttle and the moon, red 'TEXAS', a small red Texas, and a cowboy on horseback and oil derrick along the navy bottom.",
+     "spot": "A shuttle in the top corner and a cowboy at the bottom.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "tx-old",
+      "state": {
+       "text": "Texas",
+       "style": "serif bold upper",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "H0WDY"
+      },
+      "slogan": {
+       "text": "The Lone Star State",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "OK",
+   "name": "Oklahoma",
+   "region": "Southeast",
+   "plates": [
+    {
+     "id": "ok-bird",
+     "name": "Scissortail",
+     "rarity": "common",
+     "years": "2017-now",
+     "look": "A huge white scissor-tailed flycatcher spreading across a pale blue plate, black 'OKLAHOMA' and 'TRAVELOK.COM'.",
+     "spot": "A giant white bird across a light blue plate.",
+     "art": {
+      "v": 2,
+      "bg": "#E8F3FB",
+      "scene": "ok-bird",
+      "state": {
+       "text": "Oklahoma",
+       "style": "caps bold",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "S00N3R"
+      },
+      "slogan": {
+       "text": "travelok.com",
+       "style": "caps",
+       "color": "#111111"
+      }
+     }
+    },
+    {
+     "id": "ok-archer",
+     "name": "Native America",
+     "rarity": "uncommon",
+     "years": "2009-2017",
+     "look": "A dark sculpture of an archer aiming at the sky at left, 'OKLAHOMA' in serif caps and 'NATIVE AMERICA' on a navy band.",
+     "spot": "An archer aiming a bow upward on the left.",
+     "art": {
+      "v": 2,
+      "bg": "#E8F3FB",
+      "scene": "ok-archer",
+      "state": {
+       "text": "Oklahoma",
+       "style": "serif upper",
+       "color": "#1F2F8A"
+      },
+      "serial": {
+       "pattern": "DDD-LLL",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "0K3Y"
+      },
+      "slogan": {
+       "text": "Native America",
+       "style": "caps",
+       "color": "#FFFFFF"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "ok-bison",
+     "name": "Bison",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "A bison standing on golden prairie under a blue sky, 'Oklahoma' in blue script.",
+     "spot": "A bison on golden grass.",
+     "art": {
+      "v": 2,
+      "bg": "#DCEEFA",
+      "scene": "ok-bison",
+      "state": {
+       "text": "Oklahoma",
+       "style": "script",
+       "color": "#1F3FA8"
+      },
+      "serial": {
+       "pattern": "DDDDD",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "B1S0N"
+      },
+      "slogan": {
+       "text": "Environmental Quality",
+       "style": "caps",
+       "color": "#FFFFFF"
+      },
+      "shift": "left"
+     }
+    }
+   ]
   }
  ]
 }
