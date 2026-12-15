@@ -58,7 +58,8 @@
   const spentFor = (lvl) => LEVELS.slice(0, lvl).reduce((a, l) => a + l.cost, 0);
   function statePoints(state) {
     const earned = state.plates.reduce((a, p) => a + (has(p.id) ? (Number(save.sightings[p.id]) || 0) : 0), 0);
-    return Math.max(0, earned - spentFor(levelOf(state.id)));
+    const bonus = Number((save.bonus || {})[state.id]) || 0;
+    return Math.max(0, earned + bonus - spentFor(levelOf(state.id)));
   }
   const lvlClass = (stateId) => (levelOf(stateId) ? ` lvl-${levelOf(stateId)}` : '');
 
@@ -81,7 +82,7 @@
   }
 
   // Detailed plates (art.v === 2), matched to real photos.
-  function plateArtV2(plate, state, a, { big, faded }) {
+  function plateArtV2(plate, state, a, { big, faded, mask }) {
     const owned = has(plate.id);
     const cls = ['plate', 'v2'];
     if (plate.rarity === 'shiny' && owned && !faded) cls.push('shiny-owned');
@@ -97,7 +98,7 @@
     const emblem = a.emblem && MOTIFS.EMBLEMS[a.emblem]
       ? `<svg class="emblem" viewBox="0 0 40 40" aria-hidden="true">${MOTIFS.EMBLEMS[a.emblem]}</svg>` : '';
     // serial.text = a fixed joke serial (state humor). Hidden as ? marks until collected.
-    const serialText = faded ? (se.text ? se.text.replace(/[A-Z0-9]/g, '?') : se.pattern.replace(/[DL]/g, '?'))
+    const serialText = (faded || mask) ? (se.text ? se.text.replace(/[A-Z0-9]/g, '?') : se.pattern.replace(/[DL]/g, '?'))
       : (se.text || serialFromPattern(plate.id, se.pattern));
     const prefix = se.prefix
       ? `<span class="vprefix" style="color:${esc(se.prefixColor || se.color)}">${[...se.prefix].map(esc).join('<br>')}</span>` : '';
@@ -119,9 +120,9 @@
       </div>`;
   }
 
-  function plateArt(plate, state, { big = false, faded = false } = {}) {
+  function plateArt(plate, state, { big = false, faded = false, mask = false } = {}) {
     const a = plate.art || { bg: '#fff', fg: '#1F2A44', accent: '#A3241F', slogan: '' };
-    if (a.v === 2) return plateArtV2(plate, state, a, { big, faded });
+    if (a.v === 2) return plateArtV2(plate, state, a, { big, faded, mask });
     const owned = has(plate.id);
     const cls = ['plate'];
     if (plate.rarity === 'shiny' && owned && !faded) cls.push('shiny-owned');
@@ -139,7 +140,7 @@
         ${scene}${emblem}
         <i class="bolt l"></i><i class="bolt r"></i>
         <span class="p-state" style="color:${esc(a.accent)}">${esc(state.name)}</span>
-        <span class="p-serial">${a.prefix ? `<span class="vprefix" aria-hidden="true">${[...a.prefix].map(esc).join('<br>')}</span>` : ''}${faded ? (a.prefix ? '????' : '??? ????') : esc(a.prefix ? serialFor(plate.id).slice(-4) : serialFor(plate.id))}</span>
+        <span class="p-serial">${a.prefix ? `<span class="vprefix" aria-hidden="true">${[...a.prefix].map(esc).join('<br>')}</span>` : ''}${(faded || mask) ? (a.prefix ? '????' : '??? ????') : esc(a.prefix ? serialFor(plate.id).slice(-4) : serialFor(plate.id))}</span>
         <span class="p-slogan">${esc(a.slogan || plate.name)}</span>
         ${faded && plate.rarity === 'shiny' ? '<span class="shiny-tag">&#9733; SHINY</span>' : ''}
       </div>`;
@@ -210,6 +211,8 @@
       </div>
       <div class="totals"><span>${got} of ${all.length} plates</span><span class="shiny-count">${shinyGot} of ${shinyAll.length} shinies</span></div>
       <div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Plates spotted"><i style="width:${pct}%"></i></div>
+      ${window.Trip ? window.Trip.homeCard() : ''}
+      ${window.Fun ? window.Fun.homeCards() : ''}
       ${tileMap()}
       ${window.Badges ? window.Badges.shelf(save.collected, plateIndex, catalog, regionOpen('Badges', 1)) : ''}
       ${regions.map((r) => {
@@ -453,6 +456,27 @@
   }
   function closeSheet() { sheetRoot.innerHTML = ''; }
 
+  // One more sighting of a plate you already have. Feeds state levels, trips, bingo and the daily plate.
+  function sightAgain(id, { quiet = false } = {}) {
+    save.sightings[id] = (Number(save.sightings[id]) || 0) + 1;
+    logEvent(id, 'again');
+    persist();
+    if (navigator.vibrate) navigator.vibrate(15);
+    if (window.Crew && window.Crew.onSighting) window.Crew.onSighting(id, save.sightings[id]);
+    if (!quiet) toastMsg(`+1 ${plateIndex[id].plate.name} (${plateIndex[id].state.id})`);
+  }
+
+  // Everything you spot goes in a little log on this phone (never your location, just plate + time).
+  // Road trips, the weekly bingo card and the plate of the day all read from it.
+  function logEvent(id, kind) {
+    save.log = save.log || [];
+    const ev = { p: id, t: new Date().toISOString(), k: kind };
+    save.log.push(ev);
+    if (save.log.length > 3000) save.log = save.log.slice(-3000);
+    for (const fn of eventHooks) { try { fn(ev); } catch (e) { /* a broken add-on never blocks spotting */ } }
+  }
+  const eventHooks = [];
+
   function sightLabel(id) {
     const n = Number(save.sightings[id]) || 0;
     return n ? `Seen ${n + 1} times` : 'Seen once';
@@ -472,12 +496,9 @@
       <div class="actions"><button class="btn quiet" id="uncheck">Uncheck</button><button class="btn primary" data-close>Done</button></div>
     `, (el) => {
       el.querySelector('#again').onclick = () => {
-        save.sightings[id] = (Number(save.sightings[id]) || 0) + 1;
-        persist();
+        sightAgain(id, { quiet: true });
         el.querySelector('#again-n').textContent = sightLabel(id);
         const b = el.querySelector('#again'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
-        if (navigator.vibrate) navigator.vibrate(15);
-        if (window.Crew && window.Crew.onSighting) window.Crew.onSighting(id, save.sightings[id]);
         if (!el.dataset.again) {
           el.dataset.again = '1';
           sheetRoot.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => route()));
@@ -514,7 +535,9 @@
 
   let pendingSync = Promise.resolve();
   function undoCollect(id) {
-    delete save.collected[id]; persist(); justCollected = null; route();
+    delete save.collected[id];
+    if (save.log) { const i = save.log.map((e) => e.p + e.k).lastIndexOf(id + 'new'); if (i >= 0) save.log.splice(i, 1); }
+    persist(); justCollected = null; route();
     if (window.Crew) pendingSync = pendingSync.then(() => window.Crew.onUncheck(id)).catch(() => {});
   }
 
@@ -547,6 +570,7 @@
     const badgesBefore = new Set(badgeList());
     const when = new Date().toISOString();
     save.collected[id] = when;
+    logEvent(id, 'new');
     persist();
     justCollected = id;
     route();
@@ -575,7 +599,9 @@
     else if (h === '#/shinies') renderShinies();
     else if (h === '#/info') renderInfo();
     else if (h === '#/crew') { setTab('crew'); window.Crew ? window.Crew.render(app) : renderHome(); }
+    else if (h === '#/trip' && window.Trip) { setTab(''); window.Trip.render(app); }
     else renderHome();
+    if (window.Trip) window.Trip.banner();
   }
 
   app.addEventListener('click', (e) => {
@@ -586,7 +612,8 @@
   });
   window.addEventListener('hashchange', () => { closeSheet(); route(); window.scrollTo(0, 0); });
 
-  window.Platedex = { get save() { return save; }, persist, route, esc, get plateIndex() { return plateIndex; }, get catalog() { return catalog; } };
+  window.Platedex = { get save() { return save; }, persist, route, esc, plateArt, collect, sightAgain, showPlate, has, toastMsg, GRID,
+    onEvent: (fn) => eventHooks.push(fn), get app() { return app; }, get plateIndex() { return plateIndex; }, get catalog() { return catalog; } };
 
   // ---------- Boot ----------
   // Invite links look like .../platedex/?add=ABC123

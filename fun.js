@@ -1,0 +1,163 @@
+/* Two daily/weekly games that live on the home screen:
+   - Plate of the Day: one plate a day (the same for everyone). Spot it, or spot it again,
+     that day for +3 level points in its state. Keep a streak going.
+   - Weekly Bingo: a 3x3 card that changes every Monday (also the same for everyone).
+     Fill a row, column or diagonal with this week's spots. */
+window.Fun = (() => {
+  const P = () => window.Platedex;
+  const esc = (s) => P().esc(s);
+  const DAILY_BONUS = 3;
+
+  // Same pseudo-random numbers for everyone on the same day/week, so crews share the challenge.
+  function rng(seedText) {
+    let h = 2166136261;
+    for (const ch of seedText) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+    return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; };
+  }
+  const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  function weekStart(d = new Date()) {
+    const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); // back to Monday
+    return x;
+  }
+  const weekKey = () => dayKey(weekStart());
+
+  // ---------- Plate of the Day ----------
+  // Leans toward the Northeast (where the crew drives most), but any state can come up.
+  function dailyPlate(key = dayKey()) {
+    const cat = P().catalog;
+    const r = rng('daily:' + key);
+    const near = ['New England', 'Mid-Atlantic'];
+    const pool = r() < 0.65 ? cat.states.filter((s) => near.includes(s.region)) : cat.states;
+    const st = pool[Math.floor(r() * pool.length)];
+    const plates = st.plates.filter((p) => p.rarity !== 'shiny');
+    const p = (plates.length ? plates : st.plates)[Math.floor(r() * (plates.length || st.plates.length))];
+    return { plate: p, state: st };
+  }
+
+  function onEvent(ev) {
+    const s = P().save;
+    const key = dayKey(new Date(ev.t));
+    const d = dailyPlate(key);
+    s.daily = s.daily || {};
+    if (ev.p !== d.plate.id || s.daily[key]) return;
+    s.daily[key] = ev.p;
+    s.bonus = s.bonus || {};
+    s.bonus[d.state.id] = (Number(s.bonus[d.state.id]) || 0) + DAILY_BONUS;
+    setTimeout(() => {
+      P().toastMsg(`Plate of the Day! +${DAILY_BONUS} points for ${d.state.name}. Streak: ${streak()} day${streak() === 1 ? '' : 's'}.`);
+      if (window.Trip) window.Trip.confetti();
+    }, 900);
+  }
+
+  function streak() {
+    const s = P().save.daily || {};
+    let n = 0;
+    const d = new Date();
+    if (!s[dayKey(d)]) d.setDate(d.getDate() - 1); // today not done yet: count up to yesterday
+    while (s[dayKey(d)]) { n += 1; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+
+  function dailyCard() {
+    const { plate, state } = dailyPlate();
+    const got = (P().save.daily || {})[dayKey()];
+    const st = streak();
+    return `
+      <a class="fun-card daily${got ? ' done' : ''}" href="#/state/${esc(state.id)}">
+        <div class="fc-top"><span class="fc-k">Plate of the day</span>${st ? `<span class="fc-streak">${st} day streak</span>` : ''}</div>
+        <div class="fc-plate">${P().plateArt(plate, state, { mask: !P().has(plate.id) })}</div>
+        <div class="fc-txt"><b>${esc(state.name)} &middot; ${esc(plate.name)}</b>
+        <span>${got ? `Got it today! +${DAILY_BONUS} points went to ${esc(state.name)}.` : (P().has(plate.id) ? `Spot it again today for +${DAILY_BONUS} level points.` : `Spot it today for +${DAILY_BONUS} level points.`)}</span></div>
+      </a>`;
+  }
+
+  // ---------- Weekly Bingo ----------
+  const NE = ['MA', 'CT', 'RI', 'NH', 'VT', 'ME'];
+  function bingoCard(key = weekKey()) {
+    const cat = P().catalog;
+    const r = rng('bingo:' + key);
+    const pick = (arr) => arr.splice(Math.floor(r() * arr.length), 1)[0];
+    const byId = Object.fromEntries(cat.states.map((s) => [s.id, s]));
+    const near = cat.states.filter((s) => ['New England', 'Mid-Atlantic'].includes(s.region) && s.id !== 'MA').map((s) => s.id);
+    const far = cat.states.filter((s) => !['New England', 'Mid-Atlantic'].includes(s.region)).map((s) => s.id);
+    const regions = [...new Set(cat.states.map((s) => s.region))].filter((x) => !['New England', 'Far West'].includes(x));
+    const cells = [];
+    // Four nearby states, one farther one, one region, plus a few kinds of plate.
+    for (let i = 0; i < 4; i += 1) { const id = pick(near); cells.push({ label: `Any ${byId[id].name} plate`, test: (e, x) => x.state.id === id }); }
+    { const id = pick(far); cells.push({ label: `Any ${byId[id].name} plate`, test: (e, x) => x.state.id === id }); }
+    { const rg = regions[Math.floor(r() * regions.length)]; cells.push({ label: `Any ${rg} plate`, test: (e, x) => x.state.region === rg }); }
+    const kinds = [
+      { label: 'A specialty plate', test: (e, x) => Boolean(x.plate.specialty) },
+      { label: 'A plate you’ve never had', test: (e) => e.k === 'new' },
+      { label: 'The same plate twice', test: (e) => e.k === 'again' },
+      { label: 'A rare or shiny', test: (e, x) => ['rare', 'shiny'].includes(x.plate.rarity) },
+      { label: 'Any New England plate but MA', test: (e, x) => NE.includes(x.state.id) && x.state.id !== 'MA' },
+      { label: 'An uncommon plate', test: (e, x) => x.plate.rarity === 'uncommon' },
+    ];
+    while (cells.length < 8) cells.push(pick(kinds));
+    // shuffle, then free space in the middle
+    for (let i = cells.length - 1; i > 0; i -= 1) { const j = Math.floor(r() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
+    cells.splice(4, 0, { label: 'Free: honor code', free: true });
+    return cells;
+  }
+
+  const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+  function bingoState() {
+    const idx = P().plateIndex;
+    const since = weekStart();
+    const evs = (P().save.log || []).filter((e) => new Date(e.t) >= since && idx[e.p]);
+    const cells = bingoCard();
+    const hit = cells.map((c) => c.free || evs.some((e) => c.test(e, idx[e.p])));
+    const lines = LINES.filter((l) => l.every((i) => hit[i]));
+    return { cells, hit, lines };
+  }
+
+  function bingoCheck() {
+    const s = P().save;
+    const { lines, hit } = bingoState();
+    s.bingo = s.bingo || {};
+    const key = weekKey();
+    const prev = s.bingo[key] || { lines: 0, full: false };
+    const full = hit.every(Boolean);
+    if (lines.length > prev.lines || (full && !prev.full)) {
+      s.bingo[key] = { lines: lines.length, full };
+      P().persist();
+      setTimeout(() => {
+        P().toastMsg(full ? 'BLACKOUT! You filled the whole bingo card this week!' : 'BINGO! A full line on this week’s card.');
+        if (window.Trip) window.Trip.confetti();
+      }, 1300);
+    }
+  }
+
+  function bingoHtml() {
+    const { cells, hit, lines } = bingoState();
+    const inLine = new Set(lines.flat());
+    const end = new Date(weekStart()); end.setDate(end.getDate() + 6);
+    const wins = Object.values(P().save.bingo || {}).filter((b) => b.lines > 0).length;
+    return `
+      <details class="region bingo" data-region="Bingo"${regionOpenDefault('Bingo') ? ' open' : ''}>
+        <summary class="section-title"><span>Weekly bingo</span><span class="region-count">${hit.filter(Boolean).length}/9</span></summary>
+        <p class="lvl-hint" style="margin-top:0">New card every Monday. Spot plates to fill squares; get three in a row. Ends ${esc(end.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}.${wins ? ` Bingos so far: <b>${wins}</b>.` : ''}</p>
+        <div class="bingo-grid">${cells.map((c, i) => `<div class="bingo-cell${hit[i] ? ' hit' : ''}${inLine.has(i) ? ' line' : ''}${c.free ? ' free' : ''}"><span>${esc(c.label)}</span></div>`).join('')}</div>
+      </details>`;
+  }
+  function regionOpenDefault(name) {
+    try { const m = JSON.parse(localStorage.getItem('platedex.regions')) || {}; return name in m ? m[name] : true; } catch (e) { return true; }
+  }
+
+  function homeCards() {
+    if (!P() || !P().catalog) return '';
+    return dailyCard() + bingoHtml();
+  }
+
+  const hook = () => {
+    if (window.Platedex && window.Platedex.onEvent) {
+      window.Platedex.onEvent(onEvent);
+      window.Platedex.onEvent(() => setTimeout(bingoCheck, 0));
+    } else setTimeout(hook, 50);
+  };
+  hook();
+
+  return { homeCards, dailyPlate, bingoCard, streak };
+})();
