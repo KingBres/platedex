@@ -1,5 +1,5 @@
 /* Platedex service worker: lets the app open with no signal (back roads!). */
-const VERSION = 'platedex-v3';
+const VERSION = 'platedex-v4';
 const SHELL = [
   './',
   'index.html',
