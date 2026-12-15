@@ -240,3 +240,28 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Plate illustrations ---------- */
+.plate .scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.plate .emblem { position: absolute; left: 4%; top: 50%; transform: translateY(-50%); width: 21%; height: auto; z-index: 1; }
+.plate > span, .plate > .bolt { position: relative; z-index: 2; }
+.plate > .bolt { position: absolute; }
+.plate > .spec-tag, .plate > .shiny-tag { position: absolute; z-index: 3; }
+.plate > .spec-tag { top: 4px; right: 4px; bottom: auto; font-size: 8px; padding: 1px 3px; }
+.plate > .shiny-tag { bottom: 4px; left: 4px; top: auto; font-size: 8px; padding: 1px 3px; }
+.plate.has-scene .p-slogan { background: rgba(255,255,255,.82); border-radius: 2px; color: #1F2A44; }
+.plate .p-serial { text-shadow: 0 0 3px rgba(255,255,255,.7); }
+.plate.has-emblem .p-serial { padding-left: 20%; }
+.plate.shift-left .p-serial { margin-right: 26%; }
+.plate.shift-right .p-serial { margin-left: 26%; }
+.plate.faded { border-style: dashed; border-color: #5B6884; box-shadow: none; }
+.plate.faded > svg, .plate.faded > span:not(.spec-tag):not(.shiny-tag) { filter: grayscale(1); opacity: .45; }
+.plate.faded { background-blend-mode: luminosity; }
+.plate.faded::after { content: ""; position: absolute; inset: 0; background: rgba(230,237,230,.45); z-index: 1; pointer-events: none; }
+.plate.shiny-faded { border-color: var(--red); }
+.plate.shiny-faded::after { background: rgba(242,194,48,.35); }
+.plate .shiny-tag {
+  left: 4px; bottom: 4px; font-family: var(--cond); font-size: 9px; font-weight: 800; letter-spacing: .08em;
+  background: var(--red); color: #fff; padding: 1px 4px; border-radius: 2px;
+}
+.sheet .spot { background: #fff; border: 2px solid var(--ink); border-radius: 6px; padding: 10px 12px; font-size: 15px; }

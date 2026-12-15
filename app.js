@@ -46,26 +46,31 @@
     return { total, got, shinyTotal: shinies.length, shinyGot };
   }
 
-  function plateArt(plate, state, { big = false } = {}) {
+  const MOTIFS = window.PLATE_MOTIFS || { SCENES: {}, EMBLEMS: {} };
+
+  function plateArt(plate, state, { big = false, faded = false } = {}) {
     const a = plate.art || { bg: '#fff', fg: '#1F2A44', accent: '#A3241F', slogan: '' };
     const owned = has(plate.id);
-    const shinyCls = plate.rarity === 'shiny' && owned ? ' shiny-owned' : '';
+    const cls = ['plate'];
+    if (plate.rarity === 'shiny' && owned && !faded) cls.push('shiny-owned');
+    if (faded) cls.push('faded');
+    if (faded && plate.rarity === 'shiny') cls.push('shiny-faded');
+    if (a.shift) cls.push(`shift-${a.shift}`);
+    if (a.emblem) cls.push('has-emblem');
+    if (a.scene) cls.push('has-scene');
+    const scene = a.scene && MOTIFS.SCENES[a.scene]
+      ? `<svg class="scene" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">${MOTIFS.SCENES[a.scene]}</svg>` : '';
+    const emblem = a.emblem && MOTIFS.EMBLEMS[a.emblem]
+      ? `<svg class="emblem" viewBox="0 0 40 40" aria-hidden="true">${MOTIFS.EMBLEMS[a.emblem]}</svg>` : '';
     return `
-      <div class="plate${shinyCls}" style="background:${esc(a.bg)};color:${esc(a.fg)}${big ? ';border-width:3px' : ''}">
+      <div class="${cls.join(' ')}" style="background:${esc(a.bg)};color:${esc(a.fg)}${big ? ';border-width:3px' : ''}">
+        ${scene}${emblem}
         <i class="bolt l"></i><i class="bolt r"></i>
         <span class="p-state" style="color:${esc(a.accent)}">${esc(state.name)}</span>
-        <span class="p-serial">${esc(serialFor(plate.id))}</span>
+        <span class="p-serial">${faded ? '??? ????' : esc(serialFor(plate.id))}</span>
         <span class="p-slogan">${esc(a.slogan || plate.name)}</span>
-        ${plate.specialty ? '<span class="spec-tag">SPECIAL</span>' : ''}
+        ${faded && plate.rarity === 'shiny' ? '<span class="shiny-tag">&#9733; SHINY</span>' : ''}
       </div>`;
-  }
-
-  function blankPlate(plate) {
-    const shiny = plate.rarity === 'shiny';
-    const inner = shiny
-      ? '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C8312B" stroke-width="2" stroke-linejoin="round"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.7z"/></svg>'
-      : '<span class="p-serial">??? ????</span>';
-    return `<div class="plate blank${shiny ? ' shiny-blank' : ''}">${inner}${plate.specialty ? '<span class="spec-tag">SPECIAL</span>' : ''}</div>`;
   }
 
   function setTab(name) {
@@ -126,10 +131,10 @@
     const owned = has(p.id);
     const status = owned ? '&#10003; Spotted' : (p.rarity === 'shiny' ? 'Shiny' : RARITY_LABEL[p.rarity]);
     const cls = ['plate-card', owned ? 'owned' : 'missing', p.rarity === 'shiny' ? 'is-shiny' : '', justCollected === p.id ? 'just-got' : ''].join(' ');
-    const name = !owned && p.rarity === 'shiny' ? 'Shiny: ???' : p.name;
+    const name = p.name;
     return `
       <button class="${cls}" data-plate="${esc(p.id)}" aria-label="${esc(owned ? `${p.name}, spotted. Open details` : `${name}, not spotted yet. Tap to check it off`)}">
-        ${owned ? plateArt(p, state) : blankPlate(p)}
+        ${plateArt(p, state, { faded: !owned })}
         <span class="label"><span class="nm">${esc(name)}</span><span class="st">${status}</span></span>
       </button>`;
   }
@@ -260,6 +265,7 @@
       <h2>${esc(plate.name)}</h2>
       <div class="meta">${esc(state.name)} &middot; ${esc(plate.years || 'Specialty')} &middot; <span class="rarity ${plate.rarity}">${plate.rarity === 'shiny' ? '&#9733; ' : ''}${RARITY_LABEL[plate.rarity]}</span></div>
       <p>${esc(plate.look)}</p>
+      ${plate.spot ? `<p class="spot"><b>Spot it:</b> ${esc(plate.spot)}</p>` : ''}
       <p class="empty">Spotted ${when.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</p>
       <div class="actions"><button class="btn quiet" id="uncheck">Uncheck</button><button class="btn primary" data-close>Done</button></div>
     `, (el) => {

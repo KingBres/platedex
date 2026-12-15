@@ -1,9 +1,10 @@
 /* Platedex service worker: lets the app open with no signal (back roads!). */
-const VERSION = 'platedex-v1';
+const VERSION = 'platedex-v2';
 const SHELL = [
   './',
   'index.html',
   'styles.css',
+  'motifs.js',
   'app.js',
   'plates.json',
   'manifest.webmanifest',

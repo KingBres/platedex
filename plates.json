@@ -51,8 +51,11 @@
             "bg": "#1D3E8A",
             "fg": "#FFFFFF",
             "accent": "#FFFFFF",
-            "slogan": "250 Years of Independence"
-          }
+            "slogan": "250 Years of Independence",
+            "scene": "ring-1776",
+            "shift": "right"
+          },
+          "spot": "Look for a blue plate with a ring of 13 white stars around '1776'."
         },
         {
           "id": "ma-cape",
@@ -64,8 +67,11 @@
             "bg": "linear-gradient(#BFE3F2 0 55%, #EFE3C4 55%)",
             "fg": "#1F3F8F",
             "accent": "#B3202A",
-            "slogan": "Cape Cod & the Islands"
-          }
+            "slogan": "Cape Cod & the Islands",
+            "scene": "lighthouse",
+            "shift": "left"
+          },
+          "spot": "Look for the red-and-white Nauset lighthouse on a cliff by the water."
         },
         {
           "id": "ma-whale",
@@ -77,8 +83,11 @@
             "bg": "linear-gradient(#FFFFFF 0 60%, #2C5F8A 60%)",
             "fg": "#1F3F8F",
             "accent": "#B3202A",
-            "slogan": "Right Whale"
-          }
+            "slogan": "Right Whale",
+            "scene": "whale-tail",
+            "shift": "left"
+          },
+          "spot": "Look for a dark whale tail rising out of blue water."
         },
         {
           "id": "ma-redsox",
@@ -90,8 +99,10 @@
             "bg": "#FFFFFF",
             "fg": "#0C2340",
             "accent": "#BD3039",
-            "slogan": "Red Sox"
-          }
+            "slogan": "Red Sox",
+            "emblem": "sock"
+          },
+          "spot": "Look for the Red Sox name and team colors."
         },
         {
           "id": "ma-united",
@@ -103,8 +114,10 @@
             "bg": "linear-gradient(#FFFFFF 0 70%, #B3202A 70%)",
             "fg": "#1F3F8F",
             "accent": "#1F3F8F",
-            "slogan": "United We Stand"
-          }
+            "slogan": "United We Stand",
+            "scene": "stripes"
+          },
+          "spot": "Look for red and white stripes with a blue starry corner."
         },
         {
           "id": "ma-patriots",
@@ -116,8 +129,10 @@
             "bg": "#FFFFFF",
             "fg": "#002244",
             "accent": "#C60C30",
-            "slogan": "Patriots"
-          }
+            "slogan": "Patriots",
+            "emblem": "football"
+          },
+          "spot": "Look for the Patriots name and team colors."
         }
       ]
     },
@@ -136,8 +151,10 @@
             "bg": "linear-gradient(#9CC8EC, #FFFFFF)",
             "fg": "#1B3A6B",
             "accent": "#1B3A6B",
-            "slogan": "Constitution State"
-          }
+            "slogan": "Constitution State",
+            "emblem": "state-outline"
+          },
+          "spot": "Sky blue fading to white, with a little state outline at the top left."
         },
         {
           "id": "ct-sound",
@@ -149,7 +166,8 @@
             "bg": "linear-gradient(#FFFFFF 0 60%, #4C8CB5 60%)",
             "fg": "#1B3A6B",
             "accent": "#1B3A6B",
-            "slogan": "Long Island Sound"
+            "slogan": "Long Island Sound",
+            "scene": "waves-blue"
           }
         },
         {
@@ -162,7 +180,8 @@
             "bg": "linear-gradient(#FFFFFF 0 60%, #6E8B4E 60%)",
             "fg": "#1B3A6B",
             "accent": "#1B3A6B",
-            "slogan": "Conserve Wildlife"
+            "slogan": "Conserve Wildlife",
+            "emblem": "deer"
           }
         },
         {
@@ -175,7 +194,8 @@
             "bg": "linear-gradient(#E9EEF0 0 60%, #7A9A8A 60%)",
             "fg": "#1B3A6B",
             "accent": "#1B3A6B",
-            "slogan": "Ducks Unlimited"
+            "slogan": "Ducks Unlimited",
+            "emblem": "duck"
           }
         }
       ]
@@ -195,8 +215,10 @@
             "bg": "#CFE6F5",
             "fg": "#1B2F5C",
             "accent": "#1B2F5C",
-            "slogan": "Ocean State"
-          }
+            "slogan": "Ocean State",
+            "scene": "waves-blue"
+          },
+          "spot": "Light blue plate covered in blue wave lines."
         },
         {
           "id": "ri-wave",
@@ -208,7 +230,8 @@
             "bg": "linear-gradient(#FFFFFF 0 65%, #C9CDD3 65%)",
             "fg": "#1B2F5C",
             "accent": "#1B2F5C",
-            "slogan": "Ocean State"
+            "slogan": "Ocean State",
+            "scene": "waves-gray"
           }
         },
         {
@@ -221,7 +244,9 @@
             "bg": "linear-gradient(#FFFFFF 0 72%, #1F3F8F 72%)",
             "fg": "#1F3F8F",
             "accent": "#B3202A",
-            "slogan": "Ocean State"
+            "slogan": "Ocean State",
+            "scene": "sailboat",
+            "shift": "right"
           }
         },
         {
@@ -235,8 +260,10 @@
             "bg": "linear-gradient(#DDEBF4 0 50%, #5D7C93 50%)",
             "fg": "#1B2F5C",
             "accent": "#1B2F5C",
-            "slogan": "Atlantic Shark Institute"
-          }
+            "slogan": "Atlantic Shark Institute",
+            "scene": "shark"
+          },
+          "spot": "Look for a mako shark swimming across the bottom."
         },
         {
           "id": "ri-fire",
@@ -248,7 +275,8 @@
             "bg": "#FFFFFF",
             "fg": "#B3202A",
             "accent": "#1B2F5C",
-            "slogan": "Firefighter"
+            "slogan": "Firefighter",
+            "emblem": "maltese"
           }
         }
       ]
@@ -268,8 +296,10 @@
             "bg": "linear-gradient(#DCEBF7 0 55%, #9AA59A 55%)",
             "fg": "#1E4D2B",
             "accent": "#1E4D2B",
-            "slogan": "Live Free or Die"
-          }
+            "slogan": "Live Free or Die",
+            "scene": "old-man"
+          },
+          "spot": "Look for the stone face profile of the Old Man of the Mountain on the left."
         },
         {
           "id": "nh-old-man-white",
@@ -294,8 +324,11 @@
             "bg": "linear-gradient(#DCEBF7 0 55%, #9AA59A 55%)",
             "fg": "#1E4D2B",
             "accent": "#1E4D2B",
-            "slogan": "Conservation"
-          }
+            "slogan": "Conservation",
+            "scene": "old-man",
+            "emblem": "moose"
+          },
+          "spot": "Look for a little moose at the left edge of a regular NH plate."
         },
         {
           "id": "nh-parks",
@@ -307,8 +340,11 @@
             "bg": "linear-gradient(#DCEBF7 0 55%, #9AA59A 55%)",
             "fg": "#1E4D2B",
             "accent": "#1E4D2B",
-            "slogan": "State Parks"
-          }
+            "slogan": "State Parks",
+            "scene": "old-man",
+            "emblem": "tent"
+          },
+          "spot": "Look for a parks logo at the left edge of a regular NH plate."
         },
         {
           "id": "nh-moose-parks",
@@ -320,8 +356,11 @@
             "bg": "linear-gradient(#DCEBF7 0 55%, #9AA59A 55%)",
             "fg": "#1E4D2B",
             "accent": "#1E4D2B",
-            "slogan": "Moose + Parks"
-          }
+            "slogan": "Moose + Parks",
+            "scene": "old-man",
+            "emblem": "moose-parks"
+          },
+          "spot": "A moose on the left and a parks logo on the right, with only four characters."
         }
       ]
     },
@@ -340,8 +379,10 @@
             "bg": "#1F5E35",
             "fg": "#FFFFFF",
             "accent": "#FFFFFF",
-            "slogan": "Green Mountain State"
-          }
+            "slogan": "Green Mountain State",
+            "emblem": "maple"
+          },
+          "spot": "The all-green plate with a white maple tree."
         },
         {
           "id": "vt-falcon",
@@ -354,7 +395,8 @@
             "bg": "linear-gradient(#FFFFFF 0 60%, #3F6E8C 60%)",
             "fg": "#1F5E35",
             "accent": "#1F5E35",
-            "slogan": "Conservation"
+            "slogan": "Conservation",
+            "emblem": "falcon"
           }
         },
         {
@@ -368,7 +410,8 @@
             "bg": "linear-gradient(#F2EEE6 0 60%, #8A7356 60%)",
             "fg": "#1F5E35",
             "accent": "#1F5E35",
-            "slogan": "Catamount"
+            "slogan": "Catamount",
+            "emblem": "catamount"
           }
         },
         {
@@ -381,7 +424,8 @@
             "bg": "#1F5E35",
             "fg": "#FFFFFF",
             "accent": "#F2C230",
-            "slogan": "Republic of Vermont"
+            "slogan": "Republic of Vermont",
+            "emblem": "pine-star"
           }
         }
       ]
@@ -401,8 +445,10 @@
             "bg": "linear-gradient(#FFFFFF 0 70%, #2F4A3A 70%)",
             "fg": "#111111",
             "accent": "#111111",
-            "slogan": "Vacationland"
-          }
+            "slogan": "Vacationland",
+            "emblem": "chickadee"
+          },
+          "spot": "Look for a little black-capped bird on a pine cone at the left."
         },
         {
           "id": "me-pine",
@@ -414,7 +460,8 @@
             "bg": "#FFFFFF",
             "fg": "#1D2F5C",
             "accent": "#1E5B3A",
-            "slogan": "Vacationland"
+            "slogan": "Vacationland",
+            "emblem": "pine-star"
           }
         },
         {
@@ -427,7 +474,8 @@
             "bg": "#FFFFFF",
             "fg": "#1D2F5C",
             "accent": "#1E5B3A",
-            "slogan": "Vacationland"
+            "slogan": "Vacationland",
+            "emblem": "star"
           }
         },
         {
@@ -440,8 +488,10 @@
             "bg": "#FFFFFF",
             "fg": "#1D2F5C",
             "accent": "#C8312B",
-            "slogan": "Vacationland"
-          }
+            "slogan": "Vacationland",
+            "scene": "lobster"
+          },
+          "spot": "Look for a big red lobster behind the numbers."
         },
         {
           "id": "me-lobster-special",
@@ -453,7 +503,8 @@
             "bg": "linear-gradient(#FFFFFF 0 60%, #4A7FA3 60%)",
             "fg": "#1D2F5C",
             "accent": "#C8312B",
-            "slogan": "Lobster"
+            "slogan": "Lobster",
+            "scene": "lobster"
           }
         }
       ]
@@ -473,8 +524,10 @@
             "bg": "linear-gradient(#FFFFFF 0 70%, #1D3E8A 70%)",
             "fg": "#1D3E8A",
             "accent": "#1D3E8A",
-            "slogan": "Excelsior"
-          }
+            "slogan": "Excelsior",
+            "scene": "falls-skyline"
+          },
+          "spot": "Look for Niagara Falls on the left and the NYC skyline on the right."
         },
         {
           "id": "ny-empire-gold",
@@ -487,7 +540,8 @@
             "fg": "#1D3E8A",
             "accent": "#1D3E8A",
             "slogan": "Empire State"
-          }
+          },
+          "spot": "The all-yellow New York plate."
         },
         {
           "id": "ny-empire-state",
@@ -499,7 +553,8 @@
             "bg": "linear-gradient(#1D3E8A 0 14%, #FFFFFF 14% 80%, #1D3E8A 80%)",
             "fg": "#1D3E8A",
             "accent": "#FFFFFF",
-            "slogan": "The Empire State"
+            "slogan": "The Empire State",
+            "scene": "empire-bars"
           }
         },
         {
@@ -512,7 +567,8 @@
             "bg": "linear-gradient(#1D3E8A 0 14%, #FFFFFF 14% 80%, #1D3E8A 80%)",
             "fg": "#1D3E8A",
             "accent": "#FFFFFF",
-            "slogan": "Liberty serial"
+            "slogan": "Liberty serial",
+            "scene": "empire-bars"
           }
         },
         {
@@ -525,7 +581,8 @@
             "bg": "#FFFFFF",
             "fg": "#B3202A",
             "accent": "#1D3E8A",
-            "slogan": "Volunteer Firefighter"
+            "slogan": "Volunteer Firefighter",
+            "emblem": "maltese"
           }
         },
         {
@@ -538,7 +595,8 @@
             "bg": "linear-gradient(#FFFFFF 0 60%, #5B8FCF 60%)",
             "fg": "#1D3E8A",
             "accent": "#1D3E8A",
-            "slogan": "Bluebird"
+            "slogan": "Bluebird",
+            "emblem": "bluebird"
           }
         },
         {
@@ -551,7 +609,8 @@
             "bg": "#FFFFFF",
             "fg": "#0C2340",
             "accent": "#0C2340",
-            "slogan": "Yankees"
+            "slogan": "Yankees",
+            "emblem": "baseball"
           }
         },
         {
@@ -564,7 +623,8 @@
             "bg": "#FFFFFF",
             "fg": "#00338D",
             "accent": "#C60C30",
-            "slogan": "Bills"
+            "slogan": "Bills",
+            "emblem": "football"
           }
         }
       ]
@@ -584,7 +644,8 @@
             "bg": "linear-gradient(#F6E27A, #FFFFFF)",
             "fg": "#111111",
             "accent": "#111111",
-            "slogan": "Garden State"
+            "slogan": "Garden State",
+            "scene": "nj-fade"
           }
         },
         {
@@ -623,8 +684,11 @@
             "bg": "linear-gradient(#FFFFFF 0 60%, #E9D7A6 60%)",
             "fg": "#1D3E8A",
             "accent": "#1D3E8A",
-            "slogan": "Shore to Please"
-          }
+            "slogan": "Shore to Please",
+            "scene": "beach",
+            "shift": "left"
+          },
+          "spot": "Look for a beach scene along the bottom."
         },
         {
           "id": "nj-police",
@@ -636,7 +700,8 @@
             "bg": "linear-gradient(#FFFFFF 0 65%, #1D3E8A 65%)",
             "fg": "#1D3E8A",
             "accent": "#1D3E8A",
-            "slogan": "Law Enforcement"
+            "slogan": "Law Enforcement",
+            "emblem": "badge"
           }
         },
         {
@@ -649,7 +714,8 @@
             "bg": "linear-gradient(#FFFFFF 0 65%, #7A4FA0 65%)",
             "fg": "#1D3E8A",
             "accent": "#1D3E8A",
-            "slogan": "Conquer Cancer"
+            "slogan": "Conquer Cancer",
+            "emblem": "ribbon"
           }
         },
         {
@@ -662,7 +728,8 @@
             "bg": "#FFFFFF",
             "fg": "#004C54",
             "accent": "#004C54",
-            "slogan": "Eagles"
+            "slogan": "Eagles",
+            "emblem": "football"
           }
         }
       ]
@@ -682,8 +749,10 @@
             "bg": "#F3ECDC",
             "fg": "#1D2F5C",
             "accent": "#B3202A",
-            "slogan": "Let Freedom Ring"
-          }
+            "slogan": "Let Freedom Ring",
+            "scene": "liberty-bell"
+          },
+          "spot": "Look for a gray Liberty Bell behind the numbers on a cream plate."
         },
         {
           "id": "pa-visitpa-outline",
@@ -695,7 +764,8 @@
             "bg": "linear-gradient(#1D2F5C 0 16%, #FFFFFF 16% 82%, #F2C230 82%)",
             "fg": "#1D2F5C",
             "accent": "#FFFFFF",
-            "slogan": "visitPA.com"
+            "slogan": "visitPA.com",
+            "emblem": "state-outline"
           }
         },
         {
@@ -735,7 +805,8 @@
             "bg": "linear-gradient(#FFFFFF 0 60%, #6B5A3E 60%)",
             "fg": "#1D2F5C",
             "accent": "#1D2F5C",
-            "slogan": "Wild Resources"
+            "slogan": "Wild Resources",
+            "emblem": "owl"
           }
         },
         {
@@ -748,7 +819,8 @@
             "bg": "linear-gradient(#FFFFFF 0 60%, #6C7A89 60%)",
             "fg": "#1D2F5C",
             "accent": "#1D2F5C",
-            "slogan": "Battleship"
+            "slogan": "Battleship",
+            "scene": "battleship"
           }
         },
         {
@@ -761,7 +833,9 @@
             "bg": "linear-gradient(#CFE2F5 0 60%, #2C5F8A 60%)",
             "fg": "#1D2F5C",
             "accent": "#1D2F5C",
-            "slogan": "Flagship Niagara"
+            "slogan": "Flagship Niagara",
+            "scene": "tall-ship",
+            "shift": "left"
           }
         }
       ]
@@ -781,8 +855,10 @@
             "bg": "linear-gradient(#F7C66B 0 45%, #FFFFFF 45%)",
             "fg": "#1D2F5C",
             "accent": "#B3202A",
-            "slogan": "Birthplace of Aviation"
-          }
+            "slogan": "Birthplace of Aviation",
+            "scene": "sunrise"
+          },
+          "spot": "A big sunrise scene with a red Birthplace of Aviation banner."
         },
         {
           "id": "oh-pride",
@@ -794,7 +870,9 @@
             "bg": "#FFFFFF",
             "fg": "#1D2F5C",
             "accent": "#B3202A",
-            "slogan": "Birthplace of Aviation"
+            "slogan": "Birthplace of Aviation",
+            "scene": "word-cloud",
+            "shift": "left"
           }
         },
         {
@@ -807,7 +885,8 @@
             "bg": "linear-gradient(#DDEEF8 0 55%, #A6C98A 55%)",
             "fg": "#1D2F5C",
             "accent": "#1D2F5C",
-            "slogan": "Beautiful Ohio"
+            "slogan": "Beautiful Ohio",
+            "scene": "farm-hills"
           }
         },
         {
@@ -820,7 +899,8 @@
             "bg": "linear-gradient(#FFFFFF 0 80%, #B3202A 80%)",
             "fg": "#1D2F5C",
             "accent": "#1D2F5C",
-            "slogan": "Birthplace of Aviation"
+            "slogan": "Birthplace of Aviation",
+            "scene": "sunburst"
           }
         },
         {
@@ -846,8 +926,10 @@
             "bg": "linear-gradient(#F7C66B 0 45%, #FFFFFF 45%)",
             "fg": "#1D2F5C",
             "accent": "#B3202A",
-            "slogan": "Birthplace of Aviation"
-          }
+            "slogan": "Birthplace of Aviation",
+            "scene": "sunrise-backwards"
+          },
+          "spot": "A Sunrise plate where the Wright Flyer faces the wrong way."
         },
         {
           "id": "oh-gold",

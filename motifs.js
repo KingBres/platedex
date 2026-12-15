@@ -1,0 +1,226 @@
+/* Platedex plate illustrations.
+   Simple drawings of each plate's key detail, so you know what to look for.
+   They are sketches, not the official artwork.
+
+   Two kinds:
+   - SCENES fill the whole plate behind the text (viewBox 0 0 200 100, same shape as a plate).
+   - EMBLEMS sit at the left edge of the plate (viewBox 0 0 40 40). */
+window.PLATE_MOTIFS = (() => {
+  const star = (cx, cy, r, fill) => {
+    let d = '';
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + (i * Math.PI) / 5;
+      const rr = i % 2 ? r * 0.45 : r;
+      d += `${i ? 'L' : 'M'}${(cx + rr * Math.cos(a)).toFixed(1)} ${(cy + rr * Math.sin(a)).toFixed(1)}`;
+    }
+    return `<path d="${d}Z" fill="${fill}"/>`;
+  };
+
+  const SCENES = {
+    // Nauset Light (white tower, red top) on the Cape's cliffs, with the sea
+    lighthouse: `
+      <rect x="0" y="0" width="200" height="100" fill="#CBE6F4"/>
+      <path d="M0 74 Q40 66 80 72 L80 100 L0 100Z" fill="#D8B98A"/>
+      <path d="M0 80 Q50 76 200 82 L200 100 L0 100Z" fill="#3E7FB0"/>
+      <path d="M0 88 Q60 84 200 90 L200 100 L0 100Z" fill="#2C5F8A"/>
+      <path d="M150 24 L162 24 L166 78 L146 78Z" fill="#fff" stroke="#8A9AA8" stroke-width="1"/>
+      <path d="M148.5 44 L163.5 44 L164.6 60 L147.4 60Z" fill="#C8312B"/>
+      <rect x="147" y="17" width="18" height="8" fill="#22313F"/>
+      <path d="M145 17 L156 9 L167 17Z" fill="#C8312B"/>
+      <path d="M165 20 L198 12 L198 28Z" fill="#FFF4B0" opacity=".85"/>
+      <path d="M120 78 Q150 70 180 74 L190 80 L118 82Z" fill="#B89466"/>`,
+
+    // Right whale fluke (tail) rising out of the ocean
+    'whale-tail': `
+      <rect x="0" y="0" width="200" height="100" fill="#EAF3F8"/>
+      <rect x="0" y="62" width="200" height="38" fill="#2C5F8A"/>
+      <path d="M0 64 Q25 58 50 64 T100 64 T150 64 T200 64 L200 70 L0 70Z" fill="#4C8CB5"/>
+      <path d="M160 66 C158 52 156 44 150 36 C140 32 128 30 118 34 C132 38 144 44 152 52 C160 44 172 38 186 34 C176 30 164 32 158 38 C162 46 164 54 164 66Z" fill="#26323F"/>
+      <path d="M140 72 q6 -3 12 0 M170 74 q6 -3 12 0" stroke="#EAF3F8" stroke-width="1.5" fill="none"/>`,
+
+    // Waving stripes for United We Stand
+    stripes: `
+      <rect x="0" y="0" width="200" height="100" fill="#fff"/>
+      <path d="M0 70 Q50 60 100 70 T200 70 L200 77 Q150 67 100 77 T0 77Z" fill="#C8312B"/>
+      <path d="M0 84 Q50 74 100 84 T200 84 L200 91 Q150 81 100 91 T0 91Z" fill="#C8312B"/>
+      <rect x="0" y="0" width="34" height="26" fill="#1F3F8F"/>
+      ${[0, 1, 2].map((r) => [0, 1, 2].map((c) => star(7 + c * 10, 6 + r * 7.5, 2.6, '#fff')).join('')).join('')}`,
+
+    // 13 stars in a ring with 1776, for the Mass 250 plate
+    'ring-1776': `
+      <rect x="0" y="0" width="200" height="100" fill="#1D3E8A"/>
+      ${Array.from({ length: 13 }, (_, i) => {
+        const a = (i / 13) * Math.PI * 2 - Math.PI / 2;
+        return star(28 + 17 * Math.cos(a), 50 + 17 * Math.sin(a), 3.4, '#fff');
+      }).join('')}
+      <text x="28" y="54" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="9.5" fill="#E03A3E" text-anchor="middle">1776</text>
+      <rect x="0" y="90" width="200" height="10" fill="#C8312B"/>`,
+
+    // Niagara Falls at left, NYC skyline at right (Excelsior)
+    'falls-skyline': `
+      <rect x="0" y="0" width="200" height="100" fill="#fff"/>
+      <rect x="0" y="0" width="200" height="5" fill="#E8B12C"/><rect x="0" y="5" width="200" height="4" fill="#1D3E8A"/>
+      <path d="M0 74 L22 72 L22 92 L0 92Z" fill="#7FB3D9"/>
+      <path d="M4 74 v18 M9 73 v19 M14 73 v19 M19 72 v20" stroke="#fff" stroke-width="1.2"/>
+      <path d="M150 92 V80 h6 V70 h5 V80 h4 V62 l3 -6 l3 6 V92 h4 V74 h6 V92 h5 V78 h6 V92Z" fill="#8FA4C4"/>
+      <rect x="0" y="92" width="200" height="8" fill="#1D3E8A"/>`,
+
+    // Old Empire State plate: blue bars with a skyline
+    'empire-bars': `
+      <rect x="0" y="0" width="200" height="100" fill="#fff"/>
+      <rect x="0" y="0" width="200" height="14" fill="#1D3E8A"/>
+      <rect x="0" y="80" width="200" height="20" fill="#1D3E8A"/>
+      <path d="M12 80 l10 -10 l8 6 l12 -12 l10 16Z M150 80 V70 h5 V64 h4 V58 l2 -4 l2 4 V64 h4 V70 h5 V80Z" fill="#9FB3D1"/>`,
+
+    // Gentle gray waves (RI wave plate) or blue waves (RI ocean plate)
+    'waves-gray': `
+      <rect x="0" y="0" width="200" height="100" fill="#fff"/>
+      <path d="M0 66 Q25 56 50 66 T100 66 T150 66 T200 66 V100 H0Z" fill="#C9CED6"/>
+      <path d="M0 78 Q25 68 50 78 T100 78 T150 78 T200 78 V100 H0Z" fill="#AEB5C0"/>`,
+    'waves-blue': `
+      <rect x="0" y="0" width="200" height="100" fill="#D6EBF7"/>
+      ${[58, 66, 74, 82, 90].map((y, i) => `<path d="M0 ${y} Q25 ${y - 8} 50 ${y} T100 ${y} T150 ${y} T200 ${y}" stroke="${['#7FB6DA', '#5C9CC8', '#3E80B3', '#2A6599', '#1B4A7A'][i]}" stroke-width="3.5" fill="none"/>`).join('')}`,
+
+    // Sailboat with a bar of 13 stars
+    sailboat: `
+      <rect x="0" y="0" width="200" height="100" fill="#fff"/>
+      <path d="M30 70 L30 30 L52 66Z" fill="#B7BEC8"/><path d="M28 72 L54 72 L50 78 L32 78Z" fill="#9AA3AF"/>
+      <rect x="0" y="84" width="200" height="16" fill="#1F3F8F"/>
+      ${Array.from({ length: 13 }, (_, i) => star(12 + i * 14.6, 92, 3.2, '#fff')).join('')}`,
+
+    // Mako shark over water
+    shark: `
+      <rect x="0" y="0" width="200" height="100" fill="#DDEBF4"/>
+      <rect x="0" y="60" width="200" height="40" fill="#5D7C93"/>
+      <path d="M20 66 C40 54 80 52 110 58 L118 46 L122 58 C135 60 145 63 150 66 L168 56 L162 68 L168 80 L150 70 C120 76 60 78 20 66Z" fill="#3A4F63"/>
+      <path d="M22 66 C60 72 110 72 150 68" stroke="#DDEBF4" stroke-width="1.5" fill="none"/>`,
+
+    // Old Man of the Mountain profile against the sky (NH)
+    'old-man': `
+      <rect x="0" y="0" width="200" height="100" fill="#DCEBF7"/>
+      <path d="M0 100 V62 L30 48 L48 56 L70 40 L92 56 L120 50 L150 64 L200 54 V100Z" fill="#9AA59A"/>
+      <path d="M8 100 V60 L14 58 L13 52 L18 50 L16 46 L22 44 L20 40 L26 36 L30 40 L32 100Z" fill="#6E786E"/>`,
+
+    // Big red lobster behind the serial (Maine 1987-99)
+    lobster: `
+      <rect x="0" y="0" width="200" height="100" fill="#fff"/>
+      <g fill="#E04A3A" opacity=".9">
+        <ellipse cx="100" cy="56" rx="38" ry="13"/>
+        <path d="M136 52 L160 44 L168 56 L160 68 L136 60Z"/>
+        <path d="M64 50 L42 34 L28 30 L34 40 L44 42 L62 56Z"/>
+        <path d="M64 62 L42 78 L28 82 L34 72 L44 70 L62 56Z"/>
+        <path d="M26 26 q-8 4 -6 12 q6 -2 10 -6Z M26 86 q-8 -4 -6 -12 q6 2 10 6Z"/>
+      </g>
+      <path d="M70 50 q-20 -30 -60 -40 M70 62 q-20 30 -60 40" stroke="#E04A3A" stroke-width="1.2" fill="none"/>`,
+
+    // Gray Liberty Bell behind the serial (PA 2025)
+    'liberty-bell': `
+      <rect x="0" y="0" width="200" height="100" fill="#F3ECDC"/>
+      <g fill="#B9B2A3">
+        <rect x="94" y="14" width="12" height="6" rx="2"/>
+        <path d="M84 22 Q100 16 116 22 L122 70 Q130 74 130 80 L70 80 Q70 74 78 70Z"/>
+      </g>
+      <path d="M102 36 l-3 8 l4 6 l-3 10" stroke="#8C8576" stroke-width="1.4" fill="none"/>`,
+
+    // Rising sun, hills, wheat and the Wright Flyer (Ohio 2021)
+    sunrise: `
+      <rect x="0" y="0" width="200" height="100" fill="#F7D98A"/>
+      <circle cx="100" cy="52" r="26" fill="#F6B246"/>
+      <path d="M0 52 Q50 40 100 50 T200 46 V100 H0Z" fill="#fff"/>
+      <path d="M0 78 Q50 68 100 76 T200 72 V100 H0Z" fill="#E9D49B"/>
+      <path d="M0 88 Q60 82 120 88 T200 86 V100 H0Z" fill="#8FB46A"/>
+      <rect x="150" y="10" width="20" height="3" fill="#1D2F5C"/><rect x="150" y="16" width="20" height="3" fill="#1D2F5C"/><path d="M152 13v3M168 13v3M170 14h6" stroke="#1D2F5C" stroke-width="1.2"/>
+      <rect x="0" y="0" width="0" height="0"/>`,
+    'sunrise-backwards': `
+      <rect x="0" y="0" width="200" height="100" fill="#F7D98A"/>
+      <circle cx="100" cy="52" r="26" fill="#F6B246"/>
+      <path d="M0 52 Q50 40 100 50 T200 46 V100 H0Z" fill="#fff"/>
+      <path d="M0 78 Q50 68 100 76 T200 72 V100 H0Z" fill="#E9D49B"/>
+      <path d="M0 88 Q60 82 120 88 T200 86 V100 H0Z" fill="#8FB46A"/>
+      <rect x="150" y="10" width="20" height="3" fill="#1D2F5C"/><rect x="150" y="16" width="20" height="3" fill="#1D2F5C"/><path d="M152 13v3M168 13v3M150 14h-6" stroke="#1D2F5C" stroke-width="1.2"/>
+      <text x="141" y="12" font-family="Arial" font-weight="700" font-size="7" fill="#C8312B">&#8634;</text>`,
+
+    // Rolling hills, farm and a biplane (Beautiful Ohio)
+    'farm-hills': `
+      <rect x="0" y="0" width="200" height="100" fill="#DDEEF8"/>
+      <path d="M0 62 Q50 50 100 62 T200 58 V100 H0Z" fill="#A6C98A"/>
+      <path d="M0 78 Q60 66 120 78 T200 76 V100 H0Z" fill="#7FA866"/>
+      <rect x="22" y="52" width="10" height="9" fill="#B3202A"/><path d="M20 52 l7 -6 l7 6Z" fill="#7A1B1B"/>
+      <path d="M150 14 h22 M150 19 h22 M160 14 v5 M172 16 h5" stroke="#1D2F5C" stroke-width="1.6"/>`,
+
+    // Battleship silhouette on the water
+    battleship: `
+      <rect x="0" y="0" width="200" height="100" fill="#fff"/>
+      <rect x="0" y="74" width="200" height="26" fill="#6C7A89"/>
+      <path d="M20 74 L180 74 L170 66 L130 66 L126 56 L112 56 L108 46 L100 46 L96 56 L80 56 L76 66 L30 66Z" fill="#3B4654"/>
+      <path d="M60 62 h-14 M140 62 h14" stroke="#3B4654" stroke-width="2"/>`,
+
+    // Tall sailing ship (Flagship Niagara)
+    'tall-ship': `
+      <rect x="0" y="0" width="200" height="100" fill="#CFE2F5"/>
+      <rect x="0" y="70" width="200" height="30" fill="#2C5F8A"/>
+      <path d="M130 72 L190 72 L184 80 L136 80Z" fill="#4A3524"/>
+      <path d="M150 72 V16 M170 72 V22" stroke="#4A3524" stroke-width="1.6"/>
+      <path d="M140 22 h20 l-2 12 h-16Z M140 38 h20 l-2 14 h-16Z M160 28 h20 l-2 12 h-16Z M160 44 h20 l-2 14 h-16Z" fill="#fff"/>`,
+
+    // Sandy shore with a beach umbrella (Shore to Please)
+    beach: `
+      <rect x="0" y="0" width="200" height="100" fill="#fff"/>
+      <path d="M0 70 Q50 64 100 70 T200 68 V100 H0Z" fill="#7FB6DA"/>
+      <path d="M0 82 Q60 76 120 84 T200 80 V100 H0Z" fill="#E9D7A6"/>
+      <path d="M160 86 L166 54" stroke="#6B5A3E" stroke-width="1.6"/>
+      <path d="M146 58 Q166 40 186 52Z" fill="#C8312B"/><path d="M156 52 Q166 44 176 50" stroke="#fff" stroke-width="2" fill="none"/>`,
+
+    // Yellow-to-white fade (NJ), no picture
+    'nj-fade': `<defs><linearGradient id="njf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E27A"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect width="200" height="100" fill="url(#njf)"/>`,
+
+    // Rising sun burst behind the serial (Ohio Sunburst)
+    sunburst: `
+      <rect x="0" y="0" width="200" height="100" fill="#fff"/>
+      ${Array.from({ length: 9 }, (_, i) => {
+        const a = Math.PI + (i / 8) * Math.PI;
+        return `<path d="M100 74 L${(100 + 70 * Math.cos(a)).toFixed(1)} ${(74 + 70 * Math.sin(a)).toFixed(1)}" stroke="#F6C15A" stroke-width="6"/>`;
+      }).join('')}
+      <circle cx="100" cy="74" r="16" fill="#F6B246"/>
+      <rect x="0" y="80" width="200" height="8" fill="#B3202A"/><rect x="0" y="88" width="200" height="12" fill="#1D3E8A"/>`,
+
+    // Ohio Pride: word cloud with a red wing triangle
+    'word-cloud': `
+      <rect x="0" y="0" width="200" height="100" fill="#fff"/>
+      <g font-family="Arial,sans-serif" font-size="7" fill="#B8C4D6">
+        <text x="4" y="22">ROCK &amp; ROLL</text><text x="120" y="20">LAKE ERIE</text><text x="8" y="86">BUCKEYES</text>
+        <text x="130" y="88">INVENTORS</text><text x="70" y="94">ASTRONAUTS</text><text x="60" y="16">PRESIDENTS</text>
+      </g>
+      <path d="M150 30 L196 52 L150 74Z" fill="#C8312B" opacity=".85"/>`,
+  };
+
+  const EMBLEMS = {
+    moose: `<path d="M8 30 V22 L6 16 L12 14 L14 20 H26 L30 14 L34 15 L32 22 V30 M14 26 V34 M26 26 V34" stroke="#1E4D2B" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+      <path d="M6 16 L2 8 L6 10 L8 4 L10 10 L12 6 L12 14 M30 14 L32 6 L34 10 L36 4 L37 12 L39 9 L34 15" stroke="#1E4D2B" stroke-width="1.8" fill="none"/>
+      <ellipse cx="20" cy="22" rx="10" ry="6" fill="#1E4D2B"/>`,
+    tent: `<path d="M20 6 L36 34 H4Z" fill="#1E4D2B"/><path d="M20 18 L26 34 H14Z" fill="#DCEBF7"/>`,
+    'moose-parks': `<ellipse cx="20" cy="20" rx="11" ry="7" fill="#1E4D2B"/><path d="M10 14 L4 6 M30 14 L36 6 M12 24v10 M28 24v10" stroke="#1E4D2B" stroke-width="2.4"/><path d="M28 34 L38 18" stroke="#3D7A47" stroke-width="2"/>`,
+    maple: `<path d="M20 4 L23 12 L30 9 L27 17 L35 18 L28 24 L31 30 L22 27 L21 36 H19 L18 27 L9 30 L12 24 L5 18 L13 17 L10 9 L17 12Z" fill="#fff"/>`,
+    falcon: `<path d="M4 22 Q12 10 22 14 Q28 8 36 10 Q30 14 30 18 Q26 26 16 28 Q10 28 4 22Z" fill="#3F4F5E"/><circle cx="31" cy="12" r="1.4" fill="#fff"/><path d="M33 12 l4 1 l-4 1Z" fill="#E8B12C"/>`,
+    catamount: `<path d="M4 30 Q6 20 14 18 L28 18 L32 12 L35 13 L36 19 Q38 24 34 26 L32 30 M10 30 V24 M28 30 V25" stroke="#8A7356" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M4 30 Q0 22 6 16" stroke="#8A7356" stroke-width="2" fill="none"/>`,
+    chickadee: `<ellipse cx="18" cy="22" rx="12" ry="9" fill="#E9E4DA"/><path d="M8 18 Q12 8 22 10 Q28 12 28 18Z" fill="#111"/><circle cx="23" cy="16" r="1.3" fill="#fff"/><path d="M28 17 l5 1 l-5 1Z" fill="#111"/><path d="M6 24 L0 30" stroke="#111" stroke-width="2.5"/><path d="M14 31 v5 M20 31 v5" stroke="#6B5A3E" stroke-width="1.4"/>`,
+    'pine-star': `<path d="M14 4 L22 16 H18 L25 26 H20 L27 34 H1 L8 26 H3 L10 16 H6Z" fill="#1E5B3A"/><rect x="12.5" y="33" width="3" height="5" fill="#6B5A3E"/>${star(32, 10, 6, '#1D3E8A')}`,
+    star: star(20, 20, 15, '#1D3E8A'),
+    baseball: `<circle cx="20" cy="20" r="15" fill="#fff" stroke="#888" stroke-width="1.2"/><path d="M10 9 Q16 20 10 31 M30 9 Q24 20 30 31" stroke="#C8312B" stroke-width="1.6" fill="none" stroke-dasharray="2 1.5"/>`,
+    football: `<ellipse cx="20" cy="20" rx="16" ry="10" fill="#7A4A26" transform="rotate(-30 20 20)"/><path d="M14 24 L26 16 M16 18 l2 3 M19 16 l2 3 M22 14 l2 3" stroke="#fff" stroke-width="1.4" transform="rotate(0 20 20)"/>`,
+    maltese: `<path d="M20 20 L12 4 H28Z M20 20 L36 12 V28Z M20 20 L28 36 H12Z M20 20 L4 28 V12Z" fill="#C8312B"/><circle cx="20" cy="20" r="5" fill="#fff" stroke="#C8312B" stroke-width="1.5"/>`,
+    bluebird: `<path d="M4 24 Q8 12 20 12 Q28 12 32 16 L38 16 L32 20 Q30 28 20 30 Q10 30 4 24Z" fill="#3E6FB8"/><path d="M14 24 Q20 30 28 24" fill="#E8925A"/><circle cx="27" cy="16" r="1.3" fill="#fff"/>`,
+    owl: `<ellipse cx="20" cy="22" rx="11" ry="13" fill="#6B5A3E"/><path d="M10 12 L13 6 L16 11 M30 12 L27 6 L24 11" fill="#6B5A3E" stroke="#6B5A3E" stroke-width="2"/><circle cx="15.5" cy="18" r="4" fill="#F2C230"/><circle cx="24.5" cy="18" r="4" fill="#F2C230"/><circle cx="15.5" cy="18" r="1.6" fill="#111"/><circle cx="24.5" cy="18" r="1.6" fill="#111"/><path d="M18.5 22 L20 25 L21.5 22Z" fill="#E8B12C"/><path d="M2 36 H38" stroke="#4A3524" stroke-width="2.4"/>`,
+    duck: `<path d="M6 26 Q8 18 18 20 L22 14 Q24 8 30 10 Q34 12 32 16 L37 17 L32 19 Q30 22 28 24 Q26 32 14 32 Q6 32 6 26Z" fill="#2F6B4F"/><circle cx="29" cy="13" r="1.2" fill="#fff"/>`,
+    deer: `<path d="M10 34 V22 Q14 18 24 18 L28 12 L32 13 L31 20 Q30 24 28 24 V34 M14 24 V34" stroke="#6B5A3E" stroke-width="2.6" fill="none"/><path d="M28 12 L26 4 M28 12 L32 5 M30 8 L34 6" stroke="#6B5A3E" stroke-width="1.6"/>`,
+    ribbon: `<path d="M20 6 Q12 6 14 16 L8 34 L14 32 L20 22 L26 32 L32 34 L26 16 Q28 6 20 6Z M20 10 Q16 10 17 15 L20 20 L23 15 Q24 10 20 10Z" fill="#7A4FA0" fill-rule="evenodd"/>`,
+    badge: `<path d="M20 4 L34 10 V20 Q34 30 20 36 Q6 30 6 20 V10Z" fill="#1D3E8A"/>${star(20, 19, 7, '#F2C230')}`,
+    'state-outline': `<path d="M6 12 L30 10 L34 14 L32 28 L10 30 L6 22Z" fill="none" stroke="#1D2F5C" stroke-width="2.2" stroke-linejoin="round"/>`,
+    'wing-triangle': `<path d="M6 8 L36 20 L6 32Z" fill="#C8312B"/>`,
+    flyer: `<path d="M4 14 h32 M4 22 h32 M8 14 v8 M32 14 v8 M36 18 h4" stroke="#1D2F5C" stroke-width="2"/>`,
+    'flyer-backwards': `<path d="M4 14 h32 M4 22 h32 M8 14 v8 M32 14 v8 M4 18 h-4" stroke="#1D2F5C" stroke-width="2"/>`,
+    sock: `<path d="M14 4 H26 V22 Q26 30 18 34 L8 34 Q4 34 4 30 Q4 26 10 24 L14 20Z" fill="#BD3039"/><path d="M14 8 H26 M14 11 H26" stroke="#fff" stroke-width="1.4"/>`,
+  };
+
+  return { SCENES, EMBLEMS };
+})();
