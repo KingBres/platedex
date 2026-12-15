@@ -1,5 +1,5 @@
 /* Platedex service worker: lets the app open with no signal (back roads!). */
-const VERSION = 'platedex-v31'; // Bump this AND the ?v= numbers in index.html together.
+const VERSION = 'platedex-v32'; // Bump this AND the ?v= numbers in index.html together.
 const SHELL = [
   './',
   'index.html',
@@ -10,6 +10,7 @@ const SHELL = [
   'vendor/qrcode-generator-1.4.4.js',
   'avatar.js',
   'crew.js',
+  'badges.js',
   'app.js',
   'plates.json',
   'manifest.webmanifest',

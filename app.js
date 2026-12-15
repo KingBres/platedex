@@ -195,6 +195,7 @@
       <div class="totals"><span>${got} of ${all.length} plates</span><span class="shiny-count">${shinyGot} of ${shinyAll.length} shinies</span></div>
       <div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Plates spotted"><i style="width:${pct}%"></i></div>
       ${tileMap()}
+      ${window.Badges ? window.Badges.shelf(save.collected, plateIndex, catalog, regionOpen('Badges', 1)) : ''}
       ${regions.map((r) => {
         const rp = r.states.flatMap((s) => s.plates);
         const rGot = rp.filter((p) => has(p.id)).length;
@@ -455,6 +456,10 @@
     toastTimer = setTimeout(() => t.remove(), gear ? 7000 : 5000);
   }
 
+  function badgeList() {
+    return window.Badges && catalog ? window.Badges.earned(save.collected, plateIndex, catalog) : [];
+  }
+
   function gearUnlocks() {
     if (!window.Avatar || !catalog) return [];
     const founder = Boolean(window.Crew && window.Crew.isFounder);
@@ -463,6 +468,7 @@
 
   function collect(id) {
     const before = new Set(gearUnlocks());
+    const badgesBefore = new Set(badgeList());
     const when = new Date().toISOString();
     save.collected[id] = when;
     persist();
@@ -470,7 +476,11 @@
     route();
     const shiny = plateIndex[id].plate.rarity === 'shiny';
     const fresh = gearUnlocks().filter((k) => !before.has(k)).flatMap((k) => window.Avatar.gearFor(k));
-    const gear = fresh.length ? `New gear unlocked: ${fresh.join(', ')}! Wear it from the Crew tab.` : '';
+    const newBadges = badgeList().filter((k) => !badgesBefore.has(k)).map((k) => window.Badges.nameOf(k));
+    const gear = [
+      newBadges.length ? `Badge earned: ${newBadges.join(', ')}!` : '',
+      fresh.length ? `New gear unlocked: ${fresh.join(', ')}! Wear it from the Crew tab.` : '',
+    ].filter(Boolean).join(' ');
     if (shiny) shinyReveal(id, gear);
     else { undoToast(id, gear); if (navigator.vibrate) navigator.vibrate(gear ? [30, 50, 30] : 25); }
     if (window.Crew) {
