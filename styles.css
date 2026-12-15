@@ -461,3 +461,11 @@ button { font: inherit; color: inherit; }
 .app-fix p { margin: 0; line-height: 1.4; }
 .app-ver { font-family: var(--cond); letter-spacing: .1em; text-transform: uppercase; font-size: 12px; opacity: .6; }
 .plate.v2 .v2-slogan.xs { font-size: 5.8cqi; }
+/* Home: regions fold up */
+details.region > summary { cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+details.region > summary::-webkit-details-marker { display: none; }
+details.region > summary::after { order: 1; }
+details.region .region-count { order: 2; font-size: 15px; letter-spacing: .08em; opacity: .7; }
+details.region > summary::before { content: "\203A"; order: 3; font-size: 26px; line-height: 1; transition: transform .15s; display: inline-block; }
+details.region[open] > summary::before { transform: rotate(90deg); }
+details.region > .state-list { margin-bottom: 6px; }

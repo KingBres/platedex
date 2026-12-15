@@ -195,8 +195,13 @@
       <div class="totals"><span>${got} of ${all.length} plates</span><span class="shiny-count">${shinyGot} of ${shinyAll.length} shinies</span></div>
       <div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Plates spotted"><i style="width:${pct}%"></i></div>
       ${tileMap()}
-      ${regions.map((r) => `
-        <h2 class="section-title">${esc(r.name)}</h2>
+      ${regions.map((r) => {
+        const rp = r.states.flatMap((s) => s.plates);
+        const rGot = rp.filter((p) => has(p.id)).length;
+        const open = regionOpen(r.name, rGot);
+        return `
+        <details class="region" data-region="${esc(r.name)}"${open ? ' open' : ''}>
+        <summary class="section-title"><span>${esc(r.name)}</span><span class="region-count">${rGot}/${rp.length}</span></summary>
         <div class="state-list">
           ${r.states.map((s) => {
             const st = stateStats(s);
@@ -213,8 +218,24 @@
                 <span class="chev" aria-hidden="true">&rsaquo;</span>
               </a>`;
           }).join('')}
-        </div>`).join('')}
+        </div>
+        </details>`;
+      }).join('')}
     `;
+    app.querySelectorAll('details.region').forEach((d) => d.addEventListener('toggle', () => {
+      const m = regionPrefs(); m[d.dataset.region] = d.open; localStorage.setItem('platedex.regions', JSON.stringify(m));
+    }));
+  }
+
+  // Which home-screen regions are unfolded. Remembered per phone; by default the
+  // Northeast is open, plus any region you've already spotted plates in.
+  function regionPrefs() {
+    try { return JSON.parse(localStorage.getItem('platedex.regions')) || {}; } catch (e) { return {}; }
+  }
+  function regionOpen(name, got) {
+    const m = regionPrefs();
+    if (name in m) return m[name];
+    return name === 'New England' || name === 'Mid-Atlantic' || got > 0;
   }
 
   function sortPlates(plates) {
