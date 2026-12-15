@@ -2073,6 +2073,36 @@
        "color": "#D8262F"
       }
      }
+    },
+    {
+     "id": "nc-parkway",
+     "name": "Blue Ridge Parkway",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "Bright yellow with blue mountain ridges at left, a white panel for the numbers, 'SHARE THE JOURNEY' on top and white 'NORTH CAROLINA' on a green band.",
+     "spot": "Yellow plate with a green bottom band and blue mountains.",
+     "art": {
+      "v": 2,
+      "bg": "#F5C518",
+      "scene": "nc-parkway",
+      "state": {
+       "text": "SHARE THE JOURNEY",
+       "style": "caps sm",
+       "color": "#1F2A44"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#1F2A44",
+       "font": "tall sm",
+       "text": "M1LE469"
+      },
+      "slogan": {
+       "text": "NORTH CAROLINA",
+       "style": "caps",
+       "color": "#FFFFFF"
+      },
+      "shift": "right"
+     }
     }
    ]
   },
@@ -2382,6 +2412,66 @@
        "text": "Protect the Panther",
        "style": "caps",
        "color": "#FFFFFF"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "fl-reefs",
+     "name": "Protect Our Reefs",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "Sunbeams through turquoise water with orange coral and tropical fish on the left, black 'FLORIDA' on top and 'Protect Our Reefs' at the bottom.",
+     "spot": "Turquoise water with coral and little fish.",
+     "art": {
+      "v": 2,
+      "bg": "#E8FAF8",
+      "scene": "fl-reefs",
+      "state": {
+       "text": "FLORIDA",
+       "style": "caps",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#1F2A44",
+       "font": "tall sm",
+       "text": "C0RAL"
+      },
+      "slogan": {
+       "text": "Protect Our Reefs",
+       "style": "caps xs",
+       "color": "#111111"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "fl-wildflower",
+     "name": "State Wildflower",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "Blue sky and puffy clouds over tall grass, with a yellow coreopsis flower and an orange butterfly, gray 'FLORIDA' on top and 'STATE WILDFLOWER' at the bottom.",
+     "spot": "A yellow flower and an orange butterfly in the grass.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "fl-wildflower",
+      "state": {
+       "text": "FLORIDA",
+       "style": "caps",
+       "color": "#555555"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#2A4A2A",
+       "font": "tall sm",
+       "text": "P3TAL5"
+      },
+      "slogan": {
+       "text": "State Wildflower",
+       "style": "caps xs",
+       "color": "#2A4A2A"
       },
       "shift": "right"
      }
@@ -4375,6 +4465,65 @@
        "color": "#FFFFFF"
       }
      }
+    },
+    {
+     "id": "az-wildlife",
+     "name": "Conserving Wildlife",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "Like the standard sunset plate but with a javelina on the left over the purple mountains, and 'CONSERVING WILDLIFE' in green.",
+     "spot": "The sunset plate with an animal on the left.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "az-wildlife",
+      "state": {
+       "text": "ARIZONA",
+       "style": "caps",
+       "color": "#1F7FA8"
+      },
+      "serial": {
+       "pattern": "LLLDDDD",
+       "color": "#5A2E86",
+       "font": "tall sm",
+       "text": "J4V3L1N"
+      },
+      "slogan": {
+       "text": "Conserving Wildlife",
+       "style": "caps xs",
+       "color": "#2E7D3A"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "az-kids",
+     "name": "Hands for kids",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "Pale blue with colorful painted hands reaching in from every edge, 'ARIZONA' in navy serif and a child's handwriting line at the bottom.",
+     "spot": "Lots of colorful cartoon hands around the edges.",
+     "art": {
+      "v": 2,
+      "bg": "#DDF0FA",
+      "scene": "az-kids",
+      "state": {
+       "text": "ARIZONA",
+       "style": "serif",
+       "color": "#1F2A44"
+      },
+      "serial": {
+       "pattern": "LLLDDDD",
+       "color": "#1F2A44",
+       "font": "tall sm",
+       "text": "HUGS"
+      },
+      "slogan": {
+       "text": "Protect kids",
+       "style": "script",
+       "color": "#8A2A1A"
+      }
+     }
     }
    ]
   },
@@ -4769,6 +4918,95 @@
        "color": "#FFFFFF"
       }
      }
+    },
+    {
+     "id": "wa-elk",
+     "name": "Washington's Wildlife",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "A bull elk standing in front of snowy blue mountains, black 'WASHINGTON' on top and 'WASHINGTON'S WILDLIFE' along the bottom.",
+     "spot": "A big brown elk on the left with antlers.",
+     "art": {
+      "v": 2,
+      "bg": "#E3EBF3",
+      "scene": "wa-elk",
+      "state": {
+       "text": "WASHINGTON",
+       "style": "caps",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLLDDDD",
+       "color": "#1F2A44",
+       "font": "tall sm",
+       "text": "R00SVLT"
+      },
+      "slogan": {
+       "text": "Washington's Wildlife",
+       "style": "serif xs",
+       "color": "#111111"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "wa-lighthouse",
+     "name": "Lighthouses",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "Soft lavender watercolor sky and water with a white lighthouse and keeper's house on the left, black 'WASHINGTON' and 'Lighthouses' in serif.",
+     "spot": "A purple-ish watercolor with a little lighthouse.",
+     "art": {
+      "v": 2,
+      "bg": "#F1EAF5",
+      "scene": "wa-lighthouse",
+      "state": {
+       "text": "WASHINGTON",
+       "style": "caps",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLLDDDD",
+       "color": "#3A2A5A",
+       "font": "tall sm",
+       "text": "F0GHRN"
+      },
+      "slogan": {
+       "text": "Lighthouses",
+       "style": "serif",
+       "color": "#3A2A5A"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "wa-12",
+     "name": "Twelfth fan",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "White fading to blue with a navy band on top and bottom and a big waving fan flag with a '12' on the right. A nod to Seattle's football fans.",
+     "spot": "Navy, blue and green with a waving '12' flag.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "wa-12",
+      "state": {
+       "text": "WASHINGTON",
+       "style": "caps",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLLDDDD",
+       "color": "#1B2A5C",
+       "font": "tall sm",
+       "text": "L0UD3ST"
+      },
+      "slogan": {
+       "text": "Go Hawks",
+       "style": "caps xs",
+       "color": "#FFFFFF"
+      }
+     }
     }
    ]
   },
@@ -4953,6 +5191,94 @@
        "text": "",
        "style": "caps",
        "color": "#F2C230"
+      }
+     }
+    },
+    {
+     "id": "ca-arts",
+     "name": "Arts Council",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "White plate with tall palm trees on the left, a big orange sun setting at right over a blue stripe of ocean, and red script 'California'.",
+     "spot": "Palm trees on the left and a fat orange sun on the right.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ca-arts",
+      "state": {
+       "text": "California",
+       "style": "script",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "DLLLDDD",
+       "color": "#1F3F8A",
+       "font": "tall sm",
+       "text": "GNARLY"
+      },
+      "slogan": {
+       "text": " ",
+       "style": "caps",
+       "color": "#1F3F8A"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "ca-yosemite",
+     "name": "Yosemite",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "A soft painted Yosemite Valley with granite cliffs and pines, red script 'California' and 'YOSEMITE NATIONAL PARK' at the bottom.",
+     "spot": "Pale blue granite cliffs behind the numbers.",
+     "art": {
+      "v": 2,
+      "bg": "#F6EEDC",
+      "scene": "ca-yosemite",
+      "state": {
+       "text": "California",
+       "style": "script",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "DLLLDDD",
+       "color": "#1F3F8A",
+       "font": "tall sm",
+       "text": "H4LFD0M"
+      },
+      "slogan": {
+       "text": "Yosemite National Park",
+       "style": "caps xs",
+       "color": "#C8202A"
+      }
+     }
+    },
+    {
+     "id": "ca-tahoe",
+     "name": "Lake Tahoe",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "Pale mountains above a band of bright blue lake, a little pine bough at bottom left, red script 'California' and 'LAKE TAHOE'.",
+     "spot": "A bright blue stripe of lake across the bottom.",
+     "art": {
+      "v": 2,
+      "bg": "#FFF6D6",
+      "scene": "ca-tahoe",
+      "state": {
+       "text": "California",
+       "style": "script",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "DLLLDDD",
+       "color": "#1F3F8A",
+       "font": "tall sm",
+       "text": "4PR3SK1"
+      },
+      "slogan": {
+       "text": "Lake Tahoe",
+       "style": "caps xs",
+       "color": "#F5D21A"
       }
      }
     }
