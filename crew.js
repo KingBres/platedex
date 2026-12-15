@@ -18,6 +18,9 @@
   let message = '';
   let confirmRemove = null;
   let confirmLeave = false;
+  let reports = [];          // founder only: names people reported
+  const reported = new Set(); // names I reported this session ('user:id' / 'club:id')
+  let renamingClub = false;
   let founderId = null;
   let suggestions = [];      // friends of friends
   let requests = [];         // people asking to join my crew
@@ -233,12 +236,18 @@
   // ---------- Crew screen ----------
   async function loadBoard() {
     const [{ data: profiles }, { data: spots }, { data: settings }] = await Promise.all([
-      sb.from('profiles').select('id, name, avatar, levels, bingo'),
+      sb.from('profiles').select('id, name, avatar, levels, bingo, must_rename'),
       sb.from('spots').select('user_id, plate_id, spotted_at').order('spotted_at', { ascending: true }),
       sb.from('app_settings').select('founder_id').maybeSingle(),
     ]);
     board = { profiles: profiles || [], spots: spots || [], founder: settings ? settings.founder_id : null };
     founderId = board.founder;
+    const mine = board.profiles.find((p) => p.id === session.user.id);
+    if (mine) { profile.name = mine.name; profile.must_rename = mine.must_rename; }
+    if (founderId === session.user.id) {
+      const { data: fr } = await sb.rpc('founder_reports');
+      reports = Array.isArray(fr) ? fr : [];
+    }
     const [{ data: sug }, { data: req }, { data: tr }] = await Promise.all([
       sb.rpc('friend_suggestions'), sb.rpc('my_requests'),
       sb.from('trips').select('user_id, started_at, ended_at, spotted, fresh, states, best').order('ended_at', { ascending: false }).limit(10),
@@ -357,9 +366,12 @@
         <small>${ch.won ? 'Goal reached! Everyone in the club earned the Club cap.' : `Ends ${esc(end.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}. Reward: Club cap.`}</small>
       </div>
       <div class="club-season"><span>Season (this month)</span><b>${[0, 1, 2].map((i) => `<i class="${i < club.season_wins ? 'on' : ''}">&#9733;</i>`).join('')}</b><small>${club.season_wins >= 3 ? 'Season champs! Jacket unlocked.' : `${3 - club.season_wins} more weekly win${3 - club.season_wins === 1 ? '' : 's'} for the Season champ jacket`}</small></div>
-      <ul class="club-mem">${mem.map((m) => `<li><span class="row-av">${window.Avatar.render(m.avatar, { size: 34, title: m.name })}</span><b>${esc(m.name)}${m.id === me ? ' (you)' : ''}</b><span>${ch.contrib[m.id] || 0}</span></li>`).join('')}</ul>
+      <ul class="club-mem">${mem.map((m) => `<li><span class="row-av">${window.Avatar.render(m.avatar, { size: 34, title: m.name })}</span><b>${esc(m.name)}${m.id === me ? ' (you)' : ''}${m.id !== me ? reportBtn('user', m.id) : ''}</b><span>${ch.contrib[m.id] || 0}</span></li>`).join('')}</ul>
       <div class="club-acts"><button class="btn" data-crew="club-invite">Invite to club</button><button class="btn quiet" data-crew="club-leave">${confirmLeave ? 'Tap again to leave' : 'Leave club'}</button></div>
       ${club.wins.length ? `<p class="lvl-hint">Weekly wins: <b>${club.wins.length}</b></p>` : ''}
+      ${renamingClub ? `<form data-crew-form="club-rename" class="add-friend"><label for="club-rename">New club name</label>
+        <div class="inline"><input id="club-rename" type="text" autocomplete="off" maxlength="24" minlength="2" required value="${esc(club.name)}"><button class="btn primary" type="submit">Save</button></div></form>` : ''}
+      <p class="lvl-hint name-tools">${renamingClub ? '' : '<button class="linkish" data-crew="club-rename">Rename club</button> &middot; '}${reportBtn('club', club.id, 'Report club name')}</p>
     </div>`;
   }
 
@@ -399,6 +411,23 @@
     const dur = (a, b) => { const m = Math.max(0, Math.round((new Date(b) - new Date(a)) / 60000)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} hr ${m % 60 ? `${m % 60} min` : ''}`.trim(); };
     return `<h2 class="section-title">Road trips</h2>
       <ul class="feed">${trips.map((t) => { const b = t.best && plateIndex[t.best]; return `<li><b>${esc(t.user_id === me ? 'You' : (names[t.user_id] || 'Someone'))}</b> spotted ${t.spotted} plate${t.spotted === 1 ? '' : 's'} from ${t.states.length} state${t.states.length === 1 ? '' : 's'} in ${dur(t.started_at, t.ended_at)}${b ? `. Best find: ${esc(b.state.name)} ${esc(b.plate.name)}${b.plate.rarity === 'shiny' ? ' &#9733;' : ''}` : ''} <small>${new Date(t.ended_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</small></li>`; }).join('')}</ul>`;
+  }
+
+  // ---------- Name safety ----------
+  function reportBtn(kind, id, label = 'Report name') {
+    if (!id || id === founderId) return '';
+    return reported.has(`${kind}:${id}`) ? '<span class="reported">Reported</span>' : `<button class="linkish report" data-report="${kind}|${esc(id)}">${label}</button>`;
+  }
+  // Founder only: names people reported, with a one-tap reset.
+  function reportsHtml() {
+    if (!reports.length) return '';
+    return `<div class="card reports-card">
+      <h2 class="club-h">Name reports</h2>
+      <p class="lvl-hint" style="margin-top:0">Only you see this. Reset swaps the name for a placeholder and asks them to pick a new one. Dismiss keeps it.</p>
+      <ul class="suggest">${reports.map((r) => `
+        <li><span class="who"><b>${esc(r.name)}</b><small>${r.kind === 'club' ? 'Club' : 'Player'} &middot; reported ${r.count} time${r.count === 1 ? '' : 's'}</small></span>
+          <span class="req-btns"><button class="btn primary" data-resolve="${r.kind}|${esc(r.id)}|1">Reset name</button><button class="btn quiet" data-resolve="${r.kind}|${esc(r.id)}|0">Dismiss</button></span></li>`).join('')}</ul>
+    </div>`;
   }
 
   function boardHtml() {
@@ -445,6 +474,7 @@
           <span class="who"><b>${esc(x.name)}</b><small>wants to join your crew</small></span>
           <span class="req-btns"><button class="btn primary" data-answer="${esc(x.id)}" data-yes="1">Accept</button><button class="btn quiet" data-answer="${esc(x.id)}">Not now</button></span></li>`).join('')}</ul>` : ''}
       ${friendsCount ? '' : '<p class="empty" style="margin-top:14px">Your crew is just you so far. Share your code and add your friends&rsquo; codes to see each other here.</p>'}
+      ${me === board.founder ? reportsHtml() : ''}
       ${rivalHtml(rows, me)}
       <h2 class="section-title">Leaderboard</h2>
       <ol class="board">
@@ -452,7 +482,7 @@
           <li class="board-row${r.id === me ? ' me' : ''}">
             <span class="shield${i === 0 ? ' done' : ''}">${i + 1}</span>
             <span class="row-av">${window.Avatar.render(r.avatar, { size: 44, title: r.name })}</span>
-            <span class="who"><b>${esc(r.name)}${r.id === me ? ' (you)' : ''}</b><small>${r.id === board.founder && r.id !== me ? 'Your first friend &middot; ' : ''}${r.states} state${r.states === 1 ? '' : 's'}</small>${frames(r.levels)}</span>
+            <span class="who"><b>${esc(r.name)}${r.id === me ? ' (you)' : ''}</b><small>${r.id === board.founder && r.id !== me ? 'Your first friend &middot; ' : ''}${r.states} state${r.states === 1 ? '' : 's'}${r.id !== me && r.id !== board.founder ? ` &middot; ${reportBtn('user', r.id)}` : ''}</small>${frames(r.levels)}</span>
             <span class="nums"><b>${r.plates}</b> plate${r.plates === 1 ? '' : 's'}${r.shinies ? `<em>${r.shinies} &#9733;</em>` : ''}</span>
             ${r.id !== me ? `<button class="rm" data-remove="${esc(r.id)}" aria-label="Remove ${esc(r.name)} from your crew">${confirmRemove === r.id ? (r.id === board.founder ? 'Remove for good? Tap again' : 'Tap again to remove') : '&times;'}</button>` : ''}
           </li>`).join('')}
@@ -461,7 +491,7 @@
       <h2 class="section-title">People you might know</h2>
       <ul class="suggest">${suggestions.map((x) => `
         <li><span class="row-av">${window.Avatar.render(x.avatar, { size: 40, title: x.name })}</span>
-          <span class="who"><b>${esc(x.name)}</b><small>${x.wants_me ? 'Asked to join your crew' : (x.mutual ? `${x.mutual} mutual friend${x.mutual === 1 ? '' : 's'}` : `Also in ${esc(founderName)}&rsquo;s crew`)}</small></span>
+          <span class="who"><b>${esc(x.name)}</b><small>${x.wants_me ? 'Asked to join your crew' : (x.mutual ? `${x.mutual} mutual friend${x.mutual === 1 ? '' : 's'}` : `Also in ${esc(founderName)}&rsquo;s crew`)} &middot; ${reportBtn('user', x.id)}</small></span>
           ${x.requested ? '<span class="req-sent">Asked</span>' : `<button class="btn${x.wants_me ? ' primary' : ''}" data-suggest="${esc(x.id)}">${x.wants_me ? 'Accept' : 'Ask'}</button>`}</li>`).join('')}</ul>
       <p class="lvl-hint" style="margin-top:6px">Tapping Ask sends a request. You&rsquo;re only added if they say yes.</p>` : ''}
       ${bingoBoardHtml(rows, me)}
@@ -574,13 +604,14 @@ ${feedHtml(names, me)}
   }
 
   function nameHtml() {
+    const reset = profile && profile.must_rename;
     return `
       <div class="card crew-card">
-        <p class="crew-lede">What should the crew call you?</p>
+        <p class="crew-lede">${reset ? 'Your name was reset by King Bres. Pick a new one and you&rsquo;re back in.' : 'What should the crew call you?'}</p>
         <form data-crew-form="name">
           <label for="crew-name">Name</label>
           <input id="crew-name" type="text" maxlength="24" required placeholder="Road Trip Rick" autocomplete="nickname">
-          <button class="btn primary" type="submit"${busy ? ' disabled' : ''}>Join the crew</button>
+          <button class="btn primary" type="submit"${busy ? ' disabled' : ''}>${reset ? 'Save my name' : 'Join the crew'}</button>
         </form>
       </div>`;
   }
@@ -602,7 +633,7 @@ ${feedHtml(names, me)}
       return;
     }
     if (!session) { app.innerHTML = head + signInHtml(); wire(app); return; }
-    if (!profile) { app.innerHTML = head + nameHtml(); wire(app); return; }
+    if (!profile || profile.must_rename) { app.innerHTML = head + nameHtml(); wire(app); return; }
     if (editing || !profile.avatar) {
       if (!draft) draft = window.Avatar.clean(profile.avatar || window.Avatar.random());
       app.innerHTML = head + builderHtml(); wire(app); return;
@@ -630,14 +661,19 @@ ${feedHtml(names, me)}
           else if (kind === 'code') await verifyCode(val);
           else if (kind === 'name') await saveName(val);
           else if (kind === 'friend') { const n = await addFriend(val); message = `${n} is in your crew now.`; }
+          else if (kind === 'club-rename') {
+            const { error } = await sb.rpc('rename_club', { new_name: val });
+            if (error) throw Object.assign(new Error(/not allowed/.test(error.message) ? 'That club name isn’t allowed. Pick another one.' : /duplicate|unique/.test(error.message) ? 'Another club already has that name.' : 'Couldn’t rename the club. Try again.'), { club: true });
+            renamingClub = false; message = `Your club is now called ${val}.`;
+          }
           else if (kind === 'club-join' || kind === 'club-new') {
             const { data, error } = kind === 'club-join' ? await sb.rpc('join_club', { club_code: val }) : await sb.rpc('create_club', { club_name: val });
-            if (error) throw Object.assign(new Error(/no club/.test(error.message) ? 'No club with that code.' : /full/.test(error.message) ? 'That club is full.' : /leave/.test(error.message) ? 'Leave your club first.' : 'Couldn’t do that. Try again.'), { club: true });
+            if (error) throw Object.assign(new Error(/no club/.test(error.message) ? 'No club with that code.' : /full/.test(error.message) ? 'That club is full.' : /leave/.test(error.message) ? 'Leave your club first.' : /not allowed/.test(error.message) ? 'That club name isn’t allowed. Pick another one.' : 'Couldn’t do that. Try again.'), { club: true });
             message = kind === 'club-join' ? `You joined ${data}!` : `Club started! Your club code is ${data}. Tap “Invite to club” to bring people in.`;
           }
         } catch (err) {
           message = (kind === 'friend' || (err && err.club)) ? err.message : kind === 'code' ? 'That code didn’t work. Check it and try again.'
-            : kind === 'name' ? (err && err.stale ? err.message : err && err.code === '23505' ? 'Someone already goes by that name. Try another.' : `Couldn’t save that name${err && err.message ? ` (${err.message})` : ''}. Try another.`)
+            : kind === 'name' ? (err && err.stale ? err.message : err && err.code === '23505' ? 'Someone already goes by that name. Try another.' : err && /not allowed/.test(err.message || '') ? 'That name isn’t allowed. Pick another one.' : `Couldn’t save that name${err && err.message ? ` (${err.message})` : ''}. Try another.`)
             : (err && (err.status === 429 || /rate limit/i.test(err.message || '')))
               ? 'Too many codes sent recently. Try again in a little while.'
               : `Couldn’t send the code${err && err.message ? ` (${err.message})` : ''}. Try again in a minute.`;
@@ -668,6 +704,7 @@ ${feedHtml(names, me)}
           else { confirmLeave = false; const { error } = await sb.rpc('leave_club'); message = error ? 'Couldn’t leave the club. Try again.' : 'You left the club. Any gear you earned is yours to keep.'; board = null; club = null; }
         }
         if (a === 'qr-close') { showQr = false; }
+        if (a === 'club-rename') { renamingClub = true; }
         if (a === 'delete') {
           if (!confirmDelete) { confirmDelete = true; }
           else {
@@ -736,6 +773,25 @@ ${feedHtml(names, me)}
         const yes = Boolean(b.dataset.yes);
         const { data, error } = await sb.rpc('answer_request', { other: b.dataset.answer, accept: yes });
         message = error ? 'Couldn’t answer that request. Try again.' : (yes ? `${data} is in your crew now.` : 'Request dismissed.');
+        board = null; rerender();
+      };
+    });
+    app.querySelectorAll('[data-report]').forEach((b) => {
+      b.onclick = async () => {
+        const [kind, target] = b.dataset.report.split('|');
+        b.disabled = true;
+        const { error } = await sb.rpc('report_name', { kind, target });
+        if (error && !/already/.test(error.message || '')) message = /too many/.test(error.message || '') ? 'That’s a lot of reports today. Try again tomorrow.' : 'Couldn’t send that report. Try again.';
+        else { reported.add(`${kind}:${target}`); message = 'Thanks. King Bres will take a look.'; }
+        const y = window.scrollY; rerender(); window.scrollTo(0, y);
+      };
+    });
+    app.querySelectorAll('[data-resolve]').forEach((b) => {
+      b.onclick = async () => {
+        const [kind, target, reset] = b.dataset.resolve.split('|');
+        b.disabled = true;
+        const { data, error } = await sb.rpc('founder_resolve', { kind, target, reset: reset === '1' });
+        message = error ? 'Couldn’t do that. Try again.' : reset === '1' ? `Name reset${data ? ` to ${data}` : ''}. They’ll be asked to pick a new one.` : 'Report dismissed.';
         board = null; rerender();
       };
     });

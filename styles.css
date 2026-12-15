@@ -685,3 +685,11 @@ button.bingo-cell { color: var(--ink); cursor: pointer; width: 100%; }
 .rv-vs em { font-style: normal; font-family: var(--cond); font-weight: 800; font-size: 38px; line-height: 1; }
 .rv-x { font-family: var(--cond); font-weight: 800; font-size: 22px; color: var(--red); }
 .linkish { background: none; border: 0; padding: 0; color: var(--ink-soft); text-decoration: underline; font: inherit; cursor: pointer; }
+
+/* Name safety: report links + founder review */
+.linkish.report { font-size: 0.78em; color: var(--ink-soft); opacity: 0.8; }
+.reported { font-size: 0.78em; color: var(--ink-soft); font-style: italic; }
+.name-tools { margin: 10px 0 0; font-size: 0.85em; }
+.club-mem .linkish.report, .club-mem .reported { margin-left: 6px; font-weight: 400; }
+.reports-card { border-left: 4px solid var(--accent, #c8102e); margin-top: 14px; }
+.reports-card .req-btns .btn { padding: 6px 10px; font-size: 0.85em; }
