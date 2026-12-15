@@ -19,12 +19,162 @@
           "name": "Spirit of America",
           "years": "1987-now",
           "rarity": "common",
-          "look": "White plate, embossed red serial, 'Massachusetts' and 'The Spirit of America' in blue.",
+          "look": "White plate with big red numbers, 'Massachusetts' in blue script across the top and 'The Spirit of America' in blue script along the bottom.",
+          "spot": "The everyday Mass plate: red numbers, blue script top and bottom.",
           "art": {
-            "bg": "#FFFFFF",
-            "fg": "#B3202A",
-            "accent": "#1F3F8F",
-            "slogan": "The Spirit of America"
+            "v": 2,
+            "bg": "linear-gradient(#F4F5F6,#E3E5E8)",
+            "month": {
+              "text": "OCT"
+            },
+            "corner": "sticker",
+            "state": {
+              "text": "Massachusetts",
+              "style": "script",
+              "color": "#1F6FB8"
+            },
+            "serial": {
+              "pattern": "DLLL DD",
+              "color": "#C8202A",
+              "font": "tall"
+            },
+            "slogan": {
+              "text": "The Spirit of America",
+              "style": "script",
+              "color": "#1F6FB8"
+            }
+          }
+        },
+        {
+          "id": "ma-250",
+          "name": "250 Years of Independence",
+          "years": "2025-now",
+          "rarity": "common",
+          "specialty": true,
+          "look": "Blue plate with a ring of 13 stars around '1776', a stacked 'MA' before white numbers, and 'Massachusetts' in red script. The most popular specialty plate in state history.",
+          "spot": "The bright blue plate with a ring of stars on the left.",
+          "art": {
+            "v": 2,
+            "bg": "#0D3E91",
+            "scene": "ma-250",
+            "shift": "right",
+            "corner": "year",
+            "state": {
+              "text": "Massachusetts",
+              "style": "script outlined",
+              "color": "#E8202A"
+            },
+            "serial": {
+              "pattern": "DDD",
+              "prefix": "MA",
+              "color": "#FFFFFF",
+              "font": "block"
+            },
+            "slogan": {
+              "text": "250 Years of Independence",
+              "style": "script",
+              "color": "#FFFFFF"
+            }
+          }
+        },
+        {
+          "id": "ma-cape",
+          "name": "Cape Cod & Islands",
+          "rarity": "uncommon",
+          "specialty": true,
+          "look": "Nauset Light and the keeper's house on the left, cliffs on the right, a stacked 'CP' before red numbers. About 33,000 on the road.",
+          "spot": "Look for the red-and-white lighthouse with a little yellow house on the left.",
+          "art": {
+            "v": 2,
+            "bg": "#DCE5F0",
+            "scene": "ma-cape",
+            "shift": "right",
+            "month": {
+              "text": "MAR"
+            },
+            "state": {
+              "text": "Massachusetts",
+              "style": "script",
+              "color": "#1D2F6B"
+            },
+            "serial": {
+              "pattern": "DDDD",
+              "prefix": "CP",
+              "color": "#C8202A",
+              "font": "tall"
+            },
+            "slogan": {
+              "text": "Cape Cod & Islands",
+              "style": "script",
+              "color": "#1D2F6B"
+            }
+          }
+        },
+        {
+          "id": "ma-whale",
+          "name": "Right Whale",
+          "rarity": "uncommon",
+          "specialty": true,
+          "look": "A black whale tail rising on the left under a pale blue sky, a stacked 'RW' before red numbers, and 'Preserve the Trust' along the bottom. About 20,000 on the road.",
+          "spot": "Look for a big black whale tail on the left and 'Preserve the Trust' at the bottom.",
+          "art": {
+            "v": 2,
+            "bg": "#D7E8F4",
+            "scene": "ma-whale",
+            "shift": "right",
+            "month": {
+              "text": "OCT"
+            },
+            "corner": "dash",
+            "state": {
+              "text": "Massachusetts",
+              "style": "script",
+              "color": "#1D2F8C"
+            },
+            "serial": {
+              "pattern": "DDDD",
+              "prefix": "RW",
+              "color": "#C8202A",
+              "font": "tall"
+            },
+            "slogan": {
+              "text": "Preserve the Trust",
+              "style": "script",
+              "color": "#1D2F8C"
+            }
+          }
+        },
+        {
+          "id": "ma-redsox",
+          "name": "Red Sox",
+          "rarity": "rare",
+          "specialty": true,
+          "look": "White plate with a round Red Sox badge on the left, a stacked 'RS' before red numbers, and The Jimmy Fund along the bottom. About 19,500 on the road.",
+          "spot": "Look for the round Red Sox badge on the left and a stacked 'RS'.",
+          "art": {
+            "v": 2,
+            "bg": "linear-gradient(#F1F3F3,#E2E6E6)",
+            "emblem": "sox-badge",
+            "month": {
+              "text": "OCT"
+            },
+            "corner": "dash",
+            "state": {
+              "text": "Massachusetts",
+              "style": "script",
+              "color": "#1D3F8C"
+            },
+            "serial": {
+              "pattern": "DDDD",
+              "prefix": "RS",
+              "color": "#C8202A",
+              "font": "tall"
+            },
+            "slogan": {
+              "text": "The Jimmy Fund",
+              "style": "small",
+              "color": "#1D3F8C"
+            }
           }
         },
         {
@@ -32,111 +182,23 @@
           "name": "Green on white",
           "years": "1977-1993",
           "rarity": "shiny",
-          "look": "White plate with an embossed green serial and 'MASSACHUSETTS' at the top, no slogan. Still legal, but few are left and many are too worn to pass inspection.",
+          "look": "White plate with a green border, 'MASSACHUSETTS' in green capitals and green numbers like 123\u00b7ABC. Still legal, but very few are left.",
+          "spot": "All green on white, with a green border and no slogan.",
           "art": {
-            "bg": "#FFFFFF",
-            "fg": "#1E6B3A",
-            "accent": "#1E6B3A",
-            "slogan": ""
+            "v": 2,
+            "bg": "#F3F4F1",
+            "border": "#14965A",
+            "state": {
+              "text": "Massachusetts",
+              "style": "caps",
+              "color": "#14965A"
+            },
+            "serial": {
+              "pattern": "DDD\u00b7LLL",
+              "color": "#14965A",
+              "font": "tall"
+            }
           }
-        },
-        {
-          "id": "ma-250",
-          "name": "250 Years of Independence",
-          "rarity": "uncommon",
-          "specialty": true,
-          "look": "Blue plate with '1776' ringed by 13 stars in white and red, '250 Years of Independence' along the bottom. The most popular specialty plate in state history.",
-          "years": "2025-now",
-          "art": {
-            "bg": "#1D3E8A",
-            "fg": "#FFFFFF",
-            "accent": "#FFFFFF",
-            "slogan": "250 Years of Independence",
-            "scene": "ring-1776",
-            "shift": "right"
-          },
-          "spot": "Look for a blue plate with a ring of 13 white stars around '1776'."
-        },
-        {
-          "id": "ma-cape",
-          "name": "Cape Cod and the Islands",
-          "rarity": "uncommon",
-          "specialty": true,
-          "look": "Charity plate. About 33,000 on the road.",
-          "art": {
-            "bg": "linear-gradient(#BFE3F2 0 55%, #EFE3C4 55%)",
-            "fg": "#1F3F8F",
-            "accent": "#B3202A",
-            "slogan": "Cape Cod & the Islands",
-            "scene": "lighthouse",
-            "shift": "left"
-          },
-          "spot": "Look for the red-and-white Nauset lighthouse on a cliff by the water."
-        },
-        {
-          "id": "ma-whale",
-          "name": "Right Whale",
-          "rarity": "uncommon",
-          "specialty": true,
-          "look": "Right whale tail rising out of blue water on the left. The serial starts with a stacked 'RW'. About 20,000 on the road.",
-          "art": {
-            "bg": "linear-gradient(#FFFFFF 0 60%, #2C5F8A 60%)",
-            "fg": "#1F3F8F",
-            "accent": "#B3202A",
-            "slogan": "Right Whale",
-            "scene": "whale-tail",
-            "shift": "right",
-            "prefix": "RW"
-          },
-          "spot": "Look for a dark whale tail on the left and a stacked 'RW' before the numbers."
-        },
-        {
-          "id": "ma-redsox",
-          "name": "Red Sox",
-          "rarity": "uncommon",
-          "specialty": true,
-          "look": "Red Sox plate, redesigned in 2023. About 19,500 on the road.",
-          "art": {
-            "bg": "#FFFFFF",
-            "fg": "#0C2340",
-            "accent": "#BD3039",
-            "slogan": "Red Sox",
-            "emblem": "sock",
-            "prefix": "RS"
-          },
-          "spot": "Look for the Red Sox name and team colors."
-        },
-        {
-          "id": "ma-united",
-          "name": "United We Stand",
-          "rarity": "rare",
-          "specialty": true,
-          "look": "Charity plate. About 14,000 on the road.",
-          "art": {
-            "bg": "#FFFFFF",
-            "fg": "#1F3F8F",
-            "accent": "#1F3F8F",
-            "slogan": "United We Stand",
-            "scene": "stripes",
-            "shift": "right",
-            "prefix": "US"
-          },
-          "spot": "Look for a waving flag on the left and 'United We Stand' along the bottom."
-        },
-        {
-          "id": "ma-patriots",
-          "name": "New England Patriots",
-          "rarity": "rare",
-          "specialty": true,
-          "look": "Patriots plate. About 13,500 on the road.",
-          "art": {
-            "bg": "#FFFFFF",
-            "fg": "#002244",
-            "accent": "#C60C30",
-            "slogan": "Patriots",
-            "emblem": "football"
-          },
-          "spot": "Look for the Patriots name and team colors."
         }
       ]
     },

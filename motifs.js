@@ -40,6 +40,43 @@ window.PLATE_MOTIFS = (() => {
         <path d="M140 72 q6 -3 12 0 M170 74 q6 -3 12 0" stroke="#EAF3F8" stroke-width="1.5" fill="none"/>
       </g>`,
 
+    // ---- Massachusetts, matched to photos ----
+    // Right Whale: pale sky, tall black fluke at the left, two birds, water along the bottom
+    'ma-whale': `
+      <defs><linearGradient id="mwsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDDF0"/><stop offset=".75" stop-color="#E6F1F8"/><stop offset="1" stop-color="#F4F8FB"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#mwsky)"/>
+      <rect x="0" y="80" width="200" height="20" fill="#D3E6F2"/>
+      <path d="M0 82 Q20 78 40 82 T80 82" stroke="#fff" stroke-width="2" fill="none"/>
+      <path d="M12 16 C14 30 20 44 30 54 C28 66 30 76 34 86 L44 86 C42 74 42 64 46 56 C54 50 62 48 72 50 C62 42 50 42 42 48 C36 40 26 28 12 16Z" fill="#141414"/>
+      <path d="M30 88 q6 -5 12 0 q-6 3 -12 0Z" fill="#fff"/>
+      <path d="M48 30 l4 -3 l3 3 M58 40 l3 -2 l3 2" stroke="#2A2A2A" stroke-width="1.4" fill="none"/>`,
+
+    // Cape Cod & Islands: Nauset Light and keeper's house at left, cliffs bottom right
+    'ma-cape': `
+      <defs><linearGradient id="mcsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8EEF6"/><stop offset="1" stop-color="#CFDCEC"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#mcsky)"/>
+      <ellipse cx="120" cy="48" rx="40" ry="14" fill="#fff" opacity=".6"/>
+      <path d="M150 100 L158 86 Q172 80 200 78 V100Z" fill="#D9B77A"/>
+      <path d="M160 86 l2 -5 M166 84 l1 -6 M172 82 l2 -5 M180 81 l1 -5 M188 80 l2 -5" stroke="#6E7A3A" stroke-width="1.2"/>
+      <rect x="14" y="34" width="12" height="44" fill="#F4F1EA"/>
+      <rect x="14" y="40" width="12" height="18" fill="#C8312B"/>
+      <rect x="12" y="28" width="16" height="7" fill="#1E1E1E"/>
+      <path d="M12 28 L20 21 L28 28Z" fill="#1E1E1E"/>
+      <rect x="11" y="34" width="18" height="2" fill="#1E1E1E"/>
+      <path d="M22 66 L34 56 L46 66 V86 H22Z" fill="#EBD9A0"/>
+      <path d="M20 67 L34 54 L48 67" stroke="#2A2A2A" stroke-width="2.4" fill="none"/>
+      <rect x="30" y="72" width="5" height="6" fill="#5B6884"/>
+      <path d="M0 100 V86 Q10 82 20 88 Q28 86 34 92 L36 100Z" fill="#1E2A1E"/>`,
+
+    // Mass 250: ring of 13 stars around a script 1776, on blue
+    'ma-250': `
+      <rect width="200" height="100" fill="#0D3E91"/>
+      ${Array.from({ length: 13 }, (_, i) => {
+        const a = (i / 13) * Math.PI * 2 - Math.PI / 2;
+        return star(30 + 21 * Math.cos(a), 54 + 21 * Math.sin(a), 3.6, '#fff');
+      }).join('')}
+      <text x="30" y="58" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#C9CED8" text-anchor="middle">1776</text>`,
+
     // Waving stripes for United We Stand
     stripes: `
       <defs>
@@ -233,6 +270,8 @@ window.PLATE_MOTIFS = (() => {
     'wing-triangle': `<path d="M6 8 L36 20 L6 32Z" fill="#C8312B"/>`,
     flyer: `<path d="M4 14 h32 M4 22 h32 M8 14 v8 M32 14 v8 M36 18 h4" stroke="#1D2F5C" stroke-width="2"/>`,
     'flyer-backwards': `<path d="M4 14 h32 M4 22 h32 M8 14 v8 M32 14 v8 M4 18 h-4" stroke="#1D2F5C" stroke-width="2"/>`,
+    // Red Sox: round red badge with a pair of socks (simplified, no lettering)
+    'sox-badge': `<circle cx="20" cy="20" r="18" fill="#fff" stroke="#C8312B" stroke-width="2.4"/><circle cx="20" cy="20" r="12.5" fill="none" stroke="#C8312B" stroke-width="1.2"/><path d="M13 11 h6 v10 q0 4 -4 6 h-5 q-2 0 -2 -2 q0 -2 3 -3 l2 -2Z" fill="#C8312B"/><path d="M21 12 h6 v10 q0 4 -4 6 h-5 q-2 0 -2 -2 q0 -2 3 -3 l2 -2Z" fill="#B0272F"/><path d="M13 13 h6 M21 14 h6" stroke="#fff" stroke-width="1"/>`,
     sock: `<path d="M14 4 H26 V22 Q26 30 18 34 L8 34 Q4 34 4 30 Q4 26 10 24 L14 20Z" fill="#BD3039"/><path d="M14 8 H26 M14 11 H26" stroke="#fff" stroke-width="1.4"/>`,
   };
 

@@ -48,8 +48,62 @@
 
   const MOTIFS = window.PLATE_MOTIFS || { SCENES: {}, EMBLEMS: {} };
 
+  // Fill a serial pattern: D = digit, L = letter, anything else stays as is.
+  function serialFromPattern(id, pattern) {
+    let h = 2166136261;
+    for (const ch of id) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+    const L = 'ABCDEFGHJKLMNPRSTVWXYZ';
+    let out = '';
+    for (const c of pattern) {
+      h = Math.imul(h ^ (h >>> 13), 2246822507);
+      const n = Math.abs(h);
+      if (c === 'D') out += String(n % 10);
+      else if (c === 'L') out += L[n % L.length];
+      else out += c;
+    }
+    return out;
+  }
+
+  // Detailed plates (art.v === 2), matched to real photos.
+  function plateArtV2(plate, state, a, { big, faded }) {
+    const owned = has(plate.id);
+    const cls = ['plate', 'v2'];
+    if (plate.rarity === 'shiny' && owned && !faded) cls.push('shiny-owned');
+    if (faded) cls.push('faded');
+    if (faded && plate.rarity === 'shiny') cls.push('shiny-faded');
+    if (a.shift) cls.push(`shift-${a.shift}`);
+    if (a.emblem) cls.push('has-emblem');
+    const st = a.state || {};
+    const se = a.serial || {};
+    const sl = a.slogan || null;
+    const scene = a.scene && MOTIFS.SCENES[a.scene]
+      ? `<svg class="scene" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">${MOTIFS.SCENES[a.scene]}</svg>` : '';
+    const emblem = a.emblem && MOTIFS.EMBLEMS[a.emblem]
+      ? `<svg class="emblem" viewBox="0 0 40 40" aria-hidden="true">${MOTIFS.EMBLEMS[a.emblem]}</svg>` : '';
+    const serialText = faded ? se.pattern.replace(/[DL]/g, '?') : serialFromPattern(plate.id, se.pattern);
+    const prefix = se.prefix
+      ? `<span class="vprefix" style="color:${esc(se.prefixColor || se.color)}">${[...se.prefix].map(esc).join('<br>')}</span>` : '';
+    const corner = a.corner === 'dash' ? `<i class="corner dash" style="background:${esc(a.cornerColor || '#1D2F8C')}"></i>`
+      : a.corner === 'year' ? '<i class="corner year">YEAR</i>'
+      : a.corner === 'sticker' ? '<i class="corner sticker">17</i>' : '';
+    return `
+      <div class="${cls.join(' ')}" style="background:${esc(a.bg)};${a.border ? `border-color:${esc(a.border)};box-shadow:inset 0 0 0 2px #fff, inset 0 0 0 4px ${esc(a.border)}, 3px 3px 0 var(--ink);` : ''}${big ? 'border-width:3px' : ''}">
+        ${scene}${emblem}
+        <i class="bolt l"></i><i class="bolt r"></i>
+        <span class="v2-top">
+          ${a.month ? `<span class="month" style="color:${esc(a.month.color || '#C8312B')}">${esc(a.month.text)}</span>` : ''}
+          <span class="v2-state ${esc(st.style || 'caps')}" style="color:${esc(st.color || '#1D2F5C')}">${esc(st.text || state.name)}</span>
+          ${corner}
+        </span>
+        <span class="v2-serial ${esc(se.font || 'tall')}" style="color:${esc(se.color || '#C8312B')}">${prefix}${esc(serialText)}</span>
+        ${sl ? `<span class="v2-slogan ${esc(sl.style || 'script')}" style="color:${esc(sl.color || '#1D2F5C')}">${esc(sl.text)}</span>` : '<span class="v2-slogan"></span>'}
+        ${faded && plate.rarity === 'shiny' ? '<span class="shiny-tag">&#9733; SHINY</span>' : ''}
+      </div>`;
+  }
+
   function plateArt(plate, state, { big = false, faded = false } = {}) {
     const a = plate.art || { bg: '#fff', fg: '#1F2A44', accent: '#A3241F', slogan: '' };
+    if (a.v === 2) return plateArtV2(plate, state, a, { big, faded });
     const owned = has(plate.id);
     const cls = ['plate'];
     if (plate.rarity === 'shiny' && owned && !faded) cls.push('shiny-owned');

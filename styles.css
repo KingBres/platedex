@@ -266,3 +266,28 @@ button { font: inherit; color: inherit; }
 }
 .sheet .spot { background: #fff; border: 2px solid var(--ink); border-radius: 6px; padding: 10px 12px; font-size: 15px; }
 .plate .vprefix { display: inline-block; vertical-align: middle; font-size: .42em; line-height: 1.05; margin-right: .18em; text-align: center; }
+
+/* ---------- Detailed plates (v2) ---------- */
+.plate.v2 { justify-content: space-between; padding: 3% 4% 3%; }
+.plate.v2 > .v2-top, .plate.v2 > .v2-serial, .plate.v2 > .v2-slogan { position: relative; z-index: 2; }
+.plate.v2 .v2-top { display: flex; align-items: center; justify-content: center; width: 100%; position: relative; min-height: 1em; font-size: 11cqi; line-height: 1; }
+.plate.v2 .month { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-family: var(--cond); font-weight: 600; font-size: .62em; letter-spacing: .12em; }
+.plate.v2 .corner { position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-style: normal; }
+.plate.v2 .corner.dash { width: 11%; height: .3em; }
+.plate.v2 .corner.year { font-family: var(--cond); font-weight: 700; font-size: .32em; letter-spacing: .1em; background: #fff; color: #0D3E91; padding: .1em .6em; }
+.plate.v2 .corner.sticker { font-family: var(--cond); font-weight: 800; font-size: .6em; background: #2EB8A0; color: #111; padding: .05em .25em; }
+.plate.v2 .v2-state.script { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 700; letter-spacing: -.02em; }
+.plate.v2 .v2-state.caps { font-family: var(--cond); font-weight: 600; font-size: .72em; letter-spacing: .14em; text-transform: uppercase; }
+.plate.v2 .v2-state.outlined { text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff; }
+.plate.v2 .v2-serial { display: flex; align-items: center; justify-content: center; line-height: .9; white-space: nowrap; }
+.plate.v2 .v2-serial.tall { font-family: var(--cond); font-weight: 600; font-size: 34cqi; letter-spacing: .01em; transform: scaleY(1.08); }
+.plate.v2 .v2-serial.block { font-family: var(--body); font-weight: 800; font-size: 30cqi; letter-spacing: -.02em; text-shadow: 1px 1px 0 rgba(0,0,0,.25); }
+.plate.v2 .vprefix { display: inline-block; font-size: .44em; line-height: .98; margin-right: .06em; text-align: center; }
+.plate.v2 .v2-slogan { min-height: .9em; font-size: 8.5cqi; line-height: 1; white-space: nowrap; }
+.plate.v2 .v2-slogan.script { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 700; letter-spacing: -.01em; }
+.plate.v2 .v2-slogan.small { font-family: Georgia, serif; font-size: 6.5cqi; font-weight: 700; }
+.plate.v2.has-emblem .v2-serial { padding-left: 22%; }
+.plate.v2.shift-right .v2-serial { margin-left: 22%; }
+.plate.v2 .bolt { top: 6%; }
+.plate.v2 .bolt.l { left: 26%; } .plate.v2 .bolt.r { right: 22%; }
+.plate.v2.faded > span:not(.shiny-tag) { filter: grayscale(1); opacity: .45; }
