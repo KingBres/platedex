@@ -3,6 +3,7 @@ alter table public.profiles add column if not exists avatar jsonb
   check (avatar is null or (jsonb_typeof(avatar) = 'object' and pg_column_size(avatar) < 2000));
 grant update (avatar) on public.profiles to authenticated;
 
+-- (Superseded by 007_gear_awards.sql, which replaces this crown rule.)
 -- Only the founder may wear the crown. Anyone else's crown is quietly removed.
 create or replace function public.crown_is_founders() returns trigger
 language plpgsql security definer set search_path = public as $$

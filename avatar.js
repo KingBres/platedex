@@ -17,7 +17,7 @@
     facial: [['none', 'None'], ['stubble', 'Stubble'], ['mustache', 'Mustache'], ['goatee', 'Goatee'], ['beard', 'Full beard']],
     shirt: [['tee', 'Tee'], ['polo', 'Polo'], ['hoodie', 'Hoodie'], ['flannel', 'Flannel', 'ne'], ['varsity', 'Varsity jacket', 'p20'],
       ['platetee', 'Plate tee', 'p35'], ['racing', 'Racing jacket', 'p50'], ['shiny', 'Shiny bomber', 's1']],
-    hat: [['none', 'None'], ['beanie', 'Beanie'], ['trucker', 'Road trip cap', 'p5'], ['bucket', 'Bucket hat', 'state'], ['crown', 'Crown', 'founder']],
+    hat: [['none', 'None'], ['beanie', 'Beanie'], ['trucker', 'Road trip cap', 'p5'], ['bucket', 'Bucket hat', 'state'], ['crown', 'Crown', 'award']],
   };
 
   // Milestones. `test` gets stats: { plates, shinies, neStates, fullState, founder }
@@ -31,7 +31,7 @@
     s3: { label: 'Find 3 shinies', test: (s) => s.shinies >= 3 },
     ne: { label: 'Spot a plate from all 6 New England states', test: (s) => s.neStates >= 6 },
     state: { label: 'Spot every plate in one state', test: (s) => s.fullState },
-    founder: { label: 'Only for the founder', test: (s) => s.founder },
+    award: { label: 'Awarded by King Bres', test: () => false },
   };
 
   function stats(collected, plateIndex, catalog, founder) {

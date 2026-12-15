@@ -18,6 +18,7 @@
   let message = '';
   let confirmRemove = null;
   let founderId = null;
+  let myAwards = new Set();   // award-only gear given to me, as 'slot:item'
   let editing = false;       // avatar builder open
   let draft = null;          // avatar being edited
   let avTab = 'head';
@@ -43,6 +44,8 @@
     profile = data || null;
     const { data: st } = await sb.from('app_settings').select('founder_id').maybeSingle();
     founderId = st ? st.founder_id : null;
+    const { data: aw } = await sb.from('gear_awards').select('slot, item').eq('user_id', session.user.id);
+    myAwards = new Set((Array.isArray(aw) ? aw : []).map((x) => `${x.slot}:${x.item}`));
     await syncAll();
   }
 
@@ -249,13 +252,13 @@
     if (avTab === 'head') extra = `<h3 class="av-sub">Skin tone</h3>${swatches('skin', Object.fromEntries(A.SKIN.map((c, i) => [i, c])))}`;
     if (avTab === 'hair' || avTab === 'facial') extra = `<h3 class="av-sub">Hair color</h3>${swatches('hairColor', A.HAIR_COLORS)}`;
     if (avTab === 'shirt') extra = `<h3 class="av-sub">Shirt color</h3>${swatches('shirtColor', A.SHIRT_COLORS)}`;
-    // Founder-only gear (the crown) is invisible to everyone else
-    const opts = A.OPTIONS[avTab].filter((o) => o[2] !== 'founder' || open.has('founder')).map(([v, label, need]) => {
-      const locked = need && !open.has(need);
+    // Award-only gear (the crown, contest prizes) is invisible unless it was given to you
+    const opts = A.OPTIONS[avTab].filter((o) => o[2] !== 'award' || myAwards.has(`${avTab}:${o[0]}`)).map(([v, label, need]) => {
+      const locked = need && need !== 'award' && !open.has(need);
       const on = draft[avTab] === v;
       return `<button class="av-opt${on ? ' on' : ''}${locked ? ' locked' : ''}" data-av="${avTab}:${v}"${locked ? ' disabled' : ''} aria-pressed="${on}">
         ${A.render(Object.assign({}, draft, { [avTab]: v }), { size: 64, title: label })}
-        <span>${esc(label)}</span>${locked ? `<small>&#128274; ${esc(A.UNLOCKS[need].label)}</small>` : need ? '<small class="earned">&#9733; Earned</small>' : ''}
+        <span>${esc(label)}</span>${locked ? `<small>&#128274; ${esc(A.UNLOCKS[need].label)}</small>` : need ? `<small class="earned">&#9733; ${need === 'award' ? 'Awarded' : 'Earned'}</small>` : ''}
       </button>`;
     }).join('');
     return `
