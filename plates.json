@@ -1570,188 +1570,6 @@
    ]
   },
   {
-   "id": "OH",
-   "name": "Ohio",
-   "region": "Midwest",
-   "plates": [
-    {
-     "id": "oh-sunrise",
-     "name": "Sunrise in Ohio",
-     "rarity": "common",
-     "years": "2021-now",
-     "look": "Blue sky into a yellow sunrise over green fields and wheat rows, a little city skyline at left, a red barn at right, and the Wright Flyer up top.",
-     "spot": "A sunrise over farm fields.",
-     "art": {
-      "v": 2,
-      "bg": "#E8F3F8",
-      "scene": "oh-sunrise",
-      "state": {
-       "text": "Ohio",
-       "style": "caps bold",
-       "color": "#1D2F5C"
-      },
-      "serial": {
-       "pattern": "LLL DDDD",
-       "color": "#1D2F5C",
-       "font": "tall sm",
-       "text": "0H 10"
-      },
-      "slogan": {
-       "text": "Birthplace of Aviation",
-       "style": "caps",
-       "color": "#1D2F5C"
-      }
-     }
-    },
-    {
-     "id": "oh-pride",
-     "name": "Ohio Pride",
-     "rarity": "common",
-     "years": "2013-2021",
-     "look": "A cloud of pale gray Ohio words (Lake Erie, Buckeye State, Rock & Roll...) with a red banner on top reading 'OHIO'.",
-     "spot": "Tiny gray words all over a white plate, red banner on top.",
-     "art": {
-      "v": 2,
-      "bg": "#FFFFFF",
-      "scene": "oh-pride",
-      "state": {
-       "text": "Ohio",
-       "style": "caps bold",
-       "color": "#FFFFFF"
-      },
-      "serial": {
-       "pattern": "LLL DDDD",
-       "color": "#111111",
-       "font": "tall sm",
-       "text": "BUCK3Y3"
-      },
-      "slogan": {
-       "text": "Birthplace of Aviation",
-       "style": "caps",
-       "color": "#8A8A8A"
-      }
-     }
-    },
-    {
-     "id": "oh-beautiful",
-     "name": "Beautiful Ohio",
-     "rarity": "uncommon",
-     "years": "2009-2013",
-     "look": "Blue sky, a big white cloud, yellow sun rays over green hills, a city skyline and red barn, a tree at right and a biplane up top.",
-     "spot": "Yellow sun rays shooting up from green hills.",
-     "art": {
-      "v": 2,
-      "bg": "#BFE0F6",
-      "scene": "oh-beautiful",
-      "state": {
-       "text": "Beautiful Ohio",
-       "style": "script",
-       "color": "#1F3FA8"
-      },
-      "serial": {
-       "pattern": "LLL DDDD",
-       "color": "#1F3FA8",
-       "font": "tall sm",
-       "text": "C0RN"
-      },
-      "slogan": {
-       "text": "Birthplace of Aviation",
-       "style": "script",
-       "color": "#1F3FA8"
-      }
-     }
-    },
-    {
-     "id": "oh-sunburst",
-     "name": "Sunburst",
-     "rarity": "rare",
-     "years": "2004-2009",
-     "look": "Red top band, a white sunburst rising over pale clouds, and blue and red stripes along the bottom.",
-     "spot": "A pale sunburst with a blue stripe at the bottom.",
-     "art": {
-      "v": 2,
-      "bg": "#FFFFFF",
-      "scene": "oh-sunburst",
-      "state": {
-       "text": "Ohio",
-       "style": "script",
-       "color": "#FFFFFF"
-      },
-      "serial": {
-       "pattern": "LLL DDDD",
-       "color": "#1F3FA8",
-       "font": "tall sm",
-       "text": "SKYL1N3"
-      },
-      "slogan": {
-       "text": "Birthplace of Aviation",
-       "style": "caps",
-       "color": "#FFFFFF"
-      }
-     }
-    },
-    {
-     "id": "oh-bicentennial",
-     "name": "Bicentennial",
-     "rarity": "rare",
-     "years": "2003-2004",
-     "look": "Red top band reading '1803 Ohio Bicentennial 2003', the swooshy bicentennial 'Ohio' mark at left, and a blue band reading 'BIRTHPLACE OF AVIATION'.",
-     "spot": "A red-white-blue plate with 1803 and 2003 on top.",
-     "art": {
-      "v": 2,
-      "bg": "#FFFFFF",
-      "scene": "oh-bicent",
-      "state": {
-       "text": "Ohio Bicentennial",
-       "style": "caps bold",
-       "color": "#FFFFFF"
-      },
-      "serial": {
-       "pattern": "LLL DDDD",
-       "color": "#1F3FA8",
-       "font": "tall sm",
-       "text": "1803"
-      },
-      "slogan": {
-       "text": "Birthplace of Aviation",
-       "style": "caps",
-       "color": "#FFFFFF"
-      },
-      "shift": "right"
-     }
-    },
-    {
-     "id": "oh-heart",
-     "name": "The Heart of It All",
-     "rarity": "shiny",
-     "years": "1991-1996",
-     "look": "White plate with blue-and-red 'OHIO' and red script 'the heart of it all!' on top and a tiny blue Ohio shape in the middle.",
-     "spot": "A white plate with a tiny blue Ohio shape.",
-     "art": {
-      "v": 2,
-      "bg": "#FFFFFF",
-      "scene": "oh-heart",
-      "state": {
-       "text": "Ohio",
-       "style": "caps bold",
-       "color": "#1F3FA8"
-      },
-      "serial": {
-       "pattern": "LLL DDD",
-       "color": "#1F3FA8",
-       "font": "tall sm",
-       "text": "CDR PT"
-      },
-      "slogan": {
-       "text": "the heart of it all!",
-       "style": "script",
-       "color": "#C8202A"
-      }
-     }
-    }
-   ]
-  },
-  {
    "id": "DE",
    "name": "Delaware",
    "region": "Mid-Atlantic",
@@ -2888,6 +2706,348 @@
    ]
   },
   {
+   "id": "AR",
+   "name": "Arkansas",
+   "region": "Southeast",
+   "plates": [
+    {
+     "id": "ar-std",
+     "name": "The Natural State",
+     "rarity": "common",
+     "look": "White plate with 'Arkansas' on top, a faint diamond in the middle (from Crater of Diamonds State Park) and 'The Natural State' at the bottom. Drawn from memory.",
+     "spot": "White with a tiny diamond in the middle.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ar-std",
+      "state": {
+       "text": "Arkansas",
+       "style": "serif bold",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "W00 P1G"
+      },
+      "slogan": {
+       "text": "The Natural State",
+       "style": "serif",
+       "color": "#1F2F8A"
+      }
+     }
+    },
+    {
+     "id": "ar-bear",
+     "name": "Black bear",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "A black bear and cub in front of misty green hills and woods, red 'Arkansas' and 'The Natural State'.",
+     "spot": "A black bear and cub on the right.",
+     "art": {
+      "v": 2,
+      "bg": "#B5CC9A",
+      "scene": "ar-bear",
+      "state": {
+       "text": "Arkansas",
+       "style": "serif bold",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "ZZZ"
+      },
+      "slogan": {
+       "text": "The Natural State",
+       "style": "serif",
+       "color": "#FFFFFF"
+      },
+      "shift": "left"
+     }
+    }
+   ]
+  },
+  {
+   "id": "LA",
+   "name": "Louisiana",
+   "region": "Southeast",
+   "plates": [
+    {
+     "id": "la-std",
+     "name": "Louisiana",
+     "rarity": "common",
+     "look": "White plate with a navy rim and red 'Louisiana' in loopy script.",
+     "spot": "White with red script and a navy border.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "la-std",
+      "state": {
+       "text": "Louisiana",
+       "style": "script",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "G00MB0"
+      },
+      "slogan": {
+       "text": "Sportsman's Paradise",
+       "style": "script",
+       "color": "#1F2F8A"
+      }
+     }
+    },
+    {
+     "id": "la-pelican",
+     "name": "Sportsman's Paradise",
+     "rarity": "uncommon",
+     "years": "2004-2015",
+     "look": "A brown pelican standing at right against a yellow-to-orange sunset, red 'Louisiana' script and 'Sportsman's Paradise'.",
+     "spot": "A big pelican on the right and a sunset.",
+     "art": {
+      "v": 2,
+      "bg": "#F7C24A",
+      "scene": "la-pelican",
+      "state": {
+       "text": "Louisiana",
+       "style": "script",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "B30UX"
+      },
+      "slogan": {
+       "text": "Sportsman's Paradise",
+       "style": "script",
+       "color": "#C8202A"
+      },
+      "shift": "left"
+     }
+    },
+    {
+     "id": "la-nola",
+     "name": "New Orleans 300",
+     "rarity": "rare",
+     "years": "2015-2018",
+     "look": "White plate with a navy rim, red 'LOUISIANA' in caps and a blue Jackson statue badge at left marking New Orleans' anniversary.",
+     "spot": "A small blue horse-and-rider badge on the left.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "la-nola",
+      "state": {
+       "text": "Louisiana",
+       "style": "caps bold",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "N0LA"
+      },
+      "slogan": {
+       "text": "www.LouisianaTravel.com",
+       "style": "caps",
+       "color": "#1F2F8A"
+      },
+      "shift": "right"
+     }
+    }
+   ]
+  },
+  {
+   "id": "OH",
+   "name": "Ohio",
+   "region": "Midwest",
+   "plates": [
+    {
+     "id": "oh-sunrise",
+     "name": "Sunrise in Ohio",
+     "rarity": "common",
+     "years": "2021-now",
+     "look": "Blue sky into a yellow sunrise over green fields and wheat rows, a little city skyline at left, a red barn at right, and the Wright Flyer up top.",
+     "spot": "A sunrise over farm fields.",
+     "art": {
+      "v": 2,
+      "bg": "#E8F3F8",
+      "scene": "oh-sunrise",
+      "state": {
+       "text": "Ohio",
+       "style": "caps bold",
+       "color": "#1D2F5C"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#1D2F5C",
+       "font": "tall sm",
+       "text": "0H 10"
+      },
+      "slogan": {
+       "text": "Birthplace of Aviation",
+       "style": "caps",
+       "color": "#1D2F5C"
+      }
+     }
+    },
+    {
+     "id": "oh-pride",
+     "name": "Ohio Pride",
+     "rarity": "common",
+     "years": "2013-2021",
+     "look": "A cloud of pale gray Ohio words (Lake Erie, Buckeye State, Rock & Roll...) with a red banner on top reading 'OHIO'.",
+     "spot": "Tiny gray words all over a white plate, red banner on top.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "oh-pride",
+      "state": {
+       "text": "Ohio",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "BUCK3Y3"
+      },
+      "slogan": {
+       "text": "Birthplace of Aviation",
+       "style": "caps",
+       "color": "#8A8A8A"
+      }
+     }
+    },
+    {
+     "id": "oh-beautiful",
+     "name": "Beautiful Ohio",
+     "rarity": "uncommon",
+     "years": "2009-2013",
+     "look": "Blue sky, a big white cloud, yellow sun rays over green hills, a city skyline and red barn, a tree at right and a biplane up top.",
+     "spot": "Yellow sun rays shooting up from green hills.",
+     "art": {
+      "v": 2,
+      "bg": "#BFE0F6",
+      "scene": "oh-beautiful",
+      "state": {
+       "text": "Beautiful Ohio",
+       "style": "script",
+       "color": "#1F3FA8"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#1F3FA8",
+       "font": "tall sm",
+       "text": "W4TCH"
+      },
+      "slogan": {
+       "text": "Birthplace of Aviation",
+       "style": "script",
+       "color": "#1F3FA8"
+      }
+     }
+    },
+    {
+     "id": "oh-sunburst",
+     "name": "Sunburst",
+     "rarity": "rare",
+     "years": "2004-2009",
+     "look": "Red top band, a white sunburst rising over pale clouds, and blue and red stripes along the bottom.",
+     "spot": "A pale sunburst with a blue stripe at the bottom.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "oh-sunburst",
+      "state": {
+       "text": "Ohio",
+       "style": "script",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#1F3FA8",
+       "font": "tall sm",
+       "text": "SKYL1N3"
+      },
+      "slogan": {
+       "text": "Birthplace of Aviation",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "oh-bicentennial",
+     "name": "Bicentennial",
+     "rarity": "rare",
+     "years": "2003-2004",
+     "look": "Red top band reading '1803 Ohio Bicentennial 2003', the swooshy bicentennial 'Ohio' mark at left, and a blue band reading 'BIRTHPLACE OF AVIATION'.",
+     "spot": "A red-white-blue plate with 1803 and 2003 on top.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "oh-bicent",
+      "state": {
+       "text": "Ohio Bicentennial",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#1F3FA8",
+       "font": "tall sm",
+       "text": "1803"
+      },
+      "slogan": {
+       "text": "Birthplace of Aviation",
+       "style": "caps",
+       "color": "#FFFFFF"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "oh-heart",
+     "name": "The Heart of It All",
+     "rarity": "shiny",
+     "years": "1991-1996",
+     "look": "White plate with blue-and-red 'OHIO' and red script 'the heart of it all!' on top and a tiny blue Ohio shape in the middle.",
+     "spot": "A white plate with a tiny blue Ohio shape.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "oh-heart",
+      "state": {
+       "text": "Ohio",
+       "style": "caps bold",
+       "color": "#1F3FA8"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#1F3FA8",
+       "font": "tall sm",
+       "text": "CDR PT"
+      },
+      "slogan": {
+       "text": "the heart of it all!",
+       "style": "script",
+       "color": "#C8202A"
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "IN",
    "name": "Indiana",
    "region": "Midwest",
@@ -3487,356 +3647,6 @@
    ]
   },
   {
-   "id": "AR",
-   "name": "Arkansas",
-   "region": "Southeast",
-   "plates": [
-    {
-     "id": "ar-std",
-     "name": "The Natural State",
-     "rarity": "common",
-     "look": "White plate with 'Arkansas' on top, a faint diamond in the middle (from Crater of Diamonds State Park) and 'The Natural State' at the bottom. Drawn from memory.",
-     "spot": "White with a tiny diamond in the middle.",
-     "art": {
-      "v": 2,
-      "bg": "#FFFFFF",
-      "scene": "ar-std",
-      "state": {
-       "text": "Arkansas",
-       "style": "serif bold",
-       "color": "#C8202A"
-      },
-      "serial": {
-       "pattern": "LLL DDD",
-       "color": "#1F2F8A",
-       "font": "tall sm",
-       "text": "W00 P1G"
-      },
-      "slogan": {
-       "text": "The Natural State",
-       "style": "serif",
-       "color": "#1F2F8A"
-      }
-     }
-    },
-    {
-     "id": "ar-bear",
-     "name": "Black bear",
-     "rarity": "uncommon",
-     "specialty": true,
-     "look": "A black bear and cub in front of misty green hills and woods, red 'Arkansas' and 'The Natural State'.",
-     "spot": "A black bear and cub on the right.",
-     "art": {
-      "v": 2,
-      "bg": "#B5CC9A",
-      "scene": "ar-bear",
-      "state": {
-       "text": "Arkansas",
-       "style": "serif bold",
-       "color": "#C8202A"
-      },
-      "serial": {
-       "pattern": "DDDD",
-       "color": "#111111",
-       "font": "tall sm",
-       "text": "ZZZ"
-      },
-      "slogan": {
-       "text": "The Natural State",
-       "style": "serif",
-       "color": "#FFFFFF"
-      },
-      "shift": "left"
-     }
-    }
-   ]
-  },
-  {
-   "id": "LA",
-   "name": "Louisiana",
-   "region": "Southeast",
-   "plates": [
-    {
-     "id": "la-std",
-     "name": "Louisiana",
-     "rarity": "common",
-     "look": "White plate with a navy rim and red 'Louisiana' in loopy script.",
-     "spot": "White with red script and a navy border.",
-     "art": {
-      "v": 2,
-      "bg": "#FFFFFF",
-      "scene": "la-std",
-      "state": {
-       "text": "Louisiana",
-       "style": "script",
-       "color": "#C8202A"
-      },
-      "serial": {
-       "pattern": "DDD LLL",
-       "color": "#1F2F8A",
-       "font": "tall sm",
-       "text": "G00MB0"
-      },
-      "slogan": {
-       "text": "Sportsman's Paradise",
-       "style": "script",
-       "color": "#1F2F8A"
-      }
-     }
-    },
-    {
-     "id": "la-pelican",
-     "name": "Sportsman's Paradise",
-     "rarity": "uncommon",
-     "years": "2004-2015",
-     "look": "A brown pelican standing at right against a yellow-to-orange sunset, red 'Louisiana' script and 'Sportsman's Paradise'.",
-     "spot": "A big pelican on the right and a sunset.",
-     "art": {
-      "v": 2,
-      "bg": "#F7C24A",
-      "scene": "la-pelican",
-      "state": {
-       "text": "Louisiana",
-       "style": "script",
-       "color": "#C8202A"
-      },
-      "serial": {
-       "pattern": "DDD LLL",
-       "color": "#1F2F8A",
-       "font": "tall sm",
-       "text": "B30UX"
-      },
-      "slogan": {
-       "text": "Sportsman's Paradise",
-       "style": "script",
-       "color": "#C8202A"
-      },
-      "shift": "left"
-     }
-    },
-    {
-     "id": "la-nola",
-     "name": "New Orleans 300",
-     "rarity": "rare",
-     "years": "2015-2018",
-     "look": "White plate with a navy rim, red 'LOUISIANA' in caps and a blue Jackson statue badge at left marking New Orleans' anniversary.",
-     "spot": "A small blue horse-and-rider badge on the left.",
-     "art": {
-      "v": 2,
-      "bg": "#FFFFFF",
-      "scene": "la-nola",
-      "state": {
-       "text": "Louisiana",
-       "style": "caps bold",
-       "color": "#C8202A"
-      },
-      "serial": {
-       "pattern": "DDD LLL",
-       "color": "#1F2F8A",
-       "font": "tall sm",
-       "text": "N0LA"
-      },
-      "slogan": {
-       "text": "www.LouisianaTravel.com",
-       "style": "caps",
-       "color": "#1F2F8A"
-      },
-      "shift": "right"
-     }
-    }
-   ]
-  },
-  {
-   "id": "TX",
-   "name": "Texas",
-   "region": "Southeast",
-   "plates": [
-    {
-     "id": "tx-flag",
-     "name": "Lone Star",
-     "rarity": "common",
-     "years": "2016-now",
-     "look": "White plate with navy 'TEXAS', a waving Texas flag at top right, a tiny red Texas in the middle, and 'THE LONE STAR STATE'.",
-     "spot": "White with a little red Texas in the middle.",
-     "art": {
-      "v": 2,
-      "bg": "#FFFFFF",
-      "scene": "tx-flag",
-      "state": {
-       "text": "Texas",
-       "style": "caps bold",
-       "color": "#1F2F8A"
-      },
-      "serial": {
-       "pattern": "LLL-DDDD",
-       "color": "#111111",
-       "font": "tall sm",
-       "text": "DNTM3SS"
-      },
-      "slogan": {
-       "text": "The Lone Star State",
-       "style": "caps",
-       "color": "#1F2F8A"
-      }
-     }
-    },
-    {
-     "id": "tx-sky",
-     "name": "Big sky",
-     "rarity": "uncommon",
-     "years": "2009-2016",
-     "look": "A big blue sky with clouds, a red banner with a white star sweeping across the top left, and navy hills reading 'The Lone Star State'.",
-     "spot": "Big blue sky with a red star banner top left.",
-     "art": {
-      "v": 2,
-      "bg": "#BFE0F6",
-      "scene": "tx-sky",
-      "state": {
-       "text": "Texas",
-       "style": "caps bold",
-       "color": "#FFFFFF"
-      },
-      "serial": {
-       "pattern": "LLL-DDDD",
-       "color": "#111111",
-       "font": "tall sm",
-       "text": "BBQ"
-      },
-      "slogan": {
-       "text": "The Lone Star State",
-       "style": "script",
-       "color": "#FFFFFF"
-      }
-     }
-    },
-    {
-     "id": "tx-old",
-     "name": "Space shuttle and cowboy",
-     "rarity": "rare",
-     "years": "2000-2009",
-     "look": "White with a navy sky band showing a space shuttle and the moon, red 'TEXAS', a small red Texas, and a cowboy on horseback and oil derrick along the navy bottom.",
-     "spot": "A shuttle in the top corner and a cowboy at the bottom.",
-     "art": {
-      "v": 2,
-      "bg": "#FFFFFF",
-      "scene": "tx-old",
-      "state": {
-       "text": "Texas",
-       "style": "serif bold upper",
-       "color": "#C8202A"
-      },
-      "serial": {
-       "pattern": "LLL-DDD",
-       "color": "#1F2F8A",
-       "font": "tall sm",
-       "text": "H0WDY"
-      },
-      "slogan": {
-       "text": "The Lone Star State",
-       "style": "caps",
-       "color": "#FFFFFF"
-      }
-     }
-    }
-   ]
-  },
-  {
-   "id": "OK",
-   "name": "Oklahoma",
-   "region": "Southeast",
-   "plates": [
-    {
-     "id": "ok-bird",
-     "name": "Scissortail",
-     "rarity": "common",
-     "years": "2017-now",
-     "look": "A huge white scissor-tailed flycatcher spreading across a pale blue plate, black 'OKLAHOMA' and 'TRAVELOK.COM'.",
-     "spot": "A giant white bird across a light blue plate.",
-     "art": {
-      "v": 2,
-      "bg": "#E8F3FB",
-      "scene": "ok-bird",
-      "state": {
-       "text": "Oklahoma",
-       "style": "caps bold",
-       "color": "#111111"
-      },
-      "serial": {
-       "pattern": "LLL-DDD",
-       "color": "#111111",
-       "font": "tall sm",
-       "text": "S00N3R"
-      },
-      "slogan": {
-       "text": "travelok.com",
-       "style": "caps",
-       "color": "#111111"
-      }
-     }
-    },
-    {
-     "id": "ok-archer",
-     "name": "Native America",
-     "rarity": "uncommon",
-     "years": "2009-2017",
-     "look": "A dark sculpture of an archer aiming at the sky at left, 'OKLAHOMA' in serif caps and 'NATIVE AMERICA' on a navy band.",
-     "spot": "An archer aiming a bow upward on the left.",
-     "art": {
-      "v": 2,
-      "bg": "#E8F3FB",
-      "scene": "ok-archer",
-      "state": {
-       "text": "Oklahoma",
-       "style": "serif upper",
-       "color": "#1F2F8A"
-      },
-      "serial": {
-       "pattern": "DDD-LLL",
-       "color": "#1F2F8A",
-       "font": "tall sm",
-       "text": "0K3Y"
-      },
-      "slogan": {
-       "text": "Native America",
-       "style": "caps",
-       "color": "#FFFFFF"
-      },
-      "shift": "right"
-     }
-    },
-    {
-     "id": "ok-bison",
-     "name": "Bison",
-     "rarity": "rare",
-     "specialty": true,
-     "look": "A bison standing on golden prairie under a blue sky, 'Oklahoma' in blue script.",
-     "spot": "A bison on golden grass.",
-     "art": {
-      "v": 2,
-      "bg": "#DCEEFA",
-      "scene": "ok-bison",
-      "state": {
-       "text": "Oklahoma",
-       "style": "script",
-       "color": "#1F3FA8"
-      },
-      "serial": {
-       "pattern": "DDDDD",
-       "color": "#1F2F8A",
-       "font": "tall sm",
-       "text": "B1S0N"
-      },
-      "slogan": {
-       "text": "Environmental Quality",
-       "style": "caps",
-       "color": "#FFFFFF"
-      },
-      "shift": "left"
-     }
-    }
-   ]
-  },
-  {
    "id": "KS",
    "name": "Kansas",
    "region": "Plains",
@@ -4097,6 +3907,357 @@
    ]
   },
   {
+   "id": "TX",
+   "name": "Texas",
+   "region": "Southwest",
+   "plates": [
+    {
+     "id": "tx-flag",
+     "name": "Lone Star",
+     "rarity": "common",
+     "years": "2016-now",
+     "look": "White plate with navy 'TEXAS', a waving Texas flag at top right, a tiny red Texas in the middle, and 'THE LONE STAR STATE'.",
+     "spot": "White with a little red Texas in the middle.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "tx-flag",
+      "state": {
+       "text": "Texas",
+       "style": "caps bold",
+       "color": "#1F2F8A"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "DNTM3SS"
+      },
+      "slogan": {
+       "text": "The Lone Star State",
+       "style": "caps",
+       "color": "#1F2F8A"
+      }
+     }
+    },
+    {
+     "id": "tx-sky",
+     "name": "Big sky",
+     "rarity": "uncommon",
+     "years": "2009-2016",
+     "look": "A big blue sky with clouds, a red banner with a white star sweeping across the top left, and navy hills reading 'The Lone Star State'.",
+     "spot": "Big blue sky with a red star banner top left.",
+     "art": {
+      "v": 2,
+      "bg": "#BFE0F6",
+      "scene": "tx-sky",
+      "state": {
+       "text": "Texas",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "BBQ"
+      },
+      "slogan": {
+       "text": "The Lone Star State",
+       "style": "script",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "tx-old",
+     "name": "Space shuttle and cowboy",
+     "rarity": "rare",
+     "years": "2000-2009",
+     "look": "White with a navy sky band showing a space shuttle and the moon, red 'TEXAS', a small red Texas, and a cowboy on horseback and oil derrick along the navy bottom.",
+     "spot": "A shuttle in the top corner and a cowboy at the bottom.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "tx-old",
+      "state": {
+       "text": "Texas",
+       "style": "serif bold upper",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "H0WDY"
+      },
+      "slogan": {
+       "text": "The Lone Star State",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "OK",
+   "name": "Oklahoma",
+   "region": "Southwest",
+   "plates": [
+    {
+     "id": "ok-bird",
+     "name": "Scissortail",
+     "rarity": "common",
+     "years": "2017-now",
+     "look": "A huge white scissor-tailed flycatcher spreading across a pale blue plate, black 'OKLAHOMA' and 'TRAVELOK.COM'.",
+     "spot": "A giant white bird across a light blue plate.",
+     "art": {
+      "v": 2,
+      "bg": "#E8F3FB",
+      "scene": "ok-bird",
+      "state": {
+       "text": "Oklahoma",
+       "style": "caps bold",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "S00N3R"
+      },
+      "slogan": {
+       "text": "travelok.com",
+       "style": "caps",
+       "color": "#111111"
+      }
+     }
+    },
+    {
+     "id": "ok-archer",
+     "name": "Native America",
+     "rarity": "uncommon",
+     "years": "2009-2017",
+     "look": "A dark sculpture of an archer aiming at the sky at left, 'OKLAHOMA' in serif caps and 'NATIVE AMERICA' on a navy band.",
+     "spot": "An archer aiming a bow upward on the left.",
+     "art": {
+      "v": 2,
+      "bg": "#E8F3FB",
+      "scene": "ok-archer",
+      "state": {
+       "text": "Oklahoma",
+       "style": "serif upper",
+       "color": "#1F2F8A"
+      },
+      "serial": {
+       "pattern": "DDD-LLL",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "0K3Y"
+      },
+      "slogan": {
+       "text": "Native America",
+       "style": "caps",
+       "color": "#FFFFFF"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "ok-bison",
+     "name": "Bison",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "A bison standing on golden prairie under a blue sky, 'Oklahoma' in blue script.",
+     "spot": "A bison on golden grass.",
+     "art": {
+      "v": 2,
+      "bg": "#DCEEFA",
+      "scene": "ok-bison",
+      "state": {
+       "text": "Oklahoma",
+       "style": "script",
+       "color": "#1F3FA8"
+      },
+      "serial": {
+       "pattern": "DDDDD",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "B1S0N"
+      },
+      "slogan": {
+       "text": "Environmental Quality",
+       "style": "caps",
+       "color": "#FFFFFF"
+      },
+      "shift": "left"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NM",
+   "name": "New Mexico",
+   "region": "Southwest",
+   "plates": [
+    {
+     "id": "nm-yellow",
+     "name": "Land of Enchantment",
+     "rarity": "common",
+     "look": "Bright yellow plate with turquoise zigzags in the top corners, a red Zia sun and a yucca at left, and red 'New Mexico USA' with 'Land of Enchantment'.",
+     "spot": "Bright yellow with a red sun symbol.",
+     "art": {
+      "v": 2,
+      "bg": "#FFF23A",
+      "scene": "nm-yellow",
+      "state": {
+       "text": " ",
+       "style": "caps",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#C8202A",
+       "font": "tall sm",
+       "text": "CH1L3"
+      },
+      "slogan": {
+       "text": "New Mexico USA",
+       "style": "caps bold",
+       "color": "#C8202A"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "nm-turq",
+     "name": "Turquoise",
+     "rarity": "uncommon",
+     "years": "2010-now",
+     "look": "Turquoise plate with a gold rim, a red-and-gold Zia sun, gold 'LAND OF ENCHANTMENT' and white 'NEW MEXICO USA'.",
+     "spot": "A turquoise plate with a Zia sun.",
+     "art": {
+      "v": 2,
+      "bg": "#1BA8B8",
+      "scene": "nm-turq",
+      "state": {
+       "text": "Land of Enchantment",
+       "style": "caps",
+       "color": "#F2E23A"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "XMAS"
+      },
+      "slogan": {
+       "text": "New Mexico USA",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "nm-balloon",
+     "name": "Balloon Fiesta",
+     "rarity": "rare",
+     "years": "2017-now",
+     "specialty": true,
+     "look": "A big orange-and-red hot air balloon at left over a yellow-to-red sunset, 'Land of Enchantment' and 'NEW MEXICO USA'.",
+     "spot": "A hot air balloon on the left.",
+     "art": {
+      "v": 2,
+      "bg": "#FCEF6A",
+      "scene": "nm-balloon",
+      "state": {
+       "text": " ",
+       "style": "caps",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#C8202A",
+       "font": "tall sm",
+       "text": "FL0AT"
+      },
+      "slogan": {
+       "text": "New Mexico USA",
+       "style": "caps bold",
+       "color": "#FFF23A"
+      },
+      "shift": "right"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AZ",
+   "name": "Arizona",
+   "region": "Southwest",
+   "plates": [
+    {
+     "id": "az-sunset",
+     "name": "Desert sunset",
+     "rarity": "common",
+     "look": "Turquoise sky fading to a yellow desert glow with purple mountains and saguaro cacti along the bottom, 'ARIZONA' in turquoise caps.",
+     "spot": "A purple mountain range over a yellow sunset.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "az-sunset",
+      "state": {
+       "text": "Arizona",
+       "style": "caps bold",
+       "color": "#2E9AC8"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#6A2A8A",
+       "font": "tall sm",
+       "text": "DRY H3T"
+      },
+      "slogan": {
+       "text": "Grand Canyon State",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "az-maroon",
+     "name": "Grand Canyon State",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "Deep maroon plate with a white rim, a white saguaro cactus in the middle, white 'ARIZONA' and 'GRAND CANYON STATE'.",
+     "spot": "A maroon plate with a white cactus.",
+     "art": {
+      "v": 2,
+      "bg": "#7A1416",
+      "scene": "az-maroon",
+      "state": {
+       "text": "Arizona",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "SAGU4R0"
+      },
+      "slogan": {
+       "text": "Grand Canyon State",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "MT",
    "name": "Montana",
    "region": "Mountain",
@@ -4233,96 +4394,601 @@
    ]
   },
   {
-   "id": "NM",
-   "name": "New Mexico",
+   "id": "UT",
+   "name": "Utah",
    "region": "Mountain",
    "plates": [
     {
-     "id": "nm-yellow",
-     "name": "Land of Enchantment",
+     "id": "ut-arch",
+     "name": "Delicate Arch",
      "rarity": "common",
-     "look": "Bright yellow plate with turquoise zigzags in the top corners, a red Zia sun and a yucca at left, and red 'New Mexico USA' with 'Land of Enchantment'.",
-     "spot": "Bright yellow with a red sun symbol.",
+     "years": "2008-now",
+     "look": "Blue sky with white clouds, red-orange Delicate Arch standing over orange desert bands, 'UTAH' in black and 'LIFE ELEVATED'.",
+     "spot": "The big red Delicate Arch.",
      "art": {
       "v": 2,
-      "bg": "#FFF23A",
-      "scene": "nm-yellow",
+      "bg": "#FFFFFF",
+      "scene": "ut-arch",
       "state": {
-       "text": " ",
-       "style": "caps",
+       "text": "Utah",
+       "style": "serif bold upper",
        "color": "#111111"
       },
       "serial": {
-       "pattern": "LLL-DDD",
-       "color": "#C8202A",
+       "pattern": "LDD-DLL",
+       "color": "#111111",
        "font": "tall sm",
-       "text": "CH1L3"
+       "text": "J3LL0"
       },
       "slogan": {
-       "text": "New Mexico USA",
+       "text": "Life Elevated",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "ut-ski",
+     "name": "Greatest Snow on Earth",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "A light blue skier carving through white powder under a rust-colored rock band reading 'UTAH', and 'GREATEST SNOW ON EARTH'.",
+     "spot": "A skier carving through snow.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ut-ski",
+      "state": {
+       "text": "Utah",
+       "style": "serif bold upper",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LDD-DLL",
+       "color": "#1F2F6A",
+       "font": "tall sm",
+       "text": "P0WDR"
+      },
+      "slogan": {
+       "text": "Greatest Snow on Earth",
+       "style": "caps",
+       "color": "#1F2F6A"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ID",
+   "name": "Idaho",
+   "region": "Mountain",
+   "plates": [
+    {
+     "id": "id-scenic",
+     "name": "Scenic Idaho",
+     "rarity": "common",
+     "look": "Dark red fading to white at top with 'Scenic IDAHO', pale blue mountains and a navy pine forest along the bottom reading 'FAMOUS POTATOES'.",
+     "spot": "Red top, navy pine trees along the bottom.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "id-scenic",
+      "state": {
+       "text": "Scenic Idaho",
+       "style": "serif bold upper",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "D LLL DDD",
+       "color": "#9A1A1A",
+       "font": "tall sm",
+       "text": "SP00DS"
+      },
+      "slogan": {
+       "text": "Famous Potatoes",
+       "style": "serif upper",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "id-cent",
+     "name": "Centennial",
+     "rarity": "rare",
+     "years": "1990s",
+     "look": "Like the scenic plate but with '1890' and '1990' in the corners, a tall green pine at left, and 'CENTENNIAL' at the bottom.",
+     "spot": "1890 and 1990 in the top corners.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "id-cent",
+      "state": {
+       "text": "1890 Idaho 1990",
+       "style": "serif bold upper",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "D LLL DDD",
+       "color": "#9A1A3A",
+       "font": "tall sm",
+       "text": "T4T3R"
+      },
+      "slogan": {
+       "text": "Centennial",
+       "style": "serif upper",
+       "color": "#FFFFFF"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "NV",
+   "name": "Nevada",
+   "region": "West",
+   "plates": [
+    {
+     "id": "nv-mtn",
+     "name": "Home Means Nevada",
+     "rarity": "common",
+     "years": "2016-now",
+     "look": "Gray sky over snowy peaks and gold desert hills drawn in sharp facets, 'NEVADA' in black and 'Home Means Nevada'.",
+     "spot": "Gray sky over golden, faceted mountains.",
+     "art": {
+      "v": 2,
+      "bg": "#BCC6D0",
+      "scene": "nv-mtn",
+      "state": {
+       "text": "Nevada",
+       "style": "serif bold upper",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "DDDLDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "J4CKP0T"
+      },
+      "slogan": {
+       "text": "Home Means Nevada",
+       "style": "serif",
+       "color": "#111111"
+      }
+     }
+    },
+    {
+     "id": "nv-silver",
+     "name": "The Silver State",
+     "rarity": "rare",
+     "years": "2001-2016",
+     "look": "Pale gray line-art of a bighorn sheep, mountains, a lake and a Joshua tree, blue 'NEVADA' and 'THE SILVER STATE'.",
+     "spot": "Pale gray mountains and a bighorn sheep.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "nv-silver",
+      "state": {
+       "text": "Nevada",
+       "style": "serif bold upper",
+       "color": "#1F3FA8"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F3FA8",
+       "font": "tall sm",
+       "text": "V3G4S"
+      },
+      "slogan": {
+       "text": "The Silver State",
+       "style": "caps",
+       "color": "#1F3FA8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "WA",
+   "name": "Washington",
+   "region": "West",
+   "plates": [
+    {
+     "id": "wa-rainier",
+     "name": "Mount Rainier",
+     "rarity": "common",
+     "look": "White plate with red 'WASHINGTON' and a pale blue Mount Rainier with white snowfields filling the bottom.",
+     "spot": "A big pale blue mountain along the bottom.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "wa-rainier",
+      "state": {
+       "text": "Washington",
        "style": "caps bold",
        "color": "#C8202A"
       },
-      "shift": "right"
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#1F2F6A",
+       "font": "tall sm",
+       "text": "RA1NY"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#1D2F5C"
+      }
      }
     },
     {
-     "id": "nm-turq",
-     "name": "Turquoise",
+     "id": "wa-black",
+     "name": "Black",
      "rarity": "uncommon",
-     "years": "2010-now",
-     "look": "Turquoise plate with a gold rim, a red-and-gold Zia sun, gold 'LAND OF ENCHANTMENT' and white 'NEW MEXICO USA'.",
-     "spot": "A turquoise plate with a Zia sun.",
+     "specialty": true,
+     "look": "Washington's sleek optional black plate with white lettering.",
+     "spot": "All-black with white letters.",
      "art": {
       "v": 2,
-      "bg": "#1BA8B8",
-      "scene": "nm-turq",
+      "bg": "#111111",
+      "scene": "wa-black",
       "state": {
-       "text": "Land of Enchantment",
-       "style": "caps",
-       "color": "#F2E23A"
-      },
-      "serial": {
-       "pattern": "LLL-DDD",
-       "color": "#FFFFFF",
-       "font": "tall sm",
-       "text": "XMAS"
-      },
-      "slogan": {
-       "text": "New Mexico USA",
+       "text": "Washington",
        "style": "caps bold",
        "color": "#FFFFFF"
       },
-      "shift": "right"
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "C0FF33"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "OR",
+   "name": "Oregon",
+   "region": "West",
+   "plates": [
+    {
+     "id": "or-tree",
+     "name": "Douglas fir",
+     "rarity": "common",
+     "look": "A green Douglas fir in the middle against pale purple mountains and a blue sky, little navy trees at the bottom corners, and 'Oregon' in navy.",
+     "spot": "A tall green tree right in the middle.",
+     "art": {
+      "v": 2,
+      "bg": "#E8F3FB",
+      "scene": "or-tree",
+      "state": {
+       "text": "Oregon",
+       "style": "serif bold",
+       "color": "#1F2F6A"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F2F6A",
+       "font": "tall sm",
+       "text": "R41N"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#1D2F5C"
+      }
      }
     },
     {
-     "id": "nm-balloon",
-     "name": "Balloon Fiesta",
-     "rarity": "rare",
-     "years": "2017-now",
+     "id": "or-trail",
+     "name": "Oregon Trail",
+     "rarity": "uncommon",
      "specialty": true,
-     "look": "A big orange-and-red hot air balloon at left over a yellow-to-red sunset, 'Land of Enchantment' and 'NEW MEXICO USA'.",
-     "spot": "A hot air balloon on the left.",
+     "look": "A covered wagon rolling across a blue-to-yellow-to-green plate, 'OREGON' on top and 'TRAIL' at the bottom.",
+     "spot": "A covered wagon in the middle.",
      "art": {
       "v": 2,
-      "bg": "#FCEF6A",
-      "scene": "nm-balloon",
+      "bg": "#F7E23A",
+      "scene": "or-trail",
       "state": {
-       "text": " ",
+       "text": "Oregon",
+       "style": "serif bold upper",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F2F6A",
+       "font": "tall sm",
+       "text": "0X3N"
+      },
+      "slogan": {
+       "text": "Trail",
+       "style": "serif bold upper",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "or-salmon",
+     "name": "Salmon",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "A pale pink-gray salmon swimming between turquoise bands, white 'OREGON' and 'SALMON'.",
+     "spot": "A salmon between turquoise stripes.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "or-salmon",
+      "state": {
+       "text": "Oregon",
+       "style": "serif bold upper",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F2F6A",
+       "font": "tall sm",
+       "text": "SPAWN"
+      },
+      "slogan": {
+       "text": "Salmon",
+       "style": "serif bold upper",
+       "color": "#FFFFFF"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "CA",
+   "name": "California",
+   "region": "West",
+   "plates": [
+    {
+     "id": "ca-std",
+     "name": "California",
+     "rarity": "common",
+     "look": "Plain white plate with dark red 'California' in big script on top, a navy serial, and red 'dmv.ca.gov' at the bottom.",
+     "spot": "Plain white with red California script.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ca-std",
+      "state": {
+       "text": "California",
+       "style": "script",
+       "color": "#A8202A"
+      },
+      "serial": {
+       "pattern": "DLLLDDD",
+       "color": "#1F2F6A",
+       "font": "tall sm",
+       "text": "H3LL4"
+      },
+      "slogan": {
+       "text": "dmv.ca.gov",
        "style": "caps",
+       "color": "#A8202A"
+      }
+     }
+    },
+    {
+     "id": "ca-whale",
+     "name": "Whale tail",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "A blue whale's tail rising out of blue water, red 'California' script and 'PROTECT OUR COAST AND OCEAN'.",
+     "spot": "A whale tail coming out of the water.",
+     "art": {
+      "v": 2,
+      "bg": "#7EB8EA",
+      "scene": "ca-whale",
+      "state": {
+       "text": "California",
+       "style": "script",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "DLLLDDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "GN4RLY"
+      },
+      "slogan": {
+       "text": "Protect our Coast and Ocean",
+       "style": "caps xs",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "ca-black",
+     "name": "Legacy black",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "The retro black plate with yellow 'CALIFORNIA' and yellow serial, brought back as a legacy option.",
+     "spot": "Black with yellow letters.",
+     "art": {
+      "v": 2,
+      "bg": "#111111",
+      "scene": "ca-black",
+      "state": {
+       "text": "California",
+       "style": "caps bold",
+       "color": "#F2C230"
+      },
+      "serial": {
+       "pattern": "DLLLDDD",
+       "color": "#F2C230",
+       "font": "tall sm",
+       "text": "CHILL"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#F2C230"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "AK",
+   "name": "Alaska",
+   "region": "Far West",
+   "plates": [
+    {
+     "id": "ak-yellow",
+     "name": "Alaska yellow",
+     "rarity": "common",
+     "look": "Mustard-yellow plate with a navy rim and 'ALASKA' in navy serif caps.",
+     "spot": "A mustard-yellow plate with blue letters.",
+     "art": {
+      "v": 2,
+      "bg": "#E2C81E",
+      "scene": "ak-yellow",
+      "state": {
+       "text": "Alaska",
+       "style": "serif upper",
+       "color": "#1F2F8A"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "IGL00"
+      },
+      "slogan": {
+       "text": "The Last Frontier",
+       "style": "caps",
+       "color": "#1F2F8A"
+      }
+     }
+    },
+    {
+     "id": "ak-bear",
+     "name": "Grizzly",
+     "rarity": "uncommon",
+     "years": "1997-2014",
+     "look": "A brown grizzly standing tall in front of a glowing orange sun over snow, 'ALASKA' in navy.",
+     "spot": "A bear standing on its hind legs.",
+     "art": {
+      "v": 2,
+      "bg": "#FBE0C0",
+      "scene": "ak-bear",
+      "state": {
+       "text": "Alaska",
+       "style": "serif upper",
+       "color": "#1F2F8A"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "N0RTH"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#1D2F5C"
+      }
+     }
+    },
+    {
+     "id": "ak-gold",
+     "name": "Gold Rush",
+     "rarity": "rare",
+     "years": "1998",
+     "look": "A blue sky, white mountains and a line of prospectors climbing the Chilkoot Trail over yellow, 'ALASKA Gold Rush Centennial'.",
+     "spot": "A line of tiny people climbing a mountain.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ak-gold",
+      "state": {
+       "text": "Alaska",
+       "style": "caps bold",
+       "color": "#F7D23A"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "G0LD"
+      },
+      "slogan": {
+       "text": "Gold Rush Centennial",
+       "style": "script",
+       "color": "#1F2F8A"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "HI",
+   "name": "Hawaii",
+   "region": "Far West",
+   "plates": [
+    {
+     "id": "hi-rainbow",
+     "name": "Rainbow",
+     "rarity": "common",
+     "look": "White plate with a big rainbow arching across, black 'HAWAII' on top and 'ALOHA STATE' at the bottom.",
+     "spot": "A rainbow arching over the numbers.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "hi-rainbow",
+      "state": {
+       "text": "Hawaii",
+       "style": "caps bold",
        "color": "#111111"
       },
       "serial": {
-       "pattern": "LLL-DDD",
-       "color": "#C8202A",
+       "pattern": "LLL DDD",
+       "color": "#111111",
        "font": "tall sm",
-       "text": "FL0AT"
+       "text": "AL0HA"
       },
       "slogan": {
-       "text": "New Mexico USA",
+       "text": "Aloha State",
        "style": "caps bold",
-       "color": "#FFF23A"
+       "color": "#111111"
+      }
+     }
+    },
+    {
+     "id": "hi-park",
+     "name": "Haleakala",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "A nēnē goose at left over Haleakalā crater at sunset in purples and oranges, white 'HAWAII' and 'ALOHA STATE · HALEAKALĀ NATIONAL PARK'.",
+     "spot": "A goose in front of a purple volcano at sunset.",
+     "art": {
+      "v": 2,
+      "bg": "#F6D0A8",
+      "scene": "hi-park",
+      "state": {
+       "text": "Hawaii",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "SP4M"
+      },
+      "slogan": {
+       "text": "Aloha State",
+       "style": "caps",
+       "color": "#FFFFFF"
       },
       "shift": "right"
      }
