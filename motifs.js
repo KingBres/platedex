@@ -885,6 +885,27 @@ window.PLATE_MOTIFS = (() => {
  <rect x="62" y="24" width="132" height="54" rx="3" fill="#fff"/>
  <g><path d="M6 78 C14 60 24 56 34 62 C42 50 52 52 58 64 V78 Z" fill="#1F3F8A"/><path d="M6 78 C20 68 34 70 58 72 V78 Z" fill="#0F2A5C"/><path d="M14 42 v10 M12 44 h4" stroke="#1F3F8A" stroke-width="1.4"/></g>
  <rect x="0" y="80" width="200" height="20" fill="#2E7D3A"/>`,
+    'sd-sky': `<defs><linearGradient id="sdsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5DB7E8"/><stop offset=".7" stop-color="#E6F4FC"/></linearGradient></defs>
+ <rect width="200" height="100" fill="url(#sdsk)"/>
+ <g fill="#fff" opacity=".85"><ellipse cx="40" cy="60" rx="30" ry="7"/><ellipse cx="150" cy="54" rx="36" ry="8"/><ellipse cx="100" cy="66" rx="40" ry="6"/></g>
+ <path d="M70 100 L74 84 L82 78 L90 82 L96 76 L104 80 L112 74 L120 80 L128 78 L134 86 L138 100 Z" fill="#B9B3A6"/>
+ <g fill="#8E887C">${[82, 96, 110, 124].map((x) => `<ellipse cx="${x}" cy="86" rx="4.5" ry="6"/>`).join('')}</g>`,
+    'wy-rodeo': `<defs><linearGradient id="wyro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#C9C2B4"/></linearGradient></defs>
+ <rect width="200" height="100" fill="url(#wyro)"/>
+ <path d="M0 70 C40 66 80 72 120 68 C160 64 180 70 200 68 V100 H0 Z" fill="#B3AA98"/>
+ <g fill="#4A4238"><path d="M12 70 C16 60 26 56 36 58 C42 54 48 56 50 60 L54 56 L56 60 L50 66 C46 70 40 72 34 72 L30 84 L27 84 L28 72 L22 72 L16 82 L13 81 L18 70 Z"/>
+ <path d="M30 56 L32 44 L36 44 L38 56 Z"/><circle cx="34" cy="41" r="3.2"/><path d="M29 38 h10 l-1.5 -2 h-7 Z"/><path d="M37 46 L46 40" stroke="#4A4238" stroke-width="2"/></g>
+ <g fill="#4A4238" transform="translate(178 86) scale(.5)"><path d="M-12 6 C-8 -4 2 -8 10 -4 L14 -10 L16 -6 L10 2 L6 12 L3 12 L4 4 L-4 4 L-8 12 L-11 11 Z"/><circle cx="0" cy="-16" r="3"/><path d="M-2 -13 L-2 -6 L2 -6 L2 -13 Z"/></g>`,
+    'mt-glacier': `<defs><linearGradient id="mtgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FCBEA"/><stop offset=".6" stop-color="#F2F8FC"/></linearGradient></defs>
+ <rect width="200" height="100" fill="url(#mtgl)"/>
+ <path d="M0 76 L24 46 L38 58 L58 30 L76 52 L96 34 L118 60 L140 38 L162 56 L182 42 L200 58 V100 H0 Z" fill="#5B7BA6"/>
+ <path d="M58 30 L52 38 L60 36 L64 40 L68 38 Z M96 34 L90 42 L98 40 L102 44 Z M140 38 L134 46 L142 44 L146 48 Z" fill="#fff"/>
+ <path d="M0 84 C50 78 100 86 200 80 V100 H0 Z" fill="#3E7A9E"/>
+ <g transform="translate(24 66)"><ellipse rx="9" ry="6" fill="#fff" stroke="#556" stroke-width=".8"/><ellipse cx="9" cy="-4" rx="4" ry="3.4" fill="#fff" stroke="#556" stroke-width=".8"/><path d="M8 -8 l-1 -4 M11 -8 l1 -4" stroke="#333" stroke-width="1.2"/><path d="M-6 5 v6 M-2 5 v6 M3 5 v6 M7 4 v6" stroke="#fff" stroke-width="2"/></g>`,
+    'mt-bigsky': `<defs><linearGradient id="mtbs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6FC0"/><stop offset=".55" stop-color="#BFDDF5"/><stop offset=".8" stop-color="#fff"/></linearGradient></defs>
+ <rect width="200" height="100" fill="url(#mtbs)"/>
+ <path d="M0 80 L20 64 L34 70 L56 52 L74 64 L96 50 L120 66 L146 54 L170 66 L200 58 V100 H0 Z" fill="#E8EEF6" stroke="#9AB0CC" stroke-width="1"/>
+ <path d="M0 88 C60 84 140 90 200 86 V100 H0 Z" fill="#fff"/>`,
     'tn-blue': `<rect width="200" height="100" fill="#1B2A5C"/>
  <rect x="3" y="3" width="194" height="94" rx="6" fill="none" stroke="#fff" stroke-width="1.2"/>
  <path d="M60 7 H143 L141 10 L147 13 L144 26 H54 L57 18 L55 14 Z" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>

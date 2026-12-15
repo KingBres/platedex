@@ -4018,6 +4018,36 @@
        "style": "caps",
        "color": "#3A3A3A"
       }
+     },
+     "years": "2016-now"
+    },
+    {
+     "id": "sd-sky",
+     "name": "Rushmore in the clouds",
+     "rarity": "uncommon",
+     "years": "2006-2016",
+     "look": "Bright blue sky fading to white with puffy clouds and a small Mount Rushmore at the bottom center, red script 'South Dakota' and 'GREAT FACES. GREAT PLACES.' in blue.",
+     "spot": "Mostly sky, with tiny presidents at the bottom.",
+     "art": {
+      "v": 2,
+      "bg": "#E6F4FC",
+      "scene": "sd-sky",
+      "state": {
+       "text": "South Dakota",
+       "style": "script",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "DLL DDD",
+       "color": "#1F2F6A",
+       "font": "tall sm",
+       "text": "W4LLDRG"
+      },
+      "slogan": {
+       "text": "Great Faces. Great Places.",
+       "style": "caps xs",
+       "color": "#1F3FA8"
+      }
      }
     }
    ]
@@ -4560,6 +4590,65 @@
        "color": "#FFFFFF"
       }
      }
+    },
+    {
+     "id": "mt-glacier",
+     "name": "Glacier National Park",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "Jagged blue peaks with snowy tops over a glacier lake, a white mountain goat at the left, 'MONTANA' on top and 'GLACIER NATIONAL PARK' at the bottom.",
+     "spot": "Blue jagged peaks and a white mountain goat.",
+     "art": {
+      "v": 2,
+      "bg": "#F2F8FC",
+      "scene": "mt-glacier",
+      "state": {
+       "text": "MONTANA",
+       "style": "caps",
+       "color": "#1F3F6A"
+      },
+      "serial": {
+       "pattern": "D-DDDDL",
+       "color": "#1F2A44",
+       "font": "tall sm",
+       "text": "G04T"
+      },
+      "slogan": {
+       "text": "Glacier National Park",
+       "style": "caps xs",
+       "color": "#FFFFFF"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "mt-bigsky",
+     "name": "Big Sky",
+     "rarity": "rare",
+     "years": "2000-2006",
+     "look": "A huge blue sky fading down to pale snowy mountains, 'MONTANA' in red and 'Big Sky' in script along the bottom.",
+     "spot": "Almost all sky: deep blue fading to white mountains.",
+     "art": {
+      "v": 2,
+      "bg": "#BFDDF5",
+      "scene": "mt-bigsky",
+      "state": {
+       "text": "MONTANA",
+       "style": "caps",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "D-DDDDL",
+       "color": "#1F2A44",
+       "font": "tall sm",
+       "text": "BUTT3"
+      },
+      "slogan": {
+       "text": "Big Sky",
+       "style": "script",
+       "color": "#1F3F8A"
+      }
+     }
     }
    ]
   },
@@ -4595,6 +4684,36 @@
        "style": "caps",
        "color": "#FFFFFF"
       }
+     }
+    },
+    {
+     "id": "wy-rodeo",
+     "name": "Rodeo",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "An old sepia photo look: a bronc rider on a bucking horse over the prairie, 'WYOMING' on top and 'RODEO, the official sport of Wyoming' at the bottom with little bucking horses in the corners.",
+     "spot": "Brownish old-photo plate with a cowboy riding a bronc.",
+     "art": {
+      "v": 2,
+      "bg": "#EFEBE2",
+      "scene": "wy-rodeo",
+      "state": {
+       "text": "WYOMING",
+       "style": "caps",
+       "color": "#2A2520"
+      },
+      "serial": {
+       "pattern": "DD-DDDD",
+       "color": "#2A2520",
+       "font": "tall xs",
+       "text": "8SECNDS"
+      },
+      "slogan": {
+       "text": "Rodeo",
+       "style": "serif caps",
+       "color": "#2A2520"
+      },
+      "shift": "right"
      }
     }
    ]
