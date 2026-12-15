@@ -18,6 +18,10 @@
   let message = '';
   let confirmRemove = null;
   let founderId = null;
+  let suggestions = [];      // friends of friends
+  let confirmDelete = false;
+  let showQr = false;
+  const PENDING_ADD = 'platedex.pendingAdd';
   let myAwards = new Set();   // award-only gear given to me, as 'slot:item'
   let editing = false;       // avatar builder open
   let draft = null;          // avatar being edited
@@ -123,10 +127,30 @@
     if (error) throw error;
   }
 
+  const inviteUrl = () => `${location.origin}${location.pathname}?add=${profile.friend_code}`;
+
+  // Someone opened an invite link: add them once you're signed in and set up
+  async function addPendingFriend() {
+    const code = localStorage.getItem(PENDING_ADD);
+    if (!code || !profile || !profile.avatar) return;
+    localStorage.removeItem(PENDING_ADD);
+    if (code === profile.friend_code) return;
+    try { const n = await addFriend(code); message = `${n} is in your crew now.`; } catch (err) { message = err.message; }
+    board = null;
+  }
+
+  async function deleteAccount() {
+    const { error } = await sb.rpc('delete_my_account');
+    if (error) throw error;
+    await sb.auth.signOut({ scope: 'local' }).catch(() => {});
+    session = null; profile = null; board = null; pendingEmail = '';
+    message = 'Your account and everything in it is deleted. Your plates are still on this phone.';
+  }
+
   async function shareCode() {
     const code = profile && profile.friend_code;
     if (!code) return;
-    const text = `Add me on Platedex! My friend code is ${code}. ${location.origin}${location.pathname}`;
+    const text = `Add me on Platedex! Tap to join my crew: ${inviteUrl()} (or enter my friend code ${code.slice(0, 3)}-${code.slice(3)})`;
     try {
       if (navigator.share) { await navigator.share({ title: 'Platedex', text }); return; }
       await navigator.clipboard.writeText(text);
@@ -158,6 +182,8 @@
     ]);
     board = { profiles: profiles || [], spots: spots || [], founder: settings ? settings.founder_id : null };
     founderId = board.founder;
+    const { data: sug } = await sb.rpc('friend_suggestions');
+    suggestions = Array.isArray(sug) ? sug : [];
   }
 
   function boardHtml() {
@@ -207,6 +233,12 @@
             ${r.id !== me ? `<button class="rm" data-remove="${esc(r.id)}" aria-label="Remove ${esc(r.name)} from your crew">${confirmRemove === r.id ? (r.id === board.founder ? 'Remove for good? Tap again' : 'Tap again to remove') : '&times;'}</button>` : ''}
           </li>`).join('')}
       </ol>
+      ${suggestions.length ? `
+      <h2 class="section-title">People you might know</h2>
+      <ul class="suggest">${suggestions.map((x) => `
+        <li><span class="row-av">${window.Avatar.render(x.avatar, { size: 40, title: x.name })}</span>
+          <span class="who"><b>${esc(x.name)}</b><small>${x.mutual} mutual friend${x.mutual === 1 ? '' : 's'}</small></span>
+          <button class="btn" data-suggest="${esc(x.id)}">Add</button></li>`).join('')}</ul>` : ''}
       <h2 class="section-title">Shiny first finds</h2>
       ${firsts.length ? `<ul class="feed">${firsts.map((f) => `<li><span class="rarity shiny">&#9733;</span> <b>${esc(f.who)}</b> found ${esc(f.state.name)}&rsquo;s ${esc(f.plate.name)} first <small>${day(f.when)}</small></li>`).join('')}</ul>`
         : '<p class="empty">Nobody has found a shiny yet. Be the first.</p>'}
@@ -216,7 +248,9 @@
       <div class="actions" style="display:flex;gap:10px;margin-top:22px">
         <button class="btn" data-crew="refresh">Refresh</button>
         <button class="btn quiet" data-crew="signout">Sign out</button>
-      </div>`;
+      </div>
+      ${me === board.founder ? '' : `<button class="delete-acct" data-crew="delete">${confirmDelete ? 'This deletes your account, plates and friends from the crew for good. Tap again to confirm.' : 'Delete my account'}</button>`}
+      ${showQr ? qrHtml() : ''}`;
   }
 
   function licenseHtml(row, fc, preview) {
@@ -234,7 +268,7 @@
             <span class="lic-field"><small>Plates spotted</small><b>${plates}${shinies ? ` &middot; ${shinies} &#9733;` : ''}</b></span>
           </div>
         </div>
-        ${preview ? '' : `<div class="lic-actions"><button class="btn" data-crew="share">Share code</button><button class="btn quiet" data-crew="edit">Change look</button></div>`}
+        ${preview ? '' : `<div class="lic-actions"><button class="btn" data-crew="share">Invite</button><button class="btn" data-crew="qr">QR code</button><button class="btn quiet" data-crew="edit">Edit look</button></div>`}
       </div>`;
   }
 
@@ -275,11 +309,26 @@
       </div>`;
   }
 
+  function qrHtml() {
+    let svg = '';
+    try {
+      const q = window.qrcode(0, 'M'); q.addData(inviteUrl()); q.make();
+      svg = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+    } catch (_) { svg = '<p>Couldn’t draw the code.</p>'; }
+    return `<div class="qr-sheet" role="dialog" aria-label="Your invite QR code">
+      <div class="qr-card">
+        <div class="lic-strip"><span>Platedex</span><span>Join my crew</span></div>
+        <div class="qr-code">${svg}</div>
+        <p>Have a friend point their phone camera at this. It opens Platedex and adds you as friends once they sign in.</p>
+        <button class="btn primary" data-crew="qr-close">Done</button>
+      </div></div>`;
+  }
+
   function signInHtml() {
     if (!pendingEmail) {
       return `
         <div class="card crew-card">
-          <p class="crew-lede">Sign in to share your dex with the crew and get on the leaderboard. We&rsquo;ll email you a sign-in code.</p>
+          <p class="crew-lede">${localStorage.getItem(PENDING_ADD) ? 'You were invited to a crew! Sign in and you&rsquo;ll be friends right away.' : 'Sign in to share your dex with the crew and get on the leaderboard.'} We&rsquo;ll email you a sign-in code.</p>
           <form data-crew-form="email">
             <label for="crew-email">Email</label>
             <input id="crew-email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
@@ -312,6 +361,7 @@
   }
 
   async function render(app) {
+    if (session && profile && profile.avatar && !editing && localStorage.getItem(PENDING_ADD)) await addPendingFriend();
     const head = `
       <div class="topbar"><span class="eyebrow">Your friends</span><span class="brand">Platedex</span></div>
       <div class="hero"><h1>The <span>crew</span></h1></div>
@@ -351,7 +401,7 @@
           else if (kind === 'friend') { const n = await addFriend(val); message = `${n} is in your crew now.`; }
         } catch (err) {
           message = kind === 'friend' ? err.message : kind === 'code' ? 'That code didn’t work. Check it and try again.'
-            : kind === 'name' ? (err && err.stale ? err.message : `Couldn’t save that name${err && err.message ? ` (${err.message})` : ''}. Try another.`)
+            : kind === 'name' ? (err && err.stale ? err.message : err && err.code === '23505' ? 'Someone already goes by that name. Try another.' : `Couldn’t save that name${err && err.message ? ` (${err.message})` : ''}. Try another.`)
             : (err && (err.status === 429 || /rate limit/i.test(err.message || '')))
               ? 'Too many codes sent recently. Try again in a little while.'
               : `Couldn’t send the code${err && err.message ? ` (${err.message})` : ''}. Try again in a minute.`;
@@ -366,6 +416,15 @@
         if (a === 'restart') { pendingEmail = ''; message = ''; }
         if (a === 'signout') { await signOut(); }
         if (a === 'share') { await shareCode(); }
+        if (a === 'qr') { showQr = true; }
+        if (a === 'qr-close') { showQr = false; }
+        if (a === 'delete') {
+          if (!confirmDelete) { confirmDelete = true; }
+          else {
+            confirmDelete = false;
+            try { await deleteAccount(); } catch (err) { message = `Couldn’t delete the account${err && err.message ? ` (${err.message})` : ''}.`; }
+          }
+        }
         if (a === 'edit') { editing = true; draft = window.Avatar.clean(profile.avatar); window.scrollTo(0, 0); }
         if (a === 'cancel-av') { editing = false; draft = null; }
         if (a === 'shuffle') {
@@ -394,6 +453,14 @@
     });
     app.querySelectorAll('[data-avtab]').forEach((b) => {
       b.onclick = () => { avTab = b.dataset.avtab; const y = window.scrollY; rerender(); window.scrollTo(0, y); };
+    });
+    app.querySelectorAll('[data-suggest]').forEach((b) => {
+      b.onclick = async () => {
+        b.disabled = true;
+        const { data, error } = await sb.rpc('add_suggested_friend', { other: b.dataset.suggest });
+        message = error ? 'Couldn’t add them. Try their friend code instead.' : `${data} is in your crew now.`;
+        board = null; rerender();
+      };
     });
     app.querySelectorAll('[data-remove]').forEach((b) => {
       b.onclick = async () => {

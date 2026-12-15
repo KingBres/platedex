@@ -131,6 +131,43 @@
     document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === name));
   }
 
+  // ---------- US tile map ----------
+  // One square per state on a road-atlas grid: [col, row]
+  const GRID = {
+    AK: [0, 0], ME: [11, 0], WI: [6, 1], VT: [10, 1], NH: [11, 1],
+    WA: [1, 2], ID: [2, 2], MT: [3, 2], ND: [4, 2], MN: [5, 2], IL: [6, 2], MI: [7, 2], NY: [9, 2], MA: [10, 2],
+    OR: [1, 3], NV: [2, 3], WY: [3, 3], SD: [4, 3], IA: [5, 3], IN: [6, 3], OH: [7, 3], PA: [8, 3], NJ: [9, 3], CT: [10, 3], RI: [11, 3],
+    CA: [1, 4], UT: [2, 4], CO: [3, 4], NE: [4, 4], MO: [5, 4], KY: [6, 4], WV: [7, 4], VA: [8, 4], MD: [9, 4], DE: [10, 4],
+    AZ: [2, 5], NM: [3, 5], KS: [4, 5], AR: [5, 5], TN: [6, 5], NC: [7, 5], SC: [8, 5],
+    OK: [4, 6], LA: [5, 6], MS: [6, 6], AL: [7, 6], GA: [8, 6],
+    HI: [0, 7], TX: [4, 7], FL: [9, 7],
+  };
+  function tileMap() {
+    const inGame = Object.fromEntries(catalog.states.map((s) => [s.id, s]));
+    const C = 30, G = 3;
+    const tiles = Object.entries(GRID).map(([code, [c, r]]) => {
+      const x = c * (C + G), y = r * (C + G);
+      const st = inGame[code];
+      if (!st) {
+        return `<g class="tile off"><rect x="${x}" y="${y}" width="${C}" height="${C}" rx="4"/><text x="${x + C / 2}" y="${y + C / 2 + 4}">${code}</text></g>`;
+      }
+      const t = stateStats(st);
+      const frac = t.total ? t.got / t.total : 0;
+      const done = t.total && t.got === t.total;
+      const h = Math.round(C * frac);
+      return `<a href="#/state/${code}" class="tile on${done ? ' done' : ''}" aria-label="${esc(st.name)}: ${t.got} of ${t.total} spotted">
+        <rect x="${x}" y="${y}" width="${C}" height="${C}" rx="4" class="bg"/>
+        ${h && !done ? `<rect x="${x + 1.5}" y="${y + C - h}" width="${C - 3}" height="${Math.max(0, h - 1.5)}" rx="2.5" class="fill"/>` : ''}
+        <rect x="${x}" y="${y}" width="${C}" height="${C}" rx="4" class="edge"/>
+        <text x="${x + C / 2}" y="${y + C / 2 + 4}">${code}</text>
+        ${done ? `<text x="${x + C - 6}" y="${y + 9}" class="star">&#9733;</text>` : ''}
+      </a>`;
+    }).join('');
+    const w = 12 * (C + G) - G, hgt = 8 * (C + G) - G;
+    return `<figure class="tilemap"><svg viewBox="-2 -2 ${w + 4} ${hgt + 4}" role="img" aria-label="Map of states: filled tiles show how much of each state you've spotted">${tiles}</svg>
+      <figcaption><span><i class="k part"></i>Spotting</span><span><i class="k full"></i>Complete</span><span><i class="k off"></i>Coming soon</span></figcaption></figure>`;
+  }
+
   // ---------- Screens ----------
   function renderHome() {
     setTab('states');
@@ -155,6 +192,7 @@
       </div>
       <div class="totals"><span>${got} of ${all.length} plates</span><span class="shiny-count">${shinyGot} of ${shinyAll.length} shinies</span></div>
       <div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Plates spotted"><i style="width:${pct}%"></i></div>
+      ${tileMap()}
       ${regions.map((r) => `
         <h2 class="section-title">${esc(r.name)}</h2>
         <div class="state-list">
@@ -420,6 +458,15 @@
   window.Platedex = { get save() { return save; }, persist, route, esc, get plateIndex() { return plateIndex; }, get catalog() { return catalog; } };
 
   // ---------- Boot ----------
+  // Invite links look like .../platedex/?add=ABC123
+  (() => {
+    const params = new URLSearchParams(location.search);
+    const add = (params.get('add') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (add.length === 6) {
+      localStorage.setItem('platedex.pendingAdd', add);
+      history.replaceState(null, '', `${location.pathname}#/crew`);
+    }
+  })();
   fetch('plates.json', { cache: 'no-cache' })
     .then((r) => r.json())
     .then((data) => {

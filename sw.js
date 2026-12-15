@@ -1,5 +1,5 @@
 /* Platedex service worker: lets the app open with no signal (back roads!). */
-const VERSION = 'platedex-v13';
+const VERSION = 'platedex-v14';
 const SHELL = [
   './',
   'index.html',
@@ -7,6 +7,7 @@ const SHELL = [
   'motifs.js',
   'config.js',
   'vendor/supabase-2.120.0.js',
+  'vendor/qrcode-generator-1.4.4.js',
   'avatar.js',
   'crew.js',
   'app.js',
