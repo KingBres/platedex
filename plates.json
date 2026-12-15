@@ -2475,6 +2475,671 @@
      }
     }
    ]
+  },
+  {
+   "id": "FL",
+   "name": "Florida",
+   "region": "Southeast",
+   "plates": [
+    {
+     "id": "fl-orange",
+     "name": "Orange state",
+     "rarity": "common",
+     "look": "White plate with green 'MYFLORIDA.COM' on top, a green Florida shape with two oranges and their white blossoms in the middle, and 'Sunshine State' at the bottom.",
+     "spot": "Green Florida with two oranges in the middle.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "fl-orange",
+      "state": {
+       "text": "MyFlorida.com",
+       "style": "caps bold",
+       "color": "#2E8A5A"
+      },
+      "serial": {
+       "pattern": "LLL DLL",
+       "color": "#2E6A4A",
+       "font": "tall sm",
+       "text": "M4N 1C"
+      },
+      "slogan": {
+       "text": "Sunshine State",
+       "style": "caps",
+       "color": "#2E8A5A"
+      }
+     }
+    },
+    {
+     "id": "fl-manatee",
+     "name": "Save the Manatee",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "A gray manatee floating through blue water with sunbeams from the surface and seagrass in the corners, 'FLORIDA' on top and 'Save the Manatee' at the bottom.",
+     "spot": "A gray manatee underwater.",
+     "art": {
+      "v": 2,
+      "bg": "#9CCBEA",
+      "scene": "fl-manatee",
+      "state": {
+       "text": "Florida",
+       "style": "caps bold",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "DDDDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "SL0W"
+      },
+      "slogan": {
+       "text": "Save the Manatee",
+       "style": "caps",
+       "color": "#111111"
+      }
+     }
+    },
+    {
+     "id": "fl-panther",
+     "name": "Protect the Panther",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "A Florida panther standing in dark grass at left beside a spiky palmetto, white 'FLORIDA' and 'PROTECT THE PANTHER'.",
+     "spot": "A big tan cat on a dark plate.",
+     "art": {
+      "v": 2,
+      "bg": "#3A3220",
+      "scene": "fl-panther",
+      "state": {
+       "text": "Florida",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "DDDDDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "P0UNC3"
+      },
+      "slogan": {
+       "text": "Protect the Panther",
+       "style": "caps",
+       "color": "#FFFFFF"
+      },
+      "shift": "right"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AL",
+   "name": "Alabama",
+   "region": "Southeast",
+   "plates": [
+    {
+     "id": "al-sunset",
+     "name": "Gulf sunset",
+     "rarity": "common",
+     "years": "2021-now",
+     "look": "A gold sunset over the Gulf with gray clouds, a beach fence at left and a red umbrella at right, 'ALABAMA' in black serif caps.",
+     "spot": "A golden sunset over the water.",
+     "art": {
+      "v": 2,
+      "bg": "#F7C36A",
+      "scene": "al-sunset",
+      "state": {
+       "text": "Alabama",
+       "style": "serif upper",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "DLLDDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "R0LLT1D"
+      },
+      "slogan": {
+       "text": "alabama.travel",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "al-hills",
+     "name": "Rolling hills",
+     "rarity": "uncommon",
+     "years": "2013-2021",
+     "look": "Green rolling hills layered under a pale yellow sky with a river at the bottom, 'Alabama' in big serif.",
+     "spot": "Layered green hills and a pale yellow sky.",
+     "art": {
+      "v": 2,
+      "bg": "#E8E4B8",
+      "scene": "al-hills",
+      "state": {
+       "text": "Alabama",
+       "style": "serif bold",
+       "color": "#1D2F5C"
+      },
+      "serial": {
+       "pattern": "DLLDDDD",
+       "color": "#1D2F5C",
+       "font": "tall sm",
+       "text": "SW33T H"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#1D2F5C"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "MS",
+   "name": "Mississippi",
+   "region": "Southeast",
+   "plates": [
+    {
+     "id": "ms-blues",
+     "name": "Birthplace of America's Music",
+     "rarity": "common",
+     "look": "Pale blue sunbeams fanning out behind a round badge with a guitar, 'MISSISSIPPI' in tall caps on top.",
+     "spot": "Light blue rays with a guitar badge in the middle.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ms-blues",
+      "state": {
+       "text": "Mississippi",
+       "style": "serif upper",
+       "color": "#1D2F5C"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#1D2F5C",
+       "font": "tall sm",
+       "text": "BLU3S"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#1D2F5C"
+      }
+     }
+    },
+    {
+     "id": "ms-black",
+     "name": "Blackout",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "The optional all-black plate with white lettering.",
+     "spot": "An all-black plate with white letters.",
+     "art": {
+      "v": 2,
+      "bg": "#111111",
+      "scene": "ms-black",
+      "state": {
+       "text": "Mississippi",
+       "style": "serif upper",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "MUD P13"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "TN",
+   "name": "Tennessee",
+   "region": "Southeast",
+   "plates": [
+    {
+     "id": "tn-hills",
+     "name": "Green hills",
+     "rarity": "common",
+     "years": "2017-now",
+     "look": "Layers of soft green hills with a small black Tennessee shape, 'Tennessee' in bold italic and 'The Volunteer State'.",
+     "spot": "Green hills with a tiny black state shape.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "tn-hills",
+      "state": {
+       "text": "Tennessee",
+       "style": "script",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#1D2F5C",
+       "font": "tall sm",
+       "text": "H0TCH1K"
+      },
+      "slogan": {
+       "text": "tnvacation.com",
+       "style": "script",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "tn-sun",
+     "name": "Sounds good to me",
+     "rarity": "rare",
+     "years": "2000-2006",
+     "look": "A teal Tennessee shape with an orange sun rising over it, 'TENNESSEE' in tall blue serif with 'Sounds good to me' underneath.",
+     "spot": "An orange sun rising over a teal state.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "tn-sun",
+      "state": {
+       "text": "Tennessee",
+       "style": "serif upper",
+       "color": "#1F3FA8"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F3FA8",
+       "font": "tall sm",
+       "text": "Y33H4W"
+      },
+      "slogan": {
+       "text": "Volunteer State",
+       "style": "script",
+       "color": "#1F3FA8"
+      }
+     }
+    },
+    {
+     "id": "tn-bicent",
+     "name": "Bicentennial",
+     "rarity": "shiny",
+     "years": "1994-2000",
+     "look": "Red script 'BicenTENNial' with 1796-1996 at right and a blue capitol building in the middle.",
+     "spot": "A tiny blue capitol in the middle and red script on top.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "tn-bicent",
+      "state": {
+       "text": "BicenTENNial",
+       "style": "script",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F3FA8",
+       "font": "tall sm",
+       "text": "1796"
+      },
+      "slogan": {
+       "text": "Volunteer State",
+       "style": "caps",
+       "color": "#C8202A"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "KY",
+   "name": "Kentucky",
+   "region": "Southeast",
+   "plates": [
+    {
+     "id": "ky-grass",
+     "name": "Bluegrass",
+     "rarity": "common",
+     "years": "2022-now",
+     "look": "Blue sky with puffy clouds, green grass along the bottom, and 'KENTUCKY' in navy caps.",
+     "spot": "Blue sky and a strip of green grass.",
+     "art": {
+      "v": 2,
+      "bg": "#B5D6F2",
+      "scene": "ky-grass",
+      "state": {
+       "text": "Kentucky",
+       "style": "caps bold",
+       "color": "#1F3F8A"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F3F8A",
+       "font": "tall sm",
+       "text": "B0URBN"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#1D2F5C"
+      }
+     }
+    },
+    {
+     "id": "ky-unbridled",
+     "name": "Unbridled Spirit",
+     "rarity": "uncommon",
+     "years": "2005-2022",
+     "look": "White fading to blue, a blue horse-head swoosh by 'Kentucky' in script, and a small Kentucky outline in the middle.",
+     "spot": "White to blue with a horse logo up top.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ky-unbridled",
+      "state": {
+       "text": "Kentucky",
+       "style": "script",
+       "color": "#1F3F8A"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F3F8A",
+       "font": "tall sm",
+       "text": "D3RBY"
+      },
+      "slogan": {
+       "text": "Unbridled Spirit",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "ky-clouds",
+     "name": "Kentucky clouds",
+     "rarity": "rare",
+     "years": "1998-2005",
+     "look": "Deep blue sky with a huge white cloud shaped like Kentucky over green hills.",
+     "spot": "A big white cloud shaped like the state.",
+     "art": {
+      "v": 2,
+      "bg": "#9CCBEA",
+      "scene": "ky-clouds",
+      "state": {
+       "text": "Kentucky",
+       "style": "script",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "MNT J4LP"
+      },
+      "slogan": {
+       "text": "Bluegrass State",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "IN",
+   "name": "Indiana",
+   "region": "Midwest",
+   "plates": [
+    {
+     "id": "in-200",
+     "name": "Bicentennial",
+     "rarity": "common",
+     "look": "White with 'INDIANA' in navy serif, a navy state shape with a big '200' at left, and a yellow band reading 'BICENTENNIAL 1816-2016'.",
+     "spot": "A navy Indiana with 200 on it, yellow strip at the bottom.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "in-200",
+      "state": {
+       "text": "Indiana",
+       "style": "serif upper",
+       "color": "#1F3F8A"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F3F8A",
+       "font": "tall sm",
+       "text": "H00S13R"
+      },
+      "slogan": {
+       "text": "Bicentennial 1816-2016",
+       "style": "caps",
+       "color": "#1F3F8A"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "in-torch",
+     "name": "Torch and stars",
+     "rarity": "rare",
+     "years": "2008-2013",
+     "look": "Deep blue plate with the white torch and ring of stars from Indiana's flag at left and white 'INDIANA' at the bottom.",
+     "spot": "A dark blue plate with a white torch and stars.",
+     "art": {
+      "v": 2,
+      "bg": "#1F2F8A",
+      "scene": "in-torch",
+      "state": {
+       "text": " ",
+       "style": "caps",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "500"
+      },
+      "slogan": {
+       "text": "Indiana",
+       "style": "serif upper",
+       "color": "#FFFFFF"
+      },
+      "shift": "right"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IL",
+   "name": "Illinois",
+   "region": "Midwest",
+   "plates": [
+    {
+     "id": "il-lincoln",
+     "name": "Land of Lincoln",
+     "rarity": "common",
+     "years": "2001-now",
+     "look": "White fading to blue at the bottom, 'Illinois' in blue script and a soft blue portrait of Abraham Lincoln behind the numbers.",
+     "spot": "Lincoln's face behind the numbers.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "il-lincoln",
+      "state": {
+       "text": "Illinois",
+       "style": "script",
+       "color": "#1F3FA8"
+      },
+      "serial": {
+       "pattern": "LL DDDDD",
+       "color": "#C8202A",
+       "font": "tall sm",
+       "text": "W1NDY"
+      },
+      "slogan": {
+       "text": "Land of Lincoln",
+       "style": "serif",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "il-1983",
+     "name": "Land of Lincoln (blue)",
+     "rarity": "shiny",
+     "years": "1983-2001",
+     "look": "White plate with a light blue band on top, blue italic 'Illinois' and 'Land of Lincoln'. Red-white-blue classic from the 80s and 90s.",
+     "spot": "A light blue strip across the top.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "il-1983",
+      "state": {
+       "text": "Illinois",
+       "style": "script",
+       "color": "#1F3FA8"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#1F3FA8",
+       "font": "tall sm",
+       "text": "DA B3ARS"
+      },
+      "slogan": {
+       "text": "Land of Lincoln",
+       "style": "script",
+       "color": "#1F3FA8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "MI",
+   "name": "Michigan",
+   "region": "Midwest",
+   "plates": [
+    {
+     "id": "mi-pure",
+     "name": "Pure Michigan",
+     "rarity": "common",
+     "years": "2013-now",
+     "look": "White plate with 'PURE MICHIGAN' on top and a deep blue wave along the bottom reading 'michigan.org'.",
+     "spot": "A blue wave along the bottom.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "mi-pure",
+      "state": {
+       "text": "Pure Michigan",
+       "style": "caps bold",
+       "color": "#1F55C8"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "Y00P3R"
+      },
+      "slogan": {
+       "text": "michigan.org",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "mi-gov",
+     "name": "www.Michigan.gov",
+     "rarity": "common",
+     "years": "2007-2013",
+     "look": "White plate with a bright blue band on top reading 'MICHIGAN' and 'www.Michigan.gov' at the bottom.",
+     "spot": "A bright blue band on top.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "mi-gov",
+      "state": {
+       "text": "Michigan",
+       "style": "serif bold upper",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "P0P"
+      },
+      "slogan": {
+       "text": "www.Michigan.gov",
+       "style": "serif",
+       "color": "#1F2FD8"
+      }
+     }
+    },
+    {
+     "id": "mi-mackinac",
+     "name": "Mackinac Bridge",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "The Mackinac Bridge stretched across a golden sunset over blue water, 'PURE MICHIGAN' on top.",
+     "spot": "A suspension bridge across a yellow sunset.",
+     "art": {
+      "v": 2,
+      "bg": "#F7C21E",
+      "scene": "mi-mackinac",
+      "state": {
+       "text": "Pure Michigan",
+       "style": "caps bold",
+       "color": "#1F55C8"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "F00DG3"
+      },
+      "slogan": {
+       "text": "The Mackinac Bridge",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "mi-water",
+     "name": "Water-Winter Wonderland",
+     "rarity": "shiny",
+     "years": "classic",
+     "look": "Deep navy plate with yellow 'MICHIGAN' on top and 'WATER - WINTER WONDERLAND' at the bottom.",
+     "spot": "An all-navy plate with yellow letters.",
+     "art": {
+      "v": 2,
+      "bg": "#14206A",
+      "scene": "mi-water",
+      "state": {
+       "text": "Michigan",
+       "style": "caps bold",
+       "color": "#F2C230"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#F2C230",
+       "font": "tall sm",
+       "text": "BRRR"
+      },
+      "slogan": {
+       "text": "Water - Winter Wonderland",
+       "style": "caps",
+       "color": "#F2C230"
+      }
+     }
+    }
+   ]
   }
  ]
 }
