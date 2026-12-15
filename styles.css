@@ -599,3 +599,7 @@ details.region > .state-list { margin-bottom: 6px; }
 .bingo-cell.free.hit::after { display: none; }
 .bingo-cell.line { background: var(--ink); color: #fff; }
 .bingo-cell.line::after { border-color: var(--yellow); }
+button.bingo-cell { color: var(--ink); cursor: pointer; width: 100%; }
+.bingo-cell.sel { outline: 3px solid var(--red); outline-offset: 2px; }
+.bingo-help { min-height: 2.8em; margin: 10px 0 0; padding: 8px 12px; font-size: 15px; line-height: 1.35; border-radius: 6px; border: 2px dashed rgba(31,42,68,.3); color: var(--ink-soft); }
+.bingo-help.on { border: 2px solid var(--ink); background: var(--card); color: var(--ink); }

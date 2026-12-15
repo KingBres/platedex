@@ -84,21 +84,21 @@ window.Fun = (() => {
     const regions = [...new Set(cat.states.map((s) => s.region))].filter((x) => !['New England', 'Far West'].includes(x));
     const cells = [];
     // Four nearby states, one farther one, one region, plus a few kinds of plate.
-    for (let i = 0; i < 4; i += 1) { const id = pick(near); cells.push({ label: `Any ${byId[id].name} plate`, test: (e, x) => x.state.id === id }); }
-    { const id = pick(far); cells.push({ label: `Any ${byId[id].name} plate`, test: (e, x) => x.state.id === id }); }
-    { const rg = regions[Math.floor(r() * regions.length)]; cells.push({ label: `Any ${rg} plate`, test: (e, x) => x.state.region === rg }); }
+    for (let i = 0; i < 4; i += 1) { const id = pick(near); cells.push({ label: `Any ${byId[id].name} plate`, help: `Spot any ${byId[id].name} plate this week, new or one you already have.`, test: (e, x) => x.state.id === id }); }
+    { const id = pick(far); cells.push({ label: `Any ${byId[id].name} plate`, help: `Spot any ${byId[id].name} plate this week, new or one you already have.`, test: (e, x) => x.state.id === id }); }
+    { const rg = regions[Math.floor(r() * regions.length)]; cells.push({ label: `Any ${rg} plate`, help: `${rg} states: ${cat.states.filter((s) => s.region === rg).map((s) => s.name).join(', ')}.`, test: (e, x) => x.state.region === rg }); }
     const kinds = [
-      { label: 'A specialty plate', test: (e, x) => Boolean(x.plate.specialty) },
-      { label: 'A plate you’ve never had', test: (e) => e.k === 'new' },
-      { label: 'The same plate twice', test: (e) => e.k === 'again' },
-      { label: 'A rare or shiny', test: (e, x) => ['rare', 'shiny'].includes(x.plate.rarity) },
-      { label: 'Any New England plate but MA', test: (e, x) => NE.includes(x.state.id) && x.state.id !== 'MA' },
-      { label: 'An uncommon plate', test: (e, x) => x.plate.rarity === 'uncommon' },
+      { label: 'A specialty plate', help: 'Any specialty plate: charity, sports, wildlife or cause plates (the ones marked Specialty in a state). Not the standard plate.', test: (e, x) => Boolean(x.plate.specialty) },
+      { label: 'A plate you’ve never had', help: 'Check off any plate that is new to your Platedex this week.', test: (e) => e.k === 'new' },
+      { label: 'The same plate twice', help: 'Tap “+1 Saw it again” on a plate you already have.', test: (e) => e.k === 'again' },
+      { label: 'A rare or shiny', help: 'Any plate tagged RARE or SHINY. Older designs still hanging on.', test: (e, x) => ['rare', 'shiny'].includes(x.plate.rarity) },
+      { label: 'Any New England plate but MA', help: 'Connecticut, Rhode Island, New Hampshire, Vermont or Maine.', test: (e, x) => NE.includes(x.state.id) && x.state.id !== 'MA' },
+      { label: 'An uncommon plate', help: 'Any plate tagged UNCOMMON, like a design being phased out.', test: (e, x) => x.plate.rarity === 'uncommon' },
     ];
     while (cells.length < 8) cells.push(pick(kinds));
     // shuffle, then free space in the middle
     for (let i = cells.length - 1; i > 0; i -= 1) { const j = Math.floor(r() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
-    cells.splice(4, 0, { label: 'Free: honor code', free: true });
+    cells.splice(4, 0, { label: 'Free: honor code', free: true, help: 'Free square. You’re on the honor system!' });
     return cells;
   }
 
@@ -139,7 +139,8 @@ window.Fun = (() => {
       <details class="region bingo" data-region="Bingo"${regionOpenDefault('Bingo') ? ' open' : ''}>
         <summary class="section-title"><span>Weekly bingo</span><span class="region-count">${hit.filter(Boolean).length}/9</span></summary>
         <p class="lvl-hint" style="margin-top:0">New card every Monday. Spot plates to fill squares; get three in a row. Ends ${esc(end.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}.${wins ? ` Bingos so far: <b>${wins}</b>.` : ''}</p>
-        <div class="bingo-grid">${cells.map((c, i) => `<div class="bingo-cell${hit[i] ? ' hit' : ''}${inLine.has(i) ? ' line' : ''}${c.free ? ' free' : ''}"><span>${esc(c.label)}</span></div>`).join('')}</div>
+        <div class="bingo-grid">${cells.map((c, i) => `<button type="button" class="bingo-cell${hit[i] ? ' hit' : ''}${inLine.has(i) ? ' line' : ''}${c.free ? ' free' : ''}" data-help="${esc((hit[i] && !c.free ? 'Done! ' : '') + c.help)}"><span>${esc(c.label)}</span></button>`).join('')}</div>
+        <p class="bingo-help">Tap a square to see what counts.</p>
       </details>`;
   }
   function regionOpenDefault(name) {
@@ -150,6 +151,18 @@ window.Fun = (() => {
     if (!P() || !P().catalog) return '';
     return dailyCard() + bingoHtml();
   }
+
+  // Tap a bingo square to see exactly what counts for it.
+  document.addEventListener('click', (e) => {
+    const cell = e.target.closest && e.target.closest('.bingo-cell');
+    if (!cell) return;
+    const box = cell.closest('.bingo');
+    box.querySelectorAll('.bingo-cell.sel').forEach((x) => x.classList.remove('sel'));
+    cell.classList.add('sel');
+    const help = box.querySelector('.bingo-help');
+    help.textContent = cell.dataset.help;
+    help.classList.add('on');
+  });
 
   const hook = () => {
     if (window.Platedex && window.Platedex.onEvent) {

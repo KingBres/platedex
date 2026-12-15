@@ -4381,7 +4381,7 @@
   {
    "id": "MT",
    "name": "Montana",
-   "region": "Mountain",
+   "region": "Rocky Mountain",
    "plates": [
     {
      "id": "mt-std",
@@ -4417,7 +4417,7 @@
   {
    "id": "WY",
    "name": "Wyoming",
-   "region": "Mountain",
+   "region": "Rocky Mountain",
    "plates": [
     {
      "id": "wy-bison",
@@ -4453,7 +4453,7 @@
   {
    "id": "CO",
    "name": "Colorado",
-   "region": "Mountain",
+   "region": "Rocky Mountain",
    "plates": [
     {
      "id": "co-green",
@@ -4517,7 +4517,7 @@
   {
    "id": "UT",
    "name": "Utah",
-   "region": "Mountain",
+   "region": "Rocky Mountain",
    "plates": [
     {
      "id": "ut-arch",
@@ -4582,7 +4582,7 @@
   {
    "id": "ID",
    "name": "Idaho",
-   "region": "Mountain",
+   "region": "Rocky Mountain",
    "plates": [
     {
      "id": "id-scenic",
