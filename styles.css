@@ -454,3 +454,6 @@ button { font: inherit; color: inherit; }
 .plate.v2 .v2-slogan.nh { font-family: 'Times New Roman', Georgia, serif; font-weight: 700; font-size: 7.5cqi; letter-spacing: .02em; text-transform: uppercase; line-height: .8; text-align: center; }
 .plate.v2 .v2-slogan.nh::before { content: 'New'; display: block; font-style: italic; text-transform: none; font-size: .8em; letter-spacing: 0; }
 .plate.v2 .v2-serial.xs { font-size: 24cqi; }
+.plate.v2 .v2-state.sm { font-size: .68em; }
+.plate.v2.shift-wide .v2-serial { margin-left: 42%; }
+.plate.v2 .v2-state.upper { text-transform: uppercase; }

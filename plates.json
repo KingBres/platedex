@@ -706,60 +706,151 @@
     {
      "id": "vt-green",
      "name": "Green Mountain State",
-     "years": "1990-now",
+     "years": "1985-now",
      "rarity": "common",
-     "look": "Green plate with a white serial in a white box, a white sugar maple, 'Green Mountain State' at the bottom.",
+     "look": "Deep green plate with a thin white frame, a small white pine at top left, white 'VERMONT' on top and 'GREEN MOUNTAIN STATE' along the bottom.",
+     "spot": "An all-green plate with white letters.",
      "art": {
-      "bg": "#1F5E35",
-      "fg": "#FFFFFF",
-      "accent": "#FFFFFF",
-      "slogan": "Green Mountain State",
-      "emblem": "maple"
-     },
-     "spot": "The all-green plate with a white maple tree."
+      "v": 2,
+      "bg": "#1F6B3A",
+      "scene": "vt-std",
+      "state": {
+       "text": "Vermont",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "B3N JRY"
+      },
+      "slogan": {
+       "text": "Green Mountain State",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
     },
     {
-     "id": "vt-falcon",
-     "name": "Conservation (Peregrine falcon)",
-     "rarity": "rare",
+     "id": "vt-deer",
+     "name": "Conservation: White-tailed deer",
+     "rarity": "uncommon",
      "specialty": true,
-     "look": "Conservation plate featuring a peregrine falcon.",
-     "years": "1997-now",
+     "look": "A buck with big antlers at left of a green panel, a tan sky and green mountain ridge on top, and a blue 'Vermont' band at the bottom. The best seller of Vermont's conservation plates.",
+     "spot": "A deer's face with antlers on the left, blue Vermont band at the bottom.",
      "art": {
-      "bg": "linear-gradient(#FFFFFF 0 60%, #3F6E8C 60%)",
-      "fg": "#1F5E35",
-      "accent": "#1F5E35",
-      "slogan": "Conservation",
-      "emblem": "falcon"
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "vt-deer",
+      "state": {
+       "text": "Green Mountain State",
+       "style": "serif sm",
+       "color": "#1F6B3A"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "D3AR"
+      },
+      "slogan": {
+       "text": "Vermont",
+       "style": "caps big",
+       "color": "#FFFFFF"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "vt-loon",
+     "name": "Conservation: Loon",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "Same conservation layout with a black-and-white common loon at left.",
+     "spot": "A black loon with a red eye on the left.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "vt-loon",
+      "state": {
+       "text": "Green Mountain State",
+       "style": "serif sm",
+       "color": "#1F6B3A"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "L00NY"
+      },
+      "slogan": {
+       "text": "Vermont",
+       "style": "caps big",
+       "color": "#FFFFFF"
+      },
+      "shift": "right"
      }
     },
     {
      "id": "vt-catamount",
-     "name": "Catamount Conservation",
+     "name": "Conservation: Catamount",
      "rarity": "rare",
      "specialty": true,
-     "look": "Conservation plate.",
-     "years": "2006-now",
+     "look": "Same conservation layout with a tawny catamount (mountain lion) peering out at left.",
+     "spot": "A big cat's face on the left.",
      "art": {
-      "bg": "linear-gradient(#F2EEE6 0 60%, #8A7356 60%)",
-      "fg": "#1F5E35",
-      "accent": "#1F5E35",
-      "slogan": "Catamount",
-      "emblem": "catamount"
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "vt-catamount",
+      "state": {
+       "text": "Green Mountain State",
+       "style": "serif sm",
+       "color": "#1F6B3A"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "M30W"
+      },
+      "slogan": {
+       "text": "Vermont",
+       "style": "caps big",
+       "color": "#FFFFFF"
+      },
+      "shift": "right"
      }
     },
     {
-     "id": "vt-republic",
-     "name": "Republic of Vermont 1777-1791",
+     "id": "vt-champlain",
+     "name": "Champlain 400",
+     "years": "2008-2009",
      "rarity": "shiny",
      "specialty": true,
-     "look": "Commemorative plate from 1976.",
+     "look": "Special edition for the 400th anniversary of Champlain reaching the lake: green top band reading 'SPECIAL EDITION', a red '400' logo with 'VERMONT CELEBRATES CHAMPLAIN' at left, green serial box at right, blue band with 'CelebrateChamplain.org'. Sold for only two years.",
+     "spot": "A big red 400 logo on the left.",
      "art": {
-      "bg": "#1F5E35",
-      "fg": "#FFFFFF",
-      "accent": "#F2C230",
-      "slogan": "Republic of Vermont",
-      "emblem": "pine-star"
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "vt-champlain",
+      "state": {
+       "text": "Special Edition",
+       "style": "caps",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "color": "#FFFFFF",
+       "font": "tall xs",
+       "text": "CHMP"
+      },
+      "slogan": {
+       "text": "CelebrateChamplain.org",
+       "style": "caps",
+       "color": "#FFFFFF"
+      },
+      "shift": "wide"
      }
     }
    ]
@@ -770,75 +861,187 @@
    "region": "New England",
    "plates": [
     {
-     "id": "me-chickadee",
-     "name": "Chickadee",
-     "years": "1999-2025",
-     "rarity": "common",
-     "look": "White plate with a chickadee on a pine cone, pine forest silhouette, black 'Vacationland'.",
-     "art": {
-      "bg": "linear-gradient(#FFFFFF 0 70%, #2F4A3A 70%)",
-      "fg": "#111111",
-      "accent": "#111111",
-      "slogan": "Vacationland",
-      "emblem": "chickadee"
-     },
-     "spot": "Look for a little black-capped bird on a pine cone at the left."
-    },
-    {
      "id": "me-pine",
-     "name": "Pine tree",
+     "name": "Pine tree flag",
      "years": "2025-now",
-     "rarity": "uncommon",
-     "look": "White plate with a pine tree and blue star at left, 'MAINE' and 'VACATIONLAND' in dark green.",
+     "rarity": "common",
+     "look": "The new 2025 plate: white with a navy border, the blue star and green pine of Maine's 1901 flag at left, green 'MAINE' on top and 'VACATIONLAND' at the bottom.",
+     "spot": "White with a tall green pine tree and a blue star on the left.",
      "art": {
+      "v": 2,
       "bg": "#FFFFFF",
-      "fg": "#1D2F5C",
-      "accent": "#1E5B3A",
-      "slogan": "Vacationland",
-      "emblem": "pine-star"
+      "scene": "me-2025",
+      "state": {
+       "text": "Maine",
+       "style": "caps bold",
+       "color": "#1E6A35"
+      },
+      "serial": {
+       "pattern": "DDDD LL",
+       "color": "#1D2F6E",
+       "font": "tall sm",
+       "text": "AYUH"
+      },
+      "slogan": {
+       "text": "Vacationland",
+       "style": "caps",
+       "color": "#1E6A35"
+      },
+      "shift": "right",
+      "border": "#1D2F6E"
      }
     },
     {
-     "id": "me-plain",
-     "name": "Plain Vacationland",
-     "years": "2025-now",
-     "rarity": "uncommon",
-     "look": "Same as the pine tree plate but without the tree. Issued alongside it.",
+     "id": "me-chickadee",
+     "name": "Chickadee",
+     "years": "1999-2024",
+     "rarity": "common",
+     "look": "White plate with a black-capped chickadee perched on a pine bough with a cone at left, black 'MAINE' on top and 'VACATIONLAND' at the bottom. Still on most cars.",
+     "spot": "A little black-capped bird on a pine branch at left.",
      "art": {
+      "v": 2,
       "bg": "#FFFFFF",
-      "fg": "#1D2F5C",
-      "accent": "#1E5B3A",
-      "slogan": "Vacationland",
-      "emblem": "star"
+      "scene": "me-chickadee",
+      "state": {
+       "text": "Maine",
+       "style": "serif caps",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "DDDD LL",
+       "color": "#1D2F5C",
+       "font": "tall sm",
+       "text": "WH00P"
+      },
+      "slogan": {
+       "text": "Vacationland",
+       "style": "caps",
+       "color": "#1D2F5C"
+      },
+      "shift": "right",
+      "border": "#111111"
+     }
+    },
+    {
+     "id": "me-loon",
+     "name": "Loon: A Natural Treasure",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "Green reeds and pale blue hills along the top, a loon swimming at bottom left, red 'MAINE' and red 'A NATURAL TREASURE'. Maine's longest-running conservation plate.",
+     "spot": "A loon floating at the bottom left and red MAINE on top.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "me-loon",
+      "state": {
+       "text": "Maine",
+       "style": "caps bold",
+       "color": "#E0242B"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "color": "#1D2F5C",
+       "font": "tall sm",
+       "text": "Y0DL"
+      },
+      "slogan": {
+       "text": "A Natural Treasure",
+       "style": "caps",
+       "color": "#E0242B"
+      },
+      "shift": "right",
+      "border": "#1D2F6E"
+     }
+    },
+    {
+     "id": "me-ag",
+     "name": "Support Local Agriculture",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "An orange-to-yellow sunset with a parent and child walking hand in hand up a green hill, a farm at right, and 'Support Local Agriculture' in white script on a black strip.",
+     "spot": "A bright orange sunset with two people walking on the left.",
+     "art": {
+      "v": 2,
+      "bg": "#F8C21E",
+      "scene": "me-ag",
+      "state": {
+       "text": "Maine",
+       "style": "serif caps",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "B3RRY"
+      },
+      "slogan": {
+       "text": "Support Local Agriculture",
+       "style": "script",
+       "color": "#FFFFFF"
+      },
+      "shift": "right",
+      "border": "#111111"
+     }
+    },
+    {
+     "id": "me-lighthouse",
+     "name": "Lighthouse Trust",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "A faded American flag waving across the whole plate with a white lighthouse at left. 'LIGHTHOUSE TRUST' in black italic caps.",
+     "spot": "A flag across the whole plate and a lighthouse on the left.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "me-light",
+      "state": {
+       "text": "Maine",
+       "style": "serif caps",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "color": "#1D2F5C",
+       "font": "tall sm",
+       "text": "B34C0N"
+      },
+      "slogan": {
+       "text": "Lighthouse Trust",
+       "style": "caps",
+       "color": "#111111"
+      },
+      "shift": "right",
+      "border": "#111111"
      }
     },
     {
      "id": "me-lobster",
-     "name": "Lobster",
+     "name": "Red lobster",
      "years": "1987-1999",
      "rarity": "shiny",
-     "look": "A red lobster behind a navy serial, 'MAINE' and 'Vacationland' in red.",
+     "look": "The classic red lobster drawn right behind the numbers, 'MAINE' on top and 'VACATIONLAND' at the bottom. Nearly all retired.",
+     "spot": "A big red lobster right behind the numbers.",
      "art": {
+      "v": 2,
       "bg": "#FFFFFF",
-      "fg": "#1D2F5C",
-      "accent": "#C8312B",
-      "slogan": "Vacationland",
-      "scene": "lobster"
-     },
-     "spot": "Look for a big red lobster behind the numbers."
-    },
-    {
-     "id": "me-lobster-special",
-     "name": "Lobster specialty plate",
-     "rarity": "uncommon",
-     "specialty": true,
-     "look": "Supports the lobster industry. Not the same as the old 1987-99 lobster standard plate.",
-     "art": {
-      "bg": "linear-gradient(#FFFFFF 0 60%, #4A7FA3 60%)",
-      "fg": "#1D2F5C",
-      "accent": "#C8312B",
-      "slogan": "Lobster",
-      "scene": "lobster"
+      "scene": "lobster",
+      "state": {
+       "text": "Maine",
+       "style": "caps bold",
+       "color": "#1D2F5C"
+      },
+      "serial": {
+       "pattern": "DDD DDD",
+       "color": "#1D2F5C",
+       "font": "tall sm",
+       "text": "P1NCH"
+      },
+      "slogan": {
+       "text": "Vacationland",
+       "style": "caps",
+       "color": "#1D2F5C"
+      }
      }
     }
    ]
@@ -853,56 +1056,58 @@
      "name": "Excelsior",
      "years": "2020-now",
      "rarity": "common",
-     "look": "White with gold and blue stripes, Niagara Falls and NYC skyline at the bottom, 'EXCELSIOR' in gold.",
+     "look": "White plate with navy 'NEW YORK' between gold lines, Niagara Falls at bottom left, the NYC skyline and Statue of Liberty at bottom right, and gold 'EXCELSIOR' in between.",
+     "spot": "White with a gold EXCELSIOR and a tiny skyline along the bottom.",
      "art": {
-      "bg": "linear-gradient(#FFFFFF 0 70%, #1D3E8A 70%)",
-      "fg": "#1D3E8A",
-      "accent": "#1D3E8A",
-      "slogan": "Excelsior",
-      "scene": "falls-skyline"
-     },
-     "spot": "Look for Niagara Falls on the left and the NYC skyline on the right."
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ny-excelsior",
+      "state": {
+       "text": "New York",
+       "style": "serif upper",
+       "color": "#14285C"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#14285C",
+       "font": "tall sm",
+       "text": "B1G-4PPL"
+      },
+      "slogan": {
+       "text": "Excelsior",
+       "style": "serif caps",
+       "color": "#D8A033"
+      },
+      "border": "#9AA8BA"
+     }
     },
     {
      "id": "ny-empire-gold",
      "name": "Empire Gold",
      "years": "2010-2020",
      "rarity": "common",
-     "look": "Golden yellow plate, dark blue serial, 'EMPIRE STATE' along the bottom.",
+     "look": "Golden yellow plate with a navy band on top, gold 'NEW YORK' in the band and navy 'EMPIRE STATE' at the bottom. Still everywhere.",
+     "spot": "The bright yellow plate with a navy top.",
      "art": {
-      "bg": "#F2C230",
-      "fg": "#1D3E8A",
-      "accent": "#1D3E8A",
-      "slogan": "Empire State"
-     },
-     "spot": "The all-yellow New York plate."
-    },
-    {
-     "id": "ny-empire-state",
-     "name": "Empire State",
-     "years": "2001-2010",
-     "rarity": "rare",
-     "look": "White plate with blue bars and a skyline of Niagara Falls, the Adirondacks and NYC. Embossed serial.",
-     "art": {
-      "bg": "linear-gradient(#1D3E8A 0 14%, #FFFFFF 14% 80%, #1D3E8A 80%)",
-      "fg": "#1D3E8A",
-      "accent": "#FFFFFF",
-      "slogan": "The Empire State",
-      "scene": "empire-bars"
-     }
-    },
-    {
-     "id": "ny-liberty-serial",
-     "name": "Liberty serial carryover",
-     "years": "1986-2000 serials",
-     "rarity": "shiny",
-     "look": "An Empire State plate carrying an old Liberty-era serial number, reissued from the 1986-2000 run.",
-     "art": {
-      "bg": "linear-gradient(#1D3E8A 0 14%, #FFFFFF 14% 80%, #1D3E8A 80%)",
-      "fg": "#1D3E8A",
-      "accent": "#FFFFFF",
-      "slogan": "Liberty serial",
-      "scene": "empire-bars"
+      "v": 2,
+      "bg": "#F7B825",
+      "scene": "ny-gold",
+      "state": {
+       "text": "New York",
+       "style": "serif bold upper",
+       "color": "#F2B92E"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#14285C",
+       "font": "tall sm",
+       "text": "B0D-3GA"
+      },
+      "slogan": {
+       "text": "Empire State",
+       "style": "serif caps",
+       "color": "#14285C"
+      }
      }
     },
     {
@@ -910,55 +1115,117 @@
      "name": "Volunteer Firefighter",
      "rarity": "uncommon",
      "specialty": true,
-     "look": "About 7,000 on the road.",
+     "look": "White plate with a navy top band, a red Maltese cross with 'F' and 'D' at left, and red 'VOLUNTEER FIREFIGHTER' along the bottom.",
+     "spot": "A red Maltese cross on the left.",
      "art": {
+      "v": 2,
       "bg": "#FFFFFF",
-      "fg": "#B3202A",
-      "accent": "#1D3E8A",
-      "slogan": "Volunteer Firefighter",
-      "emblem": "maltese"
+      "scene": "ny-vff",
+      "state": {
+       "text": "New York",
+       "style": "serif bold upper",
+       "color": "#F2B92E"
+      },
+      "serial": {
+       "pattern": "DDDDD",
+       "color": "#14285C",
+       "font": "tall sm"
+      },
+      "slogan": {
+       "text": "Volunteer Firefighter",
+       "style": "caps",
+       "color": "#D8262F"
+      },
+      "shift": "right"
      }
     },
     {
      "id": "ny-bluebird",
-     "name": "Bluebird",
-     "rarity": "rare",
+     "name": "Conserve Open Space",
+     "rarity": "uncommon",
      "specialty": true,
-     "look": "About 4,000 on the road.",
+     "look": "Navy top band, pale blue sky, and an eastern bluebird (the state bird) on a flowering dogwood branch at left. 'Conserve Open Space' in green.",
+     "spot": "A bright blue bird with an orange chest on the left.",
      "art": {
-      "bg": "linear-gradient(#FFFFFF 0 60%, #5B8FCF 60%)",
-      "fg": "#1D3E8A",
-      "accent": "#1D3E8A",
-      "slogan": "Bluebird",
-      "emblem": "bluebird"
+      "v": 2,
+      "bg": "#E4EEF8",
+      "scene": "ny-bluebird",
+      "state": {
+       "text": "New York",
+       "style": "serif bold upper",
+       "color": "#F2B92E"
+      },
+      "serial": {
+       "pattern": "DDDDD",
+       "color": "#14285C",
+       "font": "tall sm",
+       "text": "TW33T"
+      },
+      "slogan": {
+       "text": "Conserve Open Space",
+       "style": "serif",
+       "color": "#1E7A45"
+      },
+      "shift": "right"
      }
     },
     {
-     "id": "ny-yankees",
-     "name": "New York Yankees",
+     "id": "ny-empire-state",
+     "name": "The Empire State",
+     "years": "2001-2010",
      "rarity": "rare",
-     "specialty": true,
-     "look": "About 2,900 on the road.",
+     "look": "White plate with a blue sky band on top showing Niagara Falls and the NYC skyline, white 'NEW YORK', and a navy band reading 'THE EMPIRE STATE'.",
+     "spot": "A white plate with a skyline in the blue strip on top.",
      "art": {
+      "v": 2,
       "bg": "#FFFFFF",
-      "fg": "#0C2340",
-      "accent": "#0C2340",
-      "slogan": "Yankees",
-      "emblem": "baseball"
+      "scene": "ny-2001",
+      "state": {
+       "text": "New York",
+       "style": "serif bold upper",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#14285C",
+       "font": "tall sm",
+       "text": "TXI-C4B"
+      },
+      "slogan": {
+       "text": "The Empire State",
+       "style": "serif caps",
+       "color": "#FFFFFF"
+      },
+      "border": "#14285C"
      }
     },
     {
-     "id": "ny-bills",
-     "name": "Buffalo Bills",
-     "rarity": "rare",
-     "specialty": true,
-     "look": "About 2,400 on the road.",
+     "id": "ny-liberty",
+     "name": "Statue of Liberty",
+     "years": "1986-2000",
+     "rarity": "shiny",
+     "look": "White plate with thin red stripes top and bottom, navy 'NEW YORK', and a red outline of the Statue of Liberty standing behind the numbers.",
+     "spot": "A red Statue of Liberty behind the numbers.",
      "art": {
+      "v": 2,
       "bg": "#FFFFFF",
-      "fg": "#00338D",
-      "accent": "#C60C30",
-      "slogan": "Bills",
-      "emblem": "football"
+      "scene": "ny-liberty",
+      "state": {
+       "text": "New York",
+       "style": "serif bold upper",
+       "color": "#14285C"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#14285C",
+       "font": "tall sm",
+       "text": "LDY-L1B"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#14285C"
+      }
      }
     }
    ]

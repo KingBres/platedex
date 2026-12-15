@@ -358,6 +358,181 @@ window.PLATE_MOTIFS = (() => {
       <circle cx="73" cy="14" r="7.5" fill="#E3F0E8" stroke="#7DB394" stroke-width="1"/>
       <path d="M75.5 8 L72.5 9.5 L72 12 L69.5 13.5 L71 15 L69.5 17.5 L72 19 L72.5 20.5" stroke="#3F8A5E" stroke-width="1.6" fill="none" stroke-linejoin="round"/>`,
 
+    // ---------- Vermont (from licenseplates.cc references, Dec 2026) ----------
+    // Standard: green plate, thin white inner frame, a little white pine top left
+    'vt-std': `
+      <rect width="200" height="100" fill="#1F6B3A"/>
+      <rect x="5" y="5" width="190" height="90" rx="4" fill="none" stroke="#fff" stroke-width="1.6"/>
+      <path d="M16 8 L21 15 H18.5 L23 21 H19.5 L24 27 H8 L12.5 21 H9 L13.5 15 H11 Z" fill="#fff"/><rect x="15" y="27" width="2" height="3" fill="#fff"/>`,
+
+    // Conservation plates: tan sky band, green mountain ridge, big green panel, blue band, animal at left
+    'vt-deer': `
+      <defs><linearGradient id="vtband" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C9A0"/><stop offset="1" stop-color="#FBF1E4"/></linearGradient></defs>
+      <rect width="200" height="100" fill="#fff"/>
+      <rect width="200" height="22" fill="url(#vtband)"/>
+      <path d="M0 27 L0 22 L14 19 L26 21 L40 17 L58 20 L72 18 L92 21 L110 16 L128 20 L146 17 L162 20 L180 18 L200 20 V27 Z" fill="#1F6B3A"/>
+      <rect x="3" y="26" width="194" height="52" rx="3" fill="#1F6B3A"/>
+      <rect x="0" y="80" width="200" height="20" fill="#1F55B8"/>
+      <path d="M10 78 L12 62 C10 56 12 50 16 46 L14 40 C10 38 8 36 10 34 C14 36 16 36 18 36 L22 36 C24 36 26 36 30 34 C32 36 30 38 26 40 L24 46 C28 50 30 56 28 62 L30 78 Z" fill="#7A5634"/>
+      <path d="M16 54 Q20 60 24 54 L24 66 Q20 70 16 66 Z" fill="#F3EEE4"/>
+      <ellipse cx="20" cy="47" rx="3" ry="2.2" fill="#2A1C10"/>
+      <circle cx="17" cy="42" r="1" fill="#111"/><circle cx="23" cy="42" r="1" fill="#111"/>
+      <path d="M16 36 C12 30 8 26 6 20 M10 28 L5 26 M12 31 L8 32 M8 24 L10 18 M24 36 C28 30 32 26 34 20 M30 28 L35 26 M28 31 L32 32 M32 24 L30 18" stroke="#D8C7A4" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+
+    'vt-loon': `
+      <defs><linearGradient id="vtband" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C9A0"/><stop offset="1" stop-color="#FBF1E4"/></linearGradient></defs>
+      <rect width="200" height="100" fill="#fff"/>
+      <rect width="200" height="22" fill="url(#vtband)"/>
+      <path d="M0 27 L0 22 L14 19 L26 21 L40 17 L58 20 L72 18 L92 21 L110 16 L128 20 L146 17 L162 20 L180 18 L200 20 V27 Z" fill="#1F6B3A"/>
+      <rect x="3" y="26" width="194" height="52" rx="3" fill="#1F6B3A"/>
+      <rect x="0" y="80" width="200" height="20" fill="#1F55B8"/>
+      <path d="M8 78 C6 66 10 56 18 52 C16 46 18 38 24 36 C30 34 36 38 38 42 L54 46 L38 48 C36 52 34 56 36 60 C40 66 42 72 40 78 Z" fill="#1A1E1F"/>
+      <path d="M38 42 L54 46 L38 47 Z" fill="#2E3436"/>
+      <circle cx="30" cy="41" r="1.4" fill="#C8202A"/>
+      <path d="M20 54 l2 3 l2 -3 l2 3 l2 -3 l2 3" stroke="#fff" stroke-width="1.1" fill="none"/>
+      <g fill="#fff"><circle cx="14" cy="66" r=".9"/><circle cx="18" cy="68" r=".9"/><circle cx="22" cy="66" r=".9"/><circle cx="16" cy="72" r=".9"/><circle cx="20" cy="74" r=".9"/><circle cx="24" cy="71" r=".9"/><circle cx="12" cy="74" r=".9"/></g>
+      <path d="M16 60 Q24 58 32 62 Q28 70 30 78 H24 Q22 68 16 64 Z" fill="#E9ECEB"/>`,
+
+    'vt-catamount': `
+      <defs><linearGradient id="vtband" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C9A0"/><stop offset="1" stop-color="#FBF1E4"/></linearGradient></defs>
+      <rect width="200" height="100" fill="#fff"/>
+      <rect width="200" height="22" fill="url(#vtband)"/>
+      <path d="M0 27 L0 22 L14 19 L26 21 L40 17 L58 20 L72 18 L92 21 L110 16 L128 20 L146 17 L162 20 L180 18 L200 20 V27 Z" fill="#1F6B3A"/>
+      <rect x="3" y="26" width="194" height="52" rx="3" fill="#1F6B3A"/>
+      <rect x="0" y="80" width="200" height="20" fill="#1F55B8"/>
+      <path d="M6 78 C4 66 6 56 10 50 C8 44 10 38 14 34 L13 27 L18 31 C22 30 26 30 30 31 L35 27 L34 34 C38 38 40 44 38 50 C42 56 44 66 42 78 Z" fill="#B8865A"/>
+      <path d="M17 46 Q24 52 31 46 Q30 54 24 56 Q18 54 17 46 Z" fill="#F0E2CC"/>
+      <path d="M22 46 h4 l-2 2.4 z" fill="#3A2416"/>
+      <path d="M17 40 l4 1.5 M31 40 l-4 1.5" stroke="#2A1C10" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M8 76 Q20 72 30 76 Q36 72 44 76" stroke="#8C603C" stroke-width="2" fill="none"/>`,
+
+    // Champlain 400 special edition (2008-09): green top band, red stripe, logo at left, green box at right, blue band
+    'vt-champlain': `
+      <rect width="200" height="100" fill="#fff"/>
+      <rect width="200" height="15" fill="#1F7A45"/><rect y="15" width="200" height="2.5" fill="#C8202A"/>
+      <rect y="80" width="200" height="2.5" fill="#C8202A"/><rect y="82.5" width="200" height="17.5" fill="#1F55B8"/>
+      <rect x="88" y="22" width="106" height="54" rx="3" fill="#1F7A45"/>
+      <g font-family="Georgia,serif" font-weight="700" fill="#C8202A" font-size="14"><text x="4" y="34">4</text><text x="4" y="52">0</text><text x="4" y="70">0</text></g>
+      <rect x="15" y="28" width="22" height="30" fill="#5AA0D8"/><path d="M15 50 L22 42 L28 47 L37 38 V58 H15 Z" fill="#3E8A4A"/><path d="M17 58 V52 h4 v6 M27 58 V50 h5 v8" fill="#C8202A"/>
+      <g font-family="Arial,sans-serif" font-weight="700" font-size="6.6"><text x="39" y="36" fill="#1F55B8">VERMONT</text><text x="39" y="45" fill="#1F7A45">CELEBRATES</text><text x="39" y="54" fill="#1F55B8">CHAMPLAIN</text></g>`,
+
+    // ---------- Maine (from licenseplates.cc references, Dec 2026) ----------
+    // 2025 standard: white, navy border, the 1901 flag's blue star and green pine at left
+    'me-2025': `
+      <rect width="200" height="100" fill="#fff"/>
+      <path d="M14 6 l2.4 5 5.4 .6 -4 3.6 1.2 5.4 -5 -2.8 -5 2.8 1.2 -5.4 -4 -3.6 5.4 -.6Z" fill="#1D2F6E"/>
+      <path d="M22 28 L30 42 H26 L33 54 H28 L36 68 H30 L37 80 H7 L14 68 H8 L16 54 H11 L18 42 H14 Z" fill="#1E6A35"/>
+      <rect x="20.5" y="80" width="3" height="10" fill="#5A4026"/>`,
+
+    // Chickadee (1999-2024): white with a black-capped chickadee on a pine bough with a cone
+    'me-chickadee': `
+      <rect width="200" height="100" fill="#fff"/>
+      <path d="M2 60 C14 56 26 58 40 70" stroke="#5A4026" stroke-width="2" fill="none"/>
+      <g stroke="#3C7A45" stroke-width="1" fill="none">${[...Array(16)].map((_, i) => { const x = 4 + i * 2.2, y = 60 + i * .5; return `<path d="M${x} ${y} l-5 -8 M${x} ${y} l6 -7 M${x} ${y} l-6 7 M${x} ${y} l5 8"/>`; }).join('')}</g>
+      <g fill="#B07A3E" stroke="#6E4824" stroke-width=".6">${[...Array(5)].map((_, r) => [...Array(3)].map((__, c) => `<ellipse cx="${20 + c * 4 - (r % 2) * 2}" cy="${70 + r * 4.5}" rx="2.4" ry="2"/>`).join('')).join('')}</g>
+      <path d="M14 46 C12 38 16 28 24 26 C30 26 34 30 34 34 L40 35 L34 37 C32 44 26 48 20 48 Z" fill="#E9E4DA" stroke="#8A8478" stroke-width=".6"/>
+      <path d="M22 26 C28 24 34 28 34 34 L22 34 Z" fill="#111"/>
+      <path d="M26 38 L34 37 C33 41 30 43 26 42 Z" fill="#111"/>
+      <path d="M14 46 C10 40 6 34 4 26 C10 30 14 36 18 40 Z" fill="#6E7378"/>
+      <circle cx="29" cy="32" r="1.2" fill="#fff"/><path d="M18 48 l-2 10 M22 48 l0 10" stroke="#3A3A3A" stroke-width="1"/>`,
+
+    // Loon "A Natural Treasure": reeds and pale hills on top, pale water, a loon swimming at bottom left
+    'me-loon': `
+      <rect width="200" height="100" fill="#fff"/>
+      <path d="M0 30 C30 22 60 26 80 20 C110 12 150 14 200 22 V34 H0 Z" fill="#BFE3EC"/>
+      <g stroke="#2E8A4A" stroke-width="1.4">${[...Array(22)].map((_, i) => `<path d="M${4 + i * 2.6} 36 l${(i % 3) - 1} -${10 + (i * 7) % 12}"/>`).join('')}${[...Array(16)].map((_, i) => `<path d="M${150 + i * 3} 34 l${(i % 3) - 1} -${8 + (i * 5) % 10}"/>`).join('')}</g>
+      <rect y="34" width="200" height="54" fill="#E8F6F9"/>
+      <path d="M0 74 C10 70 30 70 50 76" stroke="#9CCFE0" stroke-width="2" fill="none"/>
+      <path d="M8 78 C8 70 18 66 34 68 L42 66 C40 60 44 56 50 56 C56 56 58 60 58 62 L68 64 L58 65 C56 68 52 70 50 72 C54 78 46 84 30 84 C18 84 8 84 8 78 Z" fill="#141819"/>
+      <circle cx="53" cy="60" r="1.2" fill="#C8202A"/>
+      <g fill="#fff">${[...Array(12)].map((_, i) => `<rect x="${14 + (i % 6) * 4}" y="${72 + Math.floor(i / 6) * 4}" width="1.6" height="1.6"/>`).join('')}</g>
+      <path d="M44 68 l2 2 l2 -2 l2 2" stroke="#fff" stroke-width="1" fill="none"/>`,
+
+    // Support Local Agriculture: orange-to-yellow sky, parent and child silhouettes on a green hill, farm at right
+    'me-ag': `
+      <defs><linearGradient id="meag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F07A1A"/><stop offset=".6" stop-color="#F8C21E"/><stop offset="1" stop-color="#FBE94A"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#meag)"/>
+      <path d="M0 100 V64 C14 60 30 64 44 74 C70 82 120 74 160 70 C176 68 190 70 200 72 V100 Z" fill="#1F8A3A"/>
+      <rect y="84" width="200" height="16" fill="#111"/>
+      <g fill="#111"><circle cx="18" cy="38" r="3.2"/><path d="M14 42 h8 l2 14 h-2 l-1 18 h-2.4 l-.6 -12 l-.6 12 h-2.4 l-1 -18 h-2 Z"/>
+      <circle cx="30" cy="52" r="2.4"/><path d="M27 55 h6 l1 9 h-1.4 l-.6 10 h-1.6 l-.4 -7 l-.4 7 h-1.6 l-.6 -10 h-1.4 Z"/><path d="M22 52 L27 57" stroke="#111" stroke-width="1.4"/></g>
+      <path d="M170 70 V60 L176 54 L182 60 V70 Z M184 70 V56 h4 v14 Z" fill="#111"/>`,
+
+    // Lighthouse Trust: a waving US flag across the plate, a white lighthouse at left
+    'me-light': `
+      <rect width="200" height="100" fill="#fff"/>
+      <g opacity=".55">${[...Array(7)].map((_, i) => `<path d="M30 ${22 + i * 10} C80 ${16 + i * 10} 130 ${30 + i * 10} 200 ${20 + i * 10} V${25 + i * 10} C130 ${35 + i * 10} 80 ${21 + i * 10} 30 ${27 + i * 10} Z" fill="#D8262F"/>`).join('')}</g>
+      <path d="M0 0 H70 V44 C40 42 20 46 0 50 Z" fill="#5B7BC0" opacity=".6"/>
+      <g fill="#fff" opacity=".9">${[...Array(12)].map((_, i) => `<circle cx="${6 + (i % 6) * 11}" cy="${8 + Math.floor(i / 6) * 14 + (i % 2) * 5}" r="1.4"/>`).join('')}</g>
+      <path d="M14 96 L18 30 L32 30 L36 96 Z" fill="#F4F2EC" stroke="#9A968C" stroke-width=".8"/>
+      <rect x="15" y="26" width="20" height="4" fill="#2A2A2A"/><rect x="18.5" y="15" width="13" height="11" fill="#2A2A2A"/><rect x="20.5" y="17" width="9" height="7" fill="#FFE9A3"/>
+      <path d="M17.5 15 Q25 7 32.5 15 Z" fill="#2A2A2A"/>
+      <rect x="22" y="50" width="4" height="6" fill="#2A2A2A"/>`,
+
+    // ---------- New York (from licenseplates.cc references, Dec 2026) ----------
+    // Excelsior (2020): white, gold rules beside NEW YORK, Niagara Falls at bottom left, NYC skyline and Liberty at right
+    'ny-excelsior': `
+      <rect width="200" height="100" fill="#fff"/>
+      <path d="M4 9 H58 M4 13 H58 M142 9 H196 M142 13 H196" stroke="#E7A93A" stroke-width="1.6"/>
+      <path d="M0 100 V80 C6 78 10 74 14 76 L16 100 Z" fill="#1E3B6E"/>
+      <g stroke="#9CC8E6" stroke-width="1.4">${[...Array(7)].map((_, i) => `<path d="M${15 + i * 2} 78 V96"/>`).join('')}</g>
+      <path d="M14 90 C24 86 40 88 60 94 V100 H0 V94 Z" fill="#CFE2F0"/>
+      <path d="M30 94 C34 88 44 88 52 92 C60 88 70 90 74 96 H30 Z" fill="#1E3B6E" opacity=".85"/>
+      <path d="M132 96 V88 h4 v-6 h3 v6 h3 v-10 h4 v10 h3 v-4 h4 v4 h2 V96 Z M164 96 V84 h3 v-6 h1 v-4 h1 v4 h1 v6 h3 V96 Z M174 96 V86 h4 v-8 h3 v8 h3 v4 h4 V96 Z" fill="#1E3B6E"/>
+      <path d="M151 96 V86 L150 82 L152 78 L153 72 L152 70 L155 70 L156 74 L158 78 L157 82 L156 86 V96 Z" fill="#1E3B6E"/><path d="M155 70 L156 64" stroke="#1E3B6E" stroke-width="1.2"/>
+      <path d="M0 96 H200" stroke="#7FA9D0" stroke-width="1"/>`,
+
+    // Empire Gold (2010): navy band on top with a gold curve, golden yellow body
+    'ny-gold': `
+      <rect width="200" height="100" fill="#F7B825"/>
+      <rect width="200" height="22" fill="#14285C"/><path d="M0 22 Q100 28 200 22" stroke="#E7B43A" stroke-width="1.4" fill="none"/><rect y="94" width="200" height="6" fill="#14285C"/>`,
+
+    // The Empire State (2001): white, navy top band with Niagara Falls and the NYC skyline, navy bottom band
+    'ny-2001': `
+      <defs><linearGradient id="ny01" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FA6D8"/><stop offset="1" stop-color="#1E3577"/></linearGradient></defs>
+      <rect width="200" height="100" fill="#fff"/>
+      <rect width="200" height="24" fill="url(#ny01)"/>
+      <path d="M0 24 V14 C8 10 14 12 18 16 L22 24 Z" fill="#EAF2FA" opacity=".85"/>
+      <path d="M150 24 V16 h5 v-4 h4 v6 h4 v-8 h2 v-6 h1 v-3 h1 v3 h1 v6 h2 v8 h4 v-3 h5 v6 h5 v-4 h6 v8 Z" fill="#14285C"/>
+      <rect y="80" width="200" height="20" fill="#14285C"/>`,
+
+    // Statue of Liberty plate (1986-2000): white with red stripes top and bottom and a red Statue of Liberty
+    'ny-liberty': `
+      <rect width="200" height="100" fill="#fff"/>
+      <rect y="3" width="200" height="2.6" fill="#D8262F"/><rect y="93" width="200" height="2.6" fill="#D8262F"/>
+      <g fill="none" stroke="#D8262F" stroke-width="1.6" stroke-linejoin="round" opacity=".9">
+        <path d="M92 14 L94 8 L96 13 M96 13 L98 4 L101 4 L100 12"/>
+        <path d="M100 24 C96 26 94 32 95 40 C96 52 94 66 92 84 H112 C110 66 108 52 108 40 C108 32 106 26 104 24 Z"/>
+        <path d="M100 24 C98 20 99 16 102 16 C105 16 106 20 104 24 M98 17 L96 14 M102 15 V12 M106 17 L108 14"/>
+        <path d="M104 26 L110 32 L108 44 M96 44 C100 50 104 54 108 56 M97 60 L107 62 M95 72 L110 74"/>
+        <path d="M88 84 H116 V90 H88 Z"/>
+      </g>`,
+
+    // Volunteer Firefighter: navy band, white body, red Maltese cross at left
+    'ny-vff': `
+      <rect width="200" height="100" fill="#fff"/>
+      <rect width="200" height="22" fill="#14285C"/><path d="M0 22 Q100 28 200 22" stroke="#E7B43A" stroke-width="1.4" fill="none"/><rect y="94" width="200" height="6" fill="#14285C"/>
+      <g transform="translate(30 56)">
+        <path d="M0 -22 C6 -22 8 -18 10 -12 C14 -16 20 -14 22 0 C20 14 14 16 10 12 C8 18 6 22 0 22 C-6 22 -8 18 -10 12 C-14 16 -20 14 -22 0 C-20 -14 -14 -16 -10 -12 C-8 -18 -6 -22 0 -22 Z" fill="#D8262F" stroke="#111" stroke-width="1.2"/>
+        <circle r="10" fill="#F2C230" stroke="#111" stroke-width="1"/>
+        <path d="M0 -6 L5 2 H-5 Z M-6 4 H6 V6 H-6 Z" fill="#111"/>
+        <text x="-15" y="3.5" font-family="Arial,sans-serif" font-weight="700" font-size="9" fill="#fff" text-anchor="middle">F</text>
+        <text x="15" y="3.5" font-family="Arial,sans-serif" font-weight="700" font-size="9" fill="#fff" text-anchor="middle">D</text>
+      </g>`,
+
+    // Conserve Open Space: navy band, pale sky, an eastern bluebird on a flowering dogwood branch at left
+    'ny-bluebird': `
+      <defs><linearGradient id="nybb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD9F2"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#nybb)"/>
+      <rect width="200" height="22" fill="#14285C"/><path d="M0 22 Q100 28 200 22" stroke="#E7B43A" stroke-width="1.4" fill="none"/><rect y="94" width="200" height="6" fill="#14285C"/>
+      <path d="M0 94 C14 80 26 70 44 60" stroke="#6B4A2E" stroke-width="3" fill="none"/>
+      <g fill="#FFFFFF" stroke="#D6CCD8" stroke-width=".6">${[[8, 40], [16, 74], [4, 62], [24, 86]].map(([x, y]) => [0, 72, 144, 216, 288].map((a) => `<ellipse cx="${x + 4 * Math.cos(a * Math.PI / 180)}" cy="${y + 4 * Math.sin(a * Math.PI / 180)}" rx="3" ry="2.4" transform="rotate(${a} ${x + 4 * Math.cos(a * Math.PI / 180)} ${y + 4 * Math.sin(a * Math.PI / 180)})"/>`).join('')).join('')}</g>
+      <g fill="#C9A23A">${[[8, 40], [16, 74], [4, 62], [24, 86]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4"/>`).join('')}</g>
+      <path d="M20 60 C22 48 30 40 42 38 C48 36 52 40 52 44 L58 45 L52 47 C50 54 44 58 38 58 L46 70 L34 62 C28 64 22 64 20 60 Z" fill="#2F64C8"/>
+      <path d="M38 48 C42 52 46 52 50 48 C48 56 42 58 36 58 Z" fill="#D9793A"/>
+      <path d="M24 52 C28 44 34 42 40 44" stroke="#1E4596" stroke-width="1.4" fill="none"/>
+      <circle cx="47" cy="42" r="1.2" fill="#111"/>`,
+
     // ---------- Connecticut (from licenseplates.cc references, Dec 2026) ----------
     // Standard: blue fading to pale gray, little state outline top left
     'ct-std': `
