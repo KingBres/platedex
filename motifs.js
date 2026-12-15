@@ -35,16 +35,30 @@ window.PLATE_MOTIFS = (() => {
       <rect x="0" y="0" width="200" height="100" fill="#EAF3F8"/>
       <rect x="0" y="62" width="200" height="38" fill="#2C5F8A"/>
       <path d="M0 64 Q25 58 50 64 T100 64 T150 64 T200 64 L200 70 L0 70Z" fill="#4C8CB5"/>
-      <path d="M160 66 C158 52 156 44 150 36 C140 32 128 30 118 34 C132 38 144 44 152 52 C160 44 172 38 186 34 C176 30 164 32 158 38 C162 46 164 54 164 66Z" fill="#26323F"/>
-      <path d="M140 72 q6 -3 12 0 M170 74 q6 -3 12 0" stroke="#EAF3F8" stroke-width="1.5" fill="none"/>`,
+      <g transform="translate(-92 0)">
+        <path d="M160 66 C158 52 156 44 150 36 C140 32 128 30 118 34 C132 38 144 44 152 52 C160 44 172 38 186 34 C176 30 164 32 158 38 C162 46 164 54 164 66Z" fill="#26323F"/>
+        <path d="M140 72 q6 -3 12 0 M170 74 q6 -3 12 0" stroke="#EAF3F8" stroke-width="1.5" fill="none"/>
+      </g>`,
 
     // Waving stripes for United We Stand
     stripes: `
+      <defs>
+        <clipPath id="uws-flag"><path d="M6 18 Q26 4 46 18 T86 18 L86 70 Q66 56 46 70 T6 70Z"/></clipPath>
+      </defs>
       <rect x="0" y="0" width="200" height="100" fill="#fff"/>
-      <path d="M0 70 Q50 60 100 70 T200 70 L200 77 Q150 67 100 77 T0 77Z" fill="#C8312B"/>
-      <path d="M0 84 Q50 74 100 84 T200 84 L200 91 Q150 81 100 91 T0 91Z" fill="#C8312B"/>
-      <rect x="0" y="0" width="34" height="26" fill="#1F3F8F"/>
-      ${[0, 1, 2].map((r) => [0, 1, 2].map((c) => star(7 + c * 10, 6 + r * 7.5, 2.6, '#fff')).join('')).join('')}`,
+      <path d="M0 88 Q50 76 100 86 T200 82 V100 H0Z" fill="#1F3F8F"/>
+      <path d="M0 84 Q50 72 100 82 T200 78 L200 82 Q150 90 100 86 T0 88Z" fill="#C8312B"/>
+      <g transform="translate(4 8) scale(.76)">
+      <path d="M6 18 V104" stroke="#5B6884" stroke-width="2.6"/>
+      <circle cx="6" cy="16" r="2.6" fill="#E8B12C"/>
+      <g clip-path="url(#uws-flag)">
+        <rect x="0" y="0" width="90" height="80" fill="#fff"/>
+        ${[0, 1, 2, 3, 4, 5, 6].map((i) => `<rect x="0" y="${8 + i * 8.6}" width="90" height="4.3" fill="#C8312B"/>`).join('')}
+        <rect x="0" y="0" width="44" height="42" fill="#1F3F8F"/>
+        ${[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => star(12 + c * 9 + (r % 2) * 4, 18 + r * 8, 2.4, '#fff')).join('')).join('')}
+      </g>
+      <path d="M6 18 Q26 8 46 18 T86 18" stroke="rgba(0,0,0,.12)" stroke-width="1" fill="none"/>
+      </g>`,
 
     // 13 stars in a ring with 1776, for the Mass 250 plate
     'ring-1776': `

@@ -67,7 +67,7 @@
         ${scene}${emblem}
         <i class="bolt l"></i><i class="bolt r"></i>
         <span class="p-state" style="color:${esc(a.accent)}">${esc(state.name)}</span>
-        <span class="p-serial">${faded ? '??? ????' : esc(serialFor(plate.id))}</span>
+        <span class="p-serial">${a.prefix ? `<span class="vprefix" aria-hidden="true">${[...a.prefix].map(esc).join('<br>')}</span>` : ''}${faded ? (a.prefix ? '????' : '??? ????') : esc(a.prefix ? serialFor(plate.id).slice(-4) : serialFor(plate.id))}</span>
         <span class="p-slogan">${esc(a.slogan || plate.name)}</span>
         ${faded && plate.rarity === 'shiny' ? '<span class="shiny-tag">&#9733; SHINY</span>' : ''}
       </div>`;

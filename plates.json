@@ -78,16 +78,17 @@
           "name": "Right Whale",
           "rarity": "uncommon",
           "specialty": true,
-          "look": "Charity plate featuring a North Atlantic right whale. About 20,000 on the road.",
+          "look": "Right whale tail rising out of blue water on the left. The serial starts with a stacked 'RW'. About 20,000 on the road.",
           "art": {
             "bg": "linear-gradient(#FFFFFF 0 60%, #2C5F8A 60%)",
             "fg": "#1F3F8F",
             "accent": "#B3202A",
             "slogan": "Right Whale",
             "scene": "whale-tail",
-            "shift": "left"
+            "shift": "right",
+            "prefix": "RW"
           },
-          "spot": "Look for a dark whale tail rising out of blue water."
+          "spot": "Look for a dark whale tail on the left and a stacked 'RW' before the numbers."
         },
         {
           "id": "ma-redsox",
@@ -111,13 +112,14 @@
           "specialty": true,
           "look": "Charity plate. About 14,000 on the road.",
           "art": {
-            "bg": "linear-gradient(#FFFFFF 0 70%, #B3202A 70%)",
+            "bg": "#FFFFFF",
             "fg": "#1F3F8F",
             "accent": "#1F3F8F",
             "slogan": "United We Stand",
-            "scene": "stripes"
+            "scene": "stripes",
+            "shift": "right"
           },
-          "spot": "Look for red and white stripes with a blue starry corner."
+          "spot": "Look for a waving flag on the left and 'United We Stand' along the bottom."
         },
         {
           "id": "ma-patriots",
