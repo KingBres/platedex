@@ -355,14 +355,8 @@ window.PLATE_MOTIFS = (() => {
     // Older white plate (1987-1998 era): plain white, the round Old Man seal sits in the state name
     'nh-white': `
       <rect width="200" height="100" fill="#fff"/>
-      <circle cx="78" cy="14" r="9" fill="#E3F0E8" stroke="#7DB394" stroke-width="1"/>
-      <path d="M81 7 L77 9 L76 12 L73 14 L75 16 L73 19 L76 21 L77 22" stroke="#3F8A5E" stroke-width="1.6" fill="none" stroke-linejoin="round"/>`,
-
-    // State Parks: the standard Old Man plate with a green STATE PARKS badge at left
-    get 'nh-parks'() { return this['nh-oldman'] + `<g transform="translate(8 34)"><rect width="22" height="34" rx="2" fill="#2F6E4E" stroke="#fff" stroke-width="1"/><rect x="2.5" y="2.5" width="17" height="15" fill="#fff"/><path d="M4 16 L8 8 L10 11 L13 5 L18 16 Z" fill="#2F6E4E"/><path d="M4 16 H18" stroke="#8CC7E6" stroke-width="2"/><text x="11" y="25" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="6" fill="#fff" text-anchor="middle">STATE</text><text x="11" y="31.5" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="6" fill="#fff" text-anchor="middle">PARKS</text></g>`; },
-
-    // Moose plate with the STATE PARKS badge at right
-    get 'nh-moose-parks'() { return this['nh-moose'] + `<g transform="translate(170 34)"><rect width="22" height="34" rx="2" fill="#2F6E4E" stroke="#fff" stroke-width="1"/><rect x="2.5" y="2.5" width="17" height="15" fill="#fff"/><path d="M4 16 L8 8 L10 11 L13 5 L18 16 Z" fill="#2F6E4E"/><path d="M4 16 H18" stroke="#8CC7E6" stroke-width="2"/><text x="11" y="25" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="6" fill="#fff" text-anchor="middle">STATE</text><text x="11" y="31.5" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="6" fill="#fff" text-anchor="middle">PARKS</text></g>`; },
+      <circle cx="73" cy="14" r="7.5" fill="#E3F0E8" stroke="#7DB394" stroke-width="1"/>
+      <path d="M75.5 8 L72.5 9.5 L72 12 L69.5 13.5 L71 15 L69.5 17.5 L72 19 L72.5 20.5" stroke="#3F8A5E" stroke-width="1.6" fill="none" stroke-linejoin="round"/>`,
 
     // ---------- Connecticut (from licenseplates.cc references, Dec 2026) ----------
     // Standard: blue fading to pale gray, little state outline top left

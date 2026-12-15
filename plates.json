@@ -1,7 +1,7 @@
 {
  "version": 1,
  "updated": "2026-12-15",
- "notes": "Standard passenger plates plus popular specialty plates (specialty: true). Rarity is a best guess at how often you'd see each one on the road today. Edit freely. Priority: New England and the Northeast. 'art' is a rough color sketch for drawing each plate in the app, not the real artwork.",
+ "notes": "Standard passenger plates plus popular specialty plates (specialty: true). Rarity is a best guess at how often you'd see each one on the road today. Edit freely. Priority: New England and the Northeast. 'art' is a rough color sketch for drawing each plate in the app, not the real artwork. serial.text (optional) is a fixed joke serial shown once the plate is collected; it stays hidden as ? marks until then.",
  "rarityTiers": {
   "common": "Everywhere. The current or recent standard plate.",
   "uncommon": "Still valid, being phased out. You'll see a few on any long drive.",
@@ -36,7 +36,8 @@
       "serial": {
        "pattern": "DLLL DD",
        "color": "#C8202A",
-       "font": "tall"
+       "font": "tall",
+       "text": "W1CK3D"
       },
       "slogan": {
        "text": "The Spirit of America",
@@ -68,7 +69,8 @@
        "pattern": "DDD",
        "prefix": "MA",
        "color": "#FFFFFF",
-       "font": "block"
+       "font": "block",
+       "text": "1773"
       },
       "slogan": {
        "text": "250 Years of Independence",
@@ -101,7 +103,8 @@
        "pattern": "DDDD",
        "prefix": "CP",
        "color": "#C8202A",
-       "font": "tall"
+       "font": "tall",
+       "text": "CL4M"
       },
       "slogan": {
        "text": "Cape Cod & Islands",
@@ -135,7 +138,8 @@
        "pattern": "DDDD",
        "prefix": "RW",
        "color": "#C8202A",
-       "font": "tall"
+       "font": "tall",
+       "text": "THAR"
       },
       "slogan": {
        "text": "Preserve the Trust",
@@ -168,7 +172,8 @@
        "pattern": "DDDD",
        "prefix": "RS",
        "color": "#C8202A",
-       "font": "tall"
+       "font": "tall",
+       "text": "2004"
       },
       "slogan": {
        "text": "The Jimmy Fund",
@@ -196,7 +201,8 @@
       "serial": {
        "pattern": "DDD·LLL",
        "color": "#14965A",
-       "font": "tall"
+       "font": "tall",
+       "text": "DUN·K1N"
       }
      }
     }
@@ -226,7 +232,8 @@
       "serial": {
        "pattern": "LL·DDDDD",
        "color": "#1E3170",
-       "font": "tall sm"
+       "font": "tall sm",
+       "text": "H4M13RG"
       },
       "slogan": {
        "text": "Constitution State",
@@ -255,7 +262,8 @@
       "serial": {
        "pattern": "DDD·LLL",
        "color": "#16306E",
-       "font": "tall sm"
+       "font": "tall sm",
+       "text": "L0B5TR"
       },
       "slogan": {
        "text": "Preserve the Sound",
@@ -312,7 +320,8 @@
       "serial": {
        "pattern": "DDD·LLL",
        "color": "#16306E",
-       "font": "tall sm"
+       "font": "tall sm",
+       "text": "W00F"
       },
       "slogan": {
        "text": "Caring for Pets",
@@ -371,7 +380,8 @@
       "serial": {
        "pattern": "DLLLD",
        "color": "#1E3170",
-       "font": "tall sm"
+       "font": "tall sm",
+       "text": "4P1ZZ"
       },
       "slogan": {
        "text": "The Pizza State",
@@ -405,7 +415,8 @@
       "serial": {
        "pattern": "DLL DDD",
        "color": "#1E2F6E",
-       "font": "tall sm"
+       "font": "tall sm",
+       "text": "C0F MLK"
       },
       "slogan": {
        "text": "Ocean State",
@@ -433,7 +444,8 @@
       "serial": {
        "pattern": "DDD-DDD",
        "color": "#1E2F6E",
-       "font": "tall sm"
+       "font": "tall sm",
+       "text": "QU4-H0G"
       },
       "slogan": {
        "text": "Ocean State",
@@ -462,7 +474,8 @@
       "serial": {
        "pattern": "LL LLL",
        "color": "#1E2F6E",
-       "font": "tall sm"
+       "font": "tall sm",
+       "text": "CH0MP"
       },
       "slogan": {
        "text": "Ocean State",
@@ -491,7 +504,8 @@
       "serial": {
        "pattern": "LL LLL",
        "color": "#1E2F6E",
-       "font": "tall sm"
+       "font": "tall sm",
+       "text": "SM0L"
       },
       "slogan": {
        "text": "Plum Beach Lighthouse",
@@ -519,7 +533,8 @@
       "serial": {
        "pattern": "LL LLL",
        "color": "#1E2F6E",
-       "font": "tall sm"
+       "font": "tall sm",
+       "text": "H00T5"
       },
       "slogan": {
        "text": "Save Wildlife",
@@ -547,7 +562,8 @@
       "serial": {
        "pattern": "LLLLL",
        "color": "#1E2F6E",
-       "font": "tall sm"
+       "font": "tall sm",
+       "text": "CHWDR"
       },
       "slogan": {
        "text": "Rocky Point Foundation",
@@ -582,7 +598,8 @@
       "serial": {
        "pattern": "DDD DDDD",
        "color": "#1E5C4A",
-       "font": "tall xs"
+       "font": "tall xs",
+       "text": "N0 T4X"
       },
       "slogan": {
        "text": "Hampshire",
@@ -610,7 +627,8 @@
       "serial": {
        "pattern": "DDDD C",
        "color": "#1E5C4A",
-       "font": "tall xs"
+       "font": "tall xs",
+       "text": "M00S3"
       },
       "slogan": {
        "text": "Hampshire",
@@ -650,64 +668,6 @@
      }
     },
     {
-     "id": "nh-parks",
-     "name": "State Parks",
-     "rarity": "rare",
-     "specialty": true,
-     "look": "The regular Old Man plate with a green 'STATE PARKS' badge at the left. It doubles as a season pass to NH state parks.",
-     "spot": "A regular NH plate with a small green STATE PARKS badge on the left.",
-     "art": {
-      "v": 2,
-      "bg": "#DCEEF8",
-      "scene": "nh-parks",
-      "state": {
-       "text": "Live Free or Die",
-       "style": "caps bold",
-       "color": "#1E5C4A"
-      },
-      "serial": {
-       "pattern": "DDDD",
-       "color": "#1E5C4A",
-       "font": "tall xs"
-      },
-      "slogan": {
-       "text": "Hampshire",
-       "style": "nh",
-       "color": "#1E5C4A"
-      },
-      "shift": "right"
-     }
-    },
-    {
-     "id": "nh-moose-parks",
-     "name": "Moose and Parks",
-     "rarity": "rare",
-     "specialty": true,
-     "look": "The moose plate with a green 'STATE PARKS' badge added on the right. Fewer characters fit, so the serial is short.",
-     "spot": "A moose on the left AND a green parks badge on the right.",
-     "art": {
-      "v": 2,
-      "bg": "#DCEEF8",
-      "scene": "nh-moose-parks",
-      "state": {
-       "text": "Live Free or Die",
-       "style": "caps bold",
-       "color": "#1E5C4A"
-      },
-      "serial": {
-       "pattern": "DDDC",
-       "color": "#1E5C4A",
-       "font": "tall xs"
-      },
-      "slogan": {
-       "text": "Hampshire",
-       "style": "nh",
-       "color": "#1E5C4A"
-      },
-      "shift": "right"
-     }
-    },
-    {
      "id": "nh-old-man-white",
      "name": "Old white plate",
      "years": "1987-1998",
@@ -726,7 +686,8 @@
       "serial": {
        "pattern": "DDD DDD",
        "color": "#1E5C4A",
-       "font": "tall sm"
+       "font": "tall sm",
+       "text": "0LD M4N"
       },
       "slogan": {
        "text": "Live Free or Die",

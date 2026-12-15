@@ -80,7 +80,9 @@
       ? `<svg class="scene" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">${MOTIFS.SCENES[a.scene]}</svg>` : '';
     const emblem = a.emblem && MOTIFS.EMBLEMS[a.emblem]
       ? `<svg class="emblem" viewBox="0 0 40 40" aria-hidden="true">${MOTIFS.EMBLEMS[a.emblem]}</svg>` : '';
-    const serialText = faded ? se.pattern.replace(/[DL]/g, '?') : serialFromPattern(plate.id, se.pattern);
+    // serial.text = a fixed joke serial (state humor). Hidden as ? marks until collected.
+    const serialText = faded ? (se.text ? se.text.replace(/[A-Z0-9]/g, '?') : se.pattern.replace(/[DL]/g, '?'))
+      : (se.text || serialFromPattern(plate.id, se.pattern));
     const prefix = se.prefix
       ? `<span class="vprefix" style="color:${esc(se.prefixColor || se.color)}">${[...se.prefix].map(esc).join('<br>')}</span>` : '';
     const corner = a.corner === 'dash' ? `<i class="corner dash" style="background:${esc(a.cornerColor || '#1D2F8C')}"></i>`
