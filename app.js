@@ -330,7 +330,7 @@
     });
   }
 
-  function shinyReveal(id) {
+  function shinyReveal(id, gear) {
     const { plate, state } = plateIndex[id];
     const el = document.createElement('div');
     el.className = 'reveal';
@@ -342,6 +342,7 @@
       <div class="big-plate">${plateArt(plate, state, { big: true })}</div>
       <h2>${esc(plate.name)}</h2>
       <p>${esc(plate.look)}</p>
+      ${gear ? `<p class="gear-note">${esc(gear)}</p>` : ''}
       <button class="btn">Into the dex</button>
       <button class="oops" type="button">Oops, I didn&rsquo;t see it</button>
     `;
@@ -358,27 +359,37 @@
   }
 
   let toastTimer = null;
-  function undoToast(id) {
+  function undoToast(id, gear) {
     document.querySelectorAll('.toast').forEach((t) => t.remove());
     clearTimeout(toastTimer);
     const t = document.createElement('div');
     t.className = 'toast';
     t.setAttribute('role', 'status');
-    t.innerHTML = `<span>Spotted: ${esc(plateIndex[id].plate.name)}</span><button type="button">Undo</button>`;
+    if (gear) t.classList.add('gear');
+    t.innerHTML = `<span>${gear ? esc(gear) : `Spotted: ${esc(plateIndex[id].plate.name)}`}</span><button type="button">Undo</button>`;
     document.body.appendChild(t);
     t.querySelector('button').onclick = () => { t.remove(); clearTimeout(toastTimer); undoCollect(id); };
-    toastTimer = setTimeout(() => t.remove(), 5000);
+    toastTimer = setTimeout(() => t.remove(), gear ? 7000 : 5000);
+  }
+
+  function gearUnlocks() {
+    if (!window.Avatar || !catalog) return [];
+    const founder = Boolean(window.Crew && window.Crew.isFounder);
+    return window.Avatar.unlocked(window.Avatar.stats(save.collected, plateIndex, catalog, founder));
   }
 
   function collect(id) {
+    const before = new Set(gearUnlocks());
     const when = new Date().toISOString();
     save.collected[id] = when;
     persist();
     justCollected = id;
     route();
     const shiny = plateIndex[id].plate.rarity === 'shiny';
-    if (shiny) shinyReveal(id);
-    else { undoToast(id); if (navigator.vibrate) navigator.vibrate(25); }
+    const fresh = gearUnlocks().filter((k) => !before.has(k)).flatMap((k) => window.Avatar.gearFor(k));
+    const gear = fresh.length ? `New gear unlocked: ${fresh.join(', ')}! Wear it from the Crew tab.` : '';
+    if (shiny) shinyReveal(id, gear);
+    else { undoToast(id, gear); if (navigator.vibrate) navigator.vibrate(gear ? [30, 50, 30] : 25); }
     if (window.Crew) {
       pendingSync = pendingSync.then(() => window.Crew.onCollect(id, when)).then((first) => {
         const k = document.querySelector('.reveal .kicker');
@@ -406,7 +417,7 @@
   });
   window.addEventListener('hashchange', () => { closeSheet(); route(); window.scrollTo(0, 0); });
 
-  window.Platedex = { get save() { return save; }, persist, route, esc, get plateIndex() { return plateIndex; } };
+  window.Platedex = { get save() { return save; }, persist, route, esc, get plateIndex() { return plateIndex; }, get catalog() { return catalog; } };
 
   // ---------- Boot ----------
   fetch('plates.json', { cache: 'no-cache' })

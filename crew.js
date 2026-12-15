@@ -17,6 +17,10 @@
   let busy = false;
   let message = '';
   let confirmRemove = null;
+  let founderId = null;
+  let editing = false;       // avatar builder open
+  let draft = null;          // avatar being edited
+  let avTab = 'head';
 
   const esc = (s) => P().esc(s);
 
@@ -37,6 +41,8 @@
   async function afterSignIn() {
     const { data } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
     profile = data || null;
+    const { data: st } = await sb.from('app_settings').select('founder_id').maybeSingle();
+    founderId = st ? st.founder_id : null;
     await syncAll();
   }
 
@@ -84,7 +90,20 @@
       }
       throw error;
     }
+    const wasNew = !profile;
     profile = data;
+    if (wasNew || !profile.avatar) { editing = true; draft = window.Avatar.random(); }
+  }
+
+  async function saveAvatar() {
+    const { data, error } = await sb.from('profiles').update({ avatar: draft }).eq('id', session.user.id).select().single();
+    if (error) throw error;
+    profile = data; editing = false; draft = null; board = null;
+  }
+
+  function myStats() {
+    const app = P();
+    return window.Avatar.stats(app.save.collected, app.plateIndex, app.catalog, founderId && session && founderId === session.user.id);
   }
 
   async function addFriend(code) {
@@ -130,11 +149,12 @@
   // ---------- Crew screen ----------
   async function loadBoard() {
     const [{ data: profiles }, { data: spots }, { data: settings }] = await Promise.all([
-      sb.from('profiles').select('id, name'),
+      sb.from('profiles').select('id, name, avatar'),
       sb.from('spots').select('user_id, plate_id, spotted_at').order('spotted_at', { ascending: true }),
       sb.from('app_settings').select('founder_id').maybeSingle(),
     ]);
     board = { profiles: profiles || [], spots: spots || [], founder: settings ? settings.founder_id : null };
+    founderId = board.founder;
   }
 
   function boardHtml() {
@@ -143,7 +163,7 @@
     const rows = board.profiles.map((p) => {
       const mine = board.spots.filter((s) => s.user_id === p.id && plateIndex[s.plate_id]);
       return {
-        id: p.id, name: p.name, plates: mine.length,
+        id: p.id, name: p.name, avatar: p.avatar, plates: mine.length,
         shinies: mine.filter((s) => plateIndex[s.plate_id].plate.rarity === 'shiny').length,
         states: new Set(mine.map((s) => plateIndex[s.plate_id].state.id)).size,
       };
@@ -166,7 +186,7 @@
     const friendsCount = rows.length - 1;
     return `
       <div class="card crew-card friend-card">
-        ${fc ? `<div class="fc-row"><span><small>Your friend code</small><b class="fc">${esc(fc)}</b></span><button class="btn" data-crew="share">Share</button></div>` : ''}
+        ${licenseHtml(rows.find((r) => r.id === me), fc)}
         <form data-crew-form="friend" class="add-friend">
           <label for="crew-friend">Add a friend by their code</label>
           <div class="inline"><input id="crew-friend" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" required placeholder="ABC-123"><button class="btn primary" type="submit"${busy ? ' disabled' : ''}>Add</button></div>
@@ -178,6 +198,7 @@
         ${rows.map((r, i) => `
           <li class="board-row${r.id === me ? ' me' : ''}">
             <span class="shield${i === 0 ? ' done' : ''}">${i + 1}</span>
+            <span class="row-av">${window.Avatar.render(r.avatar, { size: 44, title: r.name })}</span>
             <span class="who"><b>${esc(r.name)}${r.id === me ? ' (you)' : ''}</b><small>${r.id === board.founder && r.id !== me ? 'Your first friend &middot; ' : ''}${r.states} state${r.states === 1 ? '' : 's'}</small></span>
             <span class="nums"><b>${r.plates}</b> plate${r.plates === 1 ? '' : 's'}${r.shinies ? `<em>${r.shinies} &#9733;</em>` : ''}</span>
             ${r.id !== me ? `<button class="rm" data-remove="${esc(r.id)}" aria-label="Remove ${esc(r.name)} from your crew">${confirmRemove === r.id ? (r.id === board.founder ? 'Remove for good? Tap again' : 'Tap again to remove') : '&times;'}</button>` : ''}
@@ -192,6 +213,61 @@
       <div class="actions" style="display:flex;gap:10px;margin-top:22px">
         <button class="btn" data-crew="refresh">Refresh</button>
         <button class="btn quiet" data-crew="signout">Sign out</button>
+      </div>`;
+  }
+
+  function licenseHtml(row, fc, preview) {
+    const a = preview || profile.avatar;
+    const plates = row ? row.plates : Object.keys(P().save.collected).length;
+    const shinies = row ? row.shinies : 0;
+    return `
+      <div class="license">
+        <div class="lic-strip"><span>Platedex</span><span>Spotter&rsquo;s license</span></div>
+        <div class="lic-body">
+          <div class="lic-photo">${window.Avatar.render(a, { size: 96, title: profile.name })}</div>
+          <div class="lic-info">
+            <b class="lic-name">${esc(profile.name)}</b>
+            ${fc ? `<span class="lic-field"><small>Friend code</small><b class="fc">${esc(fc)}</b></span>` : ''}
+            <span class="lic-field"><small>Plates spotted</small><b>${plates}${shinies ? ` &middot; ${shinies} &#9733;` : ''}</b></span>
+          </div>
+        </div>
+        ${preview ? '' : `<div class="lic-actions"><button class="btn" data-crew="share">Share code</button><button class="btn quiet" data-crew="edit">Change look</button></div>`}
+      </div>`;
+  }
+
+  const AV_TABS = [['head', 'Face'], ['hair', 'Hair'], ['glasses', 'Glasses'], ['facial', 'Facial hair'], ['shirt', 'Shirt'], ['hat', 'Hat']];
+
+  function builderHtml() {
+    const A = window.Avatar;
+    const open = new Set(A.unlocked(myStats()));
+    const fc = profile.friend_code ? `${profile.friend_code.slice(0, 3)}-${profile.friend_code.slice(3)}` : '';
+    const swatches = (key, colors) => `<div class="swatches">${Object.entries(colors).map(([k, c]) => {
+      const on = String(draft[key]) === String(k);
+      return `<button class="sw${on ? ' on' : ''}" style="background:${c}" data-av="${key}:${k}" aria-pressed="${on}" aria-label="${key === 'skin' ? `Skin tone ${Number(k) + 1}` : k}"></button>`;
+    }).join('')}</div>`;
+    let extra = '';
+    if (avTab === 'head') extra = `<h3 class="av-sub">Skin tone</h3>${swatches('skin', Object.fromEntries(A.SKIN.map((c, i) => [i, c])))}`;
+    if (avTab === 'hair' || avTab === 'facial') extra = `<h3 class="av-sub">Hair color</h3>${swatches('hairColor', A.HAIR_COLORS)}`;
+    if (avTab === 'shirt') extra = `<h3 class="av-sub">Shirt color</h3>${swatches('shirtColor', A.SHIRT_COLORS)}`;
+    const opts = A.OPTIONS[avTab].map(([v, label, need]) => {
+      const locked = need && !open.has(need);
+      const on = draft[avTab] === v;
+      return `<button class="av-opt${on ? ' on' : ''}${locked ? ' locked' : ''}" data-av="${avTab}:${v}"${locked ? ' disabled' : ''} aria-pressed="${on}">
+        ${A.render(Object.assign({}, draft, { [avTab]: v }), { size: 64, title: label })}
+        <span>${esc(label)}</span>${locked ? `<small>&#128274; ${esc(A.UNLOCKS[need].label)}</small>` : need ? '<small class="earned">&#9733; Earned</small>' : ''}
+      </button>`;
+    }).join('');
+    return `
+      ${profile.avatar ? '' : '<p class="crew-lede" style="margin:0 0 12px">Every spotter needs a license photo. Make it look like you, or not. Honor system.</p>'}
+      ${licenseHtml(null, fc, draft)}
+      <div class="av-tabs" role="tablist">${AV_TABS.map(([k, l]) => `<button role="tab" aria-selected="${avTab === k}" class="${avTab === k ? 'on' : ''}" data-avtab="${k}">${l}</button>`).join('')}</div>
+      ${extra}
+      <div class="av-opts">${opts}</div>
+      <p class="av-hint">Locked gear unlocks as you spot more plates.</p>
+      <div class="actions" style="display:flex;gap:10px;margin-top:16px">
+        <button class="btn quiet" data-crew="shuffle">Shuffle</button>
+        ${profile.avatar ? '<button class="btn quiet" data-crew="cancel-av">Cancel</button>' : ''}
+        <button class="btn primary" data-crew="save-av" style="flex:1"${busy ? ' disabled' : ''}>${busy ? 'Saving&hellip;' : 'Save my license'}</button>
       </div>`;
   }
 
@@ -242,6 +318,10 @@
     }
     if (!session) { app.innerHTML = head + signInHtml(); wire(app); return; }
     if (!profile) { app.innerHTML = head + nameHtml(); wire(app); return; }
+    if (editing || !profile.avatar) {
+      if (!draft) draft = window.Avatar.clean(profile.avatar || window.Avatar.random());
+      app.innerHTML = head + builderHtml(); wire(app); return;
+    }
     if (!board) {
       app.innerHTML = `${head}<p class="empty">Loading the crew&hellip;</p>`;
       try { await loadBoard(); } catch (_) { message = 'Couldn’t reach the crew. Check your signal.'; }
@@ -282,8 +362,34 @@
         if (a === 'restart') { pendingEmail = ''; message = ''; }
         if (a === 'signout') { await signOut(); }
         if (a === 'share') { await shareCode(); }
+        if (a === 'edit') { editing = true; draft = window.Avatar.clean(profile.avatar); window.scrollTo(0, 0); }
+        if (a === 'cancel-av') { editing = false; draft = null; }
+        if (a === 'shuffle') {
+          const open = new Set(window.Avatar.unlocked(myStats()));
+          const r = window.Avatar.random();
+          for (const k of ['hat', 'glasses', 'shirt']) if (Math.random() < 0.5) {
+            const earned = window.Avatar.OPTIONS[k].filter((o) => o[2] && open.has(o[2]));
+            if (earned.length) r[k] = earned[Math.floor(Math.random() * earned.length)][0];
+          }
+          draft = r;
+        }
+        if (a === 'save-av') {
+          busy = true; rerender();
+          try { await saveAvatar(); message = ''; } catch (err) { message = `Couldn’t save your look${err && err.message ? ` (${err.message})` : ''}. Try again.`; }
+          busy = false;
+        }
         rerender();
       };
+    });
+    app.querySelectorAll('[data-av]').forEach((b) => {
+      b.onclick = () => {
+        const [k, v] = b.dataset.av.split(':');
+        draft[k] = k === 'skin' ? Number(v) : v;
+        const y = window.scrollY; rerender(); window.scrollTo(0, y);
+      };
+    });
+    app.querySelectorAll('[data-avtab]').forEach((b) => {
+      b.onclick = () => { avTab = b.dataset.avtab; const y = window.scrollY; rerender(); window.scrollTo(0, y); };
     });
     app.querySelectorAll('[data-remove]').forEach((b) => {
       b.onclick = async () => {
@@ -296,5 +402,6 @@
     });
   }
 
-  window.Crew = { enabled, init, render, onCollect, onUncheck, get signedIn() { return Boolean(session && profile); } };
+  window.Crew = { enabled, init, render, onCollect, onUncheck, get signedIn() { return Boolean(session && profile); },
+    get isFounder() { return Boolean(session && founderId && founderId === session.user.id); } };
 })();

@@ -355,3 +355,48 @@ button { font: inherit; color: inherit; }
   position: relative; margin-top: 14px; background: none; border: 0; padding: 8px;
   color: rgba(255,255,255,.75); font: 500 14px var(--body); text-decoration: underline; cursor: pointer;
 }
+
+/* Spotter's license (avatar card) */
+.license { background: #FBFAF4; border: 2px solid var(--ink); border-radius: 10px; box-shadow: 3px 3px 0 var(--ink); overflow: hidden; margin-bottom: 14px; }
+.friend-card .license { margin: -2px -2px 16px; box-shadow: none; }
+.lic-strip { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: var(--red); color: #fff;
+  font: 800 14px/1 var(--cond); letter-spacing: .14em; text-transform: uppercase; }
+.lic-strip span:last-child { color: var(--yellow); }
+.lic-body { display: flex; gap: 14px; padding: 12px; align-items: center;
+  background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(31,42,68,.035) 10px 11px); }
+.lic-photo { flex: none; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; line-height: 0; background: #D8E2EC; }
+.lic-info { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.lic-name { font: 800 26px/1 var(--cond); text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lic-field small { display: block; font: 700 11px/1.1 var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.lic-field b { font: 700 18px/1.1 var(--mono); }
+.lic-field .fc { color: var(--red); font-size: 22px; letter-spacing: .06em; }
+.lic-actions { display: flex; gap: 10px; padding: 0 12px 12px; }
+.lic-actions .btn { flex: 1; margin: 0; padding: 0 10px; }
+
+/* Avatar builder */
+.av-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin: 4px -2px 6px; scrollbar-width: none; }
+.av-tabs button { flex: none; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink);
+  font: 700 15px/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.av-tabs button.on { background: var(--ink); color: #fff; }
+.av-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.av-opt { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; background: #fff; border: 2px solid var(--ink);
+  border-radius: 8px; color: var(--ink); cursor: pointer; font: 600 14px/1.15 var(--body); text-align: center; }
+.av-opt svg { border-radius: 4px; }
+.av-opt.on { background: #FFF6D6; box-shadow: inset 0 0 0 2px var(--yellow); outline: 3px solid var(--red); outline-offset: -1px; }
+.av-opt small { font: 600 11px/1.15 var(--body); color: var(--ink-soft); }
+.av-opt small.earned { color: #2E7D4F; font-weight: 700; }
+.av-opt.locked { cursor: default; border-style: dashed; background: transparent; }
+.av-opt.locked svg { filter: grayscale(1); opacity: .45; }
+.av-sub { margin: 4px 0 8px; font: 700 13px/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.sw { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--ink); cursor: pointer; padding: 0; }
+.sw.on { outline: 3px solid var(--red); outline-offset: 2px; }
+.av-hint { margin: 14px 0 0; font-size: 14px; color: var(--ink-soft); }
+
+/* Avatars on the leaderboard */
+.row-av { flex: none; line-height: 0; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+
+/* Gear unlock messages */
+.toast.gear { background: #2E7D4F; }
+.reveal .gear-note { position: relative; margin: 0 0 14px; padding: 8px 14px; border-radius: 6px; background: #2E7D4F; color: #fff; font-weight: 600; }
+.toast.gear span { white-space: normal; line-height: 1.3; }

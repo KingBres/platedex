@@ -1,0 +1,208 @@
+/* Platedex avatars: flat "license photo" portraits in the Road Atlas style.
+   An avatar is a small object like { skin: 2, head: 'round', hair: 'part', ... }.
+   Some gear is locked until you hit plate milestones (honor system, like the rest). */
+(() => {
+  'use strict';
+
+  const INK = '#1F2A44';
+  const SKIN = ['#F6D7BE', '#EBC09B', '#D49A6A', '#B07A4F', '#8A5734', '#5E3A22'];
+  const HAIR_COLORS = { black: '#1E1A1A', brown: '#5B3A22', blonde: '#E2B754', red: '#B4462A', gray: '#A9ADB3', blue: '#3D6FD1' };
+  const SHIRT_COLORS = { red: '#C8312B', navy: '#1F2A44', yellow: '#F2C230', green: '#2E7D4F', sky: '#6FA8DC', white: '#F4F4F0' };
+
+  // Each option: [value, label, unlockId?]
+  const OPTIONS = {
+    head: [['round', 'Round'], ['oval', 'Oval'], ['square', 'Square'], ['long', 'Long']],
+    hair: [['bald', 'Bald'], ['buzz', 'Buzz'], ['part', 'Side part'], ['curly', 'Curly'], ['long', 'Long'], ['bun', 'Bun']],
+    glasses: [['none', 'None'], ['round', 'Round'], ['square', 'Square'], ['aviators', 'Aviators', 'p10'], ['gold', 'Gold shades', 's3']],
+    facial: [['none', 'None'], ['stubble', 'Stubble'], ['mustache', 'Mustache'], ['goatee', 'Goatee'], ['beard', 'Full beard']],
+    shirt: [['tee', 'Tee'], ['polo', 'Polo'], ['hoodie', 'Hoodie'], ['flannel', 'Flannel', 'ne'], ['varsity', 'Varsity jacket', 'p20'],
+      ['platetee', 'Plate tee', 'p35'], ['racing', 'Racing jacket', 'p50'], ['shiny', 'Shiny bomber', 's1']],
+    hat: [['none', 'None'], ['beanie', 'Beanie'], ['trucker', 'Road trip cap', 'p5'], ['bucket', 'Bucket hat', 'state'], ['crown', 'Crown', 'founder']],
+  };
+
+  // Milestones. `test` gets stats: { plates, shinies, neStates, fullState, founder }
+  const UNLOCKS = {
+    p5: { label: 'Spot 5 plates', test: (s) => s.plates >= 5 },
+    p10: { label: 'Spot 10 plates', test: (s) => s.plates >= 10 },
+    p20: { label: 'Spot 20 plates', test: (s) => s.plates >= 20 },
+    p35: { label: 'Spot 35 plates', test: (s) => s.plates >= 35 },
+    p50: { label: 'Spot 50 plates', test: (s) => s.plates >= 50 },
+    s1: { label: 'Find a shiny', test: (s) => s.shinies >= 1 },
+    s3: { label: 'Find 3 shinies', test: (s) => s.shinies >= 3 },
+    ne: { label: 'Spot a plate from all 6 New England states', test: (s) => s.neStates >= 6 },
+    state: { label: 'Spot every plate in one state', test: (s) => s.fullState },
+    founder: { label: 'Only for the founder', test: (s) => s.founder },
+  };
+
+  function stats(collected, plateIndex, catalog, founder) {
+    const ids = Object.keys(collected || {}).filter((id) => plateIndex[id]);
+    const ne = new Set(ids.map((id) => plateIndex[id].state).filter((st) => st.region === 'New England').map((st) => st.id));
+    const fullState = (catalog ? catalog.states : []).some((st) => st.plates.length && st.plates.every((p) => collected[p.id]));
+    return {
+      plates: ids.length,
+      shinies: ids.filter((id) => plateIndex[id].plate.rarity === 'shiny').length,
+      neStates: ne.size, fullState, founder: Boolean(founder),
+    };
+  }
+  const unlocked = (st) => Object.keys(UNLOCKS).filter((k) => UNLOCKS[k].test(st));
+  // Gear names that need a given unlock
+  const gearFor = (key) => Object.values(OPTIONS).flat().filter((o) => o[2] === key).map((o) => o[1]);
+
+  function random() {
+    const pick = (a) => a[Math.floor(Math.random() * a.length)];
+    const free = (k) => OPTIONS[k].filter((o) => !o[2]).map((o) => o[0]);
+    return {
+      skin: Math.floor(Math.random() * SKIN.length), head: pick(free('head')), hair: pick(['buzz', 'part', 'curly', 'long', 'bun']),
+      hairColor: pick(['black', 'brown', 'blonde', 'red']), glasses: Math.random() < 0.3 ? pick(['round', 'square']) : 'none',
+      facial: 'none', shirt: pick(['tee', 'polo', 'hoodie']), shirtColor: pick(Object.keys(SHIRT_COLORS)), hat: 'none',
+    };
+  }
+  const DEFAULT = { skin: 1, head: 'round', hair: 'part', hairColor: 'brown', glasses: 'none', facial: 'none', shirt: 'tee', shirtColor: 'red', hat: 'none' };
+  const clean = (a) => {
+    const o = Object.assign({}, DEFAULT, a || {});
+    if (!SKIN[o.skin]) o.skin = DEFAULT.skin;
+    for (const k of Object.keys(OPTIONS)) if (!OPTIONS[k].some((x) => x[0] === o[k])) o[k] = DEFAULT[k];
+    if (!HAIR_COLORS[o.hairColor]) o.hairColor = DEFAULT.hairColor;
+    if (!SHIRT_COLORS[o.shirtColor]) o.shirtColor = DEFAULT.shirtColor;
+    return o;
+  };
+
+  // ---------- Drawing (viewBox 0 0 100 100) ----------
+  const HEADS = { // half width, top, bottom
+    round: { w: 19, t: 23, b: 65 }, oval: { w: 16.5, t: 21, b: 66 }, square: { w: 19, t: 23, b: 64 }, long: { w: 16.5, t: 19, b: 67 },
+  };
+  let uid = 0;
+  const S = `stroke="${INK}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"`;
+
+  function headShape(h, fill) {
+    const { w, t, b } = HEADS[h];
+    if (h === 'square') return `<rect x="${50 - w}" y="${t}" width="${w * 2}" height="${b - t}" rx="9" fill="${fill}" ${S}/>`;
+    if (h === 'long') return `<rect x="${50 - w}" y="${t}" width="${w * 2}" height="${b - t}" rx="15" fill="${fill}" ${S}/>`;
+    return `<ellipse cx="50" cy="${(t + b) / 2}" rx="${w}" ry="${(b - t) / 2}" fill="${fill}" ${S}/>`;
+  }
+
+  function hairBack(a, H, col) {
+    if (a.hair !== 'long') return '';
+    const { w, t } = H;
+    return `<path d="M${50 - w - 4} ${t + 14} Q${50 - w - 6} ${t - 3} 50 ${t - 3} Q${50 + w + 6} ${t - 3} ${50 + w + 4} ${t + 14} L${50 + w + 6} 80 L${50 - w - 6} 80 Z" fill="${col}" ${S}/>`;
+  }
+
+  function hairTop(a, H, col) {
+    const { w, t } = H;
+    const L = 50 - w, R = 50 + w;
+    const cap = (depth) => `M${L - 0.5} ${t + depth} Q${L - 1} ${t - 3} 50 ${t - 3} Q${R + 1} ${t - 3} ${R + 0.5} ${t + depth} Q${R - 4} ${t + 6} 50 ${t + 6} Q${L + 4} ${t + 6} ${L - 0.5} ${t + depth} Z`;
+    switch (a.hair) {
+      case 'buzz': return `<path d="${cap(10)}" fill="${col}" opacity=".85" ${S}/>`;
+      case 'part': return `<path d="M${L - 1} ${t + 15} Q${L - 2} ${t - 4} 52 ${t - 4} Q${R + 2} ${t - 3} ${R + 1} ${t + 14} Q${R - 3} ${t + 6} ${50 + 4} ${t + 5} Q${L + 10} ${t + 9} ${L - 1} ${t + 15} Z" fill="${col}" ${S}/><path d="M${50 + 4} ${t + 5} Q${50 - 2} ${t + 1} ${50 - 3} ${t - 3}" fill="none" stroke="${INK}" stroke-width="1.6"/>`;
+      case 'curly': {
+        let c = '';
+        for (let i = 0; i <= 6; i++) {
+          const ang = Math.PI * (1 - i / 6);
+          c += `<circle cx="${(50 + Math.cos(ang) * (w + 1)).toFixed(1)}" cy="${(t + 9 - Math.sin(ang) * 11).toFixed(1)}" r="6" fill="${col}" ${S}/>`;
+        }
+        return c + `<path d="${cap(9)}" fill="${col}"/>`;
+      }
+      case 'long': return `<path d="${cap(16)}" fill="${col}" ${S}/>`;
+      case 'bun': return `<circle cx="50" cy="${t - 6}" r="7" fill="${col}" ${S}/><path d="${cap(12)}" fill="${col}" ${S}/>`;
+      default: return '';
+    }
+  }
+
+  function face(a, H, hairCol) {
+    const { b } = H;
+    const ey = 45;
+    let f = `<circle cx="43" cy="${ey}" r="1.9" fill="${INK}"/><circle cx="57" cy="${ey}" r="1.9" fill="${INK}"/>`;
+    f += `<path d="M50 ${ey + 2} L48.5 ${ey + 7} L51 ${ey + 7}" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const mouthY = Math.min(b - 8, 57);
+    switch (a.facial) {
+      case 'stubble': f += `<path d="M${50 - 14} ${mouthY - 5} Q${50 - 13} ${b + 1} 50 ${b + 1} Q${50 + 13} ${b + 1} ${50 + 14} ${mouthY - 5} Q50 ${mouthY + 1} ${50 - 14} ${mouthY - 5} Z" fill="${hairCol}" opacity=".28"/>`; break;
+      case 'beard': f += `<path d="M${50 - 15} ${mouthY - 9} Q${50 - 15} ${b + 6} 50 ${b + 6} Q${50 + 15} ${b + 6} ${50 + 15} ${mouthY - 9} Q${50 + 9} ${mouthY - 2} 50 ${mouthY - 3} Q${50 - 9} ${mouthY - 2} ${50 - 15} ${mouthY - 9} Z" fill="${hairCol}" ${S}/>`; break;
+      case 'goatee': f += `<path d="M45 ${b - 4} Q50 ${b + 4} 55 ${b - 4} Q50 ${b - 1} 45 ${b - 4} Z" fill="${hairCol}" ${S}/>`; break;
+      default: break;
+    }
+    f += `<path d="M45 ${mouthY} Q50 ${mouthY + 4} 55 ${mouthY}" fill="none" stroke="${a.facial === 'beard' ? '#fff' : INK}" stroke-width="1.8" stroke-linecap="round"/>`;
+    if (a.facial === 'mustache' || a.facial === 'goatee') f += `<path d="M42.5 ${mouthY - 1.5} Q46 ${mouthY - 6} 50 ${mouthY - 3} Q54 ${mouthY - 6} 57.5 ${mouthY - 1.5} Q50 ${mouthY - 3} 42.5 ${mouthY - 1.5} Z" fill="${hairCol}" ${S} stroke-width="1.6"/>`;
+    return f;
+  }
+
+  function glasses(a) {
+    const y = 45;
+    switch (a.glasses) {
+      case 'round': return `<g fill="rgba(255,255,255,.25)" ${S} stroke-width="2"><circle cx="42.5" cy="${y}" r="5.2"/><circle cx="57.5" cy="${y}" r="5.2"/></g><path d="M47.7 ${y} Q50 ${y - 2} 52.3 ${y}" fill="none" stroke="${INK}" stroke-width="2"/>`;
+      case 'square': return `<g fill="rgba(255,255,255,.25)" ${S} stroke-width="2"><rect x="36" y="${y - 4.5}" width="12" height="9" rx="2"/><rect x="52" y="${y - 4.5}" width="12" height="9" rx="2"/></g><path d="M48 ${y - 1} L52 ${y - 1}" stroke="${INK}" stroke-width="2"/>`;
+      case 'aviators':
+      case 'gold': {
+        const rim = a.glasses === 'gold' ? '#D9A521' : INK;
+        const lens = a.glasses === 'gold' ? '#3B2C10' : '#2B3550';
+        const one = (cx, flip) => `<path d="M${cx - 6 * flip} ${y - 4} L${cx + 6 * flip} ${y - 4} Q${cx + 7 * flip} ${y + 6} ${cx} ${y + 6} Q${cx - 6.5 * flip} ${y + 5} ${cx - 6 * flip} ${y - 4} Z" fill="${lens}" stroke="${rim}" stroke-width="1.8" stroke-linejoin="round"/>`;
+        return one(42.5, 1) + one(57.5, -1) + `<path d="M48.5 ${y - 3} L51.5 ${y - 3}" stroke="${rim}" stroke-width="2"/><path d="M38.5 ${y - 2} l2.5 2" stroke="rgba(255,255,255,.6)" stroke-width="1.4" stroke-linecap="round"/>`;
+      }
+      default: return '';
+    }
+  }
+
+  function body(a, id) {
+    const col = SHIRT_COLORS[a.shirtColor];
+    const shape = 'M12 101 Q13 80 34 75 L66 75 Q87 80 88 101 Z';
+    const clip = `<clipPath id="b${id}"><path d="${shape}"/></clipPath>`;
+    let fill = col, extra = '';
+    const light = a.shirtColor === 'white' || a.shirtColor === 'yellow';
+    const trim = light ? INK : '#fff';
+    switch (a.shirt) {
+      case 'polo':
+        extra = `<path d="M41 75 L50 85 L45 89 L38 77 Z M59 75 L50 85 L55 89 L62 77 Z" fill="${col}" ${S} stroke-width="2"/><path d="M50 85 L50 95" stroke="${INK}" stroke-width="1.8"/><circle cx="50" cy="90" r="1" fill="${INK}"/>`; break;
+      case 'hoodie':
+        extra = `<path d="M33 76 Q50 92 67 76" fill="none" ${S}/><path d="M45 83 L44 94 M55 83 L56 94" stroke="${trim}" stroke-width="1.8" stroke-linecap="round"/>`; break;
+      case 'flannel': {
+        let lines = '';
+        for (let x = 8; x < 95; x += 9) lines += `<path d="M${x} 70 L${x} 101" stroke="${INK}" stroke-width="2.4" opacity=".35"/>`;
+        for (let y = 79; y < 101; y += 8) lines += `<path d="M5 ${y} L95 ${y}" stroke="${INK}" stroke-width="2.4" opacity=".35"/>`;
+        extra = `<g clip-path="url(#b${id})">${lines}</g><path d="M42 75 L50 86 L58 75" fill="none" ${S} stroke-width="2"/>`; break;
+      }
+      case 'varsity':
+        extra = `<g clip-path="url(#b${id})"><path d="M5 70 L30 70 L27 101 L5 101 Z M95 70 L70 70 L73 101 L95 101 Z" fill="#F4F4F0"/></g><path d="M30 77 L27 101 M70 77 L73 101" stroke="${INK}" stroke-width="2"/><path d="M40 75 Q50 82 60 75" fill="none" stroke="${trim}" stroke-width="3"/><text x="38" y="97" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="15" fill="${trim}" stroke="${light ? 'none' : INK}" stroke-width=".6">P</text>`; break;
+      case 'platetee':
+        extra = `<path d="M40 75 Q50 81 60 75" fill="none" ${S} stroke-width="2"/><rect x="38" y="85" width="24" height="12" rx="2" fill="#fff" ${S} stroke-width="1.6"/><text x="50" y="94.5" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="7" fill="#C8312B">DEX 1</text>`; break;
+      case 'racing': {
+        let ch = '';
+        for (let i = 0; i < 6; i++) for (let j = 0; j < 2; j++) if ((i + j) % 2 === 0) ch += `<rect x="${44 + j * 6}" y="${75 + i * 4.5}" width="6" height="4.5" fill="${trim}"/>`;
+        extra = `<g clip-path="url(#b${id})">${ch}</g><path d="M38 75 L38 101 M62 75 L62 101" stroke="${trim}" stroke-width="2.5"/>`; break;
+      }
+      case 'shiny':
+        fill = '#E7B92E';
+        extra = `<path d="M40 75 Q50 83 60 75" fill="none" stroke="${INK}" stroke-width="3"/><g fill="#fff"><path d="M28 88 l1.5 -4 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 Z"/><path d="M67 92 l1 -3 l1 3 l3 1 l-3 1 l-1 3 l-1 -3 l-3 -1 Z"/><path d="M58 83 l.8 -2 l.8 2 l2 .8 l-2 .8 l-.8 2 l-.8 -2 l-2 -.8 Z"/></g>`; break;
+      default:
+        extra = `<path d="M40 75 Q50 82 60 75" fill="none" ${S} stroke-width="2"/>`;
+    }
+    const hood = a.shirt === 'hoodie' ? `<path d="M28 82 Q26 66 38 66 L62 66 Q74 66 72 82 Z" fill="${col}" ${S}/>` : '';
+    return { clip, back: hood, front: `<path d="${shape}" fill="${fill}" ${S}/>${extra}` };
+  }
+
+  function hat(a, H) {
+    const { w, t } = H;
+    const L = 50 - w - 2, R = 50 + w + 2;
+    switch (a.hat) {
+      case 'beanie': return `<path d="M${L} ${t + 11} Q${L} ${t - 9} 50 ${t - 9} Q${R} ${t - 9} ${R} ${t + 11} Z" fill="#C8312B" ${S}/><rect x="${L - 1}" y="${t + 6}" width="${R - L + 2}" height="8" rx="3" fill="#F2C230" ${S}/><circle cx="50" cy="${t - 11}" r="3.5" fill="#F2C230" ${S}/>`;
+      case 'trucker': return `<path d="M${L} ${t + 9} Q${L} ${t - 9} 50 ${t - 9} Q${R} ${t - 9} ${R} ${t + 9} Z" fill="#1F2A44" ${S}/><path d="M${L + 6} ${t + 9} Q${L + 6} ${t - 7} 50 ${t - 7} Q${R - 6} ${t - 7} ${R - 6} ${t + 9} Z" fill="#fff" ${S} stroke-width="1.8"/><text x="50" y="${t + 5}" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="9" fill="#C8312B">P</text><path d="M${L - 3} ${t + 9} Q50 ${t + 5} ${R + 3} ${t + 9} Q${R + 1} ${t + 14} 50 ${t + 12} Q${L - 1} ${t + 14} ${L - 3} ${t + 9} Z" fill="#C8312B" ${S}/>`;
+      case 'bucket': return `<path d="M${L + 2} ${t + 8} L${L + 5} ${t - 8} Q50 ${t - 12} ${R - 5} ${t - 8} L${R - 2} ${t + 8} Z" fill="#E9DFC4" ${S}/><path d="M${L - 7} ${t + 13} Q50 ${t + 2} ${R + 7} ${t + 13} Q50 ${t + 9} ${L - 7} ${t + 13} Z" fill="#E9DFC4" ${S}/><path d="M${L + 3} ${t + 3} Q50 ${t - 1} ${R - 3} ${t + 3}" fill="none" stroke="#2E7D4F" stroke-width="2.5"/>`;
+      case 'crown': return `<path d="M${L + 1} ${t + 6} L${L - 1} ${t - 12} L${L + 9} ${t - 3} L50 ${t - 16} L${R - 9} ${t - 3} L${R + 1} ${t - 12} L${R - 1} ${t + 6} Z" fill="#F2C230" ${S}/><circle cx="50" cy="${t - 1}" r="2.6" fill="#C8312B" ${S} stroke-width="1.4"/><circle cx="${L + 6}" cy="${t + 1}" r="1.8" fill="#6FA8DC"/><circle cx="${R - 6}" cy="${t + 1}" r="1.8" fill="#6FA8DC"/>`;
+      default: return '';
+    }
+  }
+
+  // Returns an <svg> string. opts: { size, bg: false to skip the photo backdrop, title }
+  function render(raw, opts = {}) {
+    const a = clean(raw);
+    const id = `av${++uid}`;
+    const H = HEADS[a.head];
+    const skin = SKIN[a.skin];
+    const hairCol = HAIR_COLORS[a.hairColor];
+    const b = body(a, id);
+    const ears = `<ellipse cx="${50 - H.w}" cy="47" rx="3.2" ry="4.5" fill="${skin}" ${S} stroke-width="2"/><ellipse cx="${50 + H.w}" cy="47" rx="3.2" ry="4.5" fill="${skin}" ${S} stroke-width="2"/>`;
+    const bg = opts.bg === false ? '' : `<rect width="100" height="100" fill="#D8E2EC"/><path d="M0 22 H100 M0 44 H100 M0 66 H100" stroke="#C5D2DF" stroke-width="1.2"/>`;
+    const size = opts.size || 64;
+    return `<svg class="avatar" viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${opts.title ? String(opts.title).replace(/"/g, '&quot;') : 'Avatar'}"><defs>${b.clip}<clipPath id="f${id}"><rect width="100" height="100"/></clipPath></defs><g clip-path="url(#f${id})">${bg}${hairBack(a, H, hairCol)}${b.back}<rect x="44" y="58" width="12" height="20" fill="${skin}" ${S}/>${b.front}${ears}${headShape(a.head, skin)}${face(a, H, hairCol)}${a.hat === 'none' ? hairTop(a, H, hairCol) : (a.hair === 'long' || a.hair === 'curly' ? `<path d="M${50 - H.w - 1} ${H.t + 10} L${50 - H.w - 1} ${H.t + 22} L${50 - H.w + 3} ${H.t + 12} Z M${50 + H.w + 1} ${H.t + 10} L${50 + H.w + 1} ${H.t + 22} L${50 + H.w - 3} ${H.t + 12} Z" fill="${hairCol}" ${S} stroke-width="1.6"/>` : '')}${glasses(a)}${hat(a, H)}</g></svg>`;
+  }
+
+  window.Avatar = { render, OPTIONS, UNLOCKS, SKIN, HAIR_COLORS, SHIRT_COLORS, stats, unlocked, gearFor, random, clean };
+})();
