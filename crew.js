@@ -249,7 +249,8 @@
     if (avTab === 'head') extra = `<h3 class="av-sub">Skin tone</h3>${swatches('skin', Object.fromEntries(A.SKIN.map((c, i) => [i, c])))}`;
     if (avTab === 'hair' || avTab === 'facial') extra = `<h3 class="av-sub">Hair color</h3>${swatches('hairColor', A.HAIR_COLORS)}`;
     if (avTab === 'shirt') extra = `<h3 class="av-sub">Shirt color</h3>${swatches('shirtColor', A.SHIRT_COLORS)}`;
-    const opts = A.OPTIONS[avTab].map(([v, label, need]) => {
+    // Founder-only gear (the crown) is invisible to everyone else
+    const opts = A.OPTIONS[avTab].filter((o) => o[2] !== 'founder' || open.has('founder')).map(([v, label, need]) => {
       const locked = need && !open.has(need);
       const on = draft[avTab] === v;
       return `<button class="av-opt${on ? ' on' : ''}${locked ? ' locked' : ''}" data-av="${avTab}:${v}"${locked ? ' disabled' : ''} aria-pressed="${on}">
