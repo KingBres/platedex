@@ -439,3 +439,14 @@ button { font: inherit; color: inherit; }
 
 /* Delete account */
 .delete-acct { display: block; margin: 26px auto 6px; background: none; border: 0; padding: 8px; color: var(--red-ink); font: 600 14px var(--body); text-decoration: underline; cursor: pointer; text-align: center; max-width: 320px; }
+
+/* More v2 type styles (Connecticut and beyond) */
+.plate.v2 .v2-state.serif { font-family: 'Times New Roman', Georgia, serif; font-weight: 500; letter-spacing: .01em; }
+.plate.v2 .v2-state.bold { font-weight: 800; font-size: .8em; letter-spacing: .08em; }
+.plate.v2 .v2-slogan.serif { font-family: 'Times New Roman', Georgia, serif; font-weight: 500; font-size: 8cqi; }
+.plate.v2 .v2-slogan.caps { font-family: var(--cond); font-weight: 700; font-size: 7.5cqi; letter-spacing: .08em; text-transform: uppercase; }
+.plate.v2 .v2-slogan.serif.caps { font-family: 'Times New Roman', Georgia, serif; font-weight: 600; font-variant: small-caps; text-transform: none; font-size: 8.5cqi; letter-spacing: .03em; }
+.plate.v2 .v2-slogan.big { font-size: 10cqi; font-weight: 800; }
+.plate.v2.shift-left .v2-serial { margin-right: 22%; }
+.plate.v2.shift-left .bolt.r { right: 28%; }
+.plate.v2 .v2-serial.sm { font-size: 27cqi; }

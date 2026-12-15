@@ -243,6 +243,83 @@ window.PLATE_MOTIFS = (() => {
         <text x="130" y="88">INVENTORS</text><text x="70" y="94">ASTRONAUTS</text><text x="60" y="16">PRESIDENTS</text>
       </g>
       <path d="M150 30 L196 52 L150 74Z" fill="#C8312B" opacity=".85"/>`,
+    // ---------- Connecticut (from licenseplates.cc references, Dec 2026) ----------
+    // Standard: blue fading to pale gray, little state outline top left
+    'ct-std': `
+      <defs><linearGradient id="ctstd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FAEDD"/><stop offset=".55" stop-color="#DCE8F4"/><stop offset="1" stop-color="#C9D3DF"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#ctstd)"/>
+      <path d="M10 9 L29 8 L30 16 L26 16 L21 18.5 L15 20 L11 19.5 Z" fill="#1E3170"/>`,
+
+    // Preserve the Sound: Saybrook Breakwater Light on rocks, water, marsh grass at right
+    'ct-sound': `
+      <defs><linearGradient id="ctsnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6DB6E6"/><stop offset=".7" stop-color="#E4F2FB"/><stop offset="1" stop-color="#E4F2FB"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#ctsnd)"/>
+      <rect x="0" y="80" width="200" height="20" fill="#4E9FDA"/>
+      <path d="M6 87 q5 -3 10 0 t10 0 M40 92 q5 -3 10 0 t10 0 M120 88 q5 -3 10 0 t10 0" stroke="#fff" stroke-width="1.3" fill="none" opacity=".8"/>
+      <path d="M8 82 Q14 72 24 74 Q34 70 44 76 Q52 78 56 82 Z" fill="#3A3F45"/>
+      <path d="M22 75 L24 38 L38 38 L40 75 Z" fill="#fff" stroke="#22262B" stroke-width="1.2"/>
+      <path d="M23.4 48 H38.6 M23 60 H39" stroke="#C9CDD2" stroke-width="1"/>
+      <rect x="20" y="34" width="22" height="4" fill="#22262B"/>
+      <path d="M20 34 v-3 h22 v3" stroke="#22262B" stroke-width="1" fill="none"/>
+      <rect x="25" y="20" width="12" height="11" fill="#22262B"/><rect x="27" y="22" width="8" height="7" fill="#F5E6A8"/>
+      <path d="M24 20 Q31 12 38 20 Z" fill="#22262B"/><path d="M31 11 v3" stroke="#22262B" stroke-width="1.2"/>
+      <rect x="29" y="62" width="4" height="7" fill="#22262B"/>
+      <g stroke="#3E8E4A" stroke-width="1.6" fill="none" stroke-linecap="round">
+        <path d="M172 92 Q170 70 164 52"/><path d="M178 92 Q178 66 174 44"/><path d="M184 92 Q186 70 192 52"/><path d="M188 92 Q194 76 198 66"/><path d="M168 92 Q164 80 156 70"/><path d="M181 92 Q181 72 184 56"/>
+      </g>`,
+
+    // United We Stand: sky fading to white, navy band along the bottom with flag-filled US maps
+    'ct-uws': `
+      <defs><linearGradient id="ctuws" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AA7DD"/><stop offset=".72" stop-color="#FFFFFF"/></linearGradient>
+        <pattern id="ctflag" width="20" height="2.4" patternUnits="userSpaceOnUse"><rect width="20" height="1.2" fill="#C8202A"/><rect y="1.2" width="20" height="1.2" fill="#fff"/></pattern></defs>
+      <rect width="200" height="100" fill="url(#ctuws)"/>
+      <rect x="0" y="80" width="200" height="20" fill="#16306E"/>
+      <g id="ctusa"><path d="M6 84 L30 83 L33 86 L31 92 L27 95 L24 93 L14 94 L9 91 Z" fill="url(#ctflag)"/><rect x="6" y="83.5" width="9" height="4.5" fill="#1D3E91"/></g>
+      <use href="#ctusa" x="160"/>`,
+
+    // Caring for Pets: golden dog and orange cat sitting at left on green grass
+    'ct-pets': `
+      <defs><linearGradient id="ctpet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AA7DD"/><stop offset=".7" stop-color="#FFFFFF"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#ctpet)"/>
+      <path d="M0 80 L8 77 L16 79 L26 76 L40 78 L60 76 L90 78 L130 76 L170 78 L200 76 L200 96 L0 96 Z" fill="#22B14C"/>
+      <path d="M9 80 C7 66 9 54 14 46 C15 42 17 40 20 39 L28 39 C31 44 33 54 33 66 L33 80 Z" fill="#E7BE6C" stroke="#9C7A3C" stroke-width="1"/>
+      <path d="M13 80 V66 M19 80 V64" stroke="#9C7A3C" stroke-width="1"/>
+      <ellipse cx="22" cy="30" rx="8" ry="8.5" fill="#E7BE6C" stroke="#9C7A3C" stroke-width="1"/>
+      <ellipse cx="30" cy="33" rx="5.5" ry="3.8" fill="#F0CF86" stroke="#9C7A3C" stroke-width="1"/>
+      <ellipse cx="34.6" cy="31.8" rx="1.8" ry="1.4" fill="#222"/>
+      <path d="M17 24 C12 25 11 33 14 39 C17 38 18 32 18 27 Z" fill="#CF9C45" stroke="#9C7A3C" stroke-width="1"/>
+      <circle cx="25" cy="27.5" r="1.2" fill="#222"/>
+      <path d="M29 36.5 Q31 38.5 33 36.6" stroke="#7A3B2B" stroke-width=".9" fill="none"/>
+      <path d="M17 40 Q23 43.5 29 40" stroke="#C0392B" stroke-width="2" fill="none"/>
+      <path d="M28 80 C26 70 27 62 31 57 L30 50 L34 53.5 L39 53.5 L42 49.5 L42.5 57 C45.5 62 45.5 70 44 80 Z" fill="#F08A24" stroke="#A85A12" stroke-width="1"/>
+      <path d="M33 66 L40 66 M32.5 71 L41 71" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="34.2" cy="58.5" r=".9" fill="#222"/><circle cx="39.4" cy="58.5" r=".9" fill="#222"/><path d="M36.2 61 l.6 .7 l.6 -.7" stroke="#222" stroke-width=".6" fill="none"/>
+      <circle cx="8" cy="84" r="3.2" fill="#E03A2F"/><path d="M5 84 h6" stroke="#fff" stroke-width=".9"/>`,
+
+    // Veteran: waving US flag on a pole at left, sky fading to white
+    'ct-vet': `
+      <defs><linearGradient id="ctvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AA7DD"/><stop offset=".72" stop-color="#FFFFFF"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#ctvet)"/>
+      <rect x="9" y="22" width="2" height="66" fill="#6A6F76"/>
+      <g>
+        <path d="M11 24 C20 21 28 28 40 25 L40 52 C28 55 20 48 11 51 Z" fill="#fff"/>
+        <g stroke="#C8202A" stroke-width="2.4" fill="none">
+          <path d="M11 25.5 C20 22.5 28 29.5 40 26.5"/><path d="M11 31 C20 28 28 35 40 32"/><path d="M11 36.5 C20 33.5 28 40.5 40 37.5"/>
+          <path d="M11 42 C20 39 28 46 40 43"/><path d="M11 47.5 C20 44.5 28 51.5 40 48.5"/>
+        </g>
+        <path d="M11 24 C15 22.6 19 23.2 23 24.6 L23 38 C19 36.6 15 36 11 37.4 Z" fill="#1D3E91"/>
+      </g>`,
+
+    // The Pizza State: standard look with a pepperoni slice at right
+    'ct-pizza': `
+      <defs><linearGradient id="ctpz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FAEDD"/><stop offset=".55" stop-color="#DCE8F4"/><stop offset="1" stop-color="#C9D3DF"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#ctpz)"/>
+      <path d="M10 9 L29 8 L30 16 L26 16 L21 18.5 L15 20 L11 19.5 Z" fill="#1E3170"/>
+      <path d="M152 26 L194 26 L173 80 Z" fill="#F6C543" stroke="#B9852A" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M150 22 Q172 16 196 22 L194 28 Q172 23 152 28 Z" fill="#D9924A" stroke="#9C5F25" stroke-width="1.2"/>
+      <g fill="#C8312B"><circle cx="163" cy="36" r="4"/><circle cx="181" cy="37" r="4"/><circle cx="172" cy="51" r="3.6"/><circle cx="174" cy="66" r="2.6"/></g>
+      <path d="M160 44 q2 4 0 8 M186 44 q-2 4 -1 7" stroke="#F9DE86" stroke-width="1.4" fill="none"/>`,
+
   };
 
   const EMBLEMS = {
