@@ -101,7 +101,8 @@
             "fg": "#0C2340",
             "accent": "#BD3039",
             "slogan": "Red Sox",
-            "emblem": "sock"
+            "emblem": "sock",
+            "prefix": "RS"
           },
           "spot": "Look for the Red Sox name and team colors."
         },
@@ -117,7 +118,8 @@
             "accent": "#1F3F8F",
             "slogan": "United We Stand",
             "scene": "stripes",
-            "shift": "right"
+            "shift": "right",
+            "prefix": "US"
           },
           "spot": "Look for a waving flag on the left and 'United We Stand' along the bottom."
         },
