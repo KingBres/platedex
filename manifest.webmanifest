@@ -1,0 +1,15 @@
+{
+  "name": "Platedex",
+  "short_name": "Platedex",
+  "description": "Spot license plates. Fill your Platedex.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E6EDE6",
+  "theme_color": "#E6EDE6",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

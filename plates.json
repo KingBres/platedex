@@ -1,0 +1,868 @@
+{
+  "version": 1,
+  "updated": "2026-12-14",
+  "notes": "Standard passenger plates plus popular specialty plates (specialty: true). Rarity is a best guess at how often you'd see each one on the road today. Edit freely. Priority: New England and the Northeast. 'art' is a rough color sketch for drawing each plate in the app, not the real artwork.",
+  "rarityTiers": {
+    "common": "Everywhere. The current or recent standard plate.",
+    "uncommon": "Still valid, being phased out. You'll see a few on any long drive.",
+    "rare": "Old design still hanging on. A good find.",
+    "shiny": "Barely any left on the road. Bragging rights."
+  },
+  "states": [
+    {
+      "id": "MA",
+      "name": "Massachusetts",
+      "region": "New England",
+      "plates": [
+        {
+          "id": "ma-spirit",
+          "name": "Spirit of America",
+          "years": "1987-now",
+          "rarity": "common",
+          "look": "White plate, embossed red serial, 'Massachusetts' and 'The Spirit of America' in blue.",
+          "art": {
+            "bg": "#FFFFFF",
+            "fg": "#B3202A",
+            "accent": "#1F3F8F",
+            "slogan": "The Spirit of America"
+          }
+        },
+        {
+          "id": "ma-green",
+          "name": "Green on white",
+          "years": "1977-1993",
+          "rarity": "shiny",
+          "look": "White plate with an embossed green serial and 'MASSACHUSETTS' at the top, no slogan. Still legal, but few are left and many are too worn to pass inspection.",
+          "art": {
+            "bg": "#FFFFFF",
+            "fg": "#1E6B3A",
+            "accent": "#1E6B3A",
+            "slogan": ""
+          }
+        },
+        {
+          "id": "ma-250",
+          "name": "250 Years of Independence",
+          "rarity": "uncommon",
+          "specialty": true,
+          "look": "Blue plate with '1776' ringed by 13 stars in white and red, '250 Years of Independence' along the bottom. The most popular specialty plate in state history.",
+          "years": "2025-now",
+          "art": {
+            "bg": "#1D3E8A",
+            "fg": "#FFFFFF",
+            "accent": "#FFFFFF",
+            "slogan": "250 Years of Independence"
+          }
+        },
+        {
+          "id": "ma-cape",
+          "name": "Cape Cod and the Islands",
+          "rarity": "uncommon",
+          "specialty": true,
+          "look": "Charity plate. About 33,000 on the road.",
+          "art": {
+            "bg": "linear-gradient(#BFE3F2 0 55%, #EFE3C4 55%)",
+            "fg": "#1F3F8F",
+            "accent": "#B3202A",
+            "slogan": "Cape Cod & the Islands"
+          }
+        },
+        {
+          "id": "ma-whale",
+          "name": "Right Whale",
+          "rarity": "uncommon",
+          "specialty": true,
+          "look": "Charity plate featuring a North Atlantic right whale. About 20,000 on the road.",
+          "art": {
+            "bg": "linear-gradient(#FFFFFF 0 60%, #2C5F8A 60%)",
+            "fg": "#1F3F8F",
+            "accent": "#B3202A",
+            "slogan": "Right Whale"
+          }
+        },
+        {
+          "id": "ma-redsox",
+          "name": "Red Sox",
+          "rarity": "uncommon",
+          "specialty": true,
+          "look": "Red Sox plate, redesigned in 2023. About 19,500 on the road.",
+          "art": {
+            "bg": "#FFFFFF",
+            "fg": "#0C2340",
+            "accent": "#BD3039",
+            "slogan": "Red Sox"
+          }
+        },
+        {
+          "id": "ma-united",
+          "name": "United We Stand",
+          "rarity": "rare",
+          "specialty": true,
+          "look": "Charity plate. About 14,000 on the road.",
+          "art": {
+            "bg": "linear-gradient(#FFFFFF 0 70%, #B3202A 70%)",
+            "fg": "#1F3F8F",
+            "accent": "#1F3F8F",
+            "slogan": "United We Stand"
+          }
+        },
+        {
+          "id": "ma-patriots",
+          "name": "New England Patriots",
+          "rarity": "rare",
+          "specialty": true,
+          "look": "Patriots plate. About 13,500 on the road.",
+          "art": {
+            "bg": "#FFFFFF",
+            "fg": "#002244",
+            "accent": "#C60C30",
+            "slogan": "Patriots"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CT",
+      "name": "Connecticut",
+      "region": "New England",
+      "plates": [
+        {
+          "id": "ct-constitution",
+          "name": "Constitution State",
+          "years": "2000-now",
+          "rarity": "common",
+          "look": "Sky blue to white gradient with a dark blue border, state shape at top left, 'Constitution State' at the bottom.",
+          "art": {
+            "bg": "linear-gradient(#9CC8EC, #FFFFFF)",
+            "fg": "#1B3A6B",
+            "accent": "#1B3A6B",
+            "slogan": "Constitution State"
+          }
+        },
+        {
+          "id": "ct-sound",
+          "name": "Long Island Sound",
+          "rarity": "rare",
+          "specialty": true,
+          "look": "Environmental plate supporting the Sound.",
+          "art": {
+            "bg": "linear-gradient(#FFFFFF 0 60%, #4C8CB5 60%)",
+            "fg": "#1B3A6B",
+            "accent": "#1B3A6B",
+            "slogan": "Long Island Sound"
+          }
+        },
+        {
+          "id": "ct-wildlife",
+          "name": "Conserve Wildlife",
+          "rarity": "rare",
+          "specialty": true,
+          "look": "Environmental plate.",
+          "art": {
+            "bg": "linear-gradient(#FFFFFF 0 60%, #6E8B4E 60%)",
+            "fg": "#1B3A6B",
+            "accent": "#1B3A6B",
+            "slogan": "Conserve Wildlife"
+          }
+        },
+        {
+          "id": "ct-ducks",
+          "name": "Ducks Unlimited",
+          "rarity": "rare",
+          "specialty": true,
+          "look": "Environmental plate.",
+          "art": {
+            "bg": "linear-gradient(#E9EEF0 0 60%, #7A9A8A 60%)",
+            "fg": "#1B3A6B",
+            "accent": "#1B3A6B",
+            "slogan": "Ducks Unlimited"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RI",
+      "name": "Rhode Island",
+      "region": "New England",
+      "plates": [
+        {
+          "id": "ri-ocean",
+          "name": "Ocean plate",
+          "years": "2023-now",
+          "rarity": "common",
+          "look": "Light blue plate with a five-wave graphic, navy serial, 'Ocean State' in script at the bottom.",
+          "art": {
+            "bg": "#CFE6F5",
+            "fg": "#1B2F5C",
+            "accent": "#1B2F5C",
+            "slogan": "Ocean State"
+          }
+        },
+        {
+          "id": "ri-wave",
+          "name": "Wave plate",
+          "years": "1996-2023",
+          "rarity": "common",
+          "look": "White plate with a gray wave graphic, navy serial, 'Ocean State' at the bottom.",
+          "art": {
+            "bg": "linear-gradient(#FFFFFF 0 65%, #C9CDD3 65%)",
+            "fg": "#1B2F5C",
+            "accent": "#1B2F5C",
+            "slogan": "Ocean State"
+          }
+        },
+        {
+          "id": "ri-sailboat",
+          "name": "Sailboat",
+          "years": "1992-now",
+          "rarity": "rare",
+          "look": "White plate with a gray sailboat, red 'RHODE ISLAND' at the top, a blue bar of 13 white stars at the bottom.",
+          "art": {
+            "bg": "linear-gradient(#FFFFFF 0 72%, #1F3F8F 72%)",
+            "fg": "#1F3F8F",
+            "accent": "#B3202A",
+            "slogan": "Ocean State"
+          }
+        },
+        {
+          "id": "ri-shark",
+          "name": "Atlantic Shark Institute",
+          "rarity": "rare",
+          "specialty": true,
+          "look": "Navy serial over a mako shark graphic.",
+          "years": "2023-now",
+          "art": {
+            "bg": "linear-gradient(#DDEBF4 0 50%, #5D7C93 50%)",
+            "fg": "#1B2F5C",
+            "accent": "#1B2F5C",
+            "slogan": "Atlantic Shark Institute"
+          }
+        },
+        {
+          "id": "ri-fire",
+          "name": "Firefighter",
+          "rarity": "rare",
+          "specialty": true,
+          "look": "Only for active or retired firefighters.",
+          "art": {
+            "bg": "#FFFFFF",
+            "fg": "#B3202A",
+            "accent": "#1B2F5C",
+            "slogan": "Firefighter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "NH",
+      "name": "New Hampshire",
+      "region": "New England",
+      "plates": [
+        {
+          "id": "nh-old-man",
+          "name": "Old Man of the Mountain",
+          "years": "1999-now",
+          "rarity": "common",
+          "look": "Old Man of the Mountain and Cannon Mountain against a pale blue sky, dark green embossed serial, 'LIVE FREE OR DIE' at the top.",
+          "art": {
+            "bg": "linear-gradient(#DCEBF7 0 55%, #9AA59A 55%)",
+            "fg": "#1E4D2B",
+            "accent": "#1E4D2B",
+            "slogan": "Live Free or Die"
+          }
+        },
+        {
+          "id": "nh-old-man-white",
+          "name": "Old Man on white",
+          "years": "1987-1998",
+          "rarity": "shiny",
+          "look": "White plate with a pale green Old Man graphic, green serial, 'Live Free or Die' at the bottom.",
+          "art": {
+            "bg": "#FFFFFF",
+            "fg": "#1E4D2B",
+            "accent": "#1E4D2B",
+            "slogan": "Live Free or Die"
+          }
+        },
+        {
+          "id": "nh-moose",
+          "name": "Moose (Conservation)",
+          "rarity": "uncommon",
+          "specialty": true,
+          "look": "Standard plate with a moose logo at the left.",
+          "art": {
+            "bg": "linear-gradient(#DCEBF7 0 55%, #9AA59A 55%)",
+            "fg": "#1E4D2B",
+            "accent": "#1E4D2B",
+            "slogan": "Conservation"
+          }
+        },
+        {
+          "id": "nh-parks",
+          "name": "State Parks",
+          "rarity": "rare",
+          "specialty": true,
+          "look": "Standard plate with a state parks logo at the left. Doubles as a parks pass.",
+          "art": {
+            "bg": "linear-gradient(#DCEBF7 0 55%, #9AA59A 55%)",
+            "fg": "#1E4D2B",
+            "accent": "#1E4D2B",
+            "slogan": "State Parks"
+          }
+        },
+        {
+          "id": "nh-moose-parks",
+          "name": "Moose and Parks",
+          "rarity": "shiny",
+          "specialty": true,
+          "look": "Moose on the left and parks logo on the right. Four digits max.",
+          "art": {
+            "bg": "linear-gradient(#DCEBF7 0 55%, #9AA59A 55%)",
+            "fg": "#1E4D2B",
+            "accent": "#1E4D2B",
+            "slogan": "Moose + Parks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "VT",
+      "name": "Vermont",
+      "region": "New England",
+      "plates": [
+        {
+          "id": "vt-green",
+          "name": "Green Mountain State",
+          "years": "1990-now",
+          "rarity": "common",
+          "look": "Green plate with a white serial in a white box, a white sugar maple, 'Green Mountain State' at the bottom.",
+          "art": {
+            "bg": "#1F5E35",
+            "fg": "#FFFFFF",
+            "accent": "#FFFFFF",
+            "slogan": "Green Mountain State"
+          }
+        },
+        {
+          "id": "vt-falcon",
+          "name": "Conservation (Peregrine falcon)",
+          "rarity": "rare",
+          "specialty": true,
+          "look": "Conservation plate featuring a peregrine falcon.",
+          "years": "1997-now",
+          "art": {
+            "bg": "linear-gradient(#FFFFFF 0 60%, #3F6E8C 60%)",
+            "fg": "#1F5E35",
+            "accent": "#1F5E35",
+            "slogan": "Conservation"
+          }
+        },
+        {
+          "id": "vt-catamount",
+          "name": "Catamount Conservation",
+          "rarity": "rare",
+          "specialty": true,
+          "look": "Conservation plate.",
+          "years": "2006-now",
+          "art": {
+            "bg": "linear-gradient(#F2EEE6 0 60%, #8A7356 60%)",
+            "fg": "#1F5E35",
+            "accent": "#1F5E35",
+            "slogan": "Catamount"
+          }
+        },
+        {
+          "id": "vt-republic",
+          "name": "Republic of Vermont 1777-1791",
+          "rarity": "shiny",
+          "specialty": true,
+          "look": "Commemorative plate from 1976.",
+          "art": {
+            "bg": "#1F5E35",
+            "fg": "#FFFFFF",
+            "accent": "#F2C230",
+            "slogan": "Republic of Vermont"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ME",
+      "name": "Maine",
+      "region": "New England",
+      "plates": [
+        {
+          "id": "me-chickadee",
+          "name": "Chickadee",
+          "years": "1999-2025",
+          "rarity": "common",
+          "look": "White plate with a chickadee on a pine cone, pine forest silhouette, black 'Vacationland'.",
+          "art": {
+            "bg": "linear-gradient(#FFFFFF 0 70%, #2F4A3A 70%)",
+            "fg": "#111111",
+            "accent": "#111111",
+            "slogan": "Vacationland"
+          }
+        },
+        {
+          "id": "me-pine",
+          "name": "Pine tree",
+          "years": "2025-now",
+          "rarity": "uncommon",
+          "look": "White plate with a pine tree and blue star at left, 'MAINE' and 'VACATIONLAND' in dark green.",
+          "art": {
+            "bg": "#FFFFFF",
+            "fg": "#1D2F5C",
+            "accent": "#1E5B3A",
+            "slogan": "Vacationland"
+          }
+        },
+        {
+          "id": "me-plain",
+          "name": "Plain Vacationland",
+          "years": "2025-now",
+          "rarity": "uncommon",
+          "look": "Same as the pine tree plate but without the tree. Issued alongside it.",
+          "art": {
+            "bg": "#FFFFFF",
+            "fg": "#1D2F5C",
+            "accent": "#1E5B3A",
+            "slogan": "Vacationland"
+          }
+        },
+        {
+          "id": "me-lobster",
+          "name": "Lobster",
+          "years": "1987-1999",
+          "rarity": "shiny",
+          "look": "A red lobster behind a navy serial, 'MAINE' and 'Vacationland' in red.",
+          "art": {
+            "bg": "#FFFFFF",
+            "fg": "#1D2F5C",
+            "accent": "#C8312B",
+            "slogan": "Vacationland"
+          }
+        },
+        {
+          "id": "me-lobster-special",
+          "name": "Lobster specialty plate",
+          "rarity": "uncommon",
+          "specialty": true,
+          "look": "Supports the lobster industry. Not the same as the old 1987-99 lobster standard plate.",
+          "art": {
+            "bg": "linear-gradient(#FFFFFF 0 60%, #4A7FA3 60%)",
+            "fg": "#1D2F5C",
+            "accent": "#C8312B",
+            "slogan": "Lobster"
+          }
+        }
+      ]
+    },
+    {
+      "id": "NY",
+      "name": "New York",
+      "region": "Mid-Atlantic",
+      "plates": [
+        {
+          "id": "ny-excelsior",
+          "name": "Excelsior",
+          "years": "2020-now",
+          "rarity": "common",
+          "look": "White with gold and blue stripes, Niagara Falls and NYC skyline at the bottom, 'EXCELSIOR' in gold.",
+          "art": {
+            "bg": "linear-gradient(#FFFFFF 0 70%, #1D3E8A 70%)",
+            "fg": "#1D3E8A",
+            "accent": "#1D3E8A",
+            "slogan": "Excelsior"
+          }
+        },
+        {
+          "id": "ny-empire-gold",
+          "name": "Empire Gold",
+          "years": "2010-2020",
+          "rarity": "common",
+          "look": "Golden yellow plate, dark blue serial, 'EMPIRE STATE' along the bottom.",
+          "art": {
+            "bg": "#F2C230",
+            "fg": "#1D3E8A",
+            "accent": "#1D3E8A",
+            "slogan": "Empire State"
+          }
+        },
+        {
+          "id": "ny-empire-state",
+          "name": "Empire State",
+          "years": "2001-2010",
+          "rarity": "rare",
+          "look": "White plate with blue bars and a skyline of Niagara Falls, the Adirondacks and NYC. Embossed serial.",
+          "art": {
+            "bg": "linear-gradient(#1D3E8A 0 14%, #FFFFFF 14% 80%, #1D3E8A 80%)",
+            "fg": "#1D3E8A",
+            "accent": "#FFFFFF",
+            "slogan": "The Empire State"
+          }
+        },
+        {
+          "id": "ny-liberty-serial",
+          "name": "Liberty serial carryover",
+          "years": "1986-2000 serials",
+          "rarity": "shiny",
+          "look": "An Empire State plate carrying an old Liberty-era serial number, reissued from the 1986-2000 run.",
+          "art": {
+            "bg": "linear-gradient(#1D3E8A 0 14%, #FFFFFF 14% 80%, #1D3E8A 80%)",
+            "fg": "#1D3E8A",
+            "accent": "#FFFFFF",
+            "slogan": "Liberty serial"
+          }
+        },
+        {
+          "id": "ny-firefighter",
+          "name": "Volunteer Firefighter",
+          "rarity": "uncommon",
+          "specialty": true,
+          "look": "About 7,000 on the road.",
+          "art": {
+            "bg": "#FFFFFF",
+            "fg": "#B3202A",
+            "accent": "#1D3E8A",
+            "slogan": "Volunteer Firefighter"
+          }
+        },
+        {
+          "id": "ny-bluebird",
+          "name": "Bluebird",
+          "rarity": "rare",
+          "specialty": true,
+          "look": "About 4,000 on the road.",
+          "art": {
+            "bg": "linear-gradient(#FFFFFF 0 60%, #5B8FCF 60%)",
+            "fg": "#1D3E8A",
+            "accent": "#1D3E8A",
+            "slogan": "Bluebird"
+          }
+        },
+        {
+          "id": "ny-yankees",
+          "name": "New York Yankees",
+          "rarity": "rare",
+          "specialty": true,
+          "look": "About 2,900 on the road.",
+          "art": {
+            "bg": "#FFFFFF",
+            "fg": "#0C2340",
+            "accent": "#0C2340",
+            "slogan": "Yankees"
+          }
+        },
+        {
+          "id": "ny-bills",
+          "name": "Buffalo Bills",
+          "rarity": "rare",
+          "specialty": true,
+          "look": "About 2,400 on the road.",
+          "art": {
+            "bg": "#FFFFFF",
+            "fg": "#00338D",
+            "accent": "#C60C30",
+            "slogan": "Bills"
+          }
+        }
+      ]
+    },
+    {
+      "id": "NJ",
+      "name": "New Jersey",
+      "region": "Mid-Atlantic",
+      "plates": [
+        {
+          "id": "nj-garden",
+          "name": "Garden State",
+          "years": "1992-now",
+          "rarity": "common",
+          "look": "Yellow fading to white, black or dark serial, 'Garden State' at the bottom.",
+          "art": {
+            "bg": "linear-gradient(#F6E27A, #FFFFFF)",
+            "fg": "#111111",
+            "accent": "#111111",
+            "slogan": "Garden State"
+          }
+        },
+        {
+          "id": "nj-blue",
+          "name": "Blue Garden State",
+          "years": "1979-1992",
+          "rarity": "rare",
+          "look": "Medium blue plate with a buff serial, 'NEW JERSEY' at the top, 'GARDEN STATE' at the bottom.",
+          "art": {
+            "bg": "#3B6BB0",
+            "fg": "#EAD9A8",
+            "accent": "#EAD9A8",
+            "slogan": "Garden State"
+          }
+        },
+        {
+          "id": "nj-buff",
+          "name": "Buff 'N.J.'",
+          "years": "1959-1973",
+          "rarity": "shiny",
+          "look": "Non-reflective buff plate with 'N.J.' at the top and 'GARDEN STATE' at the bottom. Still legal if never lapsed.",
+          "art": {
+            "bg": "#E6D5A8",
+            "fg": "#111111",
+            "accent": "#111111",
+            "slogan": "Garden State"
+          }
+        },
+        {
+          "id": "nj-shore",
+          "name": "Shore to Please",
+          "rarity": "uncommon",
+          "specialty": true,
+          "look": "Supports Jersey Shore cleanup. The top specialty plate in NJ.",
+          "art": {
+            "bg": "linear-gradient(#FFFFFF 0 60%, #E9D7A6 60%)",
+            "fg": "#1D3E8A",
+            "accent": "#1D3E8A",
+            "slogan": "Shore to Please"
+          }
+        },
+        {
+          "id": "nj-police",
+          "name": "Law Enforcement Memorial",
+          "rarity": "uncommon",
+          "specialty": true,
+          "look": "Funds scholarships for children of fallen officers.",
+          "art": {
+            "bg": "linear-gradient(#FFFFFF 0 65%, #1D3E8A 65%)",
+            "fg": "#1D3E8A",
+            "accent": "#1D3E8A",
+            "slogan": "Law Enforcement"
+          }
+        },
+        {
+          "id": "nj-cancer",
+          "name": "Conquer Cancer",
+          "rarity": "rare",
+          "specialty": true,
+          "look": "Charity plate.",
+          "art": {
+            "bg": "linear-gradient(#FFFFFF 0 65%, #7A4FA0 65%)",
+            "fg": "#1D3E8A",
+            "accent": "#1D3E8A",
+            "slogan": "Conquer Cancer"
+          }
+        },
+        {
+          "id": "nj-eagles",
+          "name": "Philadelphia Eagles",
+          "rarity": "rare",
+          "specialty": true,
+          "look": "About 2,000 issued or renewed in 2025.",
+          "art": {
+            "bg": "#FFFFFF",
+            "fg": "#004C54",
+            "accent": "#004C54",
+            "slogan": "Eagles"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PA",
+      "name": "Pennsylvania",
+      "region": "Mid-Atlantic",
+      "plates": [
+        {
+          "id": "pa-liberty-bell",
+          "name": "Let Freedom Ring",
+          "years": "2025-now",
+          "rarity": "uncommon",
+          "look": "Cream plate with a Liberty Bell, red state name at the top, red 'Let Freedom Ring' at the bottom.",
+          "art": {
+            "bg": "#F3ECDC",
+            "fg": "#1D2F5C",
+            "accent": "#B3202A",
+            "slogan": "Let Freedom Ring"
+          }
+        },
+        {
+          "id": "pa-visitpa-outline",
+          "name": "visitPA (state outline)",
+          "years": "2017-2025",
+          "rarity": "common",
+          "look": "White with a navy top band and yellow bottom band, small state outline at top left, 'visitPA.com'.",
+          "art": {
+            "bg": "linear-gradient(#1D2F5C 0 16%, #FFFFFF 16% 82%, #F2C230 82%)",
+            "fg": "#1D2F5C",
+            "accent": "#FFFFFF",
+            "slogan": "visitPA.com"
+          }
+        },
+        {
+          "id": "pa-visitpa",
+          "name": "visitPA",
+          "years": "2004-2017",
+          "rarity": "common",
+          "look": "White with a navy top band and yellow bottom band, 'visitPA.com', no state outline.",
+          "art": {
+            "bg": "linear-gradient(#1D2F5C 0 16%, #FFFFFF 16% 82%, #F2C230 82%)",
+            "fg": "#1D2F5C",
+            "accent": "#FFFFFF",
+            "slogan": "visitPA.com"
+          }
+        },
+        {
+          "id": "pa-www",
+          "name": "WWW.STATE.PA.US",
+          "years": "1999-2004",
+          "rarity": "shiny",
+          "look": "White fading to light blue at the top and light yellow at the bottom. Due for replacement, so very few left.",
+          "art": {
+            "bg": "linear-gradient(#CFE2F5, #FFFFFF 50%, #FBF1C4)",
+            "fg": "#1D2F5C",
+            "accent": "#1D2F5C",
+            "slogan": "www.state.pa.us"
+          }
+        },
+        {
+          "id": "pa-owl",
+          "name": "Owl (Wild Resources)",
+          "rarity": "uncommon",
+          "specialty": true,
+          "look": "An owl on a hemlock branch. PA's first special fund plate.",
+          "years": "1993-now",
+          "art": {
+            "bg": "linear-gradient(#FFFFFF 0 60%, #6B5A3E 60%)",
+            "fg": "#1D2F5C",
+            "accent": "#1D2F5C",
+            "slogan": "Wild Resources"
+          }
+        },
+        {
+          "id": "pa-battleship",
+          "name": "Battleship",
+          "rarity": "rare",
+          "specialty": true,
+          "look": "About 5,400 active.",
+          "art": {
+            "bg": "linear-gradient(#FFFFFF 0 60%, #6C7A89 60%)",
+            "fg": "#1D2F5C",
+            "accent": "#1D2F5C",
+            "slogan": "Battleship"
+          }
+        },
+        {
+          "id": "pa-niagara",
+          "name": "Flagship Niagara",
+          "rarity": "shiny",
+          "specialty": true,
+          "look": "Award-winning plate pulled within two years because it was hard to read.",
+          "art": {
+            "bg": "linear-gradient(#CFE2F5 0 60%, #2C5F8A 60%)",
+            "fg": "#1D2F5C",
+            "accent": "#1D2F5C",
+            "slogan": "Flagship Niagara"
+          }
+        }
+      ]
+    },
+    {
+      "id": "OH",
+      "name": "Ohio",
+      "region": "Midwest",
+      "plates": [
+        {
+          "id": "oh-sunrise",
+          "name": "Sunrise in Ohio",
+          "years": "2021-now",
+          "rarity": "common",
+          "look": "Flat, screened plate. Sunrise scene with skyline, hills, river, wheat field and a kid on a tree swing. Red 'Birthplace of Aviation' banner.",
+          "art": {
+            "bg": "linear-gradient(#F7C66B 0 45%, #FFFFFF 45%)",
+            "fg": "#1D2F5C",
+            "accent": "#B3202A",
+            "slogan": "Birthplace of Aviation"
+          }
+        },
+        {
+          "id": "oh-pride",
+          "name": "Ohio Pride",
+          "years": "2013-2021",
+          "rarity": "common",
+          "look": "Word-cloud background with a red airplane-wing triangle. Dark blue serial.",
+          "art": {
+            "bg": "#FFFFFF",
+            "fg": "#1D2F5C",
+            "accent": "#B3202A",
+            "slogan": "Birthplace of Aviation"
+          }
+        },
+        {
+          "id": "oh-beautiful",
+          "name": "Beautiful Ohio",
+          "years": "2009-2013",
+          "rarity": "uncommon",
+          "look": "Rolling hills with a farm, skyline and biplane. Dark blue serial.",
+          "art": {
+            "bg": "linear-gradient(#DDEEF8 0 55%, #A6C98A 55%)",
+            "fg": "#1D2F5C",
+            "accent": "#1D2F5C",
+            "slogan": "Beautiful Ohio"
+          }
+        },
+        {
+          "id": "oh-sunburst",
+          "name": "Sunburst",
+          "years": "2004-2010",
+          "rarity": "rare",
+          "look": "White plate with a rising-sun graphic, state seal, red and blue bars.",
+          "art": {
+            "bg": "linear-gradient(#FFFFFF 0 80%, #B3202A 80%)",
+            "fg": "#1D2F5C",
+            "accent": "#1D2F5C",
+            "slogan": "Birthplace of Aviation"
+          }
+        },
+        {
+          "id": "oh-bicentennial",
+          "name": "Bicentennial",
+          "years": "2001-2004",
+          "rarity": "rare",
+          "look": "White plate with the Ohio Bicentennial logo and red and blue bars.",
+          "art": {
+            "bg": "linear-gradient(#FFFFFF 0 80%, #1D3E8A 80%)",
+            "fg": "#1D2F5C",
+            "accent": "#B3202A",
+            "slogan": "Ohio Bicentennial"
+          }
+        },
+        {
+          "id": "oh-backwards-flyer",
+          "name": "Backwards Wright Flyer",
+          "years": "2021",
+          "rarity": "shiny",
+          "look": "An early Sunrise in Ohio plate printed with the Wright Flyer facing the wrong way. Most were recycled before going out.",
+          "art": {
+            "bg": "linear-gradient(#F7C66B 0 45%, #FFFFFF 45%)",
+            "fg": "#1D2F5C",
+            "accent": "#B3202A",
+            "slogan": "Birthplace of Aviation"
+          }
+        },
+        {
+          "id": "oh-gold",
+          "name": "Ohio Gold",
+          "years": "1996-1997",
+          "rarity": "shiny",
+          "look": "Gold gradient with a dark blue serial. The state ordered these replaced in 2022.",
+          "art": {
+            "bg": "linear-gradient(#F4D27A, #FFF6DA)",
+            "fg": "#1D2F5C",
+            "accent": "#1D2F5C",
+            "slogan": "Ohio Gold"
+          }
+        }
+      ]
+    }
+  ]
+}

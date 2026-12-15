@@ -1,0 +1,330 @@
+/* Platedex: spot license plates, fill your dex. No build step, no frameworks. */
+(() => {
+  'use strict';
+
+  const STORE_KEY = 'platedex.v1';
+  const RARITY_ORDER = { common: 0, uncommon: 1, rare: 2, shiny: 3 };
+  const RARITY_LABEL = { common: 'Common', uncommon: 'Uncommon', rare: 'Rare', shiny: 'Shiny' };
+
+  const app = document.getElementById('app');
+  const sheetRoot = document.getElementById('sheet-root');
+
+  let catalog = null;          // plates.json
+  let plateIndex = {};         // plateId -> { plate, state }
+  let save = loadSave();
+  let justCollected = null;    // plate id to animate on next render
+
+  // ---------- Save data (stays on this phone) ----------
+  function loadSave() {
+    try {
+      const s = JSON.parse(localStorage.getItem(STORE_KEY));
+      if (s && typeof s === 'object' && s.collected) return s;
+    } catch (_) { /* fall through */ }
+    return { collected: {}, seenIntro: false };
+  }
+  function persist() { localStorage.setItem(STORE_KEY, JSON.stringify(save)); }
+  const has = (id) => Boolean(save.collected[id]);
+
+  // ---------- Helpers ----------
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // A made-up but stable serial for each plate, so your dex feels like real plates.
+  function serialFor(id) {
+    let h = 2166136261;
+    for (const ch of id) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+    const L = 'ABCDEFGHJKLMNPRSTUVWXYZ';
+    const a = (n) => L[Math.abs(n) % L.length];
+    const num = String(Math.abs(h) % 9000 + 1000);
+    return `${a(h)}${a(h >> 5)}${a(h >> 10)} ${num}`;
+  }
+
+  function stateStats(state) {
+    const total = state.plates.length;
+    const got = state.plates.filter((p) => has(p.id)).length;
+    const shinies = state.plates.filter((p) => p.rarity === 'shiny');
+    const shinyGot = shinies.filter((p) => has(p.id)).length;
+    return { total, got, shinyTotal: shinies.length, shinyGot };
+  }
+
+  function plateArt(plate, state, { big = false } = {}) {
+    const a = plate.art || { bg: '#fff', fg: '#1F2A44', accent: '#A3241F', slogan: '' };
+    const owned = has(plate.id);
+    const shinyCls = plate.rarity === 'shiny' && owned ? ' shiny-owned' : '';
+    return `
+      <div class="plate${shinyCls}" style="background:${esc(a.bg)};color:${esc(a.fg)}${big ? ';border-width:3px' : ''}">
+        <i class="bolt l"></i><i class="bolt r"></i>
+        <span class="p-state" style="color:${esc(a.accent)}">${esc(state.name)}</span>
+        <span class="p-serial">${esc(serialFor(plate.id))}</span>
+        <span class="p-slogan">${esc(a.slogan || plate.name)}</span>
+        ${plate.specialty ? '<span class="spec-tag">SPECIAL</span>' : ''}
+      </div>`;
+  }
+
+  function blankPlate(plate) {
+    const shiny = plate.rarity === 'shiny';
+    const inner = shiny
+      ? '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C8312B" stroke-width="2" stroke-linejoin="round"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.7z"/></svg>'
+      : '<span class="p-serial">??? ????</span>';
+    return `<div class="plate blank${shiny ? ' shiny-blank' : ''}">${inner}${plate.specialty ? '<span class="spec-tag">SPECIAL</span>' : ''}</div>`;
+  }
+
+  function setTab(name) {
+    document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === name));
+  }
+
+  // ---------- Screens ----------
+  function renderHome() {
+    setTab('states');
+    const all = catalog.states.flatMap((s) => s.plates);
+    const got = all.filter((p) => has(p.id)).length;
+    const shinyAll = all.filter((p) => p.rarity === 'shiny');
+    const shinyGot = shinyAll.filter((p) => has(p.id)).length;
+    const pct = all.length ? Math.round((got / all.length) * 100) : 0;
+
+    const regions = [];
+    for (const s of catalog.states) {
+      let r = regions.find((x) => x.name === s.region);
+      if (!r) { r = { name: s.region || 'More states', states: [] }; regions.push(r); }
+      r.states.push(s);
+    }
+
+    app.innerHTML = `
+      <div class="topbar"><span class="eyebrow">${catalog.states.length} states on the map</span><span class="brand">Platedex</span></div>
+      <div class="hero">
+        <h1>Plate<span>dex</span></h1>
+        <p>Spot it. Tap it. It&rsquo;s yours.</p>
+      </div>
+      <div class="totals"><span>${got} of ${all.length} plates</span><span class="shiny-count">${shinyGot} of ${shinyAll.length} shinies</span></div>
+      <div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Plates spotted"><i style="width:${pct}%"></i></div>
+      ${regions.map((r) => `
+        <h2 class="section-title">${esc(r.name)}</h2>
+        <div class="state-list">
+          ${r.states.map((s) => {
+            const st = stateStats(s);
+            const done = st.got === st.total;
+            const p = Math.round((st.got / st.total) * 100);
+            return `
+              <a class="state-row" href="#/state/${esc(s.id)}">
+                <span class="shield${done ? ' done' : ''}">${esc(s.id)}</span>
+                <span class="info">
+                  <span class="name">${esc(s.name)}</span>
+                  <span class="sub"><span>${st.got} / ${st.total} spotted</span>${st.shinyTotal ? `<b>${st.shinyGot}/${st.shinyTotal} &#9733;</b>` : ''}</span>
+                  <span class="meter" aria-hidden="true"><i style="width:${p}%"></i></span>
+                </span>
+                <span class="chev" aria-hidden="true">&rsaquo;</span>
+              </a>`;
+          }).join('')}
+        </div>`).join('')}
+    `;
+  }
+
+  function sortPlates(plates) {
+    return [...plates].sort((a, b) => RARITY_ORDER[a.rarity] - RARITY_ORDER[b.rarity]);
+  }
+
+  function plateCard(p, state) {
+    const owned = has(p.id);
+    const status = owned ? '&#10003; Spotted' : (p.rarity === 'shiny' ? 'Shiny' : RARITY_LABEL[p.rarity]);
+    const cls = ['plate-card', owned ? 'owned' : 'missing', p.rarity === 'shiny' ? 'is-shiny' : '', justCollected === p.id ? 'just-got' : ''].join(' ');
+    const name = !owned && p.rarity === 'shiny' ? 'Shiny: ???' : p.name;
+    return `
+      <button class="${cls}" data-plate="${esc(p.id)}" aria-label="${esc(owned ? `${p.name}, spotted. Open details` : `${name}, not spotted yet. Tap to check it off`)}">
+        ${owned ? plateArt(p, state) : blankPlate(p)}
+        <span class="label"><span class="nm">${esc(name)}</span><span class="st">${status}</span></span>
+      </button>`;
+  }
+
+  function renderState(id) {
+    setTab('states');
+    const state = catalog.states.find((s) => s.id === id);
+    if (!state) { location.hash = '#/'; return; }
+    const st = stateStats(state);
+    const pct = Math.round((st.got / st.total) * 100);
+    const standard = sortPlates(state.plates.filter((p) => !p.specialty));
+    const special = sortPlates(state.plates.filter((p) => p.specialty));
+    const shinyLeft = st.shinyTotal - st.shinyGot;
+    const idx = catalog.states.indexOf(state) + 1;
+
+    app.innerHTML = `
+      <div class="topbar"><a class="back" href="#/">&lsaquo; All states</a><span class="brand">Platedex</span></div>
+      <div class="state-head">
+        <span class="shield"><small>STATE</small>${idx}</span>
+        <h1 class="${state.name.length > 9 ? 'long' : ''}">${esc(state.name)}</h1>
+      </div>
+      <div class="state-progress">
+        <div class="row"><span>${st.got} of ${st.total} spotted</span>${shinyLeft ? `<span class="left">${shinyLeft} shiny left</span>` : (st.shinyTotal ? '<span class="left">All shinies found</span>' : '')}</div>
+        <div class="meter" aria-hidden="true"><i style="width:${pct}%"></i></div>
+      </div>
+      <h2 class="section-title">Standard plates</h2>
+      <div class="plate-grid">${standard.map((p) => plateCard(p, state)).join('')}</div>
+      ${special.length ? `<h2 class="section-title">Specialty plates</h2><div class="plate-grid">${special.map((p) => plateCard(p, state)).join('')}</div>` : ''}
+    `;
+    justCollected = null;
+  }
+
+  function renderShinies() {
+    setTab('shinies');
+    const rows = catalog.states.flatMap((s) => s.plates.filter((p) => p.rarity === 'shiny').map((p) => ({ p, s })));
+    const got = rows.filter((r) => has(r.p.id)).length;
+    app.innerHTML = `
+      <div class="topbar"><span class="eyebrow">The rare stuff</span><span class="brand">Platedex</span></div>
+      <div class="hero"><h1>Shi<span>nies</span></h1><p>${got} of ${rows.length} found. These are barely on the road anymore.</p></div>
+      ${catalog.states.map((s) => {
+        const mine = rows.filter((r) => r.s === s);
+        if (!mine.length) return '';
+        return `<h2 class="section-title">${esc(s.name)}</h2><div class="plate-grid">${mine.map((r) => plateCard(r.p, s)).join('')}</div>`;
+      }).join('')}
+    `;
+  }
+
+  function honorCard() {
+    return `
+      <div class="card honor">
+        <strong>The honor system</strong>
+        Did you actually see that plate? Or do you <em>think</em> you saw that plate? If you think you did, check it off. It&rsquo;s your checklist, after all.
+      </div>`;
+  }
+
+  function renderInfo() {
+    setTab('info');
+    const n = Object.keys(save.collected).length;
+    app.innerHTML = `
+      <div class="topbar"><span class="eyebrow">How it works</span><span class="brand">Platedex</span></div>
+      <div class="hero"><h1>Honor <span>code</span></h1></div>
+      <div class="info-list">
+        ${honorCard()}
+        <div class="card">
+          <div class="legend">
+            <span class="rarity">Common</span><span>Everywhere. The current plate.</span>
+            <span class="rarity">Uncommon</span><span>Still around, being phased out.</span>
+            <span class="rarity">Rare</span><span>An old design hanging on. Nice find.</span>
+            <span class="rarity shiny">&#9733; Shiny</span><span>Barely any left. Bragging rights.</span>
+          </div>
+        </div>
+        <p class="empty">Plate art in Platedex is a sketch, not the official design. New states roll out as they&rsquo;re added. Your progress is saved on this phone.</p>
+        <div class="actions" style="display:flex;gap:10px">
+          <button class="btn" id="replay-intro">Replay intro</button>
+          <button class="btn quiet" id="reset">Reset (${n})</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('replay-intro').onclick = showIntro;
+    document.getElementById('reset').onclick = () => {
+      if (!n) return;
+      openSheet(`
+        <h2>Start over?</h2>
+        <p>This clears all ${n} plates you&rsquo;ve checked off on this phone.</p>
+        <div class="actions"><button class="btn quiet" data-close>Keep them</button><button class="btn primary" id="do-reset">Clear it</button></div>
+      `, (el) => {
+        el.querySelector('#do-reset').onclick = () => { save.collected = {}; persist(); closeSheet(); route(); };
+      });
+    };
+  }
+
+  // ---------- Intro ----------
+  function showIntro() {
+    const el = document.createElement('div');
+    el.className = 'intro';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-label', 'Welcome to Platedex');
+    el.innerHTML = `
+      <h1>Plate<span>dex</span></h1>
+      <p class="lede">Every state, every plate. Spot them on the road and fill your dex.</p>
+      <ol>
+        <li><span class="shield">1</span><span>Pick a state and see every plate it has on the road.</span></li>
+        <li><span class="shield">2</span><span>See one? Tap it. That&rsquo;s it, it&rsquo;s yours.</span></li>
+        <li><span class="shield">3</span><span>Old, rare designs are <strong>shinies</strong>. Good luck.</span></li>
+      </ol>
+      ${honorCard()}
+      <button class="btn primary" id="intro-go">Let&rsquo;s roll</button>
+    `;
+    document.body.appendChild(el);
+    el.querySelector('#intro-go').onclick = () => {
+      save.seenIntro = true; persist(); el.remove();
+    };
+  }
+
+  // ---------- Sheet + reveal ----------
+  function openSheet(html, after) {
+    sheetRoot.innerHTML = `<div class="sheet-backdrop" data-close></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
+    sheetRoot.querySelectorAll('[data-close]').forEach((b) => { b.onclick = closeSheet; });
+    if (after) after(sheetRoot.querySelector('.sheet'));
+  }
+  function closeSheet() { sheetRoot.innerHTML = ''; }
+
+  function showPlate(id) {
+    const { plate, state } = plateIndex[id];
+    const when = new Date(save.collected[id]);
+    openSheet(`
+      <div class="big-plate">${plateArt(plate, state, { big: true })}</div>
+      <h2>${esc(plate.name)}</h2>
+      <div class="meta">${esc(state.name)} &middot; ${esc(plate.years || 'Specialty')} &middot; <span class="rarity ${plate.rarity}">${plate.rarity === 'shiny' ? '&#9733; ' : ''}${RARITY_LABEL[plate.rarity]}</span></div>
+      <p>${esc(plate.look)}</p>
+      <p class="empty">Spotted ${when.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</p>
+      <div class="actions"><button class="btn quiet" id="uncheck">Uncheck</button><button class="btn primary" data-close>Done</button></div>
+    `, (el) => {
+      el.querySelector('#uncheck').onclick = () => { delete save.collected[id]; persist(); closeSheet(); route(); };
+    });
+  }
+
+  function shinyReveal(id) {
+    const { plate, state } = plateIndex[id];
+    const el = document.createElement('div');
+    el.className = 'reveal';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-label', 'Shiny found');
+    el.innerHTML = `
+      <div class="rays" aria-hidden="true"></div>
+      <div class="kicker">&#9733; SHINY &#9733;</div>
+      <div class="big-plate">${plateArt(plate, state, { big: true })}</div>
+      <h2>${esc(plate.name)}</h2>
+      <p>${esc(plate.look)}</p>
+      <button class="btn">Into the dex</button>
+    `;
+    document.body.appendChild(el);
+    el.querySelector('.btn').onclick = () => el.remove();
+    if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
+  }
+
+  function collect(id) {
+    save.collected[id] = new Date().toISOString();
+    persist();
+    justCollected = id;
+    route();
+    if (plateIndex[id].plate.rarity === 'shiny') shinyReveal(id);
+    else if (navigator.vibrate) navigator.vibrate(25);
+  }
+
+  // ---------- Router ----------
+  function route() {
+    const h = location.hash || '#/';
+    const m = h.match(/^#\/state\/([A-Z]{2})$/);
+    if (m) renderState(m[1]);
+    else if (h === '#/shinies') renderShinies();
+    else if (h === '#/info') renderInfo();
+    else renderHome();
+  }
+
+  app.addEventListener('click', (e) => {
+    const card = e.target.closest('[data-plate]');
+    if (!card) return;
+    const id = card.dataset.plate;
+    if (has(id)) showPlate(id); else collect(id);
+  });
+  window.addEventListener('hashchange', () => { closeSheet(); route(); window.scrollTo(0, 0); });
+
+  // ---------- Boot ----------
+  fetch('plates.json', { cache: 'no-cache' })
+    .then((r) => r.json())
+    .then((data) => {
+      catalog = data;
+      for (const s of catalog.states) for (const p of s.plates) plateIndex[p.id] = { plate: p, state: s };
+      route();
+      if (!save.seenIntro) showIntro();
+    })
+    .catch(() => { app.innerHTML = '<p class="empty">Couldn&rsquo;t load the plates. Check your connection and reopen Platedex.</p>'; });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+})();

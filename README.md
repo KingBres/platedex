@@ -1,0 +1,44 @@
+# Platedex
+
+Spot license plates. Tap them. Fill your dex.
+
+A license plate collecting game for me and my friends. It runs in Safari, and you add it to your iPhone home screen so it feels like a real app. No App Store needed.
+
+## How it works
+
+- Pick a state and see every plate it has on the road.
+- Saw one? Tap it to check it off. Tap it again to see details or uncheck it.
+- Old, rare designs are **shinies** and get a special reveal.
+- Honor system: if you think you saw it, check it off. It's your checklist, after all.
+
+Progress is saved on your phone (no accounts yet).
+
+## Adding or changing plates
+
+Everything lives in [`plates.json`](plates.json). Each state has a list of plates:
+
+```json
+{ "id": "ma-spirit", "name": "Spirit of America", "years": "1987-now", "rarity": "common",
+  "look": "Short description shown in the app",
+  "art": { "bg": "#FFFFFF", "fg": "#B3202A", "accent": "#1F3F8F", "slogan": "The Spirit of America" } }
+```
+
+- `id` must be unique and never change (it's how your collection remembers the plate).
+- `rarity` is one of `common`, `uncommon`, `rare`, `shiny`.
+- Add `"specialty": true` for specialty plates.
+- `art` is a rough color sketch: `bg` is the plate background (any CSS color or gradient), `fg` is the serial color, `accent` is the state name color.
+
+To add a new state, add a new entry to `states` with `id` (two-letter code), `name`, `region` and `plates`.
+
+## Files
+
+| File | What it does |
+| --- | --- |
+| `index.html` | The page and bottom tabs |
+| `styles.css` | The Road Atlas look |
+| `app.js` | Screens, tapping to collect, saving progress |
+| `plates.json` | The plate catalog |
+| `sw.js` | Lets the app open with no signal |
+| `manifest.webmanifest`, `icons/` | Home screen name and icon |
+
+No build step. To try it on a computer, serve the folder with any static server, for example `npx http-server .`, and open it in a browser.
