@@ -797,6 +797,41 @@ window.PLATE_MOTIFS = (() => {
  <circle cx="100" cy="62" r="16" fill="#fff" stroke="#6FA0D0" stroke-width="1.4"/>
  <path d="M96 48 h8 v8 c6 2 8 8 6 12 c-2 4 -6 6 -10 6 c-4 0 -8 -2 -10 -6 c-2 -4 0 -10 6 -12 Z" fill="#6FA0D0"/><path d="M100 48 V30" stroke="#6FA0D0" stroke-width="2.4"/>`,
     'ms-black': `<rect width="200" height="100" fill="#111"/>`,
+    'sc-hope': `<defs><linearGradient id="schp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2E6B"/><stop offset=".42" stop-color="#7C8DB8"/><stop offset=".62" stop-color="#fff"/></linearGradient></defs>
+ <rect width="200" height="100" fill="url(#schp)"/>
+ <g fill="#1B2E6B" opacity=".3"><path d="M98 80 C99 66 99 54 100 42 L102 42 C102 54 102 66 103 80 Z"/>
+ ${[-60, -35, -12, 12, 35, 60].map((a) => `<path transform="translate(101 42) rotate(${a})" d="M0 0 C-5 -6 -6 -14 -2 -20 C0 -14 2 -7 0 0 Z"/>`).join('')}
+ <path d="M86 22 A8 8 0 1 0 94 32 A6 6 0 1 1 86 22 Z"/></g>
+ <rect x="0" y="82" width="200" height="18" fill="#1B2E6B"/>`,
+    'mn-explore': `<rect width="200" height="100" fill="#fff"/>
+ <path d="M0 22 C40 18 80 26 120 22 C150 19 175 24 200 21 V32 C170 34 140 29 110 32 C70 36 30 29 0 33 Z" fill="#BFE0F2"/>
+ <g fill="#1F6A4A">${[150, 158, 166, 174, 182, 190, 197].map((x, i) => `<path d="M${x} ${24 - (i % 2) * 3} l4 9 h-8 Z"/>`).join('')}</g>
+ <path d="M80 50 h10 v-3 h12 l6 6 l-2 14 h-26 Z" fill="#2C5BB8" opacity=".22"/>
+ <path d="M0 84 C40 80 70 88 110 84 C150 80 175 86 200 83 V100 H0 Z" fill="#CFE8F6"/>
+ <text x="18" y="16" font-family="Arial, sans-serif" font-weight="700" font-size="6.4" fill="#1F4FA0" letter-spacing=".4">EXPLORE</text>`,
+    'il-skyline': `<defs><linearGradient id="ilsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CC3EC"/><stop offset=".75" stop-color="#F4F9FD"/></linearGradient></defs>
+ <rect width="200" height="100" fill="url(#ilsk)"/>
+ <g fill="#B9D7EF"><rect x="46" y="34" width="9" height="56"/><rect x="57" y="22" width="11" height="68"/><rect x="60" y="14" width="2" height="8"/><rect x="64" y="14" width="2" height="8"/><rect x="70" y="40" width="8" height="50"/><rect x="80" y="30" width="7" height="60"/><rect x="89" y="46" width="10" height="44"/><rect x="101" y="38" width="6" height="52"/></g>
+ <g fill="#B9D7EF"><rect x="140" y="54" width="44" height="36"/><path d="M148 54 Q162 26 176 54 Z"/><rect x="160" y="18" width="4" height="12"/></g>
+ <path d="M8 90 C8 70 14 60 20 56 C16 50 16 42 20 36 C26 30 36 32 38 40 C40 46 38 52 36 56 C42 60 46 70 46 90 Z" fill="#8E99A8"/>`,
+    'in-bridge': `<defs><linearGradient id="insk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DB8E8"/><stop offset=".55" stop-color="#F4F9FD"/></linearGradient></defs>
+ <rect width="200" height="100" fill="url(#insk)"/>
+ <g fill="#fff"><ellipse cx="28" cy="30" rx="14" ry="5"/><ellipse cx="168" cy="26" rx="16" ry="5"/></g>
+ <path d="M0 84 C30 80 60 84 90 82 C130 80 170 84 200 81 V100 H0 Z" fill="#5BAF4A"/>
+ <g fill="#3F8E3A"><circle cx="14" cy="78" r="8"/><circle cx="26" cy="80" r="6"/><circle cx="178" cy="77" r="8"/><circle cx="190" cy="80" r="6"/></g>
+ <path d="M80 92 h40 v4 h-40 Z" fill="#4E9FDA"/>
+ <g><path d="M78 82 L84 74 H116 L122 82 Z" fill="#7A2620"/><rect x="80" y="82" width="40" height="9" fill="#B5342B"/><rect x="95" y="84" width="10" height="7" fill="#3A1410"/></g>`,
+    'ok-flag': `<rect width="200" height="100" fill="#C1272D"/>
+ <rect x="3" y="3" width="194" height="94" rx="6" fill="none" stroke="#1B2A5C" stroke-width="3"/>
+ <path d="M3 88 H197" stroke="#1B2A5C" stroke-width="10"/>
+ <g transform="translate(26 54)"><path d="M0 -13 L3.8 -4.2 L13 -4 L5.8 2 L8.2 11 L0 5.8 L-8.2 11 L-5.8 2 L-13 -4 L-3.8 -4.2 Z" fill="#fff" stroke="#1B2A5C" stroke-width="1.4" stroke-linejoin="round"/>
+ <text y="3" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="6" fill="#1B2A5C">46</text></g>`,
+    'tn-blue': `<rect width="200" height="100" fill="#1B2A5C"/>
+ <rect x="3" y="3" width="194" height="94" rx="6" fill="none" stroke="#fff" stroke-width="1.2"/>
+ <path d="M60 7 H143 L141 10 L147 13 L144 26 H54 L57 18 L55 14 Z" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
+ <g fill="#fff" font-family="Arial, sans-serif" font-weight="700" font-size="5.2" letter-spacing=".3"><text x="9" y="12">THE</text><text x="9" y="18">VOLUNTEER</text><text x="9" y="24">STATE</text></g>
+ <g transform="translate(26 57)"><circle r="10" fill="#fff"/><circle r="8.6" fill="#C8202A"/><circle r="7.4" fill="#fff"/><circle r="6.6" fill="#1D3F8F"/>
+ <g fill="#fff">${[[0, -3.2], [-2.8, 1.8], [2.8, 1.8]].map(([x, y]) => `<path transform="translate(${x} ${y}) scale(.95)" d="M0 -2.2 L.65 -.7 L2.1 -.7 L.95 .25 L1.35 1.8 L0 .9 L-1.35 1.8 L-.95 .25 L-2.1 -.7 L-.65 -.7 Z"/>`).join('')}</g></g>`,
     'tn-hills': `<rect width="200" height="100" fill="#fff"/>
  <path d="M0 52 C30 44 60 50 90 46 C120 42 160 48 200 44 V100 H0 Z" fill="#BFE3D0"/>
  <path d="M0 64 C40 54 70 62 110 58 C150 54 170 60 200 56 V100 H0 Z" fill="#8CCBA8"/>

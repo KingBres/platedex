@@ -2084,7 +2084,7 @@
     {
      "id": "sc-palmetto",
      "name": "Palmetto sunset",
-     "rarity": "common",
+     "rarity": "uncommon",
      "years": "2008-2017",
      "look": "A navy palmetto tree and crescent moon against a sunset fading from blue to orange, 'South Carolina' in navy serif and 'TRAVEL2SC.COM' at the bottom.",
      "spot": "A dark palmetto tree against an orange sunset.",
@@ -2112,30 +2112,30 @@
     },
     {
      "id": "sc-plain",
-     "name": "South Carolina",
+     "name": "While I Breathe, I Hope",
      "rarity": "common",
      "years": "2017-now",
-     "look": "Plain white with thin blue and red lines at the top and 'South Carolina' in black serif at the bottom.",
-     "spot": "Almost plain white, two thin lines on top.",
+     "look": "Navy at the top fading to white, 'While I Breathe, I Hope.' in white script, a navy palmetto tree and crescent moon in the middle, and 'SOUTH CAROLINA' in white on a navy band at the bottom.",
+     "spot": "Navy fading to white with a palmetto tree, and a navy bar along the bottom.",
      "art": {
       "v": 2,
       "bg": "#FFFFFF",
-      "scene": "sc-plain",
+      "scene": "sc-hope",
       "state": {
-       "text": " ",
-       "style": "caps",
-       "color": "#111111"
+       "text": "While I Breathe, I Hope.",
+       "style": "script sm",
+       "color": "#FFFFFF"
       },
       "serial": {
        "pattern": "LLL DDD",
-       "color": "#111111",
+       "color": "#1B2E6B",
        "font": "tall sm",
        "text": "MYR BCH"
       },
       "slogan": {
-       "text": "South Carolina",
-       "style": "serif",
-       "color": "#111111"
+       "text": "SOUTH CAROLINA",
+       "style": "caps",
+       "color": "#FFFFFF"
       }
      }
     },
@@ -2523,10 +2523,40 @@
    "region": "Southeast",
    "plates": [
     {
+     "id": "tn-blue",
+     "name": "Tri-Star Blue",
+     "rarity": "common",
+     "years": "2022-now",
+     "look": "Navy blue all over with a white outline of Tennessee holding 'TENNESSEE' at the top, 'The Volunteer State' to its left, the red-white-and-blue tri-star, and 'In God We Trust' along the bottom.",
+     "spot": "All navy blue with a white state outline across the top.",
+     "art": {
+      "v": 2,
+      "bg": "#1B2A5C",
+      "scene": "tn-blue",
+      "shift": "right",
+      "state": {
+       "text": "TENNESSEE",
+       "style": "caps sm",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "D0LLY"
+      },
+      "slogan": {
+       "text": "IN GOD WE TRUST",
+       "style": "caps xs",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
      "id": "tn-hills",
      "name": "Green hills",
-     "rarity": "common",
-     "years": "2017-now",
+     "rarity": "uncommon",
+     "years": "2017-2022",
      "look": "Layers of soft green hills with a small black Tennessee shape, 'Tennessee' in bold italic and 'The Volunteer State'.",
      "spot": "Green hills with a tiny black state shape.",
      "art": {
@@ -3053,9 +3083,38 @@
    "region": "Midwest",
    "plates": [
     {
+     "id": "in-bridge",
+     "name": "Covered bridge",
+     "rarity": "common",
+     "years": "2017-now",
+     "look": "Blue sky fading to white, 'INDIANA' in navy serif caps, and a little red covered bridge over a creek on green grass at the bottom.",
+     "spot": "A small red covered bridge at the bottom center.",
+     "art": {
+      "v": 2,
+      "bg": "#F4F9FD",
+      "scene": "in-bridge",
+      "state": {
+       "text": "INDIANA",
+       "style": "serif",
+       "color": "#1F3F8A"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F3F8A",
+       "font": "tall sm",
+       "text": "1NDY500"
+      },
+      "slogan": {
+       "text": " ",
+       "style": "caps",
+       "color": "#1F3F8A"
+      }
+     }
+    },
+    {
      "id": "in-200",
      "name": "Bicentennial",
-     "rarity": "common",
+     "rarity": "uncommon",
      "look": "White with 'INDIANA' in navy serif, a navy state shape with a big '200' at left, and a yellow band reading 'BICENTENNIAL 1816-2016'.",
      "spot": "A navy Indiana with 200 on it, yellow strip at the bottom.",
      "art": {
@@ -3079,7 +3138,8 @@
        "color": "#1F3F8A"
       },
       "shift": "right"
-     }
+     },
+     "years": "2013-2017"
     },
     {
      "id": "in-torch",
@@ -3119,10 +3179,40 @@
    "region": "Midwest",
    "plates": [
     {
+     "id": "il-skyline",
+     "name": "Lincoln and skyline",
+     "rarity": "common",
+     "years": "2017-now",
+     "look": "Sky blue fading to white with a pale Chicago skyline, the capitol dome at right and a gray Abraham Lincoln profile at bottom left. 'ILLINOIS' on top and 'LAND OF LINCOLN' along the bottom.",
+     "spot": "Lincoln's gray profile in the bottom left corner with a pale skyline behind the numbers.",
+     "art": {
+      "v": 2,
+      "bg": "#F4F9FD",
+      "scene": "il-skyline",
+      "shift": "right",
+      "state": {
+       "text": "ILLINOIS",
+       "style": "serif",
+       "color": "#1B2A5C"
+      },
+      "serial": {
+       "pattern": "LL DDDDD",
+       "color": "#1B2A5C",
+       "font": "tall xs",
+       "text": "P0PC0RN"
+      },
+      "slogan": {
+       "text": "LAND OF LINCOLN",
+       "style": "serif",
+       "color": "#1B2A5C"
+      }
+     }
+    },
+    {
      "id": "il-lincoln",
      "name": "Land of Lincoln",
-     "rarity": "common",
-     "years": "2001-now",
+     "rarity": "uncommon",
+     "years": "2001-2017",
      "look": "White fading to blue at the bottom, 'Illinois' in blue script and a soft blue portrait of Abraham Lincoln behind the numbers.",
      "spot": "Lincoln's face behind the numbers.",
      "art": {
@@ -3372,31 +3462,32 @@
    "plates": [
     {
      "id": "mn-white",
-     "name": "Minnesota",
+     "name": "Explore Minnesota",
      "rarity": "common",
-     "look": "Plain white plate with a thin black border and 'Minnesota' in black serif.",
-     "spot": "Plain white with Minnesota in black.",
+     "look": "White with 'Explore Minnesota' in blue at the top over a light blue lake and a row of pine trees, a small blue state shape in the middle and '10,000 lakes' on rippled blue water at the bottom.",
+     "spot": "Blue lake and pines across the top, '10,000 lakes' at the bottom.",
      "art": {
       "v": 2,
       "bg": "#FFFFFF",
-      "scene": "mn-white",
+      "scene": "mn-explore",
       "state": {
        "text": "Minnesota",
-       "style": "serif bold",
-       "color": "#111111"
+       "style": "serif",
+       "color": "#1F4FA0"
       },
       "serial": {
        "pattern": "LLL-DDD",
-       "color": "#111111",
+       "color": "#1F3F8A",
        "font": "tall sm",
        "text": "UFF DA"
       },
       "slogan": {
        "text": "10,000 lakes",
        "style": "serif",
-       "color": "#111111"
+       "color": "#1F3F8A"
       }
-     }
+     },
+     "years": "2000s-now"
     },
     {
      "id": "mn-black",
@@ -4005,6 +4096,36 @@
    "name": "Oklahoma",
    "region": "Southwest",
    "plates": [
+    {
+     "id": "ok-flag",
+     "name": "Original flag",
+     "rarity": "common",
+     "years": "2025-now",
+     "look": "Bright red all over with a navy border and bottom band, a white star with a navy '46' (the 46th state) from Oklahoma's first flag, white 'OKLAHOMA' on top and 'IMAGINE THAT' at the bottom.",
+     "spot": "A fire-engine red plate with a white star.",
+     "art": {
+      "v": 2,
+      "bg": "#C1272D",
+      "scene": "ok-flag",
+      "shift": "right",
+      "state": {
+       "text": "OKLAHOMA",
+       "style": "caps",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#FFFFFF",
+       "font": "tall xs",
+       "text": "R3DD1RT"
+      },
+      "slogan": {
+       "text": "IMAGINE THAT",
+       "style": "caps xs",
+       "color": "#FFFFFF"
+      }
+     }
+    },
     {
      "id": "ok-bird",
      "name": "Scissortail",
