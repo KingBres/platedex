@@ -17,6 +17,11 @@ create table if not exists public.spots (
 );
 create index if not exists spots_plate_idx on public.spots (plate_id, spotted_at);
 
+-- Let the app reach these tables (row level security below still limits what each player can change).
+grant usage on schema public to authenticated;
+grant select, insert, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.spots to authenticated;
+
 alter table public.profiles enable row level security;
 alter table public.spots enable row level security;
 
