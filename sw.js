@@ -1,5 +1,5 @@
 /* Platedex service worker: lets the app open with no signal (back roads!). */
-const VERSION = 'platedex-v21';
+const VERSION = 'platedex-v22';
 const SHELL = [
   './',
   'index.html',
@@ -20,7 +20,7 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -36,19 +36,19 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // New plates should show up as soon as you have signal: try the network first.
-  if (url.origin === location.origin && (url.pathname.endsWith('plates.json') || req.mode === 'navigate')) {
+  // Our own files: always try the network first (skipping the browser's 10-minute cache),
+  // so new plates and new drawings arrive together. Fall back to the saved copy with no signal.
+  if (url.origin === location.origin) {
     e.respondWith(
-      fetch(req)
-        .then((res) => { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); return res; })
-        .catch(() => caches.match(req).then((r) => r || caches.match('index.html')))
+      fetch(new Request(req, { cache: 'no-cache' }))
+        .then((res) => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); } return res; })
+        .catch(() => caches.match(req).then((r) => r || (req.mode === 'navigate' ? caches.match('index.html') : undefined)))
     );
     return;
   }
 
-  // Everything else (code, icons, fonts): cached copy right away, refresh in the background.
-  const sameOrFonts = url.origin === location.origin || url.hostname.endsWith('fonts.googleapis.com') || url.hostname.endsWith('fonts.gstatic.com');
-  if (!sameOrFonts) return;
+  // Fonts: cached copy right away, refresh in the background.
+  if (!(url.hostname.endsWith('fonts.googleapis.com') || url.hostname.endsWith('fonts.gstatic.com'))) return;
   e.respondWith(
     caches.match(req).then((cached) => {
       const net = fetch(req)

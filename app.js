@@ -480,7 +480,27 @@
     })
     .catch(() => { app.innerHTML = '<p class="empty">Couldn&rsquo;t load the plates. Check your connection and reopen Platedex.</p>'; });
 
+  // Updates: phones keep the app open for days, so check for a new version every time
+  // Platedex comes back to the screen, and swap it in on its own.
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    const hadController = !!navigator.serviceWorker.controller;
+    let reg = null;
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').then((r) => { reg = r; }).catch(() => {}));
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && reg) reg.update().catch(() => {});
+    });
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloading) return;
+      // Don't yank the page out from under someone typing a sign-in code or a name.
+      const busy = document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+      if (!busy) { reloading = true; location.reload(); return; }
+      document.querySelectorAll('.toast').forEach((t) => t.remove());
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.innerHTML = '<span>New plates are here.</span><button type="button">Update</button>';
+      t.querySelector('button').onclick = () => { reloading = true; location.reload(); };
+      document.body.appendChild(t);
+    });
   }
 })();
