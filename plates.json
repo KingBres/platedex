@@ -1750,6 +1750,731 @@
      }
     }
    ]
+  },
+  {
+   "id": "DE",
+   "name": "Delaware",
+   "region": "Mid-Atlantic",
+   "plates": [
+    {
+     "id": "de-blue",
+     "name": "The First State",
+     "rarity": "common",
+     "look": "Navy blue plate with gold lettering and a thin gold rim: 'THE FIRST STATE' on top, 'DELAWARE' on the bottom. Delaware's famous all-number plates.",
+     "spot": "A dark navy plate with gold letters.",
+     "art": {
+      "v": 2,
+      "bg": "#1B2D5C",
+      "scene": "de-blue",
+      "state": {
+       "text": "The First State",
+       "style": "caps bold",
+       "color": "#E9B93A"
+      },
+      "serial": {
+       "pattern": "DDDDDD",
+       "color": "#E9B93A",
+       "font": "tall sm",
+       "text": "SCR4PL"
+      },
+      "slogan": {
+       "text": "Delaware",
+       "style": "caps bold",
+       "color": "#E9B93A"
+      }
+     }
+    },
+    {
+     "id": "de-seal",
+     "name": "State Seal",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "The navy-and-gold plate with Delaware's colorful state seal at left: a farmer and a soldier beside a shield with a ship on top.",
+     "spot": "A colorful seal with two people beside a shield on the left.",
+     "art": {
+      "v": 2,
+      "bg": "#1B2D5C",
+      "scene": "de-seal",
+      "state": {
+       "text": "The First State",
+       "style": "caps bold",
+       "color": "#E9B93A"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "color": "#E9B93A",
+       "font": "tall sm",
+       "text": "BLUH3N"
+      },
+      "slogan": {
+       "text": "Delaware",
+       "style": "caps bold",
+       "color": "#E9B93A"
+      },
+      "shift": "right"
+     }
+    }
+   ]
+  },
+  {
+   "id": "MD",
+   "name": "Maryland",
+   "region": "Mid-Atlantic",
+   "plates": [
+    {
+     "id": "md-flag",
+     "name": "Maryland flag",
+     "rarity": "common",
+     "years": "2016-now",
+     "look": "White plate with dark red 'Maryland' in script and the bold black-and-gold and red-and-white Maryland flag sweeping along the bottom.",
+     "spot": "The checkered black-and-gold flag along the bottom.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "md-flag",
+      "state": {
+       "text": "Maryland",
+       "style": "script",
+       "color": "#8A1A1E"
+      },
+      "serial": {
+       "pattern": "DLL DDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "0LD B4Y"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#111111"
+      }
+     }
+    },
+    {
+     "id": "md-www",
+     "name": "www.maryland.gov",
+     "rarity": "uncommon",
+     "years": "2004-2016",
+     "look": "Plain white plate with black 'Maryland' script on top and 'www.maryland.gov' at the bottom.",
+     "spot": "Plain white with Maryland in black script.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "md-www",
+      "state": {
+       "text": "Maryland",
+       "style": "script",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "DLL DDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "H0N"
+      },
+      "slogan": {
+       "text": "www.maryland.gov",
+       "style": "script",
+       "color": "#111111"
+      }
+     }
+    },
+    {
+     "id": "md-bay",
+     "name": "Protect the Chesapeake",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "The Bay Bridge across the top, a blue crab swimming in the bay at bottom left, 'MARYLAND' in black caps and 'Protect the Chesapeake'.",
+     "spot": "A blue crab in blue water, bridge on top.",
+     "art": {
+      "v": 2,
+      "bg": "#7EC3EC",
+      "scene": "md-bay",
+      "state": {
+       "text": "Maryland",
+       "style": "caps bold",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "DDDDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "CR4BS"
+      },
+      "slogan": {
+       "text": "Protect the Chesapeake",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "md-heron",
+     "name": "Treasure the Chesapeake",
+     "rarity": "shiny",
+     "years": "1990-2004",
+     "specialty": true,
+     "look": "Blue 'Maryland' over a blue line-drawn great blue heron, green marsh grass in both corners, and 'Treasure the Chesapeake'. The old bay plate.",
+     "spot": "A thin blue heron outline in the middle.",
+     "art": {
+      "v": 2,
+      "bg": "#E4F2FA",
+      "scene": "md-heron",
+      "state": {
+       "text": "Maryland",
+       "style": "serif",
+       "color": "#2F7FC8"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F3F7A",
+       "font": "tall sm",
+       "text": "W4D3R"
+      },
+      "slogan": {
+       "text": "Treasure the Chesapeake",
+       "style": "caps xs",
+       "color": "#2E7A3A"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "DC",
+   "name": "Washington, D.C.",
+   "region": "Mid-Atlantic",
+   "plates": [
+    {
+     "id": "dc-taxation",
+     "name": "Taxation Without Representation",
+     "rarity": "common",
+     "look": "White with thin red rules, 'DISTRICT OF COLUMBIA' on top, the DC flag's three stars and two bars at left, and 'END TAXATION WITHOUT REPRESENTATION'.",
+     "spot": "Three red stars over two red bars on the left.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "dc-tax",
+      "state": {
+       "text": "District of Columbia",
+       "style": "caps bold",
+       "color": "#1F3FA8"
+      },
+      "serial": {
+       "pattern": "LL-DDDD",
+       "color": "#1F3FA8",
+       "font": "tall sm",
+       "text": "51ST"
+      },
+      "slogan": {
+       "text": "Taxation Without Representation",
+       "style": "caps xs",
+       "color": "#1F3FA8"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "dc-capital",
+     "name": "A Capital City",
+     "rarity": "shiny",
+     "years": "1991-2000",
+     "look": "White with red rules, 'A Capital City' in blue script on top, the DC flag stars and bars in the middle, and 'Washington, D.C.' in script.",
+     "spot": "Blue script with the red stars and bars in the middle.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "dc-capital",
+      "state": {
+       "text": "A Capital City",
+       "style": "script",
+       "color": "#1F3FA8"
+      },
+      "serial": {
+       "pattern": "LL-DDDD",
+       "color": "#1F3FA8",
+       "font": "tall sm",
+       "text": "M3TR0"
+      },
+      "slogan": {
+       "text": "Washington, D.C.",
+       "style": "script",
+       "color": "#1F3FA8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "VA",
+   "name": "Virginia",
+   "region": "Southeast",
+   "plates": [
+    {
+     "id": "va-std",
+     "name": "Virginia",
+     "rarity": "common",
+     "look": "Plain white plate with 'VIRGINIA' in big blue serif caps across the top and a navy serial.",
+     "spot": "Plain white with big blue VIRGINIA on top.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "va-std",
+      "state": {
+       "text": "Virginia",
+       "style": "serif bold upper",
+       "color": "#1F4FB8"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#1D2F5C",
+       "font": "tall sm",
+       "text": "4L0V3RS"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#1D2F5C"
+      }
+     }
+    },
+    {
+     "id": "va-scenic",
+     "name": "Scenic Virginia",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "Soft blue sky with faded blue mountains, then stripes of green, yellow and blue along the bottom.",
+     "spot": "Faded blue mountains with green and yellow stripes underneath.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "va-scenic",
+      "state": {
+       "text": "Virginia",
+       "style": "serif bold upper",
+       "color": "#1F4FB8"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#1D2F5C",
+       "font": "tall sm",
+       "text": "BLU RDG"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#1D2F5C"
+      }
+     }
+    },
+    {
+     "id": "va-bay",
+     "name": "Friend of the Chesapeake",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "Green marsh grass along the bottom, a blue crab at left and an oyster at right, 'FRIEND OF THE CHESAPEAKE'.",
+     "spot": "A blue crab in sea grass on the left.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "va-bay",
+      "state": {
+       "text": "Virginia",
+       "style": "serif bold upper",
+       "color": "#1F4FB8"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#1D2F5C",
+       "font": "tall sm",
+       "text": "0YSTR"
+      },
+      "slogan": {
+       "text": "Friend of the Chesapeake",
+       "style": "caps",
+       "color": "#2E6A4A"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "va-cardinal",
+     "name": "Virginia Heritage",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "A bright red cardinal on a flowering dogwood branch at top left, sky blue fading in at right, and red 'VIRGINIA' along the bottom.",
+     "spot": "A red cardinal and white dogwood flowers.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "va-cardinal",
+      "state": {
+       "text": " ",
+       "style": "caps",
+       "color": "#1D2F5C"
+      },
+      "serial": {
+       "pattern": "DDDDD",
+       "color": "#1D2F5C",
+       "font": "tall sm",
+       "text": "CH1RP"
+      },
+      "slogan": {
+       "text": "Virginia",
+       "style": "serif bold upper",
+       "color": "#D8262F"
+      },
+      "shift": "right"
+     }
+    }
+   ]
+  },
+  {
+   "id": "WV",
+   "name": "West Virginia",
+   "region": "Southeast",
+   "plates": [
+    {
+     "id": "wv-std",
+     "name": "Wild, Wonderful",
+     "rarity": "common",
+     "look": "White plate with a navy top band and gold 'West Virginia', and navy-and-gold stripes beside 'Wild, Wonderful' at the bottom.",
+     "spot": "Navy band on top, gold and navy stripes at the bottom.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "wv-std",
+      "state": {
+       "text": "West Virginia",
+       "style": "serif bold",
+       "color": "#E9B93A"
+      },
+      "serial": {
+       "pattern": "DLL DDD",
+       "color": "#1B2D6E",
+       "font": "tall sm",
+       "text": "CNTRY RD"
+      },
+      "slogan": {
+       "text": "Wild, Wonderful",
+       "style": "serif",
+       "color": "#1B2D6E"
+      }
+     }
+    },
+    {
+     "id": "wv-bear",
+     "name": "Black Bear",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "A black bear and her cub at left over hazy green hills, 'West Virginia' and 'Wild, Wonderful' in black.",
+     "spot": "A black bear and cub on the left.",
+     "art": {
+      "v": 2,
+      "bg": "#C9D6C4",
+      "scene": "wv-bear",
+      "state": {
+       "text": "West Virginia",
+       "style": "serif bold",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "GRRR"
+      },
+      "slogan": {
+       "text": "Wild, Wonderful",
+       "style": "serif",
+       "color": "#111111"
+      },
+      "shift": "right"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NC",
+   "name": "North Carolina",
+   "region": "Southeast",
+   "plates": [
+    {
+     "id": "nc-flight",
+     "name": "First in Flight",
+     "rarity": "common",
+     "look": "White plate with red 'First in Flight' over the Wright Flyer, blue sea oats along the bottom, and red 'NORTH CAROLINA'.",
+     "spot": "The Wright brothers' plane at the top.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "nc-flight",
+      "state": {
+       "text": "First in Flight",
+       "style": "caps bold",
+       "color": "#D8262F"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#1F3F7A",
+       "font": "tall sm",
+       "text": "WR1GHT"
+      },
+      "slogan": {
+       "text": "North Carolina",
+       "style": "caps big",
+       "color": "#D8262F"
+      }
+     }
+    },
+    {
+     "id": "nc-freedom",
+     "name": "First in Freedom",
+     "rarity": "uncommon",
+     "years": "2015-now",
+     "look": "White plate with dates from 1775 and 1776, a quill pen, red 'FIRST IN FREEDOM' on top and red 'NORTH CAROLINA' on a blue line.",
+     "spot": "A feather quill pen across the top.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "nc-freedom",
+      "state": {
+       "text": "First in Freedom",
+       "style": "serif bold upper",
+       "color": "#D8262F"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#1F3F7A",
+       "font": "tall sm",
+       "text": "SWT T3A"
+      },
+      "slogan": {
+       "text": "North Carolina",
+       "style": "caps big",
+       "color": "#D8262F"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "SC",
+   "name": "South Carolina",
+   "region": "Southeast",
+   "plates": [
+    {
+     "id": "sc-palmetto",
+     "name": "Palmetto sunset",
+     "rarity": "common",
+     "years": "2008-2017",
+     "look": "A navy palmetto tree and crescent moon against a sunset fading from blue to orange, 'South Carolina' in navy serif and 'TRAVEL2SC.COM' at the bottom.",
+     "spot": "A dark palmetto tree against an orange sunset.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "sc-palmetto",
+      "state": {
+       "text": "South Carolina",
+       "style": "serif bold",
+       "color": "#1F3A6E"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#1F3A6E",
+       "font": "tall sm",
+       "text": "B01L3D"
+      },
+      "slogan": {
+       "text": "Travel2SC.com",
+       "style": "serif upper",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "sc-plain",
+     "name": "South Carolina",
+     "rarity": "common",
+     "years": "2017-now",
+     "look": "Plain white with thin blue and red lines at the top and 'South Carolina' in black serif at the bottom.",
+     "spot": "Almost plain white, two thin lines on top.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "sc-plain",
+      "state": {
+       "text": " ",
+       "style": "caps",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "MYR BCH"
+      },
+      "slogan": {
+       "text": "South Carolina",
+       "style": "serif",
+       "color": "#111111"
+      }
+     }
+    },
+    {
+     "id": "sc-smiling",
+     "name": "Smiling Faces, Beautiful Places",
+     "rarity": "shiny",
+     "years": "1998-2008",
+     "look": "Blue sky at top and bottom with a green palmetto tree in the middle and 'Smiling Faces. Beautiful Places.' in script.",
+     "spot": "A green palm tree in the middle and blue fades.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "sc-smiling",
+      "state": {
+       "text": "Smiling Faces. Beautiful Places.",
+       "style": "script sm",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#1F3A6E",
+       "font": "tall sm",
+       "text": "Y4LL"
+      },
+      "slogan": {
+       "text": "South Carolina",
+       "style": "serif",
+       "color": "#1F6FC8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "GA",
+   "name": "Georgia",
+   "region": "Southeast",
+   "plates": [
+    {
+     "id": "ga-peach",
+     "name": "Peach State",
+     "rarity": "common",
+     "years": "2023-now",
+     "look": "Blue sky fading to a warm peach glow, a peach tree branch at top left, peaches at the bottom corners, 'Peach State' script beside 'GEORGIA'.",
+     "spot": "Peach colors with peaches in the bottom corners.",
+     "art": {
+      "v": 2,
+      "bg": "#FBE3C0",
+      "scene": "ga-peach",
+      "state": {
+       "text": "Georgia",
+       "style": "serif bold upper",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "P3ACH"
+      },
+      "slogan": {
+       "text": "Peach State",
+       "style": "script",
+       "color": "#111111"
+      }
+     }
+    },
+    {
+     "id": "ga-peach2",
+     "name": "Peach",
+     "rarity": "common",
+     "years": "2012-2023",
+     "look": "Plain white with 'GEORGIA' on top and a single orange peach behind the numbers.",
+     "spot": "White with one peach in the middle.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ga-peach2",
+      "state": {
+       "text": "Georgia",
+       "style": "serif upper",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "SW33T"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#111111"
+      }
+     }
+    },
+    {
+     "id": "ga-eagle",
+     "name": "Give Wildlife a Chance",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "A bald eagle with a waving US flag at left, black 'GEORGIA.gov' and 'Give Wildlife a Chance'.",
+     "spot": "A bald eagle and flag on the left.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ga-eagle",
+      "state": {
+       "text": "Georgia.gov",
+       "style": "serif upper",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "DDDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "S0AR"
+      },
+      "slogan": {
+       "text": "Give Wildlife a Chance",
+       "style": "caps",
+       "color": "#111111"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "ga-www",
+     "name": "www.georgia.gov",
+     "rarity": "rare",
+     "years": "2004-2012",
+     "look": "Gray fading to white with 'www. GEORGIA .gov' on top and a peach-ring logo with the state shape in the middle.",
+     "spot": "Gray top with GEORGIA .gov and a peach ring.",
+     "art": {
+      "v": 2,
+      "bg": "#E6E6E6",
+      "scene": "ga-www",
+      "state": {
+       "text": "www.Georgia.gov",
+       "style": "serif upper sm",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "H0TL4NT"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#111111"
+      }
+     }
+    }
+   ]
   }
  ]
 }
