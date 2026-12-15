@@ -47,7 +47,8 @@ No build step. To try it on a computer, serve the folder with any static server,
 
 The crew features use a free [Supabase](https://supabase.com) project. Only the owner needs a Supabase account; friends just sign in inside Platedex with an emailed 6-digit code.
 
-1. In Supabase, open **SQL Editor**, paste [`supabase/schema.sql`](supabase/schema.sql) and click **Run**. Then do the same with [`supabase/002_friends.sql`](supabase/002_friends.sql) (friend codes: players only see friends they've added).
+1. In Supabase, open **SQL Editor**, paste [`supabase/schema.sql`](supabase/schema.sql) and click **Run**. Then do the same with [`supabase/002_friends.sql`](supabase/002_friends.sql) (friend codes: players only see friends they've added), then [`supabase/003_first_friend.sql`](supabase/003_first_friend.sql) (everyone's first friend is the founder). After signing up in the app, run `select public.set_founder('your@email');`.
+   - [`supabase/reset.sql`](supabase/reset.sql) wipes every player and plate. It can't be undone.
 2. Open **Authentication > Emails > Templates > Magic Link** and make sure the email shows the code: add `{{ .Token }}` to the body. Do the same for **Confirm signup** (for example, `Your Platedex code is {{ .Token }}`).
 3. Put the **Project URL** and **anon public key** in [`config.js`](config.js).
 

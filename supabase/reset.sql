@@ -1,0 +1,10 @@
+-- Platedex: WIPE EVERYTHING. Deletes every player, every spotted plate and every friendship.
+-- This cannot be undone. Run in Supabase (SQL Editor > New query > paste > Run).
+-- Tables, rules and settings stay; only the data is removed.
+
+delete from public.spots;
+delete from public.friendships;
+delete from public.founder_removals;
+delete from public.profiles;
+update public.app_settings set founder_id = null;
+delete from auth.users;

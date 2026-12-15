@@ -25,6 +25,11 @@
     if (!enabled) return;
     const { data } = await sb.auth.getSession();
     session = data.session;
+    if (session) {
+      // The account may have been deleted on the server (for example after a reset)
+      const { error } = await sb.auth.getUser();
+      if (error) { await sb.auth.signOut({ scope: 'local' }).catch(() => {}); session = null; }
+    }
     if (session) await afterSignIn();
     sb.auth.onAuthStateChange((_evt, s) => { session = s; if (!s) { profile = null; board = null; } });
   }
@@ -77,7 +82,7 @@
     const { data, error } = await sb.rpc('add_friend', { code });
     if (error) {
       const m = error.message || '';
-      throw new Error(/own code/.test(m) ? 'That’s your own code.' : /no player/.test(m) ? 'No one has that code. Check it and try again.' : 'Couldn’t add that friend. Try again.');
+      throw new Error(/own code/.test(m) ? 'That’s your own code.' : /for good/.test(m) ? 'Once your first friend is removed, he can’t be added back. Rules are rules.' : /no player/.test(m) ? 'No one has that code. Check it and try again.' : 'Couldn’t add that friend. Try again.');
     }
     return data;
   }
@@ -115,11 +120,12 @@
 
   // ---------- Crew screen ----------
   async function loadBoard() {
-    const [{ data: profiles }, { data: spots }] = await Promise.all([
+    const [{ data: profiles }, { data: spots }, { data: settings }] = await Promise.all([
       sb.from('profiles').select('id, name'),
       sb.from('spots').select('user_id, plate_id, spotted_at').order('spotted_at', { ascending: true }),
+      sb.from('app_settings').select('founder_id').maybeSingle(),
     ]);
-    board = { profiles: profiles || [], spots: spots || [] };
+    board = { profiles: profiles || [], spots: spots || [], founder: settings ? settings.founder_id : null };
   }
 
   function boardHtml() {
@@ -163,9 +169,9 @@
         ${rows.map((r, i) => `
           <li class="board-row${r.id === me ? ' me' : ''}">
             <span class="shield${i === 0 ? ' done' : ''}">${i + 1}</span>
-            <span class="who"><b>${esc(r.name)}${r.id === me ? ' (you)' : ''}</b><small>${r.states} state${r.states === 1 ? '' : 's'}</small></span>
+            <span class="who"><b>${esc(r.name)}${r.id === me ? ' (you)' : ''}</b><small>${r.id === board.founder && r.id !== me ? 'Your first friend &middot; ' : ''}${r.states} state${r.states === 1 ? '' : 's'}</small></span>
             <span class="nums"><b>${r.plates}</b> plate${r.plates === 1 ? '' : 's'}${r.shinies ? `<em>${r.shinies} &#9733;</em>` : ''}</span>
-            ${r.id !== me ? `<button class="rm" data-remove="${esc(r.id)}" aria-label="Remove ${esc(r.name)} from your crew">${confirmRemove === r.id ? 'Tap again to remove' : '&times;'}</button>` : ''}
+            ${r.id !== me ? `<button class="rm" data-remove="${esc(r.id)}" aria-label="Remove ${esc(r.name)} from your crew">${confirmRemove === r.id ? (r.id === board.founder ? 'Remove for good? Tap again' : 'Tap again to remove') : '&times;'}</button>` : ''}
           </li>`).join('')}
       </ol>
       <h2 class="section-title">Shiny first finds</h2>
