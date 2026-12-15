@@ -21,6 +21,8 @@
   let suggestions = [];      // friends of friends
   let requests = [];         // people asking to join my crew
   let trips = [];            // crew road trips
+  let reactions = [];        // reactions on spots (mine and friends')
+  const REACTS = { noway: 'No way!', envy: 'Jealous', nice: 'Nice spot', honk: 'Honk!' };
   let confirmDelete = false;
   let showQr = false;
   const PENDING_ADD = 'platedex.pendingAdd';
@@ -238,6 +240,8 @@
       sb.rpc('friend_suggestions'), sb.rpc('my_requests'),
       sb.from('trips').select('user_id, started_at, ended_at, spotted, fresh, states, best').order('ended_at', { ascending: false }).limit(10),
     ]);
+    const { data: rx } = await sb.from('reactions').select('spot_user, plate_id, from_id, kind, created_at').order('created_at', { ascending: false }).limit(300);
+    reactions = Array.isArray(rx) ? rx : [];
     suggestions = Array.isArray(sug) ? sug : [];
     requests = Array.isArray(req) ? req : [];
     trips = Array.isArray(tr) ? tr : [];
@@ -265,6 +269,35 @@
         <span class="bb-n">${x.s.full ? 'BLACKOUT' : x.s.lines ? `${x.s.lines} BINGO${x.s.lines === 1 ? '' : 'S'}` : `${x.s.hits}/9`}</span></li>`).join('')}</ol>
       <p class="lvl-hint" style="margin-top:6px">Everyone&rsquo;s card fits their home region, so the race is squares and lines.</p>`;
   }
+  // The crew feed: newest spots first, with reactions. Rare and shiny finds show the plate.
+  function feedHtml(names, me) {
+    const { plateIndex } = P();
+    const seen = localStorage.getItem('platedex.rxSeen') || '';
+    const forMe = reactions.filter((r) => r.spot_user === me).slice(0, 6);
+    const fresh = forMe.filter((r) => r.created_at > seen).length;
+    if (forMe.length) localStorage.setItem('platedex.rxSeen', forMe[0].created_at);
+    const when = (d) => { const m = Math.round((Date.now() - new Date(d)) / 60000); return m < 60 ? `${Math.max(1, m)}m` : m < 1440 ? `${Math.round(m / 60)}h` : new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
+    const items = [...board.spots].reverse().filter((s) => plateIndex[s.plate_id]).slice(0, 25);
+    const forYou = forMe.length ? `<h2 class="section-title">For you${fresh ? ` <span class="rx-new">${fresh} new</span>` : ''}</h2>
+      <ul class="feed rx-for">${forMe.map((r) => { const h = plateIndex[r.plate_id]; return h ? `<li${r.created_at > seen ? ' class="new"' : ''}><b>${esc(names[r.from_id] || 'A friend')}</b> said <em class="rx-chip">${REACTS[r.kind]}</em> to your ${esc(h.state.name)} ${esc(h.plate.name)} <small>${when(r.created_at)}</small></li>` : ''; }).join('')}</ul>` : '';
+    return `${forYou}
+      <h2 class="section-title">Crew feed</h2>
+      ${items.length ? `<ul class="cfeed">${items.map((s) => {
+        const h = plateIndex[s.plate_id];
+        const big = ['rare', 'shiny'].includes(h.plate.rarity);
+        const rx = reactions.filter((r) => r.spot_user === s.user_id && r.plate_id === s.plate_id);
+        const mineRx = rx.find((r) => r.from_id === me);
+        const counts = Object.keys(REACTS).map((k) => [k, rx.filter((r) => r.kind === k).length]).filter(([, n]) => n);
+        const who = s.user_id === me ? 'You' : (names[s.user_id] || 'Someone');
+        return `<li class="cf-item${big ? ' big ' + h.plate.rarity : ''}">
+          <div class="cf-line"><b>${esc(who)}</b> spotted ${esc(h.state.name)} ${esc(h.plate.name)}${h.plate.rarity === 'shiny' ? ' <span class="rarity shiny">&#9733; shiny</span>' : h.plate.rarity === 'rare' ? ' <span class="rarity rare">rare</span>' : ''} <small>${when(s.spotted_at)}</small></div>
+          ${big ? `<div class="cf-plate">${P().plateArt(h.plate, h.state)}</div>` : ''}
+          ${s.user_id === me
+            ? (counts.length ? `<div class="cf-rx">${counts.map(([k, n]) => `<span class="rx-chip">${REACTS[k]}${n > 1 ? ` &times;${n}` : ''}</span>`).join('')}</div>` : '')
+            : `<div class="cf-rx">${Object.entries(REACTS).map(([k, label]) => { const n = rx.filter((r) => r.kind === k).length; return `<button class="rx-btn${mineRx && mineRx.kind === k ? ' on' : ''}" data-react="${esc(s.user_id)}|${esc(s.plate_id)}|${k}">${label}${n ? ` <i>${n}</i>` : ''}</button>`; }).join('')}</div>`}
+        </li>`; }).join('')}</ul>` : '<p class="empty">No plates yet. Go spot some.</p>'}`;
+  }
+
   // Friends' finished road trips.
   function tripsHtml(names, me) {
     if (!trips.length) return '';
@@ -340,9 +373,7 @@
       <h2 class="section-title">Shiny first finds</h2>
       ${firsts.length ? `<ul class="feed">${firsts.map((f) => `<li><span class="rarity shiny">&#9733;</span> <b>${esc(f.who)}</b> found ${esc(f.state.name)}&rsquo;s ${esc(f.plate.name)} first <small>${day(f.when)}</small></li>`).join('')}</ul>`
         : '<p class="empty">Nobody has found a shiny yet. Be the first.</p>'}
-      <h2 class="section-title">Recently spotted</h2>
-      ${recent.length ? `<ul class="feed">${recent.map((s) => { const h = plateIndex[s.plate_id]; return `<li><b>${esc(names[s.user_id] || 'Someone')}</b> spotted ${esc(h.state.name)} ${esc(h.plate.name)} <small>${day(s.spotted_at)}</small></li>`; }).join('')}</ul>`
-        : '<p class="empty">No plates yet. Go spot some.</p>'}
+${feedHtml(names, me)}
       <div class="actions" style="display:flex;gap:10px;margin-top:22px">
         <button class="btn" data-crew="refresh">Refresh</button>
         <button class="btn quiet" data-crew="signout">Sign out</button>
@@ -559,6 +590,23 @@
         const [kind, who] = String(data || '').split(/:(.*)/s);
         message = error ? 'Couldn’t send that. Try their friend code instead.' : (kind === 'friends' ? `${who} is in your crew now.` : `Asked ${who}. They’ll be added if they say yes.`);
         board = null; rerender();
+      };
+    });
+    app.querySelectorAll('[data-react]').forEach((b) => {
+      b.onclick = async () => {
+        const [spotUser, plateId, kind] = b.dataset.react.split('|');
+        const me = session.user.id;
+        const cur = reactions.find((r) => r.spot_user === spotUser && r.plate_id === plateId && r.from_id === me);
+        // Tap your reaction again to take it back.
+        reactions = reactions.filter((r) => r !== cur);
+        if (!cur || cur.kind !== kind) reactions.unshift({ spot_user: spotUser, plate_id: plateId, from_id: me, kind, created_at: new Date().toISOString() });
+        const y = window.scrollY; rerender(); window.scrollTo(0, y);
+        try {
+          const { error } = (cur && cur.kind === kind)
+            ? await sb.from('reactions').delete().eq('spot_user', spotUser).eq('plate_id', plateId).eq('from_id', me)
+            : await sb.from('reactions').upsert({ spot_user: spotUser, plate_id: plateId, from_id: me, kind }, { onConflict: 'spot_user,plate_id,from_id' });
+          if (error) throw error;
+        } catch (_) { message = 'Couldn’t send that reaction. Try again.'; rerender(); }
       };
     });
     app.querySelectorAll('[data-answer]').forEach((b) => {
