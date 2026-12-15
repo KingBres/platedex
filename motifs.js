@@ -907,6 +907,54 @@ window.PLATE_MOTIFS = (() => {
  <rect width="200" height="100" fill="url(#okbs)"/>
  <path d="M110 70 C110 56 120 48 134 48 C140 42 150 40 156 44 C162 46 166 52 166 58 L170 60 L166 66 L162 68 L162 80 H156 L154 70 H130 L128 80 H122 L120 70 C114 70 110 70 110 70 Z" fill="#4A3220"/>`,
 
+    // ---------- Plains and Mountains batch 4: KS, NE, SD, ND, MT, WY, CO, NM (from licenseplates.cc references, Dec 2026) ----------
+    'ks-seal': `<defs><linearGradient id="kssl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD8F2"/><stop offset="1" stop-color="#9CC0E6"/></linearGradient></defs>
+ <rect width="200" height="100" fill="url(#kssl)"/><g fill="none" stroke="#E8F1FA" stroke-width="1.6"><circle cx="150" cy="100" r="56"/><circle cx="150" cy="100" r="44"/></g>
+ <g fill="#E8F1FA">${[...Array(34)].map((_, i) => { const a = Math.PI * (1.08 + i / 33 * 0.84); return `<circle cx="${(150 + Math.cos(a) * 36).toFixed(1)}" cy="${(100 + Math.sin(a) * 36).toFixed(1)}" r="1.2"/>`; }).join('')}</g>`,
+    'ks-capitol': `<defs><linearGradient id="kscp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E9AE0"/><stop offset=".6" stop-color="#E8F3FB"/></linearGradient></defs>
+ <rect width="200" height="100" fill="url(#kscp)"/><g fill="#fff" opacity=".85"><ellipse cx="60" cy="40" rx="40" ry="12"/><ellipse cx="150" cy="34" rx="30" ry="10"/></g>
+ <g fill="#F4F2EC" stroke="#9A968C" stroke-width=".8"><rect x="60" y="66" width="80" height="20"/><rect x="88" y="52" width="24" height="14"/><path d="M90 52 Q100 30 110 52 Z"/><rect x="98" y="26" width="4" height="8"/></g>
+ <g stroke="#D9A23A" stroke-width="1.4">${[...Array(14)].map((_, i) => `<path d="M${20 + i * 3} 100 q2 -12 ${(i % 2 ? 6 : -2)} -${20 + (i * 5) % 12}"/>`).join('')}</g>`,
+    'ne-sower': `<rect width="200" height="100" fill="#fff"/><rect width="200" height="22" fill="#222A44"/><rect x="170" y="3" width="24" height="16" fill="#fff"/>
+ <g fill="#C4C4C4" stroke="#8A8A8A" stroke-width=".6"><path d="M94 90 h12 l-2 -6 h-8 Z"/><path d="M96 84 L98 56 L94 46 L100 34 L104 40 L110 36 L106 48 L104 56 L106 84 Z"/><circle cx="100" cy="30" r="4"/></g>`,
+    'ne-meadowlark': `<defs><linearGradient id="nemd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#F5DC7A"/></linearGradient></defs>
+ <rect width="200" height="100" fill="url(#nemd)"/>
+ <path d="M40 100 C70 80 120 50 180 30" stroke="#5A8A3A" stroke-width="2" fill="none"/><g fill="#E9C21E">${[...Array(18)].map((_, i) => `<circle cx="${110 + (i * 37) % 80}" cy="${20 + (i * 23) % 50}" r="${2 + (i % 3)}"/>`).join('')}</g>
+ <path d="M8 52 C8 40 16 32 26 32 L32 28 L34 34 C40 40 40 52 32 60 L28 80 L26 62 C18 64 10 60 8 52 Z" fill="#B58A4A"/><path d="M14 46 C18 54 28 56 32 48 C30 58 20 60 14 46 Z" fill="#F2D02A"/><path d="M18 50 l6 4 l6 -4" stroke="#111" stroke-width="1.6" fill="none"/>`,
+    'ne-outline': `<defs><linearGradient id="neol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#7EB8EA"/></linearGradient></defs>
+ <rect width="200" height="100" fill="url(#neol)"/>
+ <path d="M6 14 H150 L156 20 L170 22 L180 30 L184 44 L190 60 L194 88 H44 V58 H6 Z" fill="none" stroke="#C8202A" stroke-width="1.6"/>`,
+    'sd-rushmore': `<defs><linearGradient id="sdrm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FAEE8"/><stop offset=".45" stop-color="#E8F3FB"/></linearGradient></defs>
+ <rect width="200" height="100" fill="url(#sdrm)"/>
+ <path d="M0 100 V40 C10 30 20 32 30 40 C40 24 56 24 66 36 C76 22 92 24 100 36 C110 26 124 26 132 40 C146 34 160 40 170 52 C184 48 196 54 200 60 V100 Z" fill="#C9BFAE"/>
+ <g fill="#A8A08E">${[20, 54, 92, 128].map((x) => `<ellipse cx="${x + 8}" cy="56" rx="10" ry="14"/>`).join('')}</g>
+ <g fill="#8A8270">${[20, 54, 92, 128].map((x) => `<path d="M${x + 3} 52 h3 M${x + 10} 52 h3 M${x + 6} 62 h4"/><rect x="${x + 2}" y="51" width="4" height="2"/><rect x="${x + 10}" y="51" width="4" height="2"/>`).join('')}</g>`,
+    'nd-bison': `<defs><linearGradient id="ndbs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EB8EA"/><stop offset=".5" stop-color="#F6E6C8"/><stop offset=".7" stop-color="#F0A64A"/><stop offset=".8" stop-color="#6A5A4A"/><stop offset="1" stop-color="#3A2E24"/></linearGradient></defs>
+ <rect width="200" height="100" fill="url(#ndbs)"/>
+ <path d="M146 84 C146 72 154 66 164 66 C168 60 176 58 182 62 C188 64 190 70 190 74 L194 76 L190 82 V90 H184 L182 84 H162 L160 90 H154 V84 Z" fill="#2A2018"/>`,
+    'nd-spirit': `<defs><linearGradient id="ndsp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F86D8"/><stop offset=".6" stop-color="#E8F3FB"/></linearGradient></defs>
+ <rect width="200" height="100" fill="url(#ndsp)"/><path d="M0 78 C40 74 80 76 120 72 C160 70 180 74 200 72 V86 H0 Z" fill="#8A7A9A"/><rect y="86" width="200" height="14" fill="#E9B93A"/>
+ <path d="M14 84 C14 76 20 72 26 72 C30 68 36 66 40 70 L44 74 L40 80 V86 H36 V82 H22 V86 H18 Z" fill="#8A2A1A"/>`,
+    'mt-std': `<rect width="200" height="100" fill="#1B1F6E"/><rect x="3" y="3" width="194" height="94" rx="4" fill="none" stroke="#fff" stroke-width="1.4"/>
+ <path d="M8 18 H60 L64 26 L70 30 L66 40 L74 50 L80 60 L90 66 L100 64 L104 72 L190 72 L190 90 L8 90 Z" fill="none" stroke="#fff" stroke-width="1.8"/>`,
+    'wy-bison': `<rect width="200" height="100" fill="#fff"/><rect x="4" y="4" width="192" height="92" rx="5" fill="#1F2A5A" stroke="#C8202A" stroke-width="3"/><rect x="4" y="4" width="192" height="20" fill="#fff"/>
+ <path d="M50 80 C50 56 70 40 100 40 C116 34 136 34 148 44 C158 50 162 62 160 72 L156 80 V92 H146 L144 80 H74 L72 92 H62 L60 80 Z" fill="#9AA3B0"/>
+ <path d="M70 52 L78 46 L84 52 L80 60 L86 66 L80 72 L72 66 L66 70 L64 62 Z" fill="#fff"/>`,
+    'co-green': `<rect width="200" height="100" fill="#fff"/>
+ <path d="M0 26 L14 14 L24 20 L40 6 L56 18 L70 10 L84 20 L100 4 L116 18 L132 8 L150 20 L166 10 L182 18 L200 8 V30 H0 Z" fill="#1E6A3A"/>
+ <path d="M34 10 l6 -4 l6 6 M94 10 l6 -6 l6 6 M126 12 l6 -4 l6 6" stroke="#fff" stroke-width="1.6" fill="none"/>`,
+    'co-black': `<rect width="200" height="100" fill="#111"/><rect x="4" y="4" width="192" height="92" rx="4" fill="none" stroke="#fff" stroke-width="1"/>`,
+    'nm-yellow': `<rect width="200" height="100" fill="#FFF23A"/>
+ <g fill="none" stroke="#2E8AA8" stroke-width="1.6"><path d="M4 8 l6 -4 l6 4 l6 -4 l6 4 l6 -4 l6 4 l6 -4 l6 4 M144 8 l6 -4 l6 4 l6 -4 l6 4 l6 -4 l6 4 l6 -4 l6 4"/></g>
+ <path d="M10 92 q4 -16 0 -26 M14 92 q2 -14 6 -22 M18 92 q-2 -12 -8 -16" stroke="#5A8A2A" stroke-width="1.4" fill="none"/>
+ <g transform="translate(-60 0)"><g transform="translate(100 46)"><circle r="5" fill="#C8202A"/><g stroke="#C8202A" stroke-width="1.6">${[0, 90, 180, 270].map((a) => `<g transform="rotate(${a})"><path d="M7 -4 H16 M7 -1.4 H18 M7 1.4 H18 M7 4 H16"/></g>`).join("")}</g></g></g>`,
+    'nm-turq': `<rect width="200" height="100" fill="#1BA8B8"/><rect x="4" y="4" width="192" height="92" rx="4" fill="none" stroke="#F2E23A" stroke-width="2"/><g transform="translate(-70 4)"><g transform="translate(100 46)"><circle r="5" fill="#C8202A" stroke="#F2E23A"/><g stroke="#C8202A" stroke-width="1.6">${[0, 90, 180, 270].map((a) => `<g transform="rotate(${a})"><path d="M7 -4 H16 M7 -1.4 H18 M7 1.4 H18 M7 4 H16"/></g>`).join("")}</g></g></g>`,
+    'nm-balloon': `<defs><linearGradient id="nmbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#FCEF6A"/><stop offset="1" stop-color="#C8202A"/></linearGradient></defs>
+ <rect width="200" height="100" fill="url(#nmbl)"/>
+ <path d="M8 40 C8 16 28 6 40 6 C52 6 64 18 64 40 C64 56 52 66 44 72 H36 C28 66 8 56 8 40 Z" fill="#F5962A"/><path d="M36 6 C30 20 30 50 38 72 M44 6 C50 20 50 50 42 72" stroke="#C8202A" stroke-width="3" fill="none"/>
+ <rect x="34" y="78" width="12" height="8" fill="#6A4A2A"/><path d="M36 72 L35 78 M44 72 L45 78" stroke="#333" stroke-width=".8"/>
+ <g transform="translate(-74 -28) scale(1)"><g transform="translate(100 46)"><circle r="5" fill="#C8202A"/><g stroke="#C8202A" stroke-width="1.6">${[0, 90, 180, 270].map((a) => `<g transform="rotate(${a})"><path d="M7 -4 H16 M7 -1.4 H18 M7 1.4 H18 M7 4 H16"/></g>`).join("")}</g></g></g>`,
+
     // ---------- Connecticut (from licenseplates.cc references, Dec 2026) ----------
     // Standard: blue fading to pale gray, little state outline top left
     'ct-std': `

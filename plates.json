@@ -3835,6 +3835,499 @@
      }
     }
    ]
+  },
+  {
+   "id": "KS",
+   "name": "Kansas",
+   "region": "Plains",
+   "plates": [
+    {
+     "id": "ks-seal",
+     "name": "State seal",
+     "rarity": "common",
+     "years": "2018-now",
+     "look": "Light blue plate with 'KANSAS' in navy serif and a big faint state seal rising from the bottom right.",
+     "spot": "Light blue with a faint seal in the corner.",
+     "art": {
+      "v": 2,
+      "bg": "#BFD8F2",
+      "scene": "ks-seal",
+      "state": {
+       "text": "Kansas",
+       "style": "serif bold upper",
+       "color": "#1F2F6A"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F2F6A",
+       "font": "tall sm",
+       "text": "TOTO"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#1D2F5C"
+      }
+     }
+    },
+    {
+     "id": "ks-capitol",
+     "name": "Capitol and wheat",
+     "rarity": "rare",
+     "years": "2001-2018",
+     "look": "The Kansas statehouse under a big blue sky with puffy clouds and golden wheat in the corner.",
+     "spot": "A domed capitol with wheat in front.",
+     "art": {
+      "v": 2,
+      "bg": "#BFE0F6",
+      "scene": "ks-capitol",
+      "state": {
+       "text": "Kansas",
+       "style": "serif bold upper",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F2F6A",
+       "font": "tall sm",
+       "text": "WH34T"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#1D2F5C"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "NE",
+   "name": "Nebraska",
+   "region": "Plains",
+   "plates": [
+    {
+     "id": "ne-sower",
+     "name": "Sower",
+     "rarity": "common",
+     "years": "2017-now",
+     "look": "White plate with a navy band on top and gold 'NEBRASKA', a gray statue of the Sower in the middle and '1867 · 2017' at the bottom.",
+     "spot": "A gray statue of a man sowing seeds behind the numbers.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ne-sower",
+      "state": {
+       "text": "Nebraska",
+       "style": "caps bold",
+       "color": "#E9B93A"
+      },
+      "serial": {
+       "pattern": "DD-LDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "HUSK3R"
+      },
+      "slogan": {
+       "text": "1867 · 2017",
+       "style": "caps",
+       "color": "#111111"
+      }
+     }
+    },
+    {
+     "id": "ne-meadowlark",
+     "name": "Meadowlark and goldenrod",
+     "rarity": "uncommon",
+     "years": "2011-2017",
+     "look": "A western meadowlark at left and a stalk of goldenrod across the plate, green 'NEBRASKA' and 'nebraska.gov'.",
+     "spot": "A yellow-chested bird and yellow flowers.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ne-meadowlark",
+      "state": {
+       "text": "Nebraska",
+       "style": "serif bold upper",
+       "color": "#1E6A3A"
+      },
+      "serial": {
+       "pattern": "DD-LDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "B1GR"
+      },
+      "slogan": {
+       "text": "nebraska.gov",
+       "style": "serif",
+       "color": "#111111"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "ne-outline",
+     "name": "State outline",
+     "rarity": "rare",
+     "years": "2005-2011",
+     "look": "A big red outline of Nebraska with red script 'Nebraska' and blue fading in at the bottom.",
+     "spot": "A big red Nebraska outline.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ne-outline",
+      "state": {
+       "text": "Nebraska",
+       "style": "script",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "DD-LDDD",
+       "color": "#1F2F8A",
+       "font": "tall sm",
+       "text": "RUNZA"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#1D2F5C"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "SD",
+   "name": "South Dakota",
+   "region": "Plains",
+   "plates": [
+    {
+     "id": "sd-rushmore",
+     "name": "Great Faces. Great Places.",
+     "rarity": "common",
+     "look": "Mount Rushmore's four faces in gray granite under a blue sky, 'South Dakota' in blue script and 'GREAT FACES. GREAT PLACES.'",
+     "spot": "Mount Rushmore across the plate.",
+     "art": {
+      "v": 2,
+      "bg": "#E8F3FB",
+      "scene": "sd-rushmore",
+      "state": {
+       "text": "South Dakota",
+       "style": "script",
+       "color": "#1F3FA8"
+      },
+      "serial": {
+       "pattern": "DLL DDD",
+       "color": "#1F2F6A",
+       "font": "tall sm",
+       "text": "4 F4C3S"
+      },
+      "slogan": {
+       "text": "Great Faces. Great Places.",
+       "style": "caps",
+       "color": "#3A3A3A"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ND",
+   "name": "North Dakota",
+   "region": "Plains",
+   "plates": [
+    {
+     "id": "nd-bison",
+     "name": "Legendary",
+     "rarity": "common",
+     "years": "2008-now",
+     "look": "A big sky fading to a sunset over the prairie, a bison at bottom right, and 'NORTH DAKOTA' with 'LEGENDARY' on top.",
+     "spot": "A sunset with a bison in the bottom corner.",
+     "art": {
+      "v": 2,
+      "bg": "#F6E6C8",
+      "scene": "nd-bison",
+      "state": {
+       "text": "North Dakota",
+       "style": "caps bold",
+       "color": "#2A2A2A"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "Y3AH"
+      },
+      "slogan": {
+       "text": "Peace Garden State",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "nd-spirit",
+     "name": "Discover the Spirit",
+     "rarity": "rare",
+     "years": "1993-2008",
+     "look": "Blue sky over purple hills, a red bison at left on a gold band reading 'NORTH DAKOTA · PEACE GARDEN STATE'.",
+     "spot": "A small red bison on a yellow strip.",
+     "art": {
+      "v": 2,
+      "bg": "#9CCBEA",
+      "scene": "nd-spirit",
+      "state": {
+       "text": "Discover the Spirit",
+       "style": "script",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1F2F6A",
+       "font": "tall sm",
+       "text": "UFFDA"
+      },
+      "slogan": {
+       "text": "North Dakota",
+       "style": "caps",
+       "color": "#111111"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "MT",
+   "name": "Montana",
+   "region": "Mountain",
+   "plates": [
+    {
+     "id": "mt-std",
+     "name": "Treasure State",
+     "rarity": "common",
+     "years": "2015-now",
+     "look": "Deep navy plate with a white outline of Montana, 'TREASURE STATE' on top and 'MONTANA' with the county number at the bottom.",
+     "spot": "A dark navy plate with a white state outline.",
+     "art": {
+      "v": 2,
+      "bg": "#1B1F6E",
+      "scene": "mt-std",
+      "state": {
+       "text": "Treasure State",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "D-DDDDL",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "B1G SKY"
+      },
+      "slogan": {
+       "text": "Montana",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "WY",
+   "name": "Wyoming",
+   "region": "Mountain",
+   "plates": [
+    {
+     "id": "wy-bison",
+     "name": "Bucking horse and bison",
+     "rarity": "common",
+     "years": "2024-now",
+     "look": "Navy plate with a red rim, a gray bison from the state flag with the white bucking horse and rider on it, and 'WYOMING' in navy on a white band.",
+     "spot": "A gray bison with a bucking horse.",
+     "art": {
+      "v": 2,
+      "bg": "#1F2A5A",
+      "scene": "wy-bison",
+      "state": {
+       "text": "Wyoming",
+       "style": "serif bold upper",
+       "color": "#1F2A5A"
+      },
+      "serial": {
+       "pattern": "DD-DDDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "C0WB0Y"
+      },
+      "slogan": {
+       "text": "TravelWyoming.com",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "CO",
+   "name": "Colorado",
+   "region": "Mountain",
+   "plates": [
+    {
+     "id": "co-green",
+     "name": "Green mountains",
+     "rarity": "common",
+     "look": "White plate with a dark green row of snowy peaks across the top, white 'COLORADO' in the mountains and a dark green serial. Drawn from memory.",
+     "spot": "White with a green mountain range across the top.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "co-green",
+      "state": {
+       "text": "Colorado",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL-LDD",
+       "color": "#1E6A3A",
+       "font": "tall sm",
+       "text": "14ERS"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#1D2F5C"
+      }
+     }
+    },
+    {
+     "id": "co-black",
+     "name": "Black and white",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "Colorado's retro black plate with white lettering, brought back as an option. Drawn from memory.",
+     "spot": "All-black with white letters.",
+     "art": {
+      "v": 2,
+      "bg": "#111111",
+      "scene": "co-black",
+      "state": {
+       "text": "Colorado",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL-LDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "P0WD3R"
+      },
+      "slogan": {
+       "text": "",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "NM",
+   "name": "New Mexico",
+   "region": "Mountain",
+   "plates": [
+    {
+     "id": "nm-yellow",
+     "name": "Land of Enchantment",
+     "rarity": "common",
+     "look": "Bright yellow plate with turquoise zigzags in the top corners, a red Zia sun and a yucca at left, and red 'New Mexico USA' with 'Land of Enchantment'.",
+     "spot": "Bright yellow with a red sun symbol.",
+     "art": {
+      "v": 2,
+      "bg": "#FFF23A",
+      "scene": "nm-yellow",
+      "state": {
+       "text": " ",
+       "style": "caps",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#C8202A",
+       "font": "tall sm",
+       "text": "CH1L3"
+      },
+      "slogan": {
+       "text": "New Mexico USA",
+       "style": "caps bold",
+       "color": "#C8202A"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "nm-turq",
+     "name": "Turquoise",
+     "rarity": "uncommon",
+     "years": "2010-now",
+     "look": "Turquoise plate with a gold rim, a red-and-gold Zia sun, gold 'LAND OF ENCHANTMENT' and white 'NEW MEXICO USA'.",
+     "spot": "A turquoise plate with a Zia sun.",
+     "art": {
+      "v": 2,
+      "bg": "#1BA8B8",
+      "scene": "nm-turq",
+      "state": {
+       "text": "Land of Enchantment",
+       "style": "caps",
+       "color": "#F2E23A"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "XMAS"
+      },
+      "slogan": {
+       "text": "New Mexico USA",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "nm-balloon",
+     "name": "Balloon Fiesta",
+     "rarity": "rare",
+     "years": "2017-now",
+     "specialty": true,
+     "look": "A big orange-and-red hot air balloon at left over a yellow-to-red sunset, 'Land of Enchantment' and 'NEW MEXICO USA'.",
+     "spot": "A hot air balloon on the left.",
+     "art": {
+      "v": 2,
+      "bg": "#FCEF6A",
+      "scene": "nm-balloon",
+      "state": {
+       "text": " ",
+       "style": "caps",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#C8202A",
+       "font": "tall sm",
+       "text": "FL0AT"
+      },
+      "slogan": {
+       "text": "New Mexico USA",
+       "style": "caps bold",
+       "color": "#FFF23A"
+      },
+      "shift": "right"
+     }
+    }
+   ]
   }
  ]
 }
