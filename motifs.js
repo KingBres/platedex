@@ -256,6 +256,58 @@ window.PLATE_MOTIFS = (() => {
       <path d="M0 100 L0 88 C30 72 60 46 104 36 C134 30 158 34 170 42 C150 40 128 46 124 62 C120 78 140 86 160 80 C178 74 190 64 200 58 L200 100 Z" fill="#BFD4DF"/>
       <g fill="none" stroke="#1E2F6E" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="7.5" r="1.6"/><path d="M16 9 V20 M12.5 11.5 H19.5 M10.5 16 Q11 20.5 16 20.5 Q21 20.5 21.5 16"/></g>`,
 
+    // Atlantic Shark Institute: pale blue, a big gray great white swimming across, small sharks in the top corners
+    'ri-shark': `
+      <defs><linearGradient id="rishk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4FAFD"/><stop offset="1" stop-color="#CFE6F2"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#rishk)"/>
+      <path d="M18 58 C40 40 80 34 120 38 C140 40 156 46 168 52 L186 40 L182 56 L192 70 L170 62 C150 70 120 74 90 72 C70 71 52 68 40 66 L30 74 L32 64 C26 62 20 60 18 58 Z" fill="#9AA7B2"/>
+      <path d="M96 38 L104 22 L112 39 Z" fill="#8896A2"/>
+      <path d="M24 60 C46 66 80 70 112 68 C130 67 150 64 166 60 C150 70 120 74 90 72 C66 71 44 67 24 60 Z" fill="#E8EEF2"/>
+      <path d="M64 54 L76 62 L66 62 Z" fill="#8896A2"/><circle cx="34" cy="55" r="1.4" fill="#2B3440"/>
+      <g fill="#2B3A55"><path d="M10 9 C16 6 24 6 30 9 L34 6 L33 10 L35 13 L30 11 C24 14 16 13 10 11 Z"/><path d="M190 9 C184 6 176 6 170 9 L166 6 L167 10 L165 13 L170 11 C176 14 184 13 190 11 Z"/></g>`,
+
+    // Plum Beach Lighthouse: sunset sky, the dark "sparkplug" light on its caisson at left, dark band along the bottom
+    'ri-plum': `
+      <defs><linearGradient id="riplum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9EC3E6"/><stop offset=".5" stop-color="#F3D2B0"/><stop offset=".82" stop-color="#E9895A"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#riplum)"/>
+      <rect x="0" y="74" width="200" height="10" fill="#5E7FA6"/>
+      <path d="M6 76 q4 -2 8 0 t8 0 M60 79 q4 -2 8 0 t8 0 M140 77 q4 -2 8 0 t8 0" stroke="#C9DAEE" stroke-width="1" fill="none"/>
+      <rect x="0" y="84" width="200" height="16" fill="#15233F"/>
+      <path d="M10 78 L12 60 L40 60 L42 78 Z" fill="#3A3132"/>
+      <rect x="8" y="57" width="36" height="3.5" fill="#2A2223"/>
+      <path d="M15 57 L17 34 L35 34 L37 57 Z" fill="#7A2B22"/>
+      <path d="M17 44 H35 M16 50 H36" stroke="#5A1E18" stroke-width="1"/>
+      <rect x="21" y="39" width="3" height="4" fill="#F6E7B8"/><rect x="28" y="46" width="3" height="4" fill="#F6E7B8"/>
+      <rect x="14" y="31" width="24" height="3" fill="#2A2223"/>
+      <rect x="20" y="21" width="12" height="10" fill="#2A2223"/><rect x="22" y="23" width="8" height="6" fill="#FFE9A3"/>
+      <path d="M19 21 Q26 13 33 21 Z" fill="#2A2223"/>`,
+
+    // Wildlife Rehabilitators: woodland borders with a fox and a raccoon at left, an owl at right, green band at bottom
+    'ri-wildlife': `
+      <rect width="200" height="100" fill="#F7F4E6"/>
+      <rect x="0" y="0" width="200" height="16" fill="#E9D36A"/>
+      <path d="M0 0 H24 C20 20 22 50 26 82 H0 Z" fill="#3F6E3A"/>
+      <path d="M200 0 H176 C180 20 178 50 174 82 H200 Z" fill="#3F6E3A"/>
+      <path d="M6 0 L14 22 L2 22 Z M16 4 L22 26 L10 26 Z M182 2 L190 24 L178 24 Z M194 6 L199 26 L188 26 Z" fill="#2C5229"/>
+      <rect x="15" y="20" width="3" height="62" fill="#6B4A2E"/><rect x="184" y="22" width="3" height="60" fill="#6B4A2E"/>
+      <path d="M6 80 C6 68 10 62 16 60 L14 54 L18 57 L22 54 L22 61 C28 64 30 72 28 80 Z" fill="#D86A2A"/>
+      <path d="M10 70 L16 75 L22 70" stroke="#fff" stroke-width="1.5" fill="none"/>
+      <path d="M27 80 C31 81 33 77 32 73" stroke="#D86A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="10" cy="44" rx="5" ry="4.5" fill="#8A8A8A"/><path d="M6 43 h8" stroke="#222" stroke-width="2.2"/>
+      <ellipse cx="190" cy="44" rx="6" ry="8" fill="#9A7448"/><circle cx="187.5" cy="41" r="2" fill="#F5D77A"/><circle cx="192.5" cy="41" r="2" fill="#F5D77A"/>
+      <circle cx="187.5" cy="41" r=".8" fill="#222"/><circle cx="192.5" cy="41" r=".8" fill="#222"/>
+      <rect x="0" y="82" width="200" height="18" fill="#2E6B2F"/>`,
+
+    // Rocky Point: purple-to-orange sunset, the tall white Rocky Point arch at left, gulls at right
+    'ri-rocky': `
+      <defs><linearGradient id="rirock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D8F0"/><stop offset=".45" stop-color="#C7A3C8"/><stop offset=".8" stop-color="#F08F5A"/><stop offset="1" stop-color="#F6C27A"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#rirock)"/>
+      <path d="M8 100 L14 22 Q20 4 26 22 L32 100 L27 100 L22 30 Q20 24 18 30 L13 100 Z" fill="#FFFFFF" stroke="#D8D2E0" stroke-width=".6"/>
+      <g stroke="#3A3550" stroke-width="1.3" fill="none" stroke-linecap="round">
+        <path d="M160 22 q4 -4 8 0 q4 -4 8 0"/><path d="M178 34 q3 -3 6 0 q3 -3 6 0"/><path d="M150 40 q2.5 -2.5 5 0 q2.5 -2.5 5 0"/>
+      </g>
+      <rect x="0" y="90" width="200" height="10" fill="#3B3355" opacity=".55"/>`,
+
     // ---------- Connecticut (from licenseplates.cc references, Dec 2026) ----------
     // Standard: blue fading to pale gray, little state outline top left
     'ct-std': `

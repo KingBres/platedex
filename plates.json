@@ -444,48 +444,116 @@
      "spot": "White with a big gray wave curling across the middle."
     },
     {
-     "id": "ri-sailboat",
-     "name": "Sailboat",
-     "years": "1992-now",
-     "rarity": "rare",
-     "look": "White plate with a gray sailboat, red 'RHODE ISLAND' at the top, a blue bar of 13 white stars at the bottom.",
+     "id": "ri-shark",
+     "name": "Atlantic Shark Institute",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "A big gray great white shark swimming across a pale blue plate, little sharks in both top corners, and 'Ocean State' in bold navy script. Rhode Island's most popular charity plate, about 7,000 on the road.",
+     "spot": "A great white shark swimming right through the numbers.",
      "art": {
-      "bg": "linear-gradient(#FFFFFF 0 72%, #1F3F8F 72%)",
-      "fg": "#1F3F8F",
-      "accent": "#B3202A",
-      "slogan": "Ocean State",
-      "scene": "sailboat",
-      "shift": "right"
+      "v": 2,
+      "bg": "#E6F2F8",
+      "scene": "ri-shark",
+      "state": {
+       "text": "Rhode Island",
+       "style": "serif",
+       "color": "#1E2F6E"
+      },
+      "serial": {
+       "pattern": "LL LLL",
+       "color": "#1E2F6E",
+       "font": "tall sm"
+      },
+      "slogan": {
+       "text": "Ocean State",
+       "style": "script",
+       "color": "#1E2F6E"
+      }
      }
     },
     {
-     "id": "ri-shark",
-     "name": "Atlantic Shark Institute",
-     "rarity": "rare",
+     "id": "ri-plum",
+     "name": "Plum Beach Lighthouse",
+     "rarity": "uncommon",
      "specialty": true,
-     "look": "Navy serial over a mako shark graphic.",
-     "years": "2023-now",
+     "look": "The dark red 'sparkplug' Plum Beach Lighthouse at left against an orange sunset over Narragansett Bay, with 'PLUM BEACH LIGHTHOUSE' in white on a dark band. About 5,000 on the road.",
+     "spot": "A sunset sky and a squat dark lighthouse on the left.",
      "art": {
-      "bg": "linear-gradient(#DDEBF4 0 50%, #5D7C93 50%)",
-      "fg": "#1B2F5C",
-      "accent": "#1B2F5C",
-      "slogan": "Atlantic Shark Institute",
-      "scene": "shark"
-     },
-     "spot": "Look for a mako shark swimming across the bottom."
+      "v": 2,
+      "bg": "#F3D2B0",
+      "scene": "ri-plum",
+      "shift": "right",
+      "state": {
+       "text": "Rhode Island",
+       "style": "serif",
+       "color": "#1E2F6E"
+      },
+      "serial": {
+       "pattern": "LL LLL",
+       "color": "#1E2F6E",
+       "font": "tall sm"
+      },
+      "slogan": {
+       "text": "Plum Beach Lighthouse",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
     },
     {
-     "id": "ri-fire",
-     "name": "Firefighter",
+     "id": "ri-wildlife",
+     "name": "Save Wildlife",
      "rarity": "rare",
      "specialty": true,
-     "look": "Only for active or retired firefighters.",
+     "look": "Woodland borders on both sides with a fox and raccoon at left and an owl at right, a yellow strip at top and 'SAVE WILDLIFE' in yellow on a green band. For the Wildlife Rehabilitators Association.",
+     "spot": "Trees down both sides, a fox on the left and an owl on the right.",
      "art": {
-      "bg": "#FFFFFF",
-      "fg": "#B3202A",
-      "accent": "#1B2F5C",
-      "slogan": "Firefighter",
-      "emblem": "maltese"
+      "v": 2,
+      "bg": "#F7F4E6",
+      "scene": "ri-wildlife",
+      "state": {
+       "text": "Rhode Island",
+       "style": "serif",
+       "color": "#1E2F6E"
+      },
+      "serial": {
+       "pattern": "LL LLL",
+       "color": "#1E2F6E",
+       "font": "tall sm"
+      },
+      "slogan": {
+       "text": "Save Wildlife",
+       "style": "caps",
+       "color": "#F2D44A"
+      }
+     }
+    },
+    {
+     "id": "ri-rocky",
+     "name": "Rocky Point",
+     "rarity": "shiny",
+     "specialty": true,
+     "look": "A purple-to-orange sunset with the tall white Rocky Point arch at left and gulls at right, 'RHODE ISLAND' in caps and 'Rocky Point Foundation' in white script. Only about 1,600 on the road.",
+     "spot": "A tall white arch on the left against a sunset.",
+     "art": {
+      "v": 2,
+      "bg": "#C7A3C8",
+      "scene": "ri-rocky",
+      "state": {
+       "text": "Rhode Island",
+       "style": "caps bold",
+       "color": "#1E2F6E"
+      },
+      "serial": {
+       "pattern": "LLLLL",
+       "color": "#1E2F6E",
+       "font": "tall sm"
+      },
+      "slogan": {
+       "text": "Rocky Point Foundation",
+       "style": "script",
+       "color": "#FFFFFF"
+      }
      }
     }
    ]
