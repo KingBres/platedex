@@ -17,10 +17,13 @@
   let busy = false;
   let message = '';
   let confirmRemove = null;
+  let confirmLeave = false;
   let founderId = null;
   let suggestions = [];      // friends of friends
   let requests = [];         // people asking to join my crew
   let trips = [];            // crew road trips
+  let club = null;           // my club (club_info), or null
+  const PENDING_CLUB = 'platedex.pendingClub';
   let reactions = [];        // reactions on spots (mine and friends')
   const REACTS = { noway: 'No way!', envy: 'Jealous', nice: 'Nice spot', honk: 'Honk!' };
   let confirmDelete = false;
@@ -240,6 +243,18 @@
       sb.rpc('friend_suggestions'), sb.rpc('my_requests'),
       sb.from('trips').select('user_id, started_at, ended_at, spotted, fresh, states, best').order('ended_at', { ascending: false }).limit(10),
     ]);
+    const { data: ci } = await sb.rpc('club_info');
+    const prevWon = club && club.challenge && club.challenge.won;
+    club = ci || null;
+    if (club && club.challenge.won) {
+      const key = `platedex.clubWon.${club.id}.${club.week}`;
+      if (!localStorage.getItem(key)) {
+        localStorage.setItem(key, '1');
+        if (!prevWon) setTimeout(() => { P().toastMsg('Your club hit this week’s goal! Club cap unlocked.'); if (window.Trip) window.Trip.confetti(); }, 600);
+      }
+      const { data: aw } = await sb.from('gear_awards').select('slot, item').eq('user_id', session.user.id);
+      myAwards = new Set((Array.isArray(aw) ? aw : []).map((x) => `${x.slot}:${x.item}`));
+    }
     const { data: rx } = await sb.from('reactions').select('spot_user, plate_id, from_id, kind, created_at').order('created_at', { ascending: false }).limit(300);
     reactions = Array.isArray(rx) ? rx : [];
     suggestions = Array.isArray(sug) ? sug : [];
@@ -269,6 +284,43 @@
         <span class="bb-n">${x.s.full ? 'BLACKOUT' : x.s.lines ? `${x.s.lines} BINGO${x.s.lines === 1 ? '' : 'S'}` : `${x.s.hits}/9`}</span></li>`).join('')}</ol>
       <p class="lvl-hint" style="margin-top:6px">Everyone&rsquo;s card fits their home region, so the race is squares and lines.</p>`;
   }
+  // ---------- Clubs ----------
+  const CHALLENGES = {
+    plates: { title: 'Plate drive', how: (t) => `Check off ${t} new plates as a club this week.` },
+    states: { title: 'State sweep', how: (t) => `Spot plates from ${t} different states as a club this week.` },
+    bingo: { title: 'Bingo blitz', how: (t) => `Fill ${t} bingo squares between you (free squares don’t count).` },
+  };
+  function clubHtml(me) {
+    if (!club) {
+      return `<div class="card club-card">
+        <h2 class="club-h">Clubs</h2>
+        <p class="lvl-hint" style="margin-top:0">Team up with anyone (they don&rsquo;t have to be in your crew). Every week your club gets a shared goal. Hit it and everyone earns the <b>Club cap</b>. Win 3 weeks in a month for the <b>Season champ jacket</b>.</p>
+        <form data-crew-form="club-join" class="add-friend"><label for="club-code">Join a club by code</label>
+          <div class="inline"><input id="club-code" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" required placeholder="ABC123"><button class="btn primary" type="submit">Join</button></div></form>
+        <form data-crew-form="club-new" class="add-friend"><label for="club-name">Or start your own</label>
+          <div class="inline"><input id="club-name" type="text" autocomplete="off" maxlength="24" minlength="2" required placeholder="Club name"><button class="btn" type="submit">Start</button></div></form>
+      </div>`;
+    }
+    const ch = club.challenge;
+    const info = CHALLENGES[ch.kind] || CHALLENGES.plates;
+    const pct = Math.min(100, Math.round((ch.reached / ch.target) * 100));
+    const end = new Date(`${club.week}T12:00:00`); end.setDate(end.getDate() + 6);
+    const mem = [...club.members].sort((a, b) => (ch.contrib[b.id] || 0) - (ch.contrib[a.id] || 0));
+    return `<div class="card club-card${ch.won ? ' won' : ''}">
+      <div class="club-top"><h2 class="club-h">${esc(club.name)}</h2><span class="club-code">Code ${esc(club.code)}</span></div>
+      <div class="club-goal">
+        <span class="cg-k">This week: ${esc(info.title)}</span>
+        <p>${esc(info.how(ch.target))}</p>
+        <div class="cg-bar"><i style="width:${pct}%"></i><span>${ch.reached} / ${ch.target}</span></div>
+        <small>${ch.won ? 'Goal reached! Everyone in the club earned the Club cap.' : `Ends ${esc(end.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}. Reward: Club cap.`}</small>
+      </div>
+      <div class="club-season"><span>Season (this month)</span><b>${[0, 1, 2].map((i) => `<i class="${i < club.season_wins ? 'on' : ''}">&#9733;</i>`).join('')}</b><small>${club.season_wins >= 3 ? 'Season champs! Jacket unlocked.' : `${3 - club.season_wins} more weekly win${3 - club.season_wins === 1 ? '' : 's'} for the Season champ jacket`}</small></div>
+      <ul class="club-mem">${mem.map((m) => `<li><span class="row-av">${window.Avatar.render(m.avatar, { size: 34, title: m.name })}</span><b>${esc(m.name)}${m.id === me ? ' (you)' : ''}</b><span>${ch.contrib[m.id] || 0}</span></li>`).join('')}</ul>
+      <div class="club-acts"><button class="btn" data-crew="club-invite">Invite to club</button><button class="btn quiet" data-crew="club-leave">${confirmLeave ? 'Tap again to leave' : 'Leave club'}</button></div>
+      ${club.wins.length ? `<p class="lvl-hint">Weekly wins: <b>${club.wins.length}</b></p>` : ''}
+    </div>`;
+  }
+
   // The crew feed: newest spots first, with reactions. Rare and shiny finds show the plate.
   function feedHtml(names, me) {
     const { plateIndex } = P();
@@ -343,6 +395,7 @@
           <div class="inline"><input id="crew-friend" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" required placeholder="ABC-123"><button class="btn primary" type="submit"${busy ? ' disabled' : ''}>Add</button></div>
         </form>
       </div>
+      ${clubHtml(me)}
       ${requests.length ? `
       <h2 class="section-title">Crew requests</h2>
       <ul class="suggest">${requests.map((x) => `
@@ -491,6 +544,12 @@ ${feedHtml(names, me)}
 
   async function render(app) {
     if (session && profile && profile.avatar && !editing && localStorage.getItem(PENDING_ADD)) await addPendingFriend();
+    if (session && profile && profile.avatar && !editing && localStorage.getItem(PENDING_CLUB)) {
+      const code = localStorage.getItem(PENDING_CLUB); localStorage.removeItem(PENDING_CLUB);
+      const { data, error } = await sb.rpc('join_club', { club_code: code });
+      message = error ? (/leave/.test(error.message) ? 'You’re already in a club. Leave it first to join that one.' : 'That club invite didn’t work.') : `You joined ${data}!`;
+      board = null;
+    }
     const head = `
       <div class="topbar"><span class="eyebrow">Your friends</span><span class="brand">Platedex</span></div>
       <div class="hero"><h1>The <span>crew</span></h1></div>
@@ -528,8 +587,13 @@ ${feedHtml(names, me)}
           else if (kind === 'code') await verifyCode(val);
           else if (kind === 'name') await saveName(val);
           else if (kind === 'friend') { const n = await addFriend(val); message = `${n} is in your crew now.`; }
+          else if (kind === 'club-join' || kind === 'club-new') {
+            const { data, error } = kind === 'club-join' ? await sb.rpc('join_club', { club_code: val }) : await sb.rpc('create_club', { club_name: val });
+            if (error) throw Object.assign(new Error(/no club/.test(error.message) ? 'No club with that code.' : /full/.test(error.message) ? 'That club is full.' : /leave/.test(error.message) ? 'Leave your club first.' : 'Couldn’t do that. Try again.'), { club: true });
+            message = kind === 'club-join' ? `You joined ${data}!` : `Club started! Your club code is ${data}. Tap “Invite to club” to bring people in.`;
+          }
         } catch (err) {
-          message = kind === 'friend' ? err.message : kind === 'code' ? 'That code didn’t work. Check it and try again.'
+          message = (kind === 'friend' || (err && err.club)) ? err.message : kind === 'code' ? 'That code didn’t work. Check it and try again.'
             : kind === 'name' ? (err && err.stale ? err.message : err && err.code === '23505' ? 'Someone already goes by that name. Try another.' : `Couldn’t save that name${err && err.message ? ` (${err.message})` : ''}. Try another.`)
             : (err && (err.status === 429 || /rate limit/i.test(err.message || '')))
               ? 'Too many codes sent recently. Try again in a little while.'
@@ -546,6 +610,15 @@ ${feedHtml(names, me)}
         if (a === 'signout') { await signOut(); }
         if (a === 'share') { await shareCode(); }
         if (a === 'qr') { showQr = true; }
+        if (a === 'club-invite' && club) {
+          const url = `${location.origin}${location.pathname}?club=${club.code}`;
+          const text = `Join my Platedex club "${club.name}"! We team up on a weekly license plate goal. ${url}`;
+          try { if (navigator.share) await navigator.share({ title: 'Platedex club', text }); else { await navigator.clipboard.writeText(text); message = 'Club invite copied. Paste it to your friends.'; } } catch (_) { /* closed */ }
+        }
+        if (a === 'club-leave') {
+          if (!confirmLeave) confirmLeave = true;
+          else { confirmLeave = false; const { error } = await sb.rpc('leave_club'); message = error ? 'Couldn’t leave the club. Try again.' : 'You left the club. Any gear you earned is yours to keep.'; board = null; club = null; }
+        }
         if (a === 'qr-close') { showQr = false; }
         if (a === 'delete') {
           if (!confirmDelete) { confirmDelete = true; }

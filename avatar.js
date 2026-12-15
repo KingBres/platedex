@@ -16,8 +16,8 @@
     glasses: [['none', 'None'], ['round', 'Round'], ['square', 'Square'], ['aviators', 'Aviators', 'p10'], ['gold', 'Gold shades', 's3']],
     facial: [['none', 'None'], ['stubble', 'Stubble'], ['mustache', 'Mustache'], ['goatee', 'Goatee'], ['beard', 'Full beard']],
     shirt: [['tee', 'Tee'], ['polo', 'Polo'], ['hoodie', 'Hoodie'], ['flannel', 'Flannel', 'ne'], ['varsity', 'Varsity jacket', 'p20'],
-      ['platetee', 'Plate tee', 'p35'], ['racing', 'Racing jacket', 'p50'], ['shiny', 'Shiny bomber', 's1']],
-    hat: [['none', 'None'], ['beanie', 'Beanie'], ['trucker', 'Road trip cap', 'p5'], ['bucket', 'Bucket hat', 'state'], ['crown', 'Crown', 'award']],
+      ['platetee', 'Plate tee', 'p35'], ['racing', 'Racing jacket', 'p50'], ['shiny', 'Shiny bomber', 's1'], ['seasonjacket', 'Season champ jacket', 'award']],
+    hat: [['none', 'None'], ['beanie', 'Beanie'], ['trucker', 'Road trip cap', 'p5'], ['bucket', 'Bucket hat', 'state'], ['crown', 'Crown', 'award'], ['clubcap', 'Club cap', 'award']],
   };
 
   // Milestones. `test` gets stats: { plates, shinies, neStates, fullState, founder }
@@ -168,6 +168,9 @@
         for (let i = 0; i < 6; i++) for (let j = 0; j < 2; j++) if ((i + j) % 2 === 0) ch += `<rect x="${44 + j * 6}" y="${75 + i * 4.5}" width="6" height="4.5" fill="${trim}"/>`;
         extra = `<g clip-path="url(#b${id})">${ch}</g><path d="M38 75 L38 101 M62 75 L62 101" stroke="${trim}" stroke-width="2.5"/>`; break;
       }
+      case 'seasonjacket':
+        fill = '#1F2A44';
+        extra = `<g clip-path="url(#b${id})"><path d="M20 70 L34 70 L80 101 L64 101 Z" fill="#E0B02A"/></g><path d="M40 75 Q50 83 60 75" fill="none" stroke="#E0B02A" stroke-width="3"/><g fill="#E0B02A"><path d="M66 82 l1.6 3.4 l3.7 .4 l-2.8 2.5 l.8 3.6 l-3.3 -1.9 l-3.3 1.9 l.8 -3.6 l-2.8 -2.5 l3.7 -.4 Z"/></g>`; break;
       case 'shiny':
         fill = '#E7B92E';
         extra = `<path d="M40 75 Q50 83 60 75" fill="none" stroke="${INK}" stroke-width="3"/><g fill="#fff"><path d="M28 88 l1.5 -4 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 Z"/><path d="M67 92 l1 -3 l1 3 l3 1 l-3 1 l-1 3 l-1 -3 l-3 -1 Z"/><path d="M58 83 l.8 -2 l.8 2 l2 .8 l-2 .8 l-.8 2 l-.8 -2 l-2 -.8 Z"/></g>`; break;
@@ -185,6 +188,7 @@
       case 'beanie': return `<path d="M${L} ${t + 11} Q${L} ${t - 9} 50 ${t - 9} Q${R} ${t - 9} ${R} ${t + 11} Z" fill="#C8312B" ${S}/><rect x="${L - 1}" y="${t + 6}" width="${R - L + 2}" height="8" rx="3" fill="#F2C230" ${S}/><circle cx="50" cy="${t - 11}" r="3.5" fill="#F2C230" ${S}/>`;
       case 'trucker': return `<path d="M${L} ${t + 9} Q${L} ${t - 9} 50 ${t - 9} Q${R} ${t - 9} ${R} ${t + 9} Z" fill="#1F2A44" ${S}/><path d="M${L + 6} ${t + 9} Q${L + 6} ${t - 7} 50 ${t - 7} Q${R - 6} ${t - 7} ${R - 6} ${t + 9} Z" fill="#fff" ${S} stroke-width="1.8"/><text x="50" y="${t + 5}" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="9" fill="#C8312B">P</text><path d="M${L - 3} ${t + 9} Q50 ${t + 5} ${R + 3} ${t + 9} Q${R + 1} ${t + 14} 50 ${t + 12} Q${L - 1} ${t + 14} ${L - 3} ${t + 9} Z" fill="#C8312B" ${S}/>`;
       case 'bucket': return `<path d="M${L + 2} ${t + 8} L${L + 5} ${t - 8} Q50 ${t - 12} ${R - 5} ${t - 8} L${R - 2} ${t + 8} Z" fill="#E9DFC4" ${S}/><path d="M${L - 7} ${t + 13} Q50 ${t + 2} ${R + 7} ${t + 13} Q50 ${t + 9} ${L - 7} ${t + 13} Z" fill="#E9DFC4" ${S}/><path d="M${L + 3} ${t + 3} Q50 ${t - 1} ${R - 3} ${t + 3}" fill="none" stroke="#2E7D4F" stroke-width="2.5"/>`;
+      case 'clubcap': return `<path d="M${L} ${t + 9} Q${L} ${t - 9} 50 ${t - 9} Q${R} ${t - 9} ${R} ${t + 9} Z" fill="#2E7D4F" ${S}/><path d="M43 ${t - 4} L57 ${t} L43 ${t + 4} Z" fill="#F2C230" ${S} stroke-width="1.4"/><path d="M43 ${t - 5} V${t + 6}" stroke="${INK}" stroke-width="1.6"/><path d="M${L - 3} ${t + 9} Q50 ${t + 5} ${R + 3} ${t + 9} Q${R + 1} ${t + 14} 50 ${t + 12} Q${L - 1} ${t + 14} ${L - 3} ${t + 9} Z" fill="#1F5A38" ${S}/>`;
       case 'crown': return `<path d="M${L + 1} ${t + 6} L${L - 1} ${t - 12} L${L + 9} ${t - 3} L50 ${t - 16} L${R - 9} ${t - 3} L${R + 1} ${t - 12} L${R - 1} ${t + 6} Z" fill="#F2C230" ${S}/><circle cx="50" cy="${t - 1}" r="2.6" fill="#C8312B" ${S} stroke-width="1.4"/><circle cx="${L + 6}" cy="${t + 1}" r="1.8" fill="#6FA8DC"/><circle cx="${R - 6}" cy="${t + 1}" r="1.8" fill="#6FA8DC"/>`;
       default: return '';
     }
