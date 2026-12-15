@@ -343,10 +343,31 @@
       <h2>${esc(plate.name)}</h2>
       <p>${esc(plate.look)}</p>
       <button class="btn">Into the dex</button>
+      <button class="oops" type="button">Oops, I didn&rsquo;t see it</button>
     `;
     document.body.appendChild(el);
     el.querySelector('.btn').onclick = () => el.remove();
+    el.querySelector('.oops').onclick = () => { el.remove(); undoCollect(id); };
     if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
+  }
+
+  let pendingSync = Promise.resolve();
+  function undoCollect(id) {
+    delete save.collected[id]; persist(); justCollected = null; route();
+    if (window.Crew) pendingSync = pendingSync.then(() => window.Crew.onUncheck(id)).catch(() => {});
+  }
+
+  let toastTimer = null;
+  function undoToast(id) {
+    document.querySelectorAll('.toast').forEach((t) => t.remove());
+    clearTimeout(toastTimer);
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.setAttribute('role', 'status');
+    t.innerHTML = `<span>Spotted: ${esc(plateIndex[id].plate.name)}</span><button type="button">Undo</button>`;
+    document.body.appendChild(t);
+    t.querySelector('button').onclick = () => { t.remove(); clearTimeout(toastTimer); undoCollect(id); };
+    toastTimer = setTimeout(() => t.remove(), 5000);
   }
 
   function collect(id) {
@@ -357,9 +378,9 @@
     route();
     const shiny = plateIndex[id].plate.rarity === 'shiny';
     if (shiny) shinyReveal(id);
-    else if (navigator.vibrate) navigator.vibrate(25);
+    else { undoToast(id); if (navigator.vibrate) navigator.vibrate(25); }
     if (window.Crew) {
-      window.Crew.onCollect(id, when).then((first) => {
+      pendingSync = pendingSync.then(() => window.Crew.onCollect(id, when)).then((first) => {
         const k = document.querySelector('.reveal .kicker');
         if (first && shiny && k) k.innerHTML = '&#9733; FIRST IN THE CREW &#9733;';
       }).catch(() => {});

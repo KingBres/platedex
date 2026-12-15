@@ -1,0 +1,16 @@
+# Free Supabase projects pause after about a week with no activity.
+# This makes one tiny read twice a week so the crew features stay awake.
+# It only uses the public (publishable) key that's already in config.js.
+name: Keep Supabase awake
+on:
+  schedule:
+    - cron: '17 14 * * 1,4'   # Mondays and Thursdays
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -sf "https://bimtvadsnufagacpfclt.supabase.co/rest/v1/profiles?select=id&limit=1" \
+            -H "apikey: sb_publishable_lrdtydDx5qMZVXlh-WWXwA_rwu3sJRm" -o /dev/null -w "HTTP %{http_code}\n"

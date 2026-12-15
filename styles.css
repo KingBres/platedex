@@ -333,3 +333,25 @@ button { font: inherit; color: inherit; }
 .crew-msg { border-color: var(--ink); color: var(--ink); }
 .board-row .rm { font-size: 22px; }
 .board-row .rm:not(:empty) { white-space: nowrap; }
+
+/* Undo toast after collecting */
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(var(--tabs-h) + var(--safe-b) + 14px);
+  display: flex; align-items: center; gap: 14px;
+  max-width: calc(100% - 32px); padding: 10px 10px 10px 16px;
+  background: var(--ink); color: #fff; border-radius: 6px;
+  font: 600 15px/1.2 var(--body); box-shadow: 0 6px 18px rgba(31,42,68,.3);
+  z-index: 60; animation: toast-in .18s ease-out;
+}
+.toast span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toast button {
+  flex: none; padding: 8px 14px; border: 0; border-radius: 4px;
+  background: var(--yellow); color: var(--ink);
+  font: 700 15px/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+}
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+.reveal .oops {
+  position: relative; margin-top: 14px; background: none; border: 0; padding: 8px;
+  color: rgba(255,255,255,.75); font: 500 14px var(--body); text-decoration: underline; cursor: pointer;
+}
