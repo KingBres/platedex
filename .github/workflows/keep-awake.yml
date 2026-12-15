@@ -12,5 +12,5 @@ jobs:
     steps:
       - name: Ping Supabase
         run: |
-          curl -sf "https://bimtvadsnufagacpfclt.supabase.co/rest/v1/profiles?select=id&limit=1" \
+          curl -sf "https://bimtvadsnufagacpfclt.supabase.co/rest/v1/rpc/ping" -X POST \
             -H "apikey: sb_publishable_lrdtydDx5qMZVXlh-WWXwA_rwu3sJRm" -o /dev/null -w "HTTP %{http_code}\n"
