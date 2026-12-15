@@ -1,4 +1,5 @@
 -- =====================================================================
+-- DANGER: this file WIPES every player. The live game has real players now: never run it again.
 -- PLATEDEX: ONE-TIME SETUP (and fresh start)
 -- Paste this whole file into Supabase > SQL Editor > New query, then Run.
 -- It sets everything up and WIPES all existing players and plates.
