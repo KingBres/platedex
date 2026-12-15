@@ -243,6 +243,19 @@ window.PLATE_MOTIFS = (() => {
         <text x="130" y="88">INVENTORS</text><text x="70" y="94">ASTRONAUTS</text><text x="60" y="16">PRESIDENTS</text>
       </g>
       <path d="M150 30 L196 52 L150 74Z" fill="#C8312B" opacity=".85"/>`,
+    // ---------- Rhode Island (from licenseplates.cc references, Dec 2026) ----------
+    // 2023 "Ocean" plate: pale aqua with a row of curling waves along the bottom, anchor top left
+    'ri-2023': `
+      <rect width="200" height="100" fill="#E6FAFD"/>
+      <path d="M0 70 C8 62 18 62 22 68 C18 66 14 68 16 72 C20 76 28 74 32 68 C40 62 50 62 54 68 C50 66 46 68 48 72 C52 76 60 74 64 68 C72 62 82 62 86 68 C82 66 78 68 80 72 C84 76 92 74 96 68 C104 62 114 62 118 68 C114 66 110 68 112 72 C116 76 124 74 128 68 C136 62 146 62 150 68 C146 66 142 68 144 72 C148 76 156 74 160 68 C168 62 178 62 182 68 C178 66 174 68 176 72 C180 76 188 74 192 68 C196 64 200 64 200 64 L200 100 L0 100 Z" fill="#BDEFF8"/>
+      <g fill="none" stroke="#1E2F6E" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="7.5" r="1.6"/><path d="M16 9 V20 M12.5 11.5 H19.5 M10.5 16 Q11 20.5 16 20.5 Q21 20.5 21.5 16"/></g>`,
+
+    // 1996 "wave" plate: white with one big gray curling wave, anchor top left
+    'ri-1996': `
+      <rect width="200" height="100" fill="#FFFFFF"/>
+      <path d="M0 100 L0 88 C30 72 60 46 104 36 C134 30 158 34 170 42 C150 40 128 46 124 62 C120 78 140 86 160 80 C178 74 190 64 200 58 L200 100 Z" fill="#BFD4DF"/>
+      <g fill="none" stroke="#1E2F6E" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="7.5" r="1.6"/><path d="M16 9 V20 M12.5 11.5 H19.5 M10.5 16 Q11 20.5 16 20.5 Q21 20.5 21.5 16"/></g>`,
+
     // ---------- Connecticut (from licenseplates.cc references, Dec 2026) ----------
     // Standard: blue fading to pale gray, little state outline top left
     'ct-std': `

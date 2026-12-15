@@ -392,29 +392,56 @@
      "name": "Ocean plate",
      "years": "2023-now",
      "rarity": "common",
-     "look": "Light blue plate with a five-wave graphic, navy serial, 'Ocean State' in script at the bottom.",
+     "look": "Pale aqua plate with a row of curling waves along the bottom, a navy anchor at top left, 'Rhode Island' in navy serif and 'Ocean State' in script.",
      "art": {
-      "bg": "#CFE6F5",
-      "fg": "#1B2F5C",
-      "accent": "#1B2F5C",
-      "slogan": "Ocean State",
-      "scene": "waves-blue"
+      "v": 2,
+      "bg": "#E6FAFD",
+      "scene": "ri-2023",
+      "state": {
+       "text": "Rhode Island",
+       "style": "serif",
+       "color": "#1E2F6E"
+      },
+      "serial": {
+       "pattern": "DLL DDD",
+       "color": "#1E2F6E",
+       "font": "tall sm"
+      },
+      "slogan": {
+       "text": "Ocean State",
+       "style": "script",
+       "color": "#1E2F6E"
+      }
      },
-     "spot": "Light blue plate covered in blue wave lines."
+     "spot": "Light aqua with little curling waves along the bottom."
     },
     {
      "id": "ri-wave",
      "name": "Wave plate",
      "years": "1996-2023",
      "rarity": "common",
-     "look": "White plate with a gray wave graphic, navy serial, 'Ocean State' at the bottom.",
+     "look": "White plate with one big gray curling wave sweeping across, a navy anchor at top left, navy 'Rhode Island' and 'Ocean State'. Still on lots of cars.",
      "art": {
-      "bg": "linear-gradient(#FFFFFF 0 65%, #C9CDD3 65%)",
-      "fg": "#1B2F5C",
-      "accent": "#1B2F5C",
-      "slogan": "Ocean State",
-      "scene": "waves-gray"
-     }
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ri-1996",
+      "state": {
+       "text": "Rhode Island",
+       "style": "serif",
+       "color": "#1E2F6E"
+      },
+      "serial": {
+       "pattern": "DDD-DDD",
+       "color": "#1E2F6E",
+       "font": "tall sm"
+      },
+      "slogan": {
+       "text": "Ocean State",
+       "style": "serif",
+       "color": "#1E2F6E"
+      }
+     },
+     "spot": "White with a big gray wave curling across the middle."
     },
     {
      "id": "ri-sailboat",
