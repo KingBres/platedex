@@ -656,3 +656,19 @@ button.bingo-cell { color: var(--ink); cursor: pointer; width: 100%; }
 .club-mem li { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 8px; font-size: 15px; }
 .club-mem li > span:last-child { font-family: var(--cond); font-weight: 800; font-size: 18px; }
 .club-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+/* ---------- Party trips ---------- */
+.party-start { margin-top: 6px; }
+.party-go { background: var(--yellow); flex-direction: column; line-height: 1.1; padding: 8px; }
+.party-go small { display: block; font-size: 12px; letter-spacing: .06em; opacity: .8; }
+.party-card { background: var(--card); border: 2px solid var(--ink); border-radius: 8px; box-shadow: 3px 3px 0 var(--yellow), 3px 3px 0 2px var(--ink); padding: 12px 14px; margin-top: 10px; }
+.pt-top { display: flex; justify-content: space-between; align-items: center; }
+.pt-k { font-family: var(--cond); font-weight: 800; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; background: var(--yellow); padding: 2px 8px; border-radius: 3px; }
+.pt-code { font-family: var(--mono); font-size: 14px; font-weight: 700; }
+.pt-sum { margin: 8px 0; font-size: 16px; }
+.pt-board { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.pt-board li { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 8px; font-size: 15px; }
+.pt-board li.me b { color: var(--red-ink); }
+.pt-board small { font-family: var(--cond); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.pt-board em { font-style: normal; font-family: var(--cond); font-weight: 800; font-size: 20px; }
+.pt-feed { margin: 8px 0; }
+.pt-feed li { padding: 4px 0; font-size: 14px; }

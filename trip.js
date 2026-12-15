@@ -9,6 +9,71 @@ window.Trip = (() => {
   let lastPostcard = null;  // trip just finished, shown once
 
   const active = () => P().save.trip || null;
+  const C = () => (window.Crew && window.Crew.signedIn ? window.Crew : null);
+  let partyInfo = null;      // latest shared board for the party trip
+  let partyTimer = null;
+  let partyMsg = '';
+
+  // Party trips: everyone in the car logs to one shared board.
+  async function startParty() {
+    if (!C()) { partyMsg = 'Sign in on the Crew tab first to start a party trip.'; P().route(); return; }
+    try {
+      const pt = await C().party.start();
+      start(); P().save.trip.party = pt; P().persist(); partyInfo = null; P().route();
+    } catch (e) { partyMsg = 'Couldn’t start a party. Check your signal.'; P().route(); }
+  }
+  async function joinParty(code) {
+    if (!C()) { partyMsg = 'Sign in on the Crew tab first to join a party trip.'; P().route(); return; }
+    try {
+      const pt = await C().party.join(code);
+      if (!active()) start();
+      P().save.trip.party = pt; P().persist(); partyInfo = null; partyMsg = ''; P().route();
+      if (navigator.vibrate) navigator.vibrate(30);
+    } catch (e) { partyMsg = e.message; P().route(); }
+  }
+  async function refreshParty() {
+    const t = active();
+    if (!t || !t.party || !C()) return;
+    try {
+      partyInfo = await C().party.info(t.party.id);
+      if (partyInfo && partyInfo.ended && !t.party.host) { P().toastMsg('The driver ended the party trip.'); end(); return; }
+      if (location.hash === '#/trip') { const y = window.scrollY; render(P().app); window.scrollTo(0, y); }
+    } catch (e) { /* offline: try again next tick */ }
+  }
+  // Who "called it" first: first person to log each plate on this trip.
+  function partyBoard(info) {
+    const idx = P().plateIndex;
+    const firsts = {}; const counts = {};
+    for (const s of info.spots) {
+      if (!idx[s.p]) continue;
+      counts[s.u] = (counts[s.u] || 0) + 1;
+      if (!firsts[s.p]) firsts[s.p] = s.u;
+    }
+    const calls = {}; Object.values(firsts).forEach((u) => { calls[u] = (calls[u] || 0) + 1; });
+    const states = [...new Set(info.spots.filter((s) => idx[s.p]).map((s) => idx[s.p].state.id))];
+    return { counts, calls, states, plates: Object.keys(firsts).length };
+  }
+  function partyHtml(t) {
+    const me = C() ? C().party.me : null;
+    if (!partyInfo) return `<div class="party-card"><b>Party trip ${esc(t.party.code)}</b><p class="lvl-hint" style="margin:4px 0 0">Loading the shared board&hellip;</p></div>`;
+    const b = partyBoard(partyInfo);
+    const names = Object.fromEntries(partyInfo.members.map((m) => [m.id, m.name]));
+    const idx = P().plateIndex;
+    const ranked = [...partyInfo.members].sort((x, y) => (b.calls[y.id] || 0) - (b.calls[x.id] || 0) || (b.counts[y.id] || 0) - (b.counts[x.id] || 0));
+    return `<div class="party-card">
+      <div class="pt-top"><span class="pt-k">Party trip</span><span class="pt-code">Code ${esc(t.party.code)}</span></div>
+      <p class="pt-sum"><b>${b.plates}</b> plates from <b>${b.states.length}</b> state${b.states.length === 1 ? '' : 's'} together</p>
+      <ol class="pt-board">${ranked.map((m, i) => `<li${m.id === me ? ' class="me"' : ''}><span class="row-av">${window.Avatar.render(m.avatar, { size: 32, title: m.name })}</span><b>${esc(m.name)}${m.id === partyInfo.host ? ' <small>driver</small>' : ''}</b><span><em>${b.calls[m.id] || 0}</em> called it</span></li>`).join('')}</ol>
+      <p class="lvl-hint" style="margin:6px 0 0">First to log a plate &ldquo;calls it.&rdquo; Everyone still gets it in their own Platedex.</p>
+      ${partyInfo.spots.length ? `<ul class="feed pt-feed">${[...partyInfo.spots].reverse().slice(0, 8).filter((s) => idx[s.p]).map((s) => `<li><b>${esc(s.u === me ? 'You' : (names[s.u] || 'Someone'))}</b> ${esc(idx[s.p].state.id)} ${esc(idx[s.p].plate.name)} <small>${new Date(s.t).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</small></li>`).join('')}</ul>` : ''}
+      <button class="btn" id="party-invite">Invite to this car</button>
+    </div>`;
+  }
+  async function inviteParty(t) {
+    const url = `${location.origin}${location.pathname}?party=${t.party.code}`;
+    const text = `Hop in my Platedex road trip! Code ${t.party.code}: ${url}`;
+    try { if (navigator.share) await navigator.share({ title: 'Platedex party trip', text }); else { await navigator.clipboard.writeText(text); P().toastMsg('Invite copied.'); } } catch (e) { /* closed */ }
+  }
 
   function start() {
     const s = P().save;
@@ -23,6 +88,11 @@ window.Trip = (() => {
     const s = P().save;
     const t = s.trip;
     if (!t) return;
+    if (t.party) {
+      if (t.party.host && C()) C().party.end(t.party.id).catch(() => {});
+      if (partyInfo) { const b = partyBoard(partyInfo); t.party.summary = { people: partyInfo.members.length, plates: b.plates, states: b.states.length, calls: b.calls[C() ? C().party.me : ''] || 0 }; }
+    }
+    clearInterval(partyTimer); partyTimer = null; partyInfo = null;
     const done = { ...t, end: new Date().toISOString() };
     s.trips = [done, ...(s.trips || [])].slice(0, 25);
     s.trip = null;
@@ -38,6 +108,7 @@ window.Trip = (() => {
     const t = active();
     if (!t) return;
     t.events.push(ev);
+    if (t.party && C()) C().party.spot(t.party.id, ev).then(refreshParty).catch(() => {});
   }
 
   const mins = (a, b) => Math.max(0, Math.round((new Date(b) - new Date(a)) / 60000));
@@ -113,6 +184,7 @@ window.Trip = (() => {
           <span><b>${dur(sm.minutes)}</b>on the road</span>
         </div>
         ${best ? `<div class="pc-best"><small>Best find</small>${P().plateArt(best.plate, best.state)}<span>${esc(best.state.name)} &middot; ${esc(best.plate.name)}</span></div>` : '<p class="empty">No plates on this one. Next time!</p>'}
+        ${t.party && t.party.summary ? `<p class="pc-line">Party trip: <b>${t.party.summary.people}</b> people, <b>${t.party.summary.plates}</b> plates together. You called <b>${t.party.summary.calls}</b>.</p>` : ''}
         ${sm.top ? `<p class="pc-line">Most spotted: <b>${esc(idx[sm.evs.find((e) => idx[e.p].state.id === sm.top[0]).p].state.name)}</b> (${sm.top[1]})</p>` : ''}
       </div>`;
   }
@@ -136,11 +208,22 @@ window.Trip = (() => {
         <div class="topbar"><a class="back" href="#/">&lsaquo; All states</a><span class="brand">Platedex</span></div>
         <div class="hero"><h1>Road <span>trip</span></h1><p>Start a trip when you head out. Log plates fast, then get a postcard of the drive.</p></div>
         ${show ? `<h2 class="section-title">Trip complete</h2>${postcard(show, { fresh: true })}<div class="actions trip-actions"><button class="btn primary" id="trip-pic">Save as picture</button><button class="btn" id="trip-share">Share as text</button></div>` : ''}
+        ${partyMsg ? `<p class="crew-msg" role="alert">${esc(partyMsg)}</p>` : ''}
         <button class="btn primary big-go" id="trip-start">Start a road trip</button>
+        <div class="party-start">
+          <button class="btn big-go party-go" id="party-start">Start a party trip <small>everyone in the car, one board</small></button>
+          <form id="party-join" class="add-friend"><label for="party-code">Riding along? Enter the trip code</label>
+            <div class="inline"><input id="party-code" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" required placeholder="ABC123"><button class="btn" type="submit">Hop in</button></div></form>
+        </div>
         <p class="lvl-hint">No location is ever recorded. A trip is just the plates you tap until you end it.</p>
         ${past.slice(show ? 1 : 0).length ? `<h2 class="section-title">Past trips</h2><div class="trip-list">${past.slice(show ? 1 : 0).map((x, i) => `<details class="trip-old"><summary>${esc(new Date(x.start).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }))}<span>${summary(x).evs.length} spotted &middot; ${summary(x).states.length} states</span></summary>${postcard(x)}<button class="btn" data-pic="${i + (show ? 1 : 0)}">Save as picture</button></details>`).join('')}</div>` : ''}
       `;
       app.querySelector('#trip-start').onclick = start;
+      app.querySelector('#party-start').onclick = startParty;
+      app.querySelector('#party-join').onsubmit = (e) => { e.preventDefault(); joinParty(app.querySelector('#party-code').value); };
+      const pend = localStorage.getItem('platedex.pendingParty');
+      if (pend && C()) { localStorage.removeItem('platedex.pendingParty'); joinParty(pend); }
+      else if (pend) { partyMsg = 'You were invited to a party trip! Sign in on the Crew tab, then come back here.'; }
       const pic = app.querySelector('#trip-pic');
       if (pic) pic.onclick = () => savePicture(show);
       app.querySelectorAll('[data-pic]').forEach((b) => { b.onclick = () => savePicture(past[Number(b.dataset.pic)]); });
@@ -156,6 +239,7 @@ window.Trip = (() => {
     const picked = pickState && cat.states.find((x) => x.id === pickState);
     app.innerHTML = `
       <div class="topbar"><a class="back" href="#/">&lsaquo; All states</a><span class="brand">Platedex</span></div>
+      ${t.party ? partyHtml(t) : ''}
       <div class="trip-live">
         <div class="tl-row"><span class="tb-dot"></span><b>On the road</b><span>${dur(sm.minutes)}</span></div>
         <div class="pc-stats"><span><b>${sm.evs.length}</b>spotted</span><span><b>${sm.fresh.length}</b>new</span><span><b>${sm.states.length}</b>states</span></div>
@@ -176,6 +260,10 @@ window.Trip = (() => {
       };
     });
     app.querySelector('#trip-end').onclick = end;
+    const inv = app.querySelector('#party-invite');
+    if (inv) inv.onclick = () => inviteParty(t);
+    if (t.party && !partyTimer) { partyTimer = setInterval(() => { if (location.hash === '#/trip' && active() && active().party) refreshParty(); }, 15000); }
+    if (t.party && !partyInfo) refreshParty();
   }
 
   // ---------- Postcard as a picture ----------

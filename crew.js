@@ -702,6 +702,20 @@ ${feedHtml(names, me)}
     });
   }
 
-  window.Crew = { enabled, init, render, onCollect, onUncheck, onSighting, onLevels, onTrip, onBingo, get requestCount() { return requests.length; }, get signedIn() { return Boolean(session && profile); },
+  // ---------- Road trip parties ----------
+  const party = {
+    async start() { const { data, error } = await sb.rpc('start_party'); if (error) throw error; return data; },
+    async join(code) {
+      const { data, error } = await sb.rpc('join_party', { party_code: code });
+      if (error) throw new Error(/no party/.test(error.message) ? 'No trip with that code.' : /ended/.test(error.message) ? 'That trip already ended.' : /full/.test(error.message) ? 'That car is full (8 max).' : 'Couldn’t join. Try again.');
+      return data;
+    },
+    async info(pid) { const { data, error } = await sb.rpc('party_info', { pid }); if (error) throw error; return data; },
+    async spot(pid, ev) { if (!session) return; await sb.from('party_spots').insert({ party_id: pid, user_id: session.user.id, plate_id: ev.p, kind: ev.k === 'new' ? 'new' : 'again', at: ev.t }); },
+    async end(pid) { await sb.rpc('end_party', { pid }); },
+    get me() { return session ? session.user.id : null; },
+  };
+
+  window.Crew = { enabled, init, render, party, onCollect, onUncheck, onSighting, onLevels, onTrip, onBingo, get requestCount() { return requests.length; }, get signedIn() { return Boolean(session && profile); },
     get isFounder() { return Boolean(session && founderId && founderId === session.user.id); } };
 })();

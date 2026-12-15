@@ -620,6 +620,11 @@
   (() => {
     const params = new URLSearchParams(location.search);
     const add = (params.get('add') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const party = (params.get('party') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (party.length === 6) {
+      localStorage.setItem('platedex.pendingParty', party);
+      history.replaceState(null, '', `${location.pathname}#/trip`);
+    }
     const club = (params.get('club') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (club.length === 6) {
       localStorage.setItem('platedex.pendingClub', club);
