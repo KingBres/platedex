@@ -1239,41 +1239,30 @@
     {
      "id": "nj-garden",
      "name": "Garden State",
-     "years": "1992-now",
      "rarity": "common",
-     "look": "Yellow fading to white, black or dark serial, 'Garden State' at the bottom.",
+     "years": "1992-now",
+     "look": "Cream fading to soft yellow, black 'New Jersey' in serif on top, 'Garden State' at the bottom, black serial.",
+     "spot": "The pale yellow plate everyone in Jersey has.",
      "art": {
-      "bg": "linear-gradient(#F6E27A, #FFFFFF)",
-      "fg": "#111111",
-      "accent": "#111111",
-      "slogan": "Garden State",
-      "scene": "nj-fade"
-     }
-    },
-    {
-     "id": "nj-blue",
-     "name": "Blue Garden State",
-     "years": "1979-1992",
-     "rarity": "rare",
-     "look": "Medium blue plate with a buff serial, 'NEW JERSEY' at the top, 'GARDEN STATE' at the bottom.",
-     "art": {
-      "bg": "#3B6BB0",
-      "fg": "#EAD9A8",
-      "accent": "#EAD9A8",
-      "slogan": "Garden State"
-     }
-    },
-    {
-     "id": "nj-buff",
-     "name": "Buff 'N.J.'",
-     "years": "1959-1973",
-     "rarity": "shiny",
-     "look": "Non-reflective buff plate with 'N.J.' at the top and 'GARDEN STATE' at the bottom. Still legal if never lapsed.",
-     "art": {
-      "bg": "#E6D5A8",
-      "fg": "#111111",
-      "accent": "#111111",
-      "slogan": "Garden State"
+      "v": 2,
+      "bg": "#FCEB9A",
+      "scene": "nj-std",
+      "state": {
+       "text": "New Jersey",
+       "style": "serif bold",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LDD-LLL",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "T4Y-L0R"
+      },
+      "slogan": {
+       "text": "Garden State",
+       "style": "serif",
+       "color": "#111111"
+      }
      }
     },
     {
@@ -1281,57 +1270,118 @@
      "name": "Shore to Please",
      "rarity": "uncommon",
      "specialty": true,
-     "look": "Supports Jersey Shore cleanup. The top specialty plate in NJ.",
+     "look": "The yellow NJ plate with a red-and-white lighthouse on a sandy point at left, blue water and gulls along the bottom, 'Shore to Please' in script.",
+     "spot": "A red-striped lighthouse on the left.",
      "art": {
-      "bg": "linear-gradient(#FFFFFF 0 60%, #E9D7A6 60%)",
-      "fg": "#1D3E8A",
-      "accent": "#1D3E8A",
-      "slogan": "Shore to Please",
-      "scene": "beach",
-      "shift": "left"
-     },
-     "spot": "Look for a beach scene along the bottom."
+      "v": 2,
+      "bg": "#FCEB9A",
+      "scene": "nj-shore",
+      "state": {
+       "text": "New Jersey",
+       "style": "serif bold",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "B3NNY"
+      },
+      "slogan": {
+       "text": "Shore to Please",
+       "style": "script",
+       "color": "#111111"
+      },
+      "shift": "right"
+     }
     },
     {
-     "id": "nj-police",
-     "name": "Law Enforcement Memorial",
+     "id": "nj-liberty",
+     "name": "Liberty State Park",
      "rarity": "uncommon",
      "specialty": true,
-     "look": "Funds scholarships for children of fallen officers.",
+     "look": "The Statue of Liberty and three flags at left, Ellis Island's red hall at right, 'Liberty State Park' in script.",
+     "spot": "The Statue of Liberty with little flags beside her.",
      "art": {
-      "bg": "linear-gradient(#FFFFFF 0 65%, #1D3E8A 65%)",
-      "fg": "#1D3E8A",
-      "accent": "#1D3E8A",
-      "slogan": "Law Enforcement",
-      "emblem": "badge"
+      "v": 2,
+      "bg": "#FCEB9A",
+      "scene": "nj-liberty",
+      "state": {
+       "text": "New Jersey",
+       "style": "serif bold",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "X1T14"
+      },
+      "slogan": {
+       "text": "Liberty State Park",
+       "style": "script",
+       "color": "#111111"
+      },
+      "shift": "right"
      }
     },
     {
-     "id": "nj-cancer",
-     "name": "Conquer Cancer",
+     "id": "nj-250",
+     "name": "Crossroads of the Revolution",
      "rarity": "rare",
+     "years": "2026",
      "specialty": true,
-     "look": "Charity plate.",
+     "look": "America's 250th plate: a sepia river crossing with a boat, a standing figure and a flag, rows of stars beside 'NEW JERSEY', and 'Crossroads of the Revolution 1776-2026'. Brand new and still rare.",
+     "spot": "An old-painting-style boat crossing a gray river.",
      "art": {
-      "bg": "linear-gradient(#FFFFFF 0 65%, #7A4FA0 65%)",
-      "fg": "#1D3E8A",
-      "accent": "#1D3E8A",
-      "slogan": "Conquer Cancer",
-      "emblem": "ribbon"
+      "v": 2,
+      "bg": "#E2DFD4",
+      "scene": "nj-250",
+      "state": {
+       "text": "New Jersey",
+       "style": "serif upper",
+       "color": "#2A2A2A"
+      },
+      "serial": {
+       "pattern": "LLDDD",
+       "color": "#2A2A2A",
+       "font": "tall sm",
+       "text": "1776"
+      },
+      "slogan": {
+       "text": "Crossroads of the Revolution",
+       "style": "script",
+       "color": "#2A2A2A"
+      }
      }
     },
     {
-     "id": "nj-eagles",
-     "name": "Philadelphia Eagles",
-     "rarity": "rare",
-     "specialty": true,
-     "look": "About 2,000 issued or renewed in 2025.",
+     "id": "nj-buff",
+     "name": "Buff 'N.J.'",
+     "rarity": "shiny",
+     "years": "1959-1979",
+     "look": "The old buff-colored plate with black lettering and just 'N.J.' on top. Only on classics now.",
+     "spot": "An all-tan plate with black N.J. letters.",
      "art": {
-      "bg": "#FFFFFF",
-      "fg": "#004C54",
-      "accent": "#004C54",
-      "slogan": "Eagles",
-      "emblem": "football"
+      "v": 2,
+      "bg": "#EED9A2",
+      "scene": "nj-buff",
+      "state": {
+       "text": "N.J.",
+       "style": "caps bold",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "B0SS"
+      },
+      "slogan": {
+       "text": "Garden State",
+       "style": "caps",
+       "color": "#111111"
+      }
      }
     }
    ]
@@ -1342,102 +1392,179 @@
    "region": "Mid-Atlantic",
    "plates": [
     {
-     "id": "pa-liberty-bell",
-     "name": "Let Freedom Ring",
-     "years": "2025-now",
-     "rarity": "uncommon",
-     "look": "Cream plate with a Liberty Bell, red state name at the top, red 'Let Freedom Ring' at the bottom.",
-     "art": {
-      "bg": "#F3ECDC",
-      "fg": "#1D2F5C",
-      "accent": "#B3202A",
-      "slogan": "Let Freedom Ring",
-      "scene": "liberty-bell"
-     },
-     "spot": "Look for a gray Liberty Bell behind the numbers on a cream plate."
-    },
-    {
-     "id": "pa-visitpa-outline",
-     "name": "visitPA (state outline)",
-     "years": "2017-2025",
+     "id": "pa-visitpa",
+     "name": "visitPA",
      "rarity": "common",
-     "look": "White with a navy top band and yellow bottom band, small state outline at top left, 'visitPA.com'.",
+     "years": "2004-now",
+     "look": "White plate with a navy top band (keystone outline and 'PENNSYLVANIA') and a yellow band at the bottom reading 'visitPA.com'.",
+     "spot": "White with a navy stripe on top and a yellow stripe on the bottom.",
      "art": {
-      "bg": "linear-gradient(#1D2F5C 0 16%, #FFFFFF 16% 82%, #F2C230 82%)",
-      "fg": "#1D2F5C",
-      "accent": "#FFFFFF",
-      "slogan": "visitPA.com",
-      "emblem": "state-outline"
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "pa-visit",
+      "state": {
+       "text": "Pennsylvania",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#1B3F87",
+       "font": "tall sm",
+       "text": "J4WN-215"
+      },
+      "slogan": {
+       "text": "visitPA.com",
+       "style": "caps bold",
+       "color": "#1B3F87"
+      }
      }
     },
     {
-     "id": "pa-visitpa",
-     "name": "visitPA",
-     "years": "2004-2017",
-     "rarity": "common",
-     "look": "White with a navy top band and yellow bottom band, 'visitPA.com', no state outline.",
+     "id": "pa-liberty-bell",
+     "name": "Let Freedom Ring",
+     "rarity": "uncommon",
+     "years": "2025-now",
+     "look": "America's 250th plate: white, red 'PENNSYLVANIA' on top, a big soft gray Liberty Bell behind the numbers, 'LET FREEDOM RING' in red.",
+     "spot": "A gray Liberty Bell behind the numbers.",
      "art": {
-      "bg": "linear-gradient(#1D2F5C 0 16%, #FFFFFF 16% 82%, #F2C230 82%)",
-      "fg": "#1D2F5C",
-      "accent": "#FFFFFF",
-      "slogan": "visitPA.com"
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "pa-bell",
+      "state": {
+       "text": "Pennsylvania",
+       "style": "caps bold",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#1B3F87",
+       "font": "tall sm",
+       "text": "CR4CK3D"
+      },
+      "slogan": {
+       "text": "Let Freedom Ring",
+       "style": "caps",
+       "color": "#C8202A"
+      }
+     }
+    },
+    {
+     "id": "pa-owl",
+     "name": "Conserve Wild Resources",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "A golden sky fading to white, a saw-whet owl perched at right over pine boughs, 'Conserve Wild Resources' in script on top.",
+     "spot": "A wide-eyed owl on the right.",
+     "art": {
+      "v": 2,
+      "bg": "#FFF6D6",
+      "scene": "pa-owl",
+      "state": {
+       "text": "Conserve Wild Resources",
+       "style": "script sm",
+       "color": "#111111"
+      },
+      "serial": {
+       "pattern": "DDDDD",
+       "color": "#1B3F87",
+       "font": "tall sm",
+       "text": "N1T3"
+      },
+      "slogan": {
+       "text": "Pennsylvania",
+       "style": "script",
+       "color": "#111111"
+      },
+      "shift": "left"
+     }
+    },
+    {
+     "id": "pa-tiger",
+     "name": "Save Wild Animals",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "A tiger lying in deep green jungle across the whole plate, 'Save Wild Animals' on top and 'Pennsylvania' at the bottom, both in white. Supports the Pittsburgh Zoo.",
+     "spot": "A big tiger on a dark green plate.",
+     "art": {
+      "v": 2,
+      "bg": "#2E6A3A",
+      "scene": "pa-tiger",
+      "state": {
+       "text": "Save Wild Animals",
+       "style": "script",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "DDDDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "R0AR"
+      },
+      "slogan": {
+       "text": "Pennsylvania",
+       "style": "script",
+       "color": "#FFFFFF"
+      },
+      "shift": "left"
      }
     },
     {
      "id": "pa-www",
      "name": "WWW.STATE.PA.US",
-     "years": "1999-2004",
-     "rarity": "shiny",
-     "look": "White fading to light blue at the top and light yellow at the bottom. Due for replacement, so very few left.",
-     "art": {
-      "bg": "linear-gradient(#CFE2F5, #FFFFFF 50%, #FBF1C4)",
-      "fg": "#1D2F5C",
-      "accent": "#1D2F5C",
-      "slogan": "www.state.pa.us"
-     }
-    },
-    {
-     "id": "pa-owl",
-     "name": "Owl (Wild Resources)",
-     "rarity": "uncommon",
-     "specialty": true,
-     "look": "An owl on a hemlock branch. PA's first special fund plate.",
-     "years": "1993-now",
-     "art": {
-      "bg": "linear-gradient(#FFFFFF 0 60%, #6B5A3E 60%)",
-      "fg": "#1D2F5C",
-      "accent": "#1D2F5C",
-      "slogan": "Wild Resources",
-      "emblem": "owl"
-     }
-    },
-    {
-     "id": "pa-battleship",
-     "name": "Battleship",
      "rarity": "rare",
-     "specialty": true,
-     "look": "About 5,400 active.",
+     "years": "1999-2004",
+     "look": "Blue sky fading down from the top, yellow fading up from the bottom, a tiny keystone in the middle and the state's web address. Very 1999.",
+     "spot": "Blue at the top, yellow at the bottom, and a web address.",
      "art": {
-      "bg": "linear-gradient(#FFFFFF 0 60%, #6C7A89 60%)",
-      "fg": "#1D2F5C",
-      "accent": "#1D2F5C",
-      "slogan": "Battleship",
-      "scene": "battleship"
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "pa-www",
+      "state": {
+       "text": "Pennsylvania",
+       "style": "serif upper",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#1B3F87",
+       "font": "tall sm",
+       "text": "D0T-C0M"
+      },
+      "slogan": {
+       "text": "www.state.pa.us",
+       "style": "serif upper",
+       "color": "#3A3A3A"
+      }
      }
     },
     {
-     "id": "pa-niagara",
-     "name": "Flagship Niagara",
+     "id": "pa-keystone",
+     "name": "Keystone State",
      "rarity": "shiny",
-     "specialty": true,
-     "look": "Award-winning plate pulled within two years because it was hard to read.",
+     "years": "1987-1999",
+     "look": "Deep blue plate with a thin yellow border and yellow lettering: 'KEYSTONE STATE' on top, 'PENNSYLVANIA' on the bottom.",
+     "spot": "An all-blue plate with yellow letters.",
      "art": {
-      "bg": "linear-gradient(#CFE2F5 0 60%, #2C5F8A 60%)",
-      "fg": "#1D2F5C",
-      "accent": "#1D2F5C",
-      "slogan": "Flagship Niagara",
-      "scene": "tall-ship",
-      "shift": "left"
+      "v": 2,
+      "bg": "#1D3C9C",
+      "scene": "pa-1987",
+      "state": {
+       "text": "Keystone State",
+       "style": "caps bold",
+       "color": "#F7C51E"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#F7C51E",
+       "font": "tall sm",
+       "text": "SH33TZ"
+      },
+      "slogan": {
+       "text": "Pennsylvania",
+       "style": "caps bold",
+       "color": "#F7C51E"
+      }
      }
     }
    ]
@@ -1450,100 +1577,176 @@
     {
      "id": "oh-sunrise",
      "name": "Sunrise in Ohio",
-     "years": "2021-now",
      "rarity": "common",
-     "look": "Flat, screened plate. Sunrise scene with skyline, hills, river, wheat field and a kid on a tree swing. Red 'Birthplace of Aviation' banner.",
+     "years": "2021-now",
+     "look": "Blue sky into a yellow sunrise over green fields and wheat rows, a little city skyline at left, a red barn at right, and the Wright Flyer up top.",
+     "spot": "A sunrise over farm fields.",
      "art": {
-      "bg": "linear-gradient(#F7C66B 0 45%, #FFFFFF 45%)",
-      "fg": "#1D2F5C",
-      "accent": "#B3202A",
-      "slogan": "Birthplace of Aviation",
-      "scene": "sunrise"
-     },
-     "spot": "A big sunrise scene with a red Birthplace of Aviation banner."
+      "v": 2,
+      "bg": "#E8F3F8",
+      "scene": "oh-sunrise",
+      "state": {
+       "text": "Ohio",
+       "style": "caps bold",
+       "color": "#1D2F5C"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#1D2F5C",
+       "font": "tall sm",
+       "text": "0H 10"
+      },
+      "slogan": {
+       "text": "Birthplace of Aviation",
+       "style": "caps",
+       "color": "#1D2F5C"
+      }
+     }
     },
     {
      "id": "oh-pride",
      "name": "Ohio Pride",
-     "years": "2013-2021",
      "rarity": "common",
-     "look": "Word-cloud background with a red airplane-wing triangle. Dark blue serial.",
+     "years": "2013-2021",
+     "look": "A cloud of pale gray Ohio words (Lake Erie, Buckeye State, Rock & Roll...) with a red banner on top reading 'OHIO'.",
+     "spot": "Tiny gray words all over a white plate, red banner on top.",
      "art": {
+      "v": 2,
       "bg": "#FFFFFF",
-      "fg": "#1D2F5C",
-      "accent": "#B3202A",
-      "slogan": "Birthplace of Aviation",
-      "scene": "word-cloud",
-      "shift": "left"
+      "scene": "oh-pride",
+      "state": {
+       "text": "Ohio",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#111111",
+       "font": "tall sm",
+       "text": "BUCK3Y3"
+      },
+      "slogan": {
+       "text": "Birthplace of Aviation",
+       "style": "caps",
+       "color": "#8A8A8A"
+      }
      }
     },
     {
      "id": "oh-beautiful",
      "name": "Beautiful Ohio",
-     "years": "2009-2013",
      "rarity": "uncommon",
-     "look": "Rolling hills with a farm, skyline and biplane. Dark blue serial.",
+     "years": "2009-2013",
+     "look": "Blue sky, a big white cloud, yellow sun rays over green hills, a city skyline and red barn, a tree at right and a biplane up top.",
+     "spot": "Yellow sun rays shooting up from green hills.",
      "art": {
-      "bg": "linear-gradient(#DDEEF8 0 55%, #A6C98A 55%)",
-      "fg": "#1D2F5C",
-      "accent": "#1D2F5C",
-      "slogan": "Beautiful Ohio",
-      "scene": "farm-hills"
+      "v": 2,
+      "bg": "#BFE0F6",
+      "scene": "oh-beautiful",
+      "state": {
+       "text": "Beautiful Ohio",
+       "style": "script",
+       "color": "#1F3FA8"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#1F3FA8",
+       "font": "tall sm",
+       "text": "C0RN"
+      },
+      "slogan": {
+       "text": "Birthplace of Aviation",
+       "style": "script",
+       "color": "#1F3FA8"
+      }
      }
     },
     {
      "id": "oh-sunburst",
      "name": "Sunburst",
-     "years": "2004-2010",
      "rarity": "rare",
-     "look": "White plate with a rising-sun graphic, state seal, red and blue bars.",
+     "years": "2004-2009",
+     "look": "Red top band, a white sunburst rising over pale clouds, and blue and red stripes along the bottom.",
+     "spot": "A pale sunburst with a blue stripe at the bottom.",
      "art": {
-      "bg": "linear-gradient(#FFFFFF 0 80%, #B3202A 80%)",
-      "fg": "#1D2F5C",
-      "accent": "#1D2F5C",
-      "slogan": "Birthplace of Aviation",
-      "scene": "sunburst"
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "oh-sunburst",
+      "state": {
+       "text": "Ohio",
+       "style": "script",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#1F3FA8",
+       "font": "tall sm",
+       "text": "SKYL1N3"
+      },
+      "slogan": {
+       "text": "Birthplace of Aviation",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
      }
     },
     {
      "id": "oh-bicentennial",
      "name": "Bicentennial",
-     "years": "2001-2004",
      "rarity": "rare",
-     "look": "White plate with the Ohio Bicentennial logo and red and blue bars.",
+     "years": "2003-2004",
+     "look": "Red top band reading '1803 Ohio Bicentennial 2003', the swooshy bicentennial 'Ohio' mark at left, and a blue band reading 'BIRTHPLACE OF AVIATION'.",
+     "spot": "A red-white-blue plate with 1803 and 2003 on top.",
      "art": {
-      "bg": "linear-gradient(#FFFFFF 0 80%, #1D3E8A 80%)",
-      "fg": "#1D2F5C",
-      "accent": "#B3202A",
-      "slogan": "Ohio Bicentennial"
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "oh-bicent",
+      "state": {
+       "text": "Ohio Bicentennial",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#1F3FA8",
+       "font": "tall sm",
+       "text": "1803"
+      },
+      "slogan": {
+       "text": "Birthplace of Aviation",
+       "style": "caps",
+       "color": "#FFFFFF"
+      },
+      "shift": "right"
      }
     },
     {
-     "id": "oh-backwards-flyer",
-     "name": "Backwards Wright Flyer",
-     "years": "2021",
+     "id": "oh-heart",
+     "name": "The Heart of It All",
      "rarity": "shiny",
-     "look": "An early Sunrise in Ohio plate printed with the Wright Flyer facing the wrong way. Most were recycled before going out.",
+     "years": "1991-1996",
+     "look": "White plate with blue-and-red 'OHIO' and red script 'the heart of it all!' on top and a tiny blue Ohio shape in the middle.",
+     "spot": "A white plate with a tiny blue Ohio shape.",
      "art": {
-      "bg": "linear-gradient(#F7C66B 0 45%, #FFFFFF 45%)",
-      "fg": "#1D2F5C",
-      "accent": "#B3202A",
-      "slogan": "Birthplace of Aviation",
-      "scene": "sunrise-backwards"
-     },
-     "spot": "A Sunrise plate where the Wright Flyer faces the wrong way."
-    },
-    {
-     "id": "oh-gold",
-     "name": "Ohio Gold",
-     "years": "1996-1997",
-     "rarity": "shiny",
-     "look": "Gold gradient with a dark blue serial. The state ordered these replaced in 2022.",
-     "art": {
-      "bg": "linear-gradient(#F4D27A, #FFF6DA)",
-      "fg": "#1D2F5C",
-      "accent": "#1D2F5C",
-      "slogan": "Ohio Gold"
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "oh-heart",
+      "state": {
+       "text": "Ohio",
+       "style": "caps bold",
+       "color": "#1F3FA8"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#1F3FA8",
+       "font": "tall sm",
+       "text": "CDR PT"
+      },
+      "slogan": {
+       "text": "the heart of it all!",
+       "style": "script",
+       "color": "#C8202A"
+      }
      }
     }
    ]

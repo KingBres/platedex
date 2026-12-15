@@ -543,6 +543,149 @@ window.PLATE_MOTIFS = (() => {
       <path d="M24 52 C28 44 34 42 40 44" stroke="#1E4596" stroke-width="1.4" fill="none"/>
       <circle cx="47" cy="42" r="1.2" fill="#111"/>`,
 
+    // ---------- New Jersey (from licenseplates.cc references, Dec 2026) ----------
+    // Garden State: cream fading to soft yellow
+    'nj-std': `<defs><linearGradient id="njy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBE8"/><stop offset=".45" stop-color="#FCEB9A"/><stop offset="1" stop-color="#F8E07A"/></linearGradient></defs><rect width="200" height="100" fill="url(#njy)"/>`,
+
+    // Shore to Please: red-and-white lighthouse on a sandy point at left, blue water and gulls along the bottom
+    'nj-shore': `<defs><linearGradient id="njy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBE8"/><stop offset=".45" stop-color="#FCEB9A"/><stop offset="1" stop-color="#F8E07A"/></linearGradient></defs><rect width="200" height="100" fill="url(#njy)"/>
+      <rect y="82" width="200" height="18" fill="#A8D4EE"/>
+      <path d="M0 84 C10 78 34 76 50 84 C40 88 20 90 0 90 Z" fill="#F1DDA8"/>
+      <path d="M14 80 L17 40 L31 40 L34 80 Z" fill="#fff" stroke="#333" stroke-width=".8"/>
+      <path d="M15.8 58 L17 40 L31 40 L32.2 58 Z" fill="#C8202A"/>
+      <rect x="15" y="36" width="18" height="4" fill="#222"/><rect x="18" y="27" width="12" height="9" fill="#222"/><rect x="20" y="29" width="8" height="5" fill="#FFE9A3"/><path d="M17 27 Q24 19 31 27 Z" fill="#C8202A"/>
+      <g stroke="#222" stroke-width="1.3" fill="none" stroke-linecap="round"><path d="M44 92 q3 -3 6 0 q3 -3 6 0"/><path d="M176 90 q3 -3 6 0 q3 -3 6 0"/><path d="M160 86 l3 6 l2 -7"/></g>`,
+
+    // Liberty State Park: the Statue of Liberty and a row of flags at left, Ellis Island's red hall at right
+    'nj-liberty': `<defs><linearGradient id="njy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBE8"/><stop offset=".45" stop-color="#FCEB9A"/><stop offset="1" stop-color="#F8E07A"/></linearGradient></defs><rect width="200" height="100" fill="url(#njy)"/>
+      <path d="M0 86 C40 80 120 82 200 86 V100 H0 Z" fill="#8CC08A"/>
+      <path d="M8 86 L14 70 H40 L46 86 Z" fill="#C67A5A"/><rect x="18" y="62" width="18" height="8" fill="#B5694A"/>
+      <path d="M24 62 L25 38 L29 38 L30 62 Z" fill="#6FAF9A"/><path d="M26 38 L27 30 L28 38 Z M27 30 l-1 -6 l2 0 Z" fill="#6FAF9A"/><path d="M29 40 L33 30 L34 31 L30 41 Z" fill="#6FAF9A"/><circle cx="33.5" cy="28.5" r="1.6" fill="#F2C230"/>
+      <g stroke="#555" stroke-width=".8">${[50, 62, 74].map((x) => `<path d="M${x} 86 V54"/>`).join('')}</g>
+      <g>${[50, 62, 74].map((x) => `<rect x="${x}" y="54" width="9" height="6" fill="#fff"/><path d="M${x} 55 h9 M${x} 57 h9 M${x} 59 h9" stroke="#C8202A" stroke-width=".9"/><rect x="${x}" y="54" width="4" height="3" fill="#23308A"/>`).join('')}</g>
+      <path d="M160 86 V72 h6 v-6 h4 v6 h14 v-6 h4 v6 h6 V86 Z" fill="#A6442E"/><path d="M166 66 l2 -5 l2 5 M184 66 l2 -5 l2 5" fill="#6FAF9A"/>`,
+
+    // America 250 "Crossroads of the Revolution": sepia river crossing, a boat with a standing figure and a flag
+    'nj-250': `
+      <defs><linearGradient id="nj250" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9E4D6"/><stop offset=".6" stop-color="#D7DCE0"/><stop offset="1" stop-color="#9AA3A8"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#nj250)"/>
+      <g fill="#4A4A4A">${[...Array(4)].map((_, i) => `<path transform="translate(${8 + i * 7} 7)" d="M0 -2.6 l.8 1.8 2 .2 -1.5 1.3 .4 2 -1.7 -1 -1.7 1 .4 -2 -1.5 -1.3 2 -.2Z"/>`).join('')}${[...Array(4)].map((_, i) => `<path transform="translate(${171 + i * 7} 7)" d="M0 -2.6 l.8 1.8 2 .2 -1.5 1.3 .4 2 -1.7 -1 -1.7 1 .4 -2 -1.5 -1.3 2 -.2Z"/>`).join('')}</g>
+      <path d="M0 70 C40 66 80 72 130 68 C160 66 180 70 200 68 V100 H0 Z" fill="#7E8A90"/>
+      <path d="M2 72 L60 70 L54 80 L8 80 Z" fill="#5A4636"/>
+      <path d="M26 70 L26 40 M26 41 C34 38 40 44 48 41 L48 52 C40 55 34 49 26 52" stroke="#3A3A3A" stroke-width="1" fill="#C9C0AE"/>
+      <path d="M34 70 V58 l2 -4 h4 l2 4 V70 Z" fill="#3A3A3A"/><circle cx="38" cy="51" r="2.6" fill="#3A3A3A"/>
+      <g fill="#3A3A3A"><path d="M12 72 V62 h6 V72 Z"/><circle cx="15" cy="60" r="2.2"/><path d="M46 72 V64 h6 V72 Z"/><circle cx="49" cy="62" r="2.2"/></g>
+      <path d="M8 66 L2 78 M54 68 L60 80" stroke="#3A3A3A" stroke-width="1.2"/>
+      <g fill="#F2F2EE" opacity=".8"><path d="M70 74 l10 -2 l6 2 l-8 2Z M110 78 l12 -2 l6 2 l-10 2Z M150 72 l8 -2 l6 2 l-8 2Z"/></g>`,
+
+    // Buff "N.J." plate (1959-1979): plain buff with black lettering
+    'nj-buff': `<rect width="200" height="100" fill="#EED9A2"/><rect x="3" y="3" width="194" height="94" rx="4" fill="none" stroke="#1A1A1A" stroke-width="1.6"/>`,
+
+    // ---------- Pennsylvania (from licenseplates.cc references, Dec 2026) ----------
+    // visitPA (2004-now): white, navy top band with a keystone outline, yellow band along the bottom
+    'pa-visit': `
+      <rect width="200" height="100" fill="#fff"/>
+      <rect width="200" height="22" fill="#1B3F87"/><rect y="80" width="200" height="20" fill="#F7C51E"/>
+      <path d="M8 7 h14 l1.6 2.6 h-1.6 v4 h-12.4 v-4 h-1.6 Z" fill="none" stroke="#fff" stroke-width="1.3" transform="translate(0 1)"/>`,
+
+    // Let Freedom Ring (America 250): white with a big soft gray Liberty Bell in the middle
+    'pa-bell': `
+      <rect width="200" height="100" fill="#fff"/>
+      <g fill="#D9D6CE" stroke="#B5B0A4" stroke-width=".8">
+        <rect x="94" y="16" width="12" height="5" rx="1.5"/>
+        <path d="M86 26 C86 20 92 21 100 21 C108 21 114 20 114 26 C114 40 116 58 124 72 C124 76 76 76 76 72 C84 58 86 40 86 26 Z"/>
+      </g>
+      <path d="M98 40 L101 50 L98 58 L101 68" stroke="#8C877C" stroke-width="1" fill="none"/>
+      <path d="M78 70 H122" stroke="#B5B0A4" stroke-width="1"/>`,
+
+    // Conserve Wild Resources: golden sky fading to white, a saw-whet owl at right on pine boughs
+    'pa-owl': `
+      <defs><linearGradient id="paowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5B91E"/><stop offset=".55" stop-color="#FFF6D6"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#paowl)"/>
+      <g stroke="#2E7A3A" stroke-width="1.3">${[...Array(60)].map((_, i) => { const x = 20 + i * 3, y = 92 - Math.sin(i / 6) * 4; return `<path d="M${x} ${y} l-3 -6 M${x} ${y} l3 -6"/>`; }).join('')}</g>
+      <path d="M20 92 C80 84 140 96 200 86" stroke="#5A4026" stroke-width="2" fill="none"/>
+      <path d="M168 88 C160 80 160 58 166 48 C164 40 168 32 178 30 C188 30 194 38 192 48 C198 58 198 80 190 88 Z" fill="#8A5E3A"/>
+      <g fill="#F4EBDC"><circle cx="173" cy="42" r="6"/><circle cx="186" cy="42" r="6"/></g>
+      <g fill="#F2C230"><circle cx="173" cy="42" r="3.4"/><circle cx="186" cy="42" r="3.4"/></g>
+      <g fill="#111"><circle cx="173" cy="42" r="1.8"/><circle cx="186" cy="42" r="1.8"/></g>
+      <path d="M178 46 l1.5 4 l1.5 -4 Z" fill="#2A2A2A"/>
+      <g fill="#F4EBDC" opacity=".8">${[...Array(10)].map((_, i) => `<ellipse cx="${170 + (i % 4) * 5}" cy="${58 + Math.floor(i / 4) * 7}" rx="1.4" ry="2.4"/>`).join('')}</g>`,
+
+    // Save Wild Animals: a tiger lying in deep green jungle
+    'pa-tiger': `
+      <defs><radialGradient id="pajg" cx=".3" cy=".4" r=".8"><stop offset="0" stop-color="#5E9A5A"/><stop offset="1" stop-color="#1E4A2A"/></radialGradient></defs>
+      <rect width="200" height="100" fill="url(#pajg)"/>
+      <g fill="#2E6A3A" opacity=".8">${[...Array(14)].map((_, i) => `<ellipse cx="${(i * 37) % 200}" cy="${(i * 23) % 70 + 10}" rx="10" ry="4" transform="rotate(${(i * 47) % 180} ${(i * 37) % 200} ${(i * 23) % 70 + 10})"/>`).join('')}</g>
+      <path d="M96 100 C100 86 120 76 146 76 L160 72 C160 56 168 44 180 44 C192 44 200 52 200 60 V100 Z" fill="#E07A2A"/>
+      <path d="M186 50 L180 40 L178 50 Z M196 50 L200 42 V52 Z" fill="#E07A2A"/>
+      <path d="M176 64 C182 70 192 70 198 64 C196 74 190 78 186 78 C180 78 176 72 176 64 Z" fill="#F6EFE4"/>
+      <g fill="#F2C230"><circle cx="181" cy="56" r="2"/><circle cx="193" cy="56" r="2"/></g>
+      <g fill="#111"><circle cx="181" cy="56" r=".9"/><circle cx="193" cy="56" r=".9"/><path d="M185 64 h4 l-2 2.4 Z"/></g>
+      <g stroke="#1A1A1A" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M110 86 q6 -6 4 -14 M124 82 q6 -6 4 -12 M138 80 q6 -6 4 -10 M152 78 q4 -6 2 -10 M168 50 q4 2 6 0 M186 48 v4 M176 46 q2 4 0 6 M198 48 q-2 4 0 6"/></g>`,
+
+    // WWW.STATE.PA.US (1999-2004): blue sky fading down, yellow fading up, a tiny keystone in the middle
+    'pa-www': `
+      <defs><linearGradient id="pawww" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3F87"/><stop offset=".25" stop-color="#9CC0E6"/><stop offset=".4" stop-color="#fff"/><stop offset=".72" stop-color="#fff"/><stop offset=".9" stop-color="#FBE48A"/><stop offset="1" stop-color="#F4B81A"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#pawww)"/>
+      <path d="M97 50 h6 l1 2 h-1 v3 h-6 v-3 h-1 Z" fill="#1B3F87"/>`,
+
+    // Keystone State (1987-1999): deep blue with a thin yellow inner border
+    'pa-1987': `<rect width="200" height="100" fill="#1D3C9C"/><rect x="5" y="5" width="190" height="90" rx="4" fill="none" stroke="#F7C51E" stroke-width="2"/>`,
+
+    // ---------- Ohio (from licenseplates.cc references, Dec 2026) ----------
+    // Sunrise in Ohio (2021-now): blue sky into a yellow sunrise over green fields, a city, a barn, and the Wright Flyer up top
+    'oh-sunrise': `
+      <defs><linearGradient id="ohsr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FC6EE"/><stop offset=".5" stop-color="#E8F3F8"/><stop offset=".75" stop-color="#FCE58A"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#ohsr)"/>
+      <circle cx="100" cy="82" r="18" fill="#F9CF3A"/>
+      <g stroke="#F9CF3A" stroke-width="2" opacity=".7">${[...Array(9)].map((_, i) => { const a = Math.PI * (0.1 + i * 0.1); return `<path d="M${100 - Math.cos(a) * 22} ${82 - Math.sin(a) * 22} L${100 - Math.cos(a) * 34} ${82 - Math.sin(a) * 34}"/>`; }).join('')}</g>
+      <path d="M0 100 V84 C40 78 70 82 100 84 C140 80 170 78 200 82 V100 Z" fill="#5FA84A"/>
+      <g stroke="#E3C04A" stroke-width="1.2">${[...Array(10)].map((_, i) => `<path d="M${110 + i * 9} 100 L${140 + i * 6} 84"/>`).join('')}</g>
+      <path d="M6 84 V74 h5 v-6 h4 v6 h3 v-12 h5 v12 h4 v-4 h5 v8 h4 v-10 h3 V84 Z" fill="#3E5A78" opacity=".85"/>
+      <path d="M172 84 V74 L178 68 L184 74 V84 Z" fill="#B5352B"/>
+      <g transform="translate(14 14)" stroke="#2A2A2A" stroke-width="1" fill="none"><path d="M0 0 H22 M0 5 H22"/><path d="M3 0 V5 M19 0 V5 M11 0 V5"/><path d="M22 2.5 H26"/></g>`,
+
+    // Ohio Pride (2013-2021): a cloud of pale gray Ohio words, red banner on top
+    'oh-pride': `
+      <rect width="200" height="100" fill="#fff"/>
+      <g font-family="Arial Narrow,Arial,sans-serif" font-weight="700" fill="#D6D6D6"><text x="-4" y="28" font-size="6">THE BUCKEYE STATE</text><text x="59.16" y="28" font-size="9">HEART OF IT ALL</text><text x="141.45999999999998" y="28" font-size="9">LAKE ERIE</text><text x="192.43999999999997" y="28" font-size="6">8 U.S. PRESIDENTS</text><text x="-4" y="36" font-size="7">INVENTORS</text><text x="36.54" y="36" font-size="9">HEARTLAND</text><text x="87.52" y="36" font-size="8">ROCK & ROLL</text><text x="142.56" y="36" font-size="9">CARDINAL</text><text x="188.32" y="36" font-size="5">PUT-IN-BAY</text><text x="-4" y="44" font-size="9">RIVER</text><text x="26.099999999999998" y="44" font-size="5">BEAUTIFUL OHIO</text><text x="70.69999999999999" y="44" font-size="8">GLACIAL GROOVES</text><text x="144.29999999999998" y="44" font-size="7">STEEL</text><text x="168.59999999999997" y="44" font-size="9">FIELDS</text><text x="-4" y="52" font-size="6">CITY</text><text x="13.919999999999998" y="52" font-size="6">ASTRONAUTS</text><text x="52.72" y="52" font-size="8">OHIO PRIDE</text><text x="103.12" y="52" font-size="9">BALANCE</text><text x="143.66" y="52" font-size="9">LADYBUG</text><text x="184.2" y="52" font-size="8">HOCKING HILLS</text><text x="-4" y="60" font-size="8">RED CARNATION</text><text x="60.31999999999999" y="60" font-size="6">DISCOVEROHIO.COM</text><text x="119.99999999999999" y="60" font-size="6">AMERICA'S</text><text x="155.32" y="60" font-size="6">STATE</text><text x="176.72" y="60" font-size="9">BASEBALL</text><text x="-4" y="68" font-size="8">THE BUCKEYE STATE</text><text x="78.88" y="68" font-size="5">HEART OF IT ALL</text><text x="126.38" y="68" font-size="5">LAKE ERIE</text><text x="156.48" y="68" font-size="6">8 U.S. PRESIDENTS</text><text x="-4" y="76" font-size="9">INVENTORS</text><text x="46.98" y="76" font-size="5">HEARTLAND</text><text x="77.08" y="76" font-size="7">ROCK & ROLL</text><text x="125.74" y="76" font-size="5">CARDINAL</text><text x="152.94" y="76" font-size="7">PUT-IN-BAY</text><text x="197.54" y="76" font-size="8">RIVER</text><text x="-4" y="84" font-size="9">BEAUTIFUL OHIO</text><text x="73.08" y="84" font-size="8">GLACIAL GROOVES</text><text x="146.68" y="84" font-size="8">STEEL</text><text x="173.88" y="84" font-size="8">FIELDS</text><text x="-4" y="92" font-size="9">CITY</text><text x="20.88" y="92" font-size="8">ASTRONAUTS</text><text x="71.28" y="92" font-size="6">OHIO PRIDE</text><text x="110.08" y="92" font-size="7">BALANCE</text><text x="142.5" y="92" font-size="5">LADYBUG</text><text x="166.8" y="92" font-size="5">HOCKING HILLS</text></g>
+      <path d="M0 0 H200 V16 L100 26 L0 16 Z" fill="#C8202A"/>
+      <rect x="2" y="2" width="196" height="96" rx="4" fill="none" stroke="#C8202A" stroke-width="1.6"/>`,
+
+    // Beautiful Ohio (2009-2013): blue sky, a big white cloud, sun rays over green hills, skyline, barn, tree, and a biplane
+    'oh-beautiful': `
+      <defs><linearGradient id="ohbt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F86D8"/><stop offset=".5" stop-color="#BFE0F6"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#ohbt)"/>
+      <path d="M0 62 C20 40 60 42 80 50 C100 40 140 44 150 56 C120 66 60 70 0 72 Z" fill="#fff"/>
+      <g fill="#F8D23A" opacity=".85">${[...Array(6)].map((_, i) => `<path d="M140 92 L${92 + i * 14} 46 L${98 + i * 14} 46 Z"/>`).join('')}</g>
+      <path d="M0 100 V88 C40 80 90 86 120 90 C150 82 180 84 200 86 V100 Z" fill="#3E8A3A"/>
+      <path d="M10 88 V80 h4 v-4 h4 v4 h3 v-8 h4 v8 h4 v-4 h3 v6 Z M40 86 h40 v2 h-40 Z" fill="#555"/>
+      <path d="M118 88 V80 L124 75 L130 80 V88 Z" fill="#B5352B"/>
+      <path d="M190 90 V62" stroke="#6B4A2E" stroke-width="3"/><circle cx="188" cy="56" r="12" fill="#6FB43A"/><circle cx="198" cy="64" r="8" fill="#5FA032"/>
+      <g transform="translate(166 22)" fill="#8A6A3A"><rect width="20" height="2"/><rect y="5" width="20" height="2"/><path d="M4 0 V7 M16 0 V7" stroke="#8A6A3A"/><path d="M20 3 h6" stroke="#8A6A3A" stroke-width="1.6"/></g>`,
+
+    // Sunburst (2004-2009): red top band, white sunburst rising from pale clouds, blue and red stripes below
+    'oh-sunburst': `
+      <rect width="200" height="100" fill="#fff"/>
+      <rect width="200" height="18" fill="#C8202A"/>
+      <g stroke="#C9DDF0" stroke-width="2">${[...Array(13)].map((_, i) => { const a = Math.PI * (i / 12); return `<path d="M${100 - Math.cos(a) * 20} ${76 - Math.sin(a) * 20} L${100 - Math.cos(a) * 56} ${76 - Math.sin(a) * 56}"/>`; }).join('')}</g>
+      <path d="M80 76 A20 20 0 0 1 120 76 Z" fill="none" stroke="#C9DDF0" stroke-width="2"/>
+      <path d="M0 76 C30 70 60 74 100 72 C140 70 170 74 200 72 V80 H0 Z" fill="#E6EEF6"/>
+      <rect y="80" width="200" height="3" fill="#C8202A"/><rect y="84" width="200" height="16" fill="#1F3FA8"/>`,
+
+    // Ohio Bicentennial (2003-2004): red band with the years, white body, blue band at bottom, the bicentennial "Ohio" mark at left
+    'oh-bicent': `
+      <rect width="200" height="100" fill="#fff"/>
+      <rect width="200" height="16" fill="#C8202A"/>
+            <rect y="80" width="200" height="20" fill="#1F3FA8"/><rect y="78" width="200" height="2" fill="#C8202A"/>
+      <text x="8" y="50" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="20" fill="#1F3FA8">Ohio</text>
+      <path d="M6 56 C20 50 36 52 50 56" stroke="#C8202A" stroke-width="3" fill="none"/><path d="M6 60 C20 54 36 56 50 60" stroke="#1F3FA8" stroke-width="2" fill="none"/>`,
+
+    // The Heart of It All (1991-1996): white, a small blue Ohio shape in the middle
+    'oh-heart': `
+      <rect width="200" height="100" fill="#fff"/>
+      <path d="M97 58 L104 57 L105 63 L103 66 L98 66 L97 62 Z" fill="#1F3FA8"/>`,
+
     // ---------- Connecticut (from licenseplates.cc references, Dec 2026) ----------
     // Standard: blue fading to pale gray, little state outline top left
     'ct-std': `

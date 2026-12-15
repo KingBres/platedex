@@ -1,5 +1,5 @@
 /* Platedex service worker: lets the app open with no signal (back roads!). */
-const VERSION = 'platedex-v24'; // Bump this AND the ?v= numbers in index.html together.
+const VERSION = 'platedex-v25'; // Bump this AND the ?v= numbers in index.html together.
 const SHELL = [
   './',
   'index.html',
