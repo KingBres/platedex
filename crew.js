@@ -74,7 +74,16 @@
       ? sb.from('profiles').update({ name }).eq('id', session.user.id)
       : sb.from('profiles').insert({ id: session.user.id, name });
     const { data, error } = await q.select().single();
-    if (error) throw error;
+    if (error) {
+      // 23503: this sign-in belongs to an account that was deleted (e.g. after a reset)
+      if (error.code === '23503' || /foreign key|not present/i.test(error.message || '')) {
+        await sb.auth.signOut({ scope: 'local' }).catch(() => {});
+        session = null; profile = null; pendingEmail = '';
+        const e = new Error('Your sign-in was from before the reset. Enter your email again to get a fresh code.');
+        e.stale = true; throw e;
+      }
+      throw error;
+    }
     profile = data;
   }
 
@@ -258,7 +267,7 @@
           else if (kind === 'friend') { const n = await addFriend(val); message = `${n} is in your crew now.`; }
         } catch (err) {
           message = kind === 'friend' ? err.message : kind === 'code' ? 'That code didn’t work. Check it and try again.'
-            : kind === 'name' ? 'Couldn’t save that name. Try another.'
+            : kind === 'name' ? (err && err.stale ? err.message : `Couldn’t save that name${err && err.message ? ` (${err.message})` : ''}. Try another.`)
             : (err && (err.status === 429 || /rate limit/i.test(err.message || '')))
               ? 'Too many codes sent recently. Try again in a little while.'
               : `Couldn’t send the code${err && err.message ? ` (${err.message})` : ''}. Try again in a minute.`;
