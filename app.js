@@ -284,6 +284,22 @@
       </div>`;
   }
 
+  // The ?v= on app.js in index.html is the app's version number.
+  function appVersion() {
+    const el = document.querySelector('script[src*="app.js"]');
+    const m = el && el.src.match(/[?&]v=([^&]+)/);
+    return m ? m[1] : '?';
+  }
+
+  // Throw away saved app files (never progress) and load everything fresh.
+  async function refreshApp() {
+    try {
+      if ('caches' in window) await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+      if (navigator.serviceWorker) await Promise.all((await navigator.serviceWorker.getRegistrations()).map((r) => r.unregister()));
+    } catch (e) { /* reload anyway */ }
+    location.reload();
+  }
+
   function renderInfo() {
     setTab('info');
     const n = Object.keys(save.collected).length;
@@ -305,9 +321,15 @@
           <button class="btn" id="replay-intro">Replay intro</button>
           <button class="btn quiet" id="reset">Reset (${n})</button>
         </div>
+        <div class="card app-fix">
+          <p><b>Plates look wrong or old?</b> Refresh the app. Your plates, name and crew stay safe.</p>
+          <button class="btn" id="refresh-app">Refresh app</button>
+          <span class="app-ver">Version ${esc(appVersion())}</span>
+        </div>
       </div>
     `;
     document.getElementById('replay-intro').onclick = showIntro;
+    document.getElementById('refresh-app').onclick = refreshApp;
     document.getElementById('reset').onclick = () => {
       if (!n) return;
       openSheet(`
