@@ -42,3 +42,13 @@ To add a new state, add a new entry to `states` with `id` (two-letter code), `na
 | `manifest.webmanifest`, `icons/` | Home screen name and icon |
 
 No build step. To try it on a computer, serve the folder with any static server, for example `npx http-server .`, and open it in a browser.
+
+## Crew (friends) setup
+
+The crew features use a free [Supabase](https://supabase.com) project. Only the owner needs a Supabase account; friends just sign in inside Platedex with an emailed 6-digit code.
+
+1. In Supabase, open **SQL Editor**, paste [`supabase/schema.sql`](supabase/schema.sql) and click **Run**.
+2. Open **Authentication > Emails > Templates > Magic Link** and make sure the email shows the code: add `{{ .Token }}` to the body (for example, `Your Platedex code is {{ .Token }}`).
+3. Put the **Project URL** and **anon public key** in [`config.js`](config.js).
+
+Note: Supabase's built-in email sender only allows a few emails per hour. That's fine for a small group; for more people, connect your own email sender in Supabase.

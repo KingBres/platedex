@@ -1,10 +1,13 @@
 /* Platedex service worker: lets the app open with no signal (back roads!). */
-const VERSION = 'platedex-v2';
+const VERSION = 'platedex-v3';
 const SHELL = [
   './',
   'index.html',
   'styles.css',
   'motifs.js',
+  'config.js',
+  'vendor/supabase-2.120.0.js',
+  'crew.js',
   'app.js',
   'plates.json',
   'manifest.webmanifest',

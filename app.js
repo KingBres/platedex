@@ -323,7 +323,10 @@
       <p class="empty">Spotted ${when.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</p>
       <div class="actions"><button class="btn quiet" id="uncheck">Uncheck</button><button class="btn primary" data-close>Done</button></div>
     `, (el) => {
-      el.querySelector('#uncheck').onclick = () => { delete save.collected[id]; persist(); closeSheet(); route(); };
+      el.querySelector('#uncheck').onclick = () => {
+        delete save.collected[id]; persist(); closeSheet(); route();
+        if (window.Crew) window.Crew.onUncheck(id).catch(() => {});
+      };
     });
   }
 
@@ -347,12 +350,20 @@
   }
 
   function collect(id) {
-    save.collected[id] = new Date().toISOString();
+    const when = new Date().toISOString();
+    save.collected[id] = when;
     persist();
     justCollected = id;
     route();
-    if (plateIndex[id].plate.rarity === 'shiny') shinyReveal(id);
+    const shiny = plateIndex[id].plate.rarity === 'shiny';
+    if (shiny) shinyReveal(id);
     else if (navigator.vibrate) navigator.vibrate(25);
+    if (window.Crew) {
+      window.Crew.onCollect(id, when).then((first) => {
+        const k = document.querySelector('.reveal .kicker');
+        if (first && shiny && k) k.innerHTML = '&#9733; FIRST IN THE CREW &#9733;';
+      }).catch(() => {});
+    }
   }
 
   // ---------- Router ----------
@@ -362,6 +373,7 @@
     if (m) renderState(m[1]);
     else if (h === '#/shinies') renderShinies();
     else if (h === '#/info') renderInfo();
+    else if (h === '#/crew') { setTab('crew'); window.Crew ? window.Crew.render(app) : renderHome(); }
     else renderHome();
   }
 
@@ -373,6 +385,8 @@
   });
   window.addEventListener('hashchange', () => { closeSheet(); route(); window.scrollTo(0, 0); });
 
+  window.Platedex = { get save() { return save; }, persist, route, esc, get plateIndex() { return plateIndex; } };
+
   // ---------- Boot ----------
   fetch('plates.json', { cache: 'no-cache' })
     .then((r) => r.json())
@@ -381,6 +395,7 @@
       for (const s of catalog.states) for (const p of s.plates) plateIndex[p.id] = { plate: p, state: s };
       route();
       if (!save.seenIntro) showIntro();
+      if (window.Crew) window.Crew.init().catch(() => {});
     })
     .catch(() => { app.innerHTML = '<p class="empty">Couldn&rsquo;t load the plates. Check your connection and reopen Platedex.</p>'; });
 

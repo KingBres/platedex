@@ -291,3 +291,30 @@ button { font: inherit; color: inherit; }
 .plate.v2 .bolt { top: 6%; }
 .plate.v2 .bolt.l { left: 26%; } .plate.v2 .bolt.r { right: 22%; }
 .plate.v2.faded > span:not(.shiny-tag) { filter: grayscale(1); opacity: .45; }
+
+/* ---------- Crew ---------- */
+.tabs a { min-width: 64px; }
+.crew-card form { display: flex; flex-direction: column; gap: 8px; }
+.crew-card label { font-family: var(--cond); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.crew-card input {
+  font: 500 18px var(--body); color: var(--ink); min-height: 48px; padding: 0 12px;
+  border: 2px solid var(--ink); border-radius: 8px; background: #fff;
+}
+.crew-card input:focus { outline: 3px solid var(--yellow); outline-offset: 1px; }
+.crew-card .btn { flex: none; margin-top: 6px; }
+.crew-lede { font-size: 16px; line-height: 1.45; margin: 0 0 12px; }
+.crew-msg { background: #fff; border: 2px solid var(--red); color: var(--red-ink); border-radius: 8px; padding: 10px 12px; font-weight: 600; margin: 14px 0; }
+.board { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.board-row { display: flex; align-items: center; gap: 12px; background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 8px 14px 8px 8px; box-shadow: 3px 3px 0 var(--ink); }
+.board-row.me { background: #FFF6D6; }
+.board-row .shield { width: 40px; height: 44px; font-size: 18px; border-width: 2px; }
+.board-row .who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.board-row .who b { font-family: var(--cond); font-size: 20px; font-weight: 700; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board-row .who small { font-family: var(--cond); font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
+.board-row .nums { font-family: var(--cond); font-size: 14px; font-weight: 600; text-transform: uppercase; text-align: right; display: flex; flex-direction: column; }
+.board-row .nums b { font-size: 26px; line-height: 1; }
+.board-row .nums em { font-style: normal; color: var(--red-ink); font-weight: 700; }
+.feed { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.4; }
+.feed li { padding: 8px 0; border-bottom: 2px dashed rgba(31,42,68,.25); }
+.feed small { color: var(--ink-soft); white-space: nowrap; }
+.hero + .card, .hero + .crew-msg { margin-top: 18px; }
