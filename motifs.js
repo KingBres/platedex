@@ -308,6 +308,62 @@ window.PLATE_MOTIFS = (() => {
       </g>
       <rect x="0" y="90" width="200" height="10" fill="#3B3355" opacity=".55"/>`,
 
+    // ---------- New Hampshire (from licenseplates.cc references, Dec 2026) ----------
+    // Standard: pale sky with soft clouds, the Old Man of the Mountain granite profile at right over a green slope
+    'nh-oldman': `
+      <defs><linearGradient id="nhsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D3EE"/><stop offset=".7" stop-color="#DCEEF8"/><stop offset="1" stop-color="#EAF4F8"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#nhsky)"/>
+      <g fill="#fff" opacity=".75"><ellipse cx="40" cy="30" rx="26" ry="7"/><ellipse cx="58" cy="26" rx="16" ry="6"/><ellipse cx="120" cy="22" rx="22" ry="6"/><ellipse cx="30" cy="62" rx="30" ry="8"/><ellipse cx="140" cy="58" rx="18" ry="9"/><ellipse cx="160" cy="70" rx="22" ry="10"/></g>
+      <path d="M200 6 L186 8 L182 16 L176 20 L178 26 L172 30 L176 34 L170 40 L174 44 L170 50 L176 56 L172 62 L180 66 L186 74 L200 72 Z" fill="#A9AAA0"/>
+      <path d="M186 8 L182 16 L176 20 L178 26 L172 30 L176 34 L170 40 L174 44 L170 50 L176 56 L172 62 L180 66" stroke="#6F7268" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+      <path d="M182 24 l6 -2 M180 38 l7 -1 M182 52 l6 1" stroke="#7E8178" stroke-width="1" fill="none"/>
+      <path d="M128 100 C150 86 168 70 200 64 V100 Z" fill="#8CC2A6"/>
+      <path d="M150 100 C166 90 180 80 200 78 V100 Z" fill="#6FAE8E"/>`,
+
+    // Conservation "moose plate": lavender mountains, peach-and-white lake, a brown bull moose on a grassy shore at left
+    'nh-moose': `
+      <defs><linearGradient id="nhlake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE3CF"/><stop offset=".5" stop-color="#F4F4F6"/><stop offset="1" stop-color="#DDE3EE"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#nhlake)"/>
+      <rect width="200" height="14" fill="#F7EADF"/>
+      <path d="M0 26 L18 18 L34 22 L52 14 L74 22 L96 16 L120 22 L146 14 L170 22 L200 16 V32 H0 Z" fill="#A6A3CC"/>
+      <path d="M0 32 H200 V36 H0 Z" fill="#C3C1DE"/>
+      <g fill="#F6CFB0" opacity=".8"><ellipse cx="60" cy="46" rx="40" ry="3"/><ellipse cx="150" cy="52" rx="44" ry="3.5"/><ellipse cx="100" cy="64" rx="60" ry="3"/></g>
+      <path d="M0 74 C16 70 30 74 40 80 C46 86 44 94 50 100 H0 Z" fill="#3F7A45"/>
+      <path d="M2 80 q3 -7 6 0 M10 78 q3 -8 6 0 M20 80 q3 -7 6 0 M30 82 q3 -7 6 0" stroke="#2C5A31" stroke-width="1.4" fill="none"/>
+      <g fill="#E9EEF0" stroke="#9AA6AE" stroke-width=".6"><ellipse cx="6" cy="86" rx="6" ry="3"/><ellipse cx="22" cy="90" rx="7" ry="3"/><ellipse cx="38" cy="94" rx="5" ry="2.4"/></g>
+      <g fill="#5A3B22">
+        <path d="M6 58 C5 50 9 46 16 45 C22 40 30 39 36 42 L42 44 C46 42 50 44 52 48 L58 52 C60 54 59 57 56 57 L50 56 C48 58 46 60 44 60 L42 64 L40 60 C38 62 32 63 28 62 L12 62 C8 62 6 60 6 58 Z"/>
+        <path d="M11 60 L10 78 L13.5 78 L15 61 Z M18 61 L18 78 L21.5 78 L21.5 61 Z M31 61 L31 78 L34.5 78 L34.5 61 Z M37 60 L39 78 L42.5 78 L40.5 59 Z"/>
+      </g>
+      <path d="M20 46 C26 41 32 42 36 44" stroke="#3E2816" stroke-width="1.2" fill="none"/>
+      <g fill="#B08F5E">
+        <path d="M44 45 C40 44 34 42 32 38 L30 32 L33 35 L33 30 L36 34 L37 29 L39 34 L41 31 L42 37 C44 40 46 42 46 44 Z"/>
+        <path d="M50 46 C54 43 60 42 62 38 L65 33 L62 35 L63 30 L60 34 L59 29 L57 34 L55 31 L54 37 C52 40 50 42 49 44 Z"/>
+      </g>`,
+
+    // Veteran: white with a waving US flag at left and a row of blue stars under VETERAN
+    'nh-vet': `
+      <rect width="200" height="100" fill="#fff"/>
+      <g fill="#1F3FBF">${[...Array(18)].map((_, i) => `<circle cx="${30 + i * 8.2}" cy="27" r="1.3"/>`).join('')}</g>
+      <path d="M12 46 L14 92" stroke="#2C3E70" stroke-width="1.6"/>
+      <g transform="translate(14 46)">
+        <path d="M0 0 C10 -4 20 6 34 2 L36 26 C22 30 12 20 2 24 Z" fill="#fff" stroke="#B9C0D0" stroke-width=".5"/>
+        <path d="M0 3.4 C10 -0.6 20 9.4 34 5.4 M0.4 8 C10 4 20 14 34.4 10 M0.8 12.6 C10.4 8.6 20.4 18.6 34.8 14.6 M1.2 17.2 C10.8 13.2 20.8 23.2 35.2 19.2 M1.6 21.8 C11 17.8 21 27.8 35.6 23.8" stroke="#D8262F" stroke-width="2.2" fill="none"/>
+        <path d="M0 0 C6 -2.4 11 0 16 2.4 L16.6 13 C11 10.6 6 8.6 0.8 10.4 Z" fill="#23308A"/>
+      </g>`,
+
+    // Older white plate (1987-1998 era): plain white, the round Old Man seal sits in the state name
+    'nh-white': `
+      <rect width="200" height="100" fill="#fff"/>
+      <circle cx="78" cy="14" r="9" fill="#E3F0E8" stroke="#7DB394" stroke-width="1"/>
+      <path d="M81 7 L77 9 L76 12 L73 14 L75 16 L73 19 L76 21 L77 22" stroke="#3F8A5E" stroke-width="1.6" fill="none" stroke-linejoin="round"/>`,
+
+    // State Parks: the standard Old Man plate with a green STATE PARKS badge at left
+    get 'nh-parks'() { return this['nh-oldman'] + `<g transform="translate(8 34)"><rect width="22" height="34" rx="2" fill="#2F6E4E" stroke="#fff" stroke-width="1"/><rect x="2.5" y="2.5" width="17" height="15" fill="#fff"/><path d="M4 16 L8 8 L10 11 L13 5 L18 16 Z" fill="#2F6E4E"/><path d="M4 16 H18" stroke="#8CC7E6" stroke-width="2"/><text x="11" y="25" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="6" fill="#fff" text-anchor="middle">STATE</text><text x="11" y="31.5" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="6" fill="#fff" text-anchor="middle">PARKS</text></g>`; },
+
+    // Moose plate with the STATE PARKS badge at right
+    get 'nh-moose-parks'() { return this['nh-moose'] + `<g transform="translate(170 34)"><rect width="22" height="34" rx="2" fill="#2F6E4E" stroke="#fff" stroke-width="1"/><rect x="2.5" y="2.5" width="17" height="15" fill="#fff"/><path d="M4 16 L8 8 L10 11 L13 5 L18 16 Z" fill="#2F6E4E"/><path d="M4 16 H18" stroke="#8CC7E6" stroke-width="2"/><text x="11" y="25" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="6" fill="#fff" text-anchor="middle">STATE</text><text x="11" y="31.5" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="6" fill="#fff" text-anchor="middle">PARKS</text></g>`; },
+
     // ---------- Connecticut (from licenseplates.cc references, Dec 2026) ----------
     // Standard: blue fading to pale gray, little state outline top left
     'ct-std': `

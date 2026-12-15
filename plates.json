@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "notes": "Standard passenger plates plus popular specialty plates (specialty: true). Rarity is a best guess at how often you'd see each one on the road today. Edit freely. Priority: New England and the Northeast. 'art' is a rough color sketch for drawing each plate in the app, not the real artwork.",
  "rarityTiers": {
   "common": "Everywhere. The current or recent standard plate.",
@@ -568,76 +568,172 @@
      "name": "Old Man of the Mountain",
      "years": "1999-now",
      "rarity": "common",
-     "look": "Old Man of the Mountain and Cannon Mountain against a pale blue sky, dark green embossed serial, 'LIVE FREE OR DIE' at the top.",
+     "look": "Pale blue sky with soft clouds and the Old Man of the Mountain granite profile at the right edge. 'LIVE FREE OR DIE' across the top, 'New' in script over 'HAMPSHIRE' at the bottom.",
+     "spot": "Sky-blue plate with a stone face profile on the right edge.",
      "art": {
-      "bg": "linear-gradient(#DCEBF7 0 55%, #9AA59A 55%)",
-      "fg": "#1E4D2B",
-      "accent": "#1E4D2B",
-      "slogan": "Live Free or Die",
-      "scene": "old-man"
-     },
-     "spot": "Look for the stone face profile of the Old Man of the Mountain on the left."
-    },
-    {
-     "id": "nh-old-man-white",
-     "name": "Old Man on white",
-     "years": "1987-1998",
-     "rarity": "shiny",
-     "look": "White plate with a pale green Old Man graphic, green serial, 'Live Free or Die' at the bottom.",
-     "art": {
-      "bg": "#FFFFFF",
-      "fg": "#1E4D2B",
-      "accent": "#1E4D2B",
-      "slogan": "Live Free or Die"
+      "v": 2,
+      "bg": "#DCEEF8",
+      "scene": "nh-oldman",
+      "state": {
+       "text": "Live Free or Die",
+       "style": "caps bold",
+       "color": "#1E5C4A"
+      },
+      "serial": {
+       "pattern": "DDD DDDD",
+       "color": "#1E5C4A",
+       "font": "tall xs"
+      },
+      "slogan": {
+       "text": "Hampshire",
+       "style": "nh",
+       "color": "#1E5C4A"
+      }
      }
     },
     {
      "id": "nh-moose",
-     "name": "Moose (Conservation)",
+     "name": "Moose plate (Conservation)",
+     "rarity": "common",
+     "specialty": true,
+     "look": "A brown bull moose standing on a grassy shore at left, lavender mountains and a peachy lake behind. New Hampshire's famous conservation plate: it has raised over $20 million and you'll see it everywhere in the state.",
+     "spot": "A big brown moose on the left side, in front of a lake.",
+     "art": {
+      "v": 2,
+      "bg": "#DCEEF8",
+      "scene": "nh-moose",
+      "state": {
+       "text": "Live Free or Die",
+       "style": "caps bold",
+       "color": "#1E5C4A"
+      },
+      "serial": {
+       "pattern": "DDDD C",
+       "color": "#1E5C4A",
+       "font": "tall xs"
+      },
+      "slogan": {
+       "text": "Hampshire",
+       "style": "nh",
+       "color": "#1E5C4A"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "nh-veteran",
+     "name": "Veteran",
      "rarity": "uncommon",
      "specialty": true,
-     "look": "Standard plate with a moose logo at the left.",
+     "look": "White plate with a waving American flag at left, red 'VETERAN' at the top over a row of blue stars, and blue 'NEW HAMPSHIRE' at the bottom.",
+     "spot": "White with a waving flag on the left and VETERAN in red on top.",
      "art": {
-      "bg": "linear-gradient(#DCEBF7 0 55%, #9AA59A 55%)",
-      "fg": "#1E4D2B",
-      "accent": "#1E4D2B",
-      "slogan": "Conservation",
-      "scene": "old-man",
-      "emblem": "moose"
-     },
-     "spot": "Look for a little moose at the left edge of a regular NH plate."
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "nh-vet",
+      "state": {
+       "text": "Veteran",
+       "style": "caps bold",
+       "color": "#D8262F"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "color": "#1F3FBF",
+       "font": "tall sm"
+      },
+      "slogan": {
+       "text": "New Hampshire",
+       "style": "caps big",
+       "color": "#1F3FBF"
+      },
+      "shift": "right"
+     }
     },
     {
      "id": "nh-parks",
      "name": "State Parks",
      "rarity": "rare",
      "specialty": true,
-     "look": "Standard plate with a state parks logo at the left. Doubles as a parks pass.",
+     "look": "The regular Old Man plate with a green 'STATE PARKS' badge at the left. It doubles as a season pass to NH state parks.",
+     "spot": "A regular NH plate with a small green STATE PARKS badge on the left.",
      "art": {
-      "bg": "linear-gradient(#DCEBF7 0 55%, #9AA59A 55%)",
-      "fg": "#1E4D2B",
-      "accent": "#1E4D2B",
-      "slogan": "State Parks",
-      "scene": "old-man",
-      "emblem": "tent"
-     },
-     "spot": "Look for a parks logo at the left edge of a regular NH plate."
+      "v": 2,
+      "bg": "#DCEEF8",
+      "scene": "nh-parks",
+      "state": {
+       "text": "Live Free or Die",
+       "style": "caps bold",
+       "color": "#1E5C4A"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "color": "#1E5C4A",
+       "font": "tall xs"
+      },
+      "slogan": {
+       "text": "Hampshire",
+       "style": "nh",
+       "color": "#1E5C4A"
+      },
+      "shift": "right"
+     }
     },
     {
      "id": "nh-moose-parks",
      "name": "Moose and Parks",
-     "rarity": "shiny",
+     "rarity": "rare",
      "specialty": true,
-     "look": "Moose on the left and parks logo on the right. Four digits max.",
+     "look": "The moose plate with a green 'STATE PARKS' badge added on the right. Fewer characters fit, so the serial is short.",
+     "spot": "A moose on the left AND a green parks badge on the right.",
      "art": {
-      "bg": "linear-gradient(#DCEBF7 0 55%, #9AA59A 55%)",
-      "fg": "#1E4D2B",
-      "accent": "#1E4D2B",
-      "slogan": "Moose + Parks",
-      "scene": "old-man",
-      "emblem": "moose-parks"
-     },
-     "spot": "A moose on the left and a parks logo on the right, with only four characters."
+      "v": 2,
+      "bg": "#DCEEF8",
+      "scene": "nh-moose-parks",
+      "state": {
+       "text": "Live Free or Die",
+       "style": "caps bold",
+       "color": "#1E5C4A"
+      },
+      "serial": {
+       "pattern": "DDDC",
+       "color": "#1E5C4A",
+       "font": "tall xs"
+      },
+      "slogan": {
+       "text": "Hampshire",
+       "style": "nh",
+       "color": "#1E5C4A"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "nh-old-man-white",
+     "name": "Old white plate",
+     "years": "1987-1998",
+     "rarity": "shiny",
+     "look": "Plain white plate from before 1999 with green 'NEW HAMPSHIRE' at the top, a little round Old Man seal tucked into the name, and green 'LIVE FREE OR DIE' at the bottom. Almost all have been replaced.",
+     "spot": "An all-white NH plate with green letters and no sky.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "nh-white",
+      "state": {
+       "text": "New     Hampshire",
+       "style": "caps bold",
+       "color": "#1E5C4A"
+      },
+      "serial": {
+       "pattern": "DDD DDD",
+       "color": "#1E5C4A",
+       "font": "tall sm"
+      },
+      "slogan": {
+       "text": "Live Free or Die",
+       "style": "caps",
+       "color": "#1E5C4A"
+      }
+     }
     }
    ]
   },

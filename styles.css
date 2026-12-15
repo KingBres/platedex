@@ -450,3 +450,7 @@ button { font: inherit; color: inherit; }
 .plate.v2.shift-left .v2-serial { margin-right: 22%; }
 .plate.v2.shift-left .bolt.r { right: 28%; }
 .plate.v2 .v2-serial.sm { font-size: 27cqi; }
+/* New Hampshire: small script "New" stacked over HAMPSHIRE */
+.plate.v2 .v2-slogan.nh { font-family: 'Times New Roman', Georgia, serif; font-weight: 700; font-size: 7.5cqi; letter-spacing: .02em; text-transform: uppercase; line-height: .8; text-align: center; }
+.plate.v2 .v2-slogan.nh::before { content: 'New'; display: block; font-style: italic; text-transform: none; font-size: .8em; letter-spacing: 0; }
+.plate.v2 .v2-serial.xs { font-size: 24cqi; }
