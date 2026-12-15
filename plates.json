@@ -1111,16 +1111,17 @@
      }
     },
     {
-     "id": "ny-firefighter",
-     "name": "Volunteer Firefighter",
+     "id": "ny-yankees",
+     "name": "New York Yankees",
      "rarity": "uncommon",
      "specialty": true,
-     "look": "White plate with a navy top band, a red Maltese cross with 'F' and 'D' at left, and red 'VOLUNTEER FIREFIGHTER' along the bottom.",
-     "spot": "A red Maltese cross on the left.",
+     "look": "Our nod to the Yankees team plate: a navy top band with gold 'NEW YORK', navy pinstripes across a white plate, and a baseball and bat at left. (Drawn in team colors, not the real logo.)",
+     "spot": "The Yankees team plate, with the team logo on the left.",
      "art": {
       "v": 2,
       "bg": "#FFFFFF",
-      "scene": "ny-vff",
+      "scene": "ny-pinstripes",
+      "shift": "right",
       "state": {
        "text": "New York",
        "style": "serif bold upper",
@@ -1129,14 +1130,14 @@
       "serial": {
        "pattern": "DDDDD",
        "color": "#14285C",
-       "font": "tall sm"
+       "font": "tall sm",
+       "text": "27RNGS"
       },
       "slogan": {
-       "text": "Volunteer Firefighter",
-       "style": "caps",
-       "color": "#D8262F"
-      },
-      "shift": "right"
+       "text": "Yankees",
+       "style": "script",
+       "color": "#14285C"
+      }
      }
     },
     {

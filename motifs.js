@@ -520,6 +520,16 @@ window.PLATE_MOTIFS = (() => {
         <text x="15" y="3.5" font-family="Arial,sans-serif" font-weight="700" font-size="9" fill="#fff" text-anchor="middle">D</text>
       </g>`,
 
+    // Yankees nod (not the team logo): navy band, white body with navy pinstripes, a baseball and bat at left
+    'ny-pinstripes': `
+      <rect width="200" height="100" fill="#fff"/>
+      <g stroke="#1C2841" stroke-width=".7" opacity=".55">${[...Array(24)].map((_, i) => `<path d="M${4 + i * 8.4} 22 V94"/>`).join('')}</g>
+      <rect width="200" height="22" fill="#14285C"/><path d="M0 22 Q100 28 200 22" stroke="#E7B43A" stroke-width="1.4" fill="none"/>
+      <rect y="94" width="200" height="6" fill="#14285C"/>
+      <path d="M12 82 L40 32" stroke="#B5844E" stroke-width="5" stroke-linecap="round"/><path d="M12 82 L17 73" stroke="#1C2841" stroke-width="5.4" stroke-linecap="round"/>
+      <circle cx="30" cy="64" r="11" fill="#fff" stroke="#9AA3B0" stroke-width="1"/>
+      <path d="M22 57 Q27 64 22 71 M38 57 Q33 64 38 71" stroke="#D8262F" stroke-width="1.3" fill="none" stroke-dasharray="1.8 1.2"/>`,
+
     // Conserve Open Space: navy band, pale sky, an eastern bluebird on a flowering dogwood branch at left
     'ny-bluebird': `
       <defs><linearGradient id="nybb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD9F2"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>
