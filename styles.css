@@ -603,3 +603,16 @@ button.bingo-cell { color: var(--ink); cursor: pointer; width: 100%; }
 .bingo-cell.sel { outline: 3px solid var(--red); outline-offset: 2px; }
 .bingo-help { min-height: 2.8em; margin: 10px 0 0; padding: 8px 12px; font-size: 15px; line-height: 1.35; border-radius: 6px; border: 2px dashed rgba(31,42,68,.3); color: var(--ink-soft); }
 .bingo-help.on { border: 2px solid var(--ink); background: var(--card); color: var(--ink); }
+.home-region { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; font-family: var(--cond); font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+.home-region select { font: 600 16px var(--body); padding: 8px 10px; border: 2px solid var(--ink); border-radius: 6px; background: var(--card); color: var(--ink); }
+.req-btns { display: flex; gap: 6px; }
+.req-btns .btn { padding: 0 12px; min-height: 38px; font-size: 15px; }
+.req-sent { font-family: var(--cond); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); padding: 0 8px; }
+.bingo-board { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.bingo-board li { display: grid; grid-template-columns: 28px 1fr auto auto; align-items: center; gap: 10px; padding: 8px 12px; background: var(--card); border: 2px solid var(--ink); border-radius: 8px; font-size: 16px; }
+.bingo-board li.me { box-shadow: 3px 3px 0 var(--red); }
+.bb-rank { font-family: var(--cond); font-weight: 800; font-size: 20px; }
+.bb-dots { display: grid; grid-template-columns: repeat(3, 7px); gap: 2px; }
+.bb-dots i { width: 7px; height: 7px; border-radius: 2px; background: #D3DCD3; }
+.bb-dots i.on { background: var(--red); }
+.bb-n { font-family: var(--cond); font-weight: 800; font-size: 14px; letter-spacing: .05em; min-width: 62px; text-align: right; }

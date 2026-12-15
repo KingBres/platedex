@@ -19,6 +19,8 @@
   let confirmRemove = null;
   let founderId = null;
   let suggestions = [];      // friends of friends
+  let requests = [];         // people asking to join my crew
+  let trips = [];            // crew road trips
   let confirmDelete = false;
   let showQr = false;
   const PENDING_ADD = 'platedex.pendingAdd';
@@ -80,6 +82,9 @@
     for (const [st, l] of Object.entries(remote)) if ((Number(save.levels[st]) || 0) < l) { save.levels[st] = l; changed = true; }
     for (const [st, l] of Object.entries(save.levels)) if ((Number(remote[st]) || 0) < l) pushLevels = true;
     if (pushLevels && profile) await onLevels(save.levels);
+    // Finished road trips go up (the database ignores ones it already has).
+    for (const t of (save.trips || []).slice(0, 25)) await onTrip(t, true);
+    if (window.Fun && window.Fun.pushScore) window.Fun.pushScore();
     if (changed) { P().persist(); P().route(); }
   }
 
@@ -196,6 +201,25 @@
     const { data } = await sb.from('profiles').update({ levels }).eq('id', session.user.id).select().single();
     if (data) profile = data;
   }
+  // A finished road trip: counts, states and the best plate only. No location.
+  function tripRow(t) {
+    const sm = window.Trip.summary(t);
+    return { user_id: session.user.id, started_at: t.start, ended_at: t.end, spotted: sm.evs.length, fresh: sm.fresh.length, states: sm.states, best: sm.best ? sm.best.p : null };
+  }
+  async function onTrip(t, quiet) {
+    if (!session || !t || !t.end || !window.Trip) return;
+    try { await sb.from('trips').upsert(tripRow(t), { onConflict: 'user_id,started_at', ignoreDuplicates: true }); } catch (_) { /* offline: next sync */ }
+    if (!quiet) board = null;
+  }
+  // This week's bingo score (squares filled, lines). Keeps the last 8 weeks.
+  async function onBingo(week, score) {
+    if (!session || !profile) return;
+    const b = { ...(profile.bingo || {}), [week]: score };
+    const keep = Object.keys(b).sort().slice(-8);
+    const next = Object.fromEntries(keep.map((k) => [k, b[k]]));
+    const { data } = await sb.from('profiles').update({ bingo: next }).eq('id', session.user.id).select().single();
+    if (data) profile = data;
+  }
   async function onUncheck(id) {
     if (!session) return;
     await sb.from('spots').delete().eq('user_id', session.user.id).eq('plate_id', id);
@@ -204,14 +228,19 @@
   // ---------- Crew screen ----------
   async function loadBoard() {
     const [{ data: profiles }, { data: spots }, { data: settings }] = await Promise.all([
-      sb.from('profiles').select('id, name, avatar, levels'),
+      sb.from('profiles').select('id, name, avatar, levels, bingo'),
       sb.from('spots').select('user_id, plate_id, spotted_at').order('spotted_at', { ascending: true }),
       sb.from('app_settings').select('founder_id').maybeSingle(),
     ]);
     board = { profiles: profiles || [], spots: spots || [], founder: settings ? settings.founder_id : null };
     founderId = board.founder;
-    const { data: sug } = await sb.rpc('friend_suggestions');
+    const [{ data: sug }, { data: req }, { data: tr }] = await Promise.all([
+      sb.rpc('friend_suggestions'), sb.rpc('my_requests'),
+      sb.from('trips').select('user_id, started_at, ended_at, spotted, fresh, states, best').order('ended_at', { ascending: false }).limit(10),
+    ]);
     suggestions = Array.isArray(sug) ? sug : [];
+    requests = Array.isArray(req) ? req : [];
+    trips = Array.isArray(tr) ? tr : [];
   }
 
   // A friend's leveled-up state cards, best first: little framed state shields.
@@ -220,6 +249,29 @@
     if (!list.length) return '';
     const names = ['', 'Bronze', 'Silver', 'Gold'];
     return `<span class="frames">${list.slice(0, 8).map(([st, l]) => `<i class="frame lvl-${Math.min(3, l)}" title="${esc(st)}: ${names[Math.min(3, l)]}">${esc(st)}</i>`).join('')}${list.length > 8 ? `<i class="frame more">+${list.length - 8}</i>` : ''}</span>`;
+  }
+
+  // This week's bingo race: squares filled and lines, from each friend's profile.
+  function bingoBoardHtml(rows, me) {
+    if (!window.Fun) return '';
+    const wk = window.Fun.weekKey();
+    const list = board.profiles.map((p) => ({ id: p.id, name: p.name, s: (p.bingo || {})[wk] }))
+      .filter((x) => x.s && x.s.hits > 1)
+      .sort((a, b) => (b.s.full - a.s.full) || (b.s.lines - a.s.lines) || (b.s.hits - a.s.hits));
+    if (!list.length) return '';
+    return `<h2 class="section-title">Bingo this week</h2>
+      <ol class="bingo-board">${list.map((x, i) => `<li${x.id === me ? ' class="me"' : ''}><span class="bb-rank">${i + 1}</span><b>${esc(x.name)}${x.id === me ? ' (you)' : ''}</b>
+        <span class="bb-dots">${[...Array(9)].map((_, k) => `<i${k < x.s.hits ? ' class="on"' : ''}></i>`).join('')}</span>
+        <span class="bb-n">${x.s.full ? 'BLACKOUT' : x.s.lines ? `${x.s.lines} BINGO${x.s.lines === 1 ? '' : 'S'}` : `${x.s.hits}/9`}</span></li>`).join('')}</ol>
+      <p class="lvl-hint" style="margin-top:6px">Everyone&rsquo;s card fits their home region, so the race is squares and lines.</p>`;
+  }
+  // Friends' finished road trips.
+  function tripsHtml(names, me) {
+    if (!trips.length) return '';
+    const { plateIndex } = P();
+    const dur = (a, b) => { const m = Math.max(0, Math.round((new Date(b) - new Date(a)) / 60000)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} hr ${m % 60 ? `${m % 60} min` : ''}`.trim(); };
+    return `<h2 class="section-title">Road trips</h2>
+      <ul class="feed">${trips.map((t) => { const b = t.best && plateIndex[t.best]; return `<li><b>${esc(t.user_id === me ? 'You' : (names[t.user_id] || 'Someone'))}</b> spotted ${t.spotted} plate${t.spotted === 1 ? '' : 's'} from ${t.states.length} state${t.states.length === 1 ? '' : 's'} in ${dur(t.started_at, t.ended_at)}${b ? `. Best find: ${esc(b.state.name)} ${esc(b.plate.name)}${b.plate.rarity === 'shiny' ? ' &#9733;' : ''}` : ''} <small>${new Date(t.ended_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</small></li>`; }).join('')}</ul>`;
   }
 
   function boardHtml() {
@@ -249,6 +301,7 @@
 
     const fc = profile.friend_code ? `${profile.friend_code.slice(0, 3)}-${profile.friend_code.slice(3)}` : '';
     const friendsCount = rows.length - 1;
+    const founderName = (board.profiles.find((p) => p.id === board.founder) || {}).name || 'the founder';
     return `
       <div class="card crew-card friend-card">
         ${licenseHtml(rows.find((r) => r.id === me), fc)}
@@ -257,6 +310,12 @@
           <div class="inline"><input id="crew-friend" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" required placeholder="ABC-123"><button class="btn primary" type="submit"${busy ? ' disabled' : ''}>Add</button></div>
         </form>
       </div>
+      ${requests.length ? `
+      <h2 class="section-title">Crew requests</h2>
+      <ul class="suggest">${requests.map((x) => `
+        <li><span class="row-av">${window.Avatar.render(x.avatar, { size: 40, title: x.name })}</span>
+          <span class="who"><b>${esc(x.name)}</b><small>wants to join your crew</small></span>
+          <span class="req-btns"><button class="btn primary" data-answer="${esc(x.id)}" data-yes="1">Accept</button><button class="btn quiet" data-answer="${esc(x.id)}">Not now</button></span></li>`).join('')}</ul>` : ''}
       ${friendsCount ? '' : '<p class="empty" style="margin-top:14px">Your crew is just you so far. Share your code and add your friends&rsquo; codes to see each other here.</p>'}
       <h2 class="section-title">Leaderboard</h2>
       <ol class="board">
@@ -273,8 +332,11 @@
       <h2 class="section-title">People you might know</h2>
       <ul class="suggest">${suggestions.map((x) => `
         <li><span class="row-av">${window.Avatar.render(x.avatar, { size: 40, title: x.name })}</span>
-          <span class="who"><b>${esc(x.name)}</b><small>${x.mutual} mutual friend${x.mutual === 1 ? '' : 's'}</small></span>
-          <button class="btn" data-suggest="${esc(x.id)}">Add</button></li>`).join('')}</ul>` : ''}
+          <span class="who"><b>${esc(x.name)}</b><small>${x.wants_me ? 'Asked to join your crew' : (x.mutual ? `${x.mutual} mutual friend${x.mutual === 1 ? '' : 's'}` : `Also in ${esc(founderName)}&rsquo;s crew`)}</small></span>
+          ${x.requested ? '<span class="req-sent">Asked</span>' : `<button class="btn${x.wants_me ? ' primary' : ''}" data-suggest="${esc(x.id)}">${x.wants_me ? 'Accept' : 'Ask'}</button>`}</li>`).join('')}</ul>
+      <p class="lvl-hint" style="margin-top:6px">Tapping Ask sends a request. You&rsquo;re only added if they say yes.</p>` : ''}
+      ${bingoBoardHtml(rows, me)}
+      ${tripsHtml(names, me)}
       <h2 class="section-title">Shiny first finds</h2>
       ${firsts.length ? `<ul class="feed">${firsts.map((f) => `<li><span class="rarity shiny">&#9733;</span> <b>${esc(f.who)}</b> found ${esc(f.state.name)}&rsquo;s ${esc(f.plate.name)} first <small>${day(f.when)}</small></li>`).join('')}</ul>`
         : '<p class="empty">Nobody has found a shiny yet. Be the first.</p>'}
@@ -493,8 +555,18 @@
     app.querySelectorAll('[data-suggest]').forEach((b) => {
       b.onclick = async () => {
         b.disabled = true;
-        const { data, error } = await sb.rpc('add_suggested_friend', { other: b.dataset.suggest });
-        message = error ? 'Couldn’t add them. Try their friend code instead.' : `${data} is in your crew now.`;
+        const { data, error } = await sb.rpc('request_friend', { other: b.dataset.suggest });
+        const [kind, who] = String(data || '').split(/:(.*)/s);
+        message = error ? 'Couldn’t send that. Try their friend code instead.' : (kind === 'friends' ? `${who} is in your crew now.` : `Asked ${who}. They’ll be added if they say yes.`);
+        board = null; rerender();
+      };
+    });
+    app.querySelectorAll('[data-answer]').forEach((b) => {
+      b.onclick = async () => {
+        b.disabled = true;
+        const yes = Boolean(b.dataset.yes);
+        const { data, error } = await sb.rpc('answer_request', { other: b.dataset.answer, accept: yes });
+        message = error ? 'Couldn’t answer that request. Try again.' : (yes ? `${data} is in your crew now.` : 'Request dismissed.');
         board = null; rerender();
       };
     });
@@ -509,6 +581,6 @@
     });
   }
 
-  window.Crew = { enabled, init, render, onCollect, onUncheck, onSighting, onLevels, get signedIn() { return Boolean(session && profile); },
+  window.Crew = { enabled, init, render, onCollect, onUncheck, onSighting, onLevels, onTrip, onBingo, get requestCount() { return requests.length; }, get signedIn() { return Boolean(session && profile); },
     get isFounder() { return Boolean(session && founderId && founderId === session.user.id); } };
 })();

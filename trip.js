@@ -28,6 +28,7 @@ window.Trip = (() => {
     s.trip = null;
     P().persist();
     lastPostcard = done;
+    if (window.Crew && window.Crew.onTrip) window.Crew.onTrip(done);
     location.hash = '#/trip';
     P().route();
   }
@@ -196,5 +197,5 @@ window.Trip = (() => {
   const hook = () => { if (window.Platedex && window.Platedex.onEvent) window.Platedex.onEvent(onEvent); else setTimeout(hook, 50); };
   hook();
 
-  return { render, homeCard, banner, confetti, active };
+  return { render, homeCard, banner, confetti, active, summary };
 })();

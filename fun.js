@@ -22,12 +22,30 @@ window.Fun = (() => {
   }
   const weekKey = () => dayKey(weekStart());
 
+  // ---------- Home region ----------
+  // Players pick a region (never a state, never a location) so the games fit where they drive.
+  // It stays on this phone only.
+  const NEAR = {
+    'New England': ['New England', 'Mid-Atlantic'],
+    'Mid-Atlantic': ['Mid-Atlantic', 'New England', 'Southeast'],
+    Southeast: ['Southeast', 'Mid-Atlantic', 'Midwest'],
+    Midwest: ['Midwest', 'Plains', 'Mid-Atlantic'],
+    Plains: ['Plains', 'Midwest', 'Rocky Mountain', 'Southwest'],
+    Southwest: ['Southwest', 'Plains', 'West'],
+    'Rocky Mountain': ['Rocky Mountain', 'West', 'Plains'],
+    West: ['West', 'Rocky Mountain', 'Southwest'],
+    'Far West': ['Far West', 'West'],
+  };
+  const regionsList = () => [...new Set(P().catalog.states.map((s) => s.region))];
+  const homeRegion = () => { const h = P().save.homeRegion; return h && NEAR[h] ? h : 'New England'; };
+  const nearRegions = () => NEAR[homeRegion()] || NEAR['New England'];
+
   // ---------- Plate of the Day ----------
   // Leans toward the Northeast (where the crew drives most), but any state can come up.
   function dailyPlate(key = dayKey()) {
     const cat = P().catalog;
-    const r = rng('daily:' + key);
-    const near = ['New England', 'Mid-Atlantic'];
+    const r = rng('daily:' + key + ':' + homeRegion());
+    const near = nearRegions();
     const pool = r() < 0.65 ? cat.states.filter((s) => near.includes(s.region)) : cat.states;
     const st = pool[Math.floor(r() * pool.length)];
     const plates = st.plates.filter((p) => p.rarity !== 'shiny');
@@ -73,18 +91,27 @@ window.Fun = (() => {
   }
 
   // ---------- Weekly Bingo ----------
-  const NE = ['MA', 'CT', 'RI', 'NH', 'VT', 'ME'];
   function bingoCard(key = weekKey()) {
     const cat = P().catalog;
-    const r = rng('bingo:' + key);
+    const home = homeRegion();
+    const nearR = nearRegions();
+    const r = rng('bingo:' + key + ':' + home);
     const pick = (arr) => arr.splice(Math.floor(r() * arr.length), 1)[0];
     const byId = Object.fromEntries(cat.states.map((s) => [s.id, s]));
-    const near = cat.states.filter((s) => ['New England', 'Mid-Atlantic'].includes(s.region) && s.id !== 'MA').map((s) => s.id);
-    const far = cat.states.filter((s) => !['New England', 'Mid-Atlantic'].includes(s.region)).map((s) => s.id);
-    const regions = [...new Set(cat.states.map((s) => s.region))].filter((x) => !['New England', 'Far West'].includes(x));
+    const near = cat.states.filter((s) => nearR.includes(s.region)).map((s) => s.id);
+    // The "long shot" state comes from one ring further out, not across the country.
+    const ring2 = [...new Set(nearR.flatMap((rg) => NEAR[rg] || []))].filter((rg) => !nearR.includes(rg) && (rg !== 'Far West' || home === 'Far West'));
+    let far = cat.states.filter((s) => ring2.includes(s.region)).map((s) => s.id);
+    if (!far.length) far = cat.states.filter((s) => !nearR.includes(s.region) && s.region !== 'Far West').map((s) => s.id);
+    // The region square is a neighboring region.
+    let regions = nearR.filter((x) => x !== home && x !== 'Far West');
+    if (!regions.length) regions = regionsList().filter((x) => x !== home && x !== 'Far West');
+    const homeStates = cat.states.filter((s) => s.region === home);
     const cells = [];
     // Four nearby states, one farther one, one region, plus a few kinds of plate.
-    for (let i = 0; i < 4; i += 1) { const id = pick(near); cells.push({ label: `Any ${byId[id].name} plate`, help: `Spot any ${byId[id].name} plate this week, new or one you already have.`, test: (e, x) => x.state.id === id }); }
+    const homePool = near.filter((id) => byId[id].region === home);
+    const nearPool = near.filter((id) => byId[id].region !== home);
+    for (let i = 0; i < 4; i += 1) { const id = (i < 2 || !nearPool.length) && homePool.length ? pick(homePool) : pick(nearPool.length ? nearPool : homePool); cells.push({ label: `Any ${byId[id].name} plate`, help: `Spot any ${byId[id].name} plate this week, new or one you already have.`, test: (e, x) => x.state.id === id }); }
     { const id = pick(far); cells.push({ label: `Any ${byId[id].name} plate`, help: `Spot any ${byId[id].name} plate this week, new or one you already have.`, test: (e, x) => x.state.id === id }); }
     { const rg = regions[Math.floor(r() * regions.length)]; cells.push({ label: `Any ${rg} plate`, help: `${rg} states: ${cat.states.filter((s) => s.region === rg).map((s) => s.name).join(', ')}.`, test: (e, x) => x.state.region === rg }); }
     const kinds = [
@@ -92,7 +119,7 @@ window.Fun = (() => {
       { label: 'A plate you’ve never had', help: 'Check off any plate that is new to your Platedex this week.', test: (e) => e.k === 'new' },
       { label: 'The same plate twice', help: 'Tap “+1 Saw it again” on a plate you already have.', test: (e) => e.k === 'again' },
       { label: 'A rare or shiny', help: 'Any plate tagged RARE or SHINY. Older designs still hanging on.', test: (e, x) => ['rare', 'shiny'].includes(x.plate.rarity) },
-      { label: 'Any New England plate but MA', help: 'Connecticut, Rhode Island, New Hampshire, Vermont or Maine.', test: (e, x) => NE.includes(x.state.id) && x.state.id !== 'MA' },
+      { label: `Two ${home} states`, help: `Spot plates from two different ${home} states this week: ${homeStates.map((s) => s.name).join(', ')}.`, test: null, two: home },
       { label: 'An uncommon plate', help: 'Any plate tagged UNCOMMON, like a design being phased out.', test: (e, x) => x.plate.rarity === 'uncommon' },
     ];
     while (cells.length < 8) cells.push(pick(kinds));
@@ -108,7 +135,9 @@ window.Fun = (() => {
     const since = weekStart();
     const evs = (P().save.log || []).filter((e) => new Date(e.t) >= since && idx[e.p]);
     const cells = bingoCard();
-    const hit = cells.map((c) => c.free || evs.some((e) => c.test(e, idx[e.p])));
+    const hit = cells.map((c) => c.free || (c.two
+      ? new Set(evs.map((e) => idx[e.p].state).filter((st) => st.region === c.two).map((st) => st.id)).size >= 2
+      : evs.some((e) => c.test(e, idx[e.p]))));
     const lines = LINES.filter((l) => l.every((i) => hit[i]));
     return { cells, hit, lines };
   }
@@ -141,6 +170,10 @@ window.Fun = (() => {
         <p class="lvl-hint" style="margin-top:0">New card every Monday. Spot plates to fill squares; get three in a row. Ends ${esc(end.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}.${wins ? ` Bingos so far: <b>${wins}</b>.` : ''}</p>
         <div class="bingo-grid">${cells.map((c, i) => `<button type="button" class="bingo-cell${hit[i] ? ' hit' : ''}${inLine.has(i) ? ' line' : ''}${c.free ? ' free' : ''}" data-help="${esc((hit[i] && !c.free ? 'Done! ' : '') + c.help)}"><span>${esc(c.label)}</span></button>`).join('')}</div>
         <p class="bingo-help">Tap a square to see what counts.</p>
+        <label class="home-region">Home region
+          <select id="home-region">${regionsList().map((rg) => `<option${rg === homeRegion() ? ' selected' : ''}>${esc(rg)}</option>`).join('')}</select>
+        </label>
+        <p class="lvl-hint" style="margin-top:4px">${P().save.homeRegion ? 'Your card and Plate of the Day are built around this region.' : '<b>Pick where you drive most</b> so your card fits you.'} Only the region is used, never your state or location, and it stays on this phone.</p>
       </details>`;
   }
   function regionOpenDefault(name) {
@@ -150,6 +183,27 @@ window.Fun = (() => {
   function homeCards() {
     if (!P() || !P().catalog) return '';
     return dailyCard() + bingoHtml();
+  }
+
+  document.addEventListener('change', (e) => {
+    if (!e.target || e.target.id !== 'home-region') return;
+    P().save.homeRegion = e.target.value;
+    P().persist();
+    P().toastMsg(`Home region set to ${e.target.value}. New bingo card!`);
+    P().route();
+    pushScore();
+  });
+
+  // Send this week's bingo score to the crew (squares, lines), only when it changes.
+  let lastScore = '';
+  function pushScore() {
+    if (!window.Crew || !window.Crew.onBingo) return;
+    const { hit, lines } = bingoState();
+    const score = { hits: hit.filter(Boolean).length, lines: lines.length, full: hit.every(Boolean) };
+    const sig = weekKey() + JSON.stringify(score);
+    if (sig === lastScore) return;
+    lastScore = sig;
+    window.Crew.onBingo(weekKey(), score);
   }
 
   // Tap a bingo square to see exactly what counts for it.
@@ -167,10 +221,10 @@ window.Fun = (() => {
   const hook = () => {
     if (window.Platedex && window.Platedex.onEvent) {
       window.Platedex.onEvent(onEvent);
-      window.Platedex.onEvent(() => setTimeout(bingoCheck, 0));
+      window.Platedex.onEvent(() => setTimeout(() => { bingoCheck(); pushScore(); }, 0));
     } else setTimeout(hook, 50);
   };
   hook();
 
-  return { homeCards, dailyPlate, bingoCard, streak };
+  return { homeCards, dailyPlate, bingoCard, bingoState, streak, weekKey, pushScore, homeRegion };
 })();
