@@ -18,9 +18,9 @@
   function loadSave() {
     try {
       const s = JSON.parse(localStorage.getItem(STORE_KEY));
-      if (s && typeof s === 'object' && s.collected) return s;
+      if (s && typeof s === 'object' && s.collected) { s.sightings = s.sightings || {}; s.levels = s.levels || {}; return s; }
     } catch (_) { /* fall through */ }
-    return { collected: {}, seenIntro: false };
+    return { collected: {}, seenIntro: false, sightings: {}, levels: {} };
   }
   function persist() { localStorage.setItem(STORE_KEY, JSON.stringify(save)); }
   const has = (id) => Boolean(save.collected[id]);
@@ -45,6 +45,22 @@
     const shinyGot = shinies.filter((p) => has(p.id)).length;
     return { total, got, shinyTotal: shinies.length, shinyGot };
   }
+
+  // ---------- State card levels ----------
+  // Every repeat sighting of a plate you've collected is a point for its state.
+  // Cash points in to frame that state's card: bronze, then silver, then gold.
+  const LEVELS = [
+    { name: 'Bronze', cost: 5 },
+    { name: 'Silver', cost: 10 },
+    { name: 'Gold', cost: 20 },
+  ];
+  const levelOf = (stateId) => Math.min(LEVELS.length, Math.max(0, Number(save.levels[stateId]) || 0));
+  const spentFor = (lvl) => LEVELS.slice(0, lvl).reduce((a, l) => a + l.cost, 0);
+  function statePoints(state) {
+    const earned = state.plates.reduce((a, p) => a + (has(p.id) ? (Number(save.sightings[p.id]) || 0) : 0), 0);
+    return Math.max(0, earned - spentFor(levelOf(state.id)));
+  }
+  const lvlClass = (stateId) => (levelOf(stateId) ? ` lvl-${levelOf(stateId)}` : '');
 
   const MOTIFS = window.PLATE_MOTIFS || { SCENES: {}, EMBLEMS: {} };
 
@@ -157,7 +173,7 @@
       const frac = t.total ? t.got / t.total : 0;
       const done = t.total && t.got === t.total;
       const h = Math.round(C * frac);
-      return `<a href="#/state/${code}" class="tile on${done ? ' done' : ''}" aria-label="${esc(st.name)}: ${t.got} of ${t.total} spotted">
+      return `<a href="#/state/${code}" class="tile on${done ? ' done' : ''}${lvlClass(code)}" aria-label="${esc(st.name)}: ${t.got} of ${t.total} spotted">
         <rect x="${x}" y="${y}" width="${C}" height="${C}" rx="4" class="bg"/>
         ${h && !done ? `<rect x="${x + 1.5}" y="${y + C - h}" width="${C - 3}" height="${Math.max(0, h - 1.5)}" rx="2.5" class="fill"/>` : ''}
         <rect x="${x}" y="${y}" width="${C}" height="${C}" rx="4" class="edge"/>
@@ -209,10 +225,10 @@
             const done = st.got === st.total;
             const p = Math.round((st.got / st.total) * 100);
             return `
-              <a class="state-row" href="#/state/${esc(s.id)}">
+              <a class="state-row${lvlClass(s.id)}" href="#/state/${esc(s.id)}">
                 <span class="shield${done ? ' done' : ''}">${esc(s.id)}</span>
                 <span class="info">
-                  <span class="name">${esc(s.name)}</span>
+                  <span class="name">${esc(s.name)}${levelOf(s.id) ? ` <i class="lvl-tag">${LEVELS[levelOf(s.id) - 1].name}</i>` : ''}</span>
                   <span class="sub"><span>${st.got} / ${st.total} spotted</span>${st.shinyTotal ? `<b>${st.shinyGot}/${st.shinyTotal} &#9733;</b>` : ''}</span>
                   <span class="meter" aria-hidden="true"><i style="width:${p}%"></i></span>
                 </span>
@@ -269,18 +285,60 @@
     app.innerHTML = `
       <div class="topbar"><a class="back" href="#/">&lsaquo; All states</a><span class="brand">Platedex</span></div>
       <div class="state-head">
-        <span class="shield"><small>STATE</small>${idx}</span>
+        <span class="shield${lvlClass(state.id)}"><small>STATE</small>${idx}</span>
         <h1 class="${state.name.length > 9 ? 'long' : ''}">${esc(state.name)}</h1>
       </div>
       <div class="state-progress">
         <div class="row"><span>${st.got} of ${st.total} spotted</span>${shinyLeft ? `<span class="left">${shinyLeft} shiny left</span>` : (st.shinyTotal ? '<span class="left">All shinies found</span>' : '')}</div>
         <div class="meter" aria-hidden="true"><i style="width:${pct}%"></i></div>
       </div>
+      ${levelPanel(state)}
       <h2 class="section-title">Standard plates</h2>
       <div class="plate-grid">${standard.map((p) => plateCard(p, state)).join('')}</div>
       ${special.length ? `<h2 class="section-title">Specialty plates</h2><div class="plate-grid">${special.map((p) => plateCard(p, state)).join('')}</div>` : ''}
     `;
     justCollected = null;
+    const cash = document.getElementById('cash-in');
+    if (cash) cash.onclick = () => cashIn(state);
+  }
+
+  function levelPanel(state) {
+    const lvl = levelOf(state.id);
+    const pts = statePoints(state);
+    const next = LEVELS[lvl];
+    const sightings = state.plates.reduce((a, p) => a + (Number(save.sightings[p.id]) || 0), 0);
+    if (!lvl && !sightings) {
+      return `<p class="lvl-hint">Seen a plate here again? Open it and tap <b>Saw it again</b>. Extra sightings level up this state&rsquo;s card.</p>`;
+    }
+    return `
+      <div class="lvl-panel${lvlClass(state.id)}">
+        <div class="lvl-now"><span class="lvl-medal">${lvl ? LEVELS[lvl - 1].name : 'No frame yet'}</span><span class="lvl-pts">${pts} point${pts === 1 ? '' : 's'}</span></div>
+        ${next ? `<button class="btn${pts >= next.cost ? ' primary' : ''}" id="cash-in"${pts >= next.cost ? '' : ' disabled'}>Cash in ${next.cost} for ${next.name}</button>`
+          : '<span class="lvl-max">Top level. This card is framed in gold.</span>'}
+      </div>`;
+  }
+
+  function cashIn(state) {
+    const lvl = levelOf(state.id);
+    const next = LEVELS[lvl];
+    if (!next || statePoints(state) < next.cost) return;
+    save.levels[state.id] = lvl + 1;
+    persist();
+    route();
+    toastMsg(`${state.name} leveled up to ${next.name}!`);
+    if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
+    if (window.Crew && window.Crew.onLevels) window.Crew.onLevels(save.levels).catch(() => {});
+  }
+
+  function toastMsg(text) {
+    document.querySelectorAll('.toast').forEach((t) => t.remove());
+    clearTimeout(toastTimer);
+    const t = document.createElement('div');
+    t.className = 'toast gear';
+    t.setAttribute('role', 'status');
+    t.innerHTML = `<span>${esc(text)}</span>`;
+    document.body.appendChild(t);
+    toastTimer = setTimeout(() => t.remove(), 4000);
   }
 
   function renderShinies() {
@@ -395,6 +453,11 @@
   }
   function closeSheet() { sheetRoot.innerHTML = ''; }
 
+  function sightLabel(id) {
+    const n = Number(save.sightings[id]) || 0;
+    return n ? `Seen ${n + 1} times` : 'Seen once';
+  }
+
   function showPlate(id) {
     const { plate, state } = plateIndex[id];
     const when = new Date(save.collected[id]);
@@ -405,10 +468,23 @@
       <p>${esc(plate.look)}</p>
       ${plate.spot ? `<p class="spot"><b>Spot it:</b> ${esc(plate.spot)}</p>` : ''}
       <p class="empty">Spotted ${when.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</p>
+      <div class="again"><button class="btn" id="again">+1 Saw it again</button><span id="again-n">${sightLabel(id)}</span></div>
       <div class="actions"><button class="btn quiet" id="uncheck">Uncheck</button><button class="btn primary" data-close>Done</button></div>
     `, (el) => {
+      el.querySelector('#again').onclick = () => {
+        save.sightings[id] = (Number(save.sightings[id]) || 0) + 1;
+        persist();
+        el.querySelector('#again-n').textContent = sightLabel(id);
+        const b = el.querySelector('#again'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+        if (navigator.vibrate) navigator.vibrate(15);
+        if (window.Crew && window.Crew.onSighting) window.Crew.onSighting(id, save.sightings[id]);
+        if (!el.dataset.again) {
+          el.dataset.again = '1';
+          sheetRoot.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => route()));
+        }
+      };
       el.querySelector('#uncheck').onclick = () => {
-        delete save.collected[id]; persist(); closeSheet(); route();
+        delete save.collected[id]; delete save.sightings[id]; persist(); closeSheet(); route();
         if (window.Crew) window.Crew.onUncheck(id).catch(() => {});
       };
     });

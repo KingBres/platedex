@@ -60,12 +60,26 @@
     const uid = session.user.id;
     const local = Object.entries(save.collected).map(([plate_id, spotted_at]) => ({ user_id: uid, plate_id, spotted_at }));
     if (local.length) await sb.from('spots').upsert(local, { onConflict: 'user_id,plate_id', ignoreDuplicates: true });
-    const { data } = await sb.from('spots').select('plate_id, spotted_at').eq('user_id', uid);
+    const { data } = await sb.from('spots').select('plate_id, spotted_at, sightings').eq('user_id', uid);
     let changed = false;
+    save.sightings = save.sightings || {};
+    save.levels = save.levels || {};
+    const pushSightings = [];
     for (const r of data || []) {
       const cur = save.collected[r.plate_id];
       if (!cur || new Date(r.spotted_at) < new Date(cur)) { save.collected[r.plate_id] = r.spotted_at; changed = true; }
+      // Repeat sightings: keep the bigger count from either side.
+      const mine = Number(save.sightings[r.plate_id]) || 0, theirs = Number(r.sightings) || 0;
+      if (theirs > mine) { save.sightings[r.plate_id] = theirs; changed = true; }
+      else if (mine > theirs) pushSightings.push([r.plate_id, mine]);
     }
+    for (const [pid, n] of pushSightings) await sb.from('spots').update({ sightings: n }).eq('user_id', uid).eq('plate_id', pid);
+    // State card levels: keep the higher level for each state.
+    const remote = (profile && profile.levels) || {};
+    let pushLevels = false;
+    for (const [st, l] of Object.entries(remote)) if ((Number(save.levels[st]) || 0) < l) { save.levels[st] = l; changed = true; }
+    for (const [st, l] of Object.entries(save.levels)) if ((Number(remote[st]) || 0) < l) pushLevels = true;
+    if (pushLevels && profile) await onLevels(save.levels);
     if (changed) { P().persist(); P().route(); }
   }
 
@@ -168,6 +182,20 @@
     const { data } = await sb.from('spots').select('user_id').eq('plate_id', id).order('spotted_at', { ascending: true }).limit(1);
     return data && data[0] && data[0].user_id === session.user.id;
   }
+  // Repeat sightings are sent a moment after the last tap, so a burst of taps is one write.
+  const sightTimers = {};
+  function onSighting(id, n) {
+    if (!session) return;
+    clearTimeout(sightTimers[id]);
+    sightTimers[id] = setTimeout(() => {
+      sb.from('spots').update({ sightings: n }).eq('user_id', session.user.id).eq('plate_id', id).then(() => {}, () => {});
+    }, 800);
+  }
+  async function onLevels(levels) {
+    if (!session || !profile) return;
+    const { data } = await sb.from('profiles').update({ levels }).eq('id', session.user.id).select().single();
+    if (data) profile = data;
+  }
   async function onUncheck(id) {
     if (!session) return;
     await sb.from('spots').delete().eq('user_id', session.user.id).eq('plate_id', id);
@@ -176,7 +204,7 @@
   // ---------- Crew screen ----------
   async function loadBoard() {
     const [{ data: profiles }, { data: spots }, { data: settings }] = await Promise.all([
-      sb.from('profiles').select('id, name, avatar'),
+      sb.from('profiles').select('id, name, avatar, levels'),
       sb.from('spots').select('user_id, plate_id, spotted_at').order('spotted_at', { ascending: true }),
       sb.from('app_settings').select('founder_id').maybeSingle(),
     ]);
@@ -186,13 +214,21 @@
     suggestions = Array.isArray(sug) ? sug : [];
   }
 
+  // A friend's leveled-up state cards, best first: little framed state shields.
+  function frames(levels) {
+    const list = Object.entries(levels || {}).filter(([, l]) => l > 0).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    if (!list.length) return '';
+    const names = ['', 'Bronze', 'Silver', 'Gold'];
+    return `<span class="frames">${list.slice(0, 8).map(([st, l]) => `<i class="frame lvl-${Math.min(3, l)}" title="${esc(st)}: ${names[Math.min(3, l)]}">${esc(st)}</i>`).join('')}${list.length > 8 ? `<i class="frame more">+${list.length - 8}</i>` : ''}</span>`;
+  }
+
   function boardHtml() {
     const { plateIndex } = P();
     const names = Object.fromEntries(board.profiles.map((p) => [p.id, p.name]));
     const rows = board.profiles.map((p) => {
       const mine = board.spots.filter((s) => s.user_id === p.id && plateIndex[s.plate_id]);
       return {
-        id: p.id, name: p.name, avatar: p.avatar, plates: mine.length,
+        id: p.id, name: p.name, avatar: p.avatar, plates: mine.length, levels: p.levels || {},
         shinies: mine.filter((s) => plateIndex[s.plate_id].plate.rarity === 'shiny').length,
         states: new Set(mine.map((s) => plateIndex[s.plate_id].state.id)).size,
       };
@@ -228,7 +264,7 @@
           <li class="board-row${r.id === me ? ' me' : ''}">
             <span class="shield${i === 0 ? ' done' : ''}">${i + 1}</span>
             <span class="row-av">${window.Avatar.render(r.avatar, { size: 44, title: r.name })}</span>
-            <span class="who"><b>${esc(r.name)}${r.id === me ? ' (you)' : ''}</b><small>${r.id === board.founder && r.id !== me ? 'Your first friend &middot; ' : ''}${r.states} state${r.states === 1 ? '' : 's'}</small></span>
+            <span class="who"><b>${esc(r.name)}${r.id === me ? ' (you)' : ''}</b><small>${r.id === board.founder && r.id !== me ? 'Your first friend &middot; ' : ''}${r.states} state${r.states === 1 ? '' : 's'}</small>${frames(r.levels)}</span>
             <span class="nums"><b>${r.plates}</b> plate${r.plates === 1 ? '' : 's'}${r.shinies ? `<em>${r.shinies} &#9733;</em>` : ''}</span>
             ${r.id !== me ? `<button class="rm" data-remove="${esc(r.id)}" aria-label="Remove ${esc(r.name)} from your crew">${confirmRemove === r.id ? (r.id === board.founder ? 'Remove for good? Tap again' : 'Tap again to remove') : '&times;'}</button>` : ''}
           </li>`).join('')}
@@ -473,6 +509,6 @@
     });
   }
 
-  window.Crew = { enabled, init, render, onCollect, onUncheck, get signedIn() { return Boolean(session && profile); },
+  window.Crew = { enabled, init, render, onCollect, onUncheck, onSighting, onLevels, get signedIn() { return Boolean(session && profile); },
     get isFounder() { return Boolean(session && founderId && founderId === session.user.id); } };
 })();
