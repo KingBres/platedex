@@ -29,7 +29,7 @@ begin
   select founder_id into f from public.app_settings;
   if f is null then
     -- First player to join (after setup or a reset) becomes the founder
-    update public.app_settings set founder_id = new.id;
+    update public.app_settings set founder_id = new.id where id;
     return new;
   end if;
   if f <> new.id
@@ -94,7 +94,7 @@ declare f uuid; n int;
 begin
   select id into f from auth.users where lower(email) = lower(founder_email);
   if f is null then raise exception 'no user with that email. Sign up in the app first.'; end if;
-  update public.app_settings set founder_id = f;
+  update public.app_settings set founder_id = f where id;
   insert into public.friendships (a, b)
     select p.id, f from public.profiles p
      where p.id <> f and not exists (select 1 from public.founder_removals r where r.user_id = p.id)

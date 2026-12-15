@@ -6,5 +6,5 @@ delete from public.spots;
 delete from public.friendships;
 delete from public.founder_removals;
 delete from public.profiles;
-update public.app_settings set founder_id = null;
+update public.app_settings set founder_id = null where id;
 delete from auth.users;
