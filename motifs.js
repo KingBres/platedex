@@ -1077,7 +1077,8 @@ window.PLATE_MOTIFS = (() => {
     // ---------- West batch 5: AZ, UT, NV, ID, WA, OR, CA, AK, HI (from licenseplates.cc references, Dec 2026) ----------
     'az-sunset': `<defs><linearGradient id="azss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2EB8D8"/><stop offset=".3" stop-color="#E8F7FB"/><stop offset=".6" stop-color="#fff"/><stop offset=".85" stop-color="#F7D23A"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#azss)"/><circle cx="78" cy="86" r="5" fill="#fff"/>
- <path d="M0 100 V92 L20 86 L30 76 L38 84 L46 72 L56 84 L70 88 L200 90 V100 Z" fill="#6A2A8A"/>
+ <path d="M0 100 V90 L24 86 L40 88 L70 88 L200 90 V100 Z" fill="#6A2A8A"/>
+ <g fill="#2F7A33" stroke="#1E4F22" stroke-width=".8" stroke-linejoin="round"><path d="M10.5 90 V42 q0 -4 3.5 -4 q3.5 0 3.5 4 V90 Z"/><path d="M10.5 66 H6.5 q-3 0 -3 -3 V52 q0 -2.6 2.4 -2.6 q2.4 0 2.4 2.6 V60 H10.5 Z"/><path d="M17.5 60 H21 V48 q0 -2.6 2.4 -2.6 q2.4 0 2.4 2.6 V60 q0 3.4 -3.4 3.4 H17.5 Z"/></g>
  <path d="M96 90 V80 M96 84 h-3 v-4 M96 82 h3 v-4 M190 90 V76 M190 82 h-3 v-4 M190 80 h3 v-5" stroke="#3A5A2A" stroke-width="1.6" fill="none"/>`,
     'az-maroon': `<rect width="200" height="100" fill="#7A1416"/><rect x="4" y="4" width="192" height="92" rx="4" fill="none" stroke="#fff" stroke-width="1.6"/>
  <path d="M100 70 V44 q0 -4 3 -4 q3 0 3 4 V52 M100 58 h-6 v-8 q0 -3 2 -3 q2 0 2 3 v4 M106 54 h4 v-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>`,
