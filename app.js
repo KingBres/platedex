@@ -204,7 +204,7 @@
     }
 
     app.innerHTML = `
-      <div class="topbar"><span class="eyebrow">${catalog.states.length} states on the map</span><span class="brand">Platedex</span></div>
+      <div class="topbar"><span class="eyebrow">${catalog.states.filter((s) => s.id !== 'DC').length} states${catalog.states.some((s) => s.id === 'DC') ? ' + D.C.' : ''} on the map</span><span class="brand">Platedex</span></div>
       <div class="hero">
         <h1>Plate<span>dex</span></h1>
         <p>Spot it. Tap it. It&rsquo;s yours.</p>
