@@ -47,8 +47,8 @@ No build step. To try it on a computer, serve the folder with any static server,
 
 The crew features use a free [Supabase](https://supabase.com) project. Only the owner needs a Supabase account; friends just sign in inside Platedex with an emailed 6-digit code.
 
-1. In Supabase, open **SQL Editor**, paste [`supabase/schema.sql`](supabase/schema.sql) and click **Run**.
-2. Open **Authentication > Emails > Templates > Magic Link** and make sure the email shows the code: add `{{ .Token }}` to the body (for example, `Your Platedex code is {{ .Token }}`).
+1. In Supabase, open **SQL Editor**, paste [`supabase/schema.sql`](supabase/schema.sql) and click **Run**. Then do the same with [`supabase/002_friends.sql`](supabase/002_friends.sql) (friend codes: players only see friends they've added).
+2. Open **Authentication > Emails > Templates > Magic Link** and make sure the email shows the code: add `{{ .Token }}` to the body. Do the same for **Confirm signup** (for example, `Your Platedex code is {{ .Token }}`).
 3. Put the **Project URL** and **anon public key** in [`config.js`](config.js).
 
 Note: Supabase's built-in email sender only allows a few emails per hour. That's fine for a small group; for more people, connect your own email sender in Supabase.

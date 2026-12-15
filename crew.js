@@ -16,6 +16,7 @@
   let pendingEmail = '';
   let busy = false;
   let message = '';
+  let confirmRemove = null;
 
   const esc = (s) => P().esc(s);
 
@@ -64,10 +65,37 @@
   }
 
   async function saveName(name) {
-    const row = { id: session.user.id, name };
-    const { data, error } = await sb.from('profiles').upsert(row).select().single();
+    const q = profile
+      ? sb.from('profiles').update({ name }).eq('id', session.user.id)
+      : sb.from('profiles').insert({ id: session.user.id, name });
+    const { data, error } = await q.select().single();
     if (error) throw error;
     profile = data;
+  }
+
+  async function addFriend(code) {
+    const { data, error } = await sb.rpc('add_friend', { code });
+    if (error) {
+      const m = error.message || '';
+      throw new Error(/own code/.test(m) ? 'That’s your own code.' : /no player/.test(m) ? 'No one has that code. Check it and try again.' : 'Couldn’t add that friend. Try again.');
+    }
+    return data;
+  }
+
+  async function removeFriend(id) {
+    const { error } = await sb.rpc('remove_friend', { other: id });
+    if (error) throw error;
+  }
+
+  async function shareCode() {
+    const code = profile && profile.friend_code;
+    if (!code) return;
+    const text = `Add me on Platedex! My friend code is ${code}. ${location.origin}${location.pathname}`;
+    try {
+      if (navigator.share) { await navigator.share({ title: 'Platedex', text }); return; }
+      await navigator.clipboard.writeText(text);
+      message = 'Copied! Paste it to a friend.';
+    } catch (_) { /* share sheet closed */ }
   }
 
   async function signOut() { await sb.auth.signOut(); session = null; profile = null; board = null; }
@@ -119,7 +147,17 @@
     const me = session.user.id;
     const day = (d) => new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
+    const fc = profile.friend_code ? `${profile.friend_code.slice(0, 3)}-${profile.friend_code.slice(3)}` : '';
+    const friendsCount = rows.length - 1;
     return `
+      <div class="card crew-card friend-card">
+        ${fc ? `<div class="fc-row"><span><small>Your friend code</small><b class="fc">${esc(fc)}</b></span><button class="btn" data-crew="share">Share</button></div>` : ''}
+        <form data-crew-form="friend" class="add-friend">
+          <label for="crew-friend">Add a friend by their code</label>
+          <div class="inline"><input id="crew-friend" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" required placeholder="ABC-123"><button class="btn primary" type="submit"${busy ? ' disabled' : ''}>Add</button></div>
+        </form>
+      </div>
+      ${friendsCount ? '' : '<p class="empty" style="margin-top:14px">Your crew is just you so far. Share your code and add your friends&rsquo; codes to see each other here.</p>'}
       <h2 class="section-title">Leaderboard</h2>
       <ol class="board">
         ${rows.map((r, i) => `
@@ -127,6 +165,7 @@
             <span class="shield${i === 0 ? ' done' : ''}">${i + 1}</span>
             <span class="who"><b>${esc(r.name)}${r.id === me ? ' (you)' : ''}</b><small>${r.states} state${r.states === 1 ? '' : 's'}</small></span>
             <span class="nums"><b>${r.plates}</b> plate${r.plates === 1 ? '' : 's'}${r.shinies ? `<em>${r.shinies} &#9733;</em>` : ''}</span>
+            ${r.id !== me ? `<button class="rm" data-remove="${esc(r.id)}" aria-label="Remove ${esc(r.name)} from your crew">${confirmRemove === r.id ? 'Tap again to remove' : '&times;'}</button>` : ''}
           </li>`).join('')}
       </ol>
       <h2 class="section-title">Shiny first finds</h2>
@@ -210,8 +249,9 @@
           if (kind === 'email') await sendCode(val);
           else if (kind === 'code') await verifyCode(val);
           else if (kind === 'name') await saveName(val);
+          else if (kind === 'friend') { const n = await addFriend(val); message = `${n} is in your crew now.`; }
         } catch (err) {
-          message = kind === 'code' ? 'That code didn’t work. Check it and try again.'
+          message = kind === 'friend' ? err.message : kind === 'code' ? 'That code didn’t work. Check it and try again.'
             : kind === 'name' ? 'Couldn’t save that name. Try another.'
             : (err && (err.status === 429 || /rate limit/i.test(err.message || '')))
               ? 'Too many codes sent recently. Try again in a little while.'
@@ -226,6 +266,16 @@
         if (a === 'refresh') { board = null; message = ''; }
         if (a === 'restart') { pendingEmail = ''; message = ''; }
         if (a === 'signout') { await signOut(); }
+        if (a === 'share') { await shareCode(); }
+        rerender();
+      };
+    });
+    app.querySelectorAll('[data-remove]').forEach((b) => {
+      b.onclick = async () => {
+        const id = b.dataset.remove;
+        if (confirmRemove !== id) { confirmRemove = id; rerender(); return; }
+        confirmRemove = null;
+        try { await removeFriend(id); board = null; message = ''; } catch (_) { message = 'Couldn’t remove that friend. Try again.'; }
         rerender();
       };
     });
