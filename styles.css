@@ -672,3 +672,16 @@ button.bingo-cell { color: var(--ink); cursor: pointer; width: 100%; }
 .pt-board em { font-style: normal; font-family: var(--cond); font-weight: 800; font-size: 20px; }
 .pt-feed { margin: 8px 0; }
 .pt-feed li { padding: 4px 0; font-size: 14px; }
+/* ---------- Weekly rivals ---------- */
+.rival-card { margin-top: 16px; background: var(--card); border: 2px solid var(--ink); border-radius: 8px; padding: 12px 14px; box-shadow: 3px 3px 0 var(--red); }
+.rival-card.off { display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 3px 3px 0 var(--ink); }
+.rival-card.off b { display: block; font-family: var(--cond); font-size: 18px; text-transform: uppercase; }
+.rival-card.off small { font-size: 13px; color: var(--ink-soft); }
+.rival-card.off .btn { flex: none; }
+.rv-k { font-family: var(--cond); font-weight: 800; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; background: var(--red); color: #fff; padding: 2px 8px; border-radius: 3px; }
+.rv-vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 10px; text-align: center; }
+.rv-vs > div { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.rv-vs b { font-family: var(--cond); font-size: 16px; text-transform: uppercase; }
+.rv-vs em { font-style: normal; font-family: var(--cond); font-weight: 800; font-size: 38px; line-height: 1; }
+.rv-x { font-family: var(--cond); font-weight: 800; font-size: 22px; color: var(--red); }
+.linkish { background: none; border: 0; padding: 0; color: var(--ink-soft); text-decoration: underline; font: inherit; cursor: pointer; }

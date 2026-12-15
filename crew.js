@@ -284,6 +284,48 @@
         <span class="bb-n">${x.s.full ? 'BLACKOUT' : x.s.lines ? `${x.s.lines} BINGO${x.s.lines === 1 ? '' : 'S'}` : `${x.s.hits}/9`}</span></li>`).join('')}</ol>
       <p class="lvl-hint" style="margin-top:6px">Everyone&rsquo;s card fits their home region, so the race is squares and lines.</p>`;
   }
+  // ---------- Weekly rivals ----------
+  // Opt-in. Each week you're matched with the friend closest to your plate count;
+  // whoever checks off more new plates by Sunday wins. Kept on this phone.
+  const RIVAL_KEY = 'platedex.rivals';
+  function weekStartDate(d = new Date()) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+  function rivalHtml(rows, me) {
+    let st; try { st = JSON.parse(localStorage.getItem(RIVAL_KEY)) || null; } catch (_) { st = null; }
+    const others = rows.filter((r) => r.id !== me);
+    if (!others.length) return '';
+    if (!st || !st.on) {
+      return `<div class="rival-card off"><div><b>Weekly rivals</b><small>Get matched with a friend near your count. Most new plates by Sunday wins.</small></div><button class="btn" data-crew="rival-on">Find me a rival</button></div>`;
+    }
+    const wkDate = weekStartDate(); const wk = wkDate.toISOString().slice(0, 10);
+    st.weeks = st.weeks || {};
+    if (!st.weeks[wk] || !others.find((r) => r.id === st.weeks[wk])) {
+      const mine = rows.find((r) => r.id === me).plates;
+      const seed = [...wk].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+      const pick = [...others].sort((a, b) => Math.abs(a.plates - mine) - Math.abs(b.plates - mine) || (((a.id.charCodeAt(0) + seed) % 7) - ((b.id.charCodeAt(0) + seed) % 7)))[0];
+      st.weeks[wk] = pick.id;
+      localStorage.setItem(RIVAL_KEY, JSON.stringify(st));
+    }
+    const count = (uid, from, to) => board.spots.filter((s) => s.user_id === uid && new Date(s.spotted_at) >= from && new Date(s.spotted_at) < to).length;
+    const end = new Date(wkDate); end.setDate(end.getDate() + 7);
+    const rid = st.weeks[wk]; const rival = others.find((r) => r.id === rid);
+    const a = count(me, wkDate, end), b = count(rid, wkDate, end);
+    // Record from past weeks
+    let w = 0, l = 0, t = 0;
+    for (const [k, id] of Object.entries(st.weeks)) {
+      if (k === wk) continue;
+      const from = new Date(`${k}T00:00:00`); const to = new Date(from); to.setDate(to.getDate() + 7);
+      const x = count(me, from, to), y = count(id, from, to);
+      if (x > y) w += 1; else if (x < y) l += 1; else t += 1;
+    }
+    const lead = a > b ? 'You&rsquo;re ahead!' : a < b ? `${esc(rival.name)} is ahead.` : 'All tied up.';
+    const sun = new Date(end); sun.setDate(sun.getDate() - 1);
+    return `<div class="rival-card">
+      <span class="rv-k">Weekly rival</span>
+      <div class="rv-vs"><div><span class="row-av">${window.Avatar.render(profile.avatar, { size: 44, title: 'You' })}</span><b>You</b><em>${a}</em></div><span class="rv-x">VS</span><div><span class="row-av">${window.Avatar.render(rival.avatar, { size: 44, title: rival.name })}</span><b>${esc(rival.name)}</b><em>${b}</em></div></div>
+      <p class="lvl-hint" style="margin:6px 0 0">${lead} New plates this week. Ends ${esc(sun.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}.${w + l + t ? ` Your record: <b>${w}-${l}${t ? `-${t}` : ''}</b>.` : ''} <button class="linkish" data-crew="rival-off">Stop rivals</button></p>
+    </div>`;
+  }
+
   // ---------- Clubs ----------
   const CHALLENGES = {
     plates: { title: 'Plate drive', how: (t) => `Check off ${t} new plates as a club this week.` },
@@ -403,6 +445,7 @@
           <span class="who"><b>${esc(x.name)}</b><small>wants to join your crew</small></span>
           <span class="req-btns"><button class="btn primary" data-answer="${esc(x.id)}" data-yes="1">Accept</button><button class="btn quiet" data-answer="${esc(x.id)}">Not now</button></span></li>`).join('')}</ul>` : ''}
       ${friendsCount ? '' : '<p class="empty" style="margin-top:14px">Your crew is just you so far. Share your code and add your friends&rsquo; codes to see each other here.</p>'}
+      ${rivalHtml(rows, me)}
       <h2 class="section-title">Leaderboard</h2>
       <ol class="board">
         ${rows.map((r, i) => `
@@ -614,6 +657,11 @@ ${feedHtml(names, me)}
           const url = `${location.origin}${location.pathname}?club=${club.code}`;
           const text = `Join my Platedex club "${club.name}"! We team up on a weekly license plate goal. ${url}`;
           try { if (navigator.share) await navigator.share({ title: 'Platedex club', text }); else { await navigator.clipboard.writeText(text); message = 'Club invite copied. Paste it to your friends.'; } } catch (_) { /* closed */ }
+        }
+        if (a === 'rival-on' || a === 'rival-off') {
+          let st; try { st = JSON.parse(localStorage.getItem(RIVAL_KEY)) || {}; } catch (_) { st = {}; }
+          st.on = a === 'rival-on';
+          localStorage.setItem(RIVAL_KEY, JSON.stringify(st));
         }
         if (a === 'club-leave') {
           if (!confirmLeave) confirmLeave = true;
