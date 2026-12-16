@@ -87,7 +87,10 @@
     }
     for (const [pid, n] of pushSightings) await sb.from('spots').update({ sightings: n }).eq('user_id', uid).eq('plate_id', pid);
     // State card levels: keep the higher level for each state.
-    const remote = (profile && profile.levels) || {};
+    // Levels went from 3 steps to 9 (Bronze/Silver/Gold with 1-3 stars). Old synced values x3.
+    const raw = (profile && profile.levels) || {};
+    const remote = {};
+    for (const [st, l] of Object.entries(raw)) if (st !== '_v') remote[st] = raw._v === 2 ? Number(l) : Math.min(9, Number(l) * 3);
     let pushLevels = false;
     for (const [st, l] of Object.entries(remote)) if ((Number(save.levels[st]) || 0) < l) { save.levels[st] = l; changed = true; }
     for (const [st, l] of Object.entries(save.levels)) if ((Number(remote[st]) || 0) < l) pushLevels = true;
@@ -208,7 +211,7 @@
   }
   async function onLevels(levels) {
     if (!session || !profile) return;
-    const { data } = await sb.from('profiles').update({ levels }).eq('id', session.user.id).select().single();
+    const { data } = await sb.from('profiles').update({ levels: Object.assign({}, levels, { _v: 2 }) }).eq('id', session.user.id).select().single();
     if (data) profile = data;
   }
   // A finished road trip: counts, states and the best plate only. No location.
@@ -282,10 +285,12 @@
 
   // A friend's leveled-up state cards, best first: little framed state shields.
   function frames(levels) {
-    const list = Object.entries(levels || {}).filter(([, l]) => l > 0).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const v2 = levels && levels._v === 2;
+    const list = Object.entries(levels || {}).filter(([st, l]) => st !== '_v' && l > 0).map(([st, l]) => [st, v2 ? Number(l) : Math.min(9, Number(l) * 3)])
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     if (!list.length) return '';
     const names = ['', 'Bronze', 'Silver', 'Gold'];
-    return `<span class="frames">${list.slice(0, 8).map(([st, l]) => `<i class="frame lvl-${Math.min(3, l)}" title="${esc(st)}: ${names[Math.min(3, l)]}">${esc(st)}</i>`).join('')}${list.length > 8 ? `<i class="frame more">+${list.length - 8}</i>` : ''}</span>`;
+    return `<span class="frames">${list.slice(0, 8).map(([st, l]) => { const t = Math.ceil(l / 3); const n = ((l - 1) % 3) + 1; return `<i class="frame lvl-${t}" title="${esc(st)}: ${names[t]} ${n} star${n === 1 ? '' : 's'}">${esc(st)}<sup>${'&#9733;'.repeat(n)}</sup></i>`; }).join('')}${list.length > 8 ? `<i class="frame more">+${list.length - 8}</i>` : ''}</span>`;
   }
 
   // This week's bingo race: squares filled and lines, from each friend's profile.

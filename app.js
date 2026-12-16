@@ -49,11 +49,20 @@
   // ---------- State card levels ----------
   // Every repeat sighting of a plate you've collected is a point for its state.
   // Cash points in to frame that state's card: bronze, then silver, then gold.
+  // Nine steps: Bronze 1-3 stars, Silver 1-3 stars, Gold 1-3 stars. The state's badge
+  // changes color by tier and shows the stars. (Same 35 points in total as the old 3 levels.)
   const LEVELS = [
-    { name: 'Bronze', cost: 5 },
-    { name: 'Silver', cost: 10 },
-    { name: 'Gold', cost: 20 },
+    { name: 'Bronze', stars: 1, cost: 2 }, { name: 'Bronze', stars: 2, cost: 2 }, { name: 'Bronze', stars: 3, cost: 1 },
+    { name: 'Silver', stars: 1, cost: 3 }, { name: 'Silver', stars: 2, cost: 3 }, { name: 'Silver', stars: 3, cost: 4 },
+    { name: 'Gold', stars: 1, cost: 6 }, { name: 'Gold', stars: 2, cost: 7 }, { name: 'Gold', stars: 3, cost: 7 },
   ];
+  const lvlName = (l) => (l ? `${LEVELS[l - 1].name} ${'\u2605'.repeat(LEVELS[l - 1].stars)}` : '');
+  // Older saves used 3 levels (Bronze/Silver/Gold); each maps to that tier with 3 stars.
+  if (save.levelScale !== 2) {
+    for (const k of Object.keys(save.levels || {})) save.levels[k] = Math.min(9, (Number(save.levels[k]) || 0) * 3);
+    save.levelScale = 2;
+    localStorage.setItem(STORE_KEY, JSON.stringify(save));
+  }
   const levelOf = (stateId) => Math.min(LEVELS.length, Math.max(0, Number(save.levels[stateId]) || 0));
   const spentFor = (lvl) => LEVELS.slice(0, lvl).reduce((a, l) => a + l.cost, 0);
   function statePoints(state) {
@@ -61,7 +70,9 @@
     const bonus = Number((save.bonus || {})[state.id]) || 0;
     return Math.max(0, earned + bonus - spentFor(levelOf(state.id)));
   }
-  const lvlClass = (stateId) => (levelOf(stateId) ? ` lvl-${levelOf(stateId)}` : '');
+  const tierOf = (stateId) => Math.ceil(levelOf(stateId) / 3);
+  const lvlClass = (stateId) => (levelOf(stateId) ? ` lvl-${tierOf(stateId)}` : '');
+  const starsHtml = (stateId) => (levelOf(stateId) ? `<i class="sh-stars">${'&#9733;'.repeat(LEVELS[levelOf(stateId) - 1].stars)}</i>` : '');
 
   const MOTIFS = window.PLATE_MOTIFS || { SCENES: {}, EMBLEMS: {} };
 
@@ -204,10 +215,10 @@
     const done = st.got === st.total;
     const p = Math.round((st.got / st.total) * 100);
     return `
-      <a class="state-row${lvlClass(s.id)}" href="#/state/${esc(s.id)}">
-        <span class="shield${done ? ' done' : ''}">${esc(s.id)}</span>
+      <a class="state-row" href="#/state/${esc(s.id)}">
+        <span class="shield${done ? ' done' : ''}${lvlClass(s.id)}">${esc(s.id)}${starsHtml(s.id)}</span>
         <span class="info">
-          <span class="name">${esc(s.name)}${levelOf(s.id) ? ` <i class="lvl-tag">${LEVELS[levelOf(s.id) - 1].name}</i>` : ''}</span>
+          <span class="name">${esc(s.name)}</span>
           <span class="sub"><span>${st.got} / ${st.total} spotted</span>${st.shinyTotal ? `<b>${st.shinyGot}/${st.shinyTotal} &#9733;</b>` : ''}</span>
           <span class="meter" aria-hidden="true"><i style="width:${p}%"></i></span>
         </span>
@@ -312,7 +323,7 @@
     app.innerHTML = `
       <div class="topbar"><a class="back" href="#/">&lsaquo; All states</a><span class="brand">Platedex</span></div>
       <div class="state-head">
-        <span class="shield${lvlClass(state.id)}"><small>STATE</small>${idx}</span>
+        <span class="shield${lvlClass(state.id)}"><small>STATE</small>${idx}${starsHtml(state.id)}</span>
         <h1 class="${state.name.length > 9 ? 'long' : ''}">${esc(state.name)}</h1>
       </div>
       <div class="state-progress">
@@ -339,9 +350,9 @@
     }
     return `
       <div class="lvl-panel${lvlClass(state.id)}">
-        <div class="lvl-now"><span class="lvl-medal">${lvl ? LEVELS[lvl - 1].name : 'No frame yet'}</span><span class="lvl-pts">${pts} point${pts === 1 ? '' : 's'}</span></div>
-        ${next ? `<button class="btn${pts >= next.cost ? ' primary' : ''}" id="cash-in"${pts >= next.cost ? '' : ' disabled'}>Cash in ${next.cost} for ${next.name}</button>`
-          : '<span class="lvl-max">Top level. This card is framed in gold.</span>'}
+        <div class="lvl-now"><span class="lvl-medal">${lvl ? lvlName(lvl) : 'No badge color yet'}</span><span class="lvl-pts">${pts} point${pts === 1 ? '' : 's'}</span></div>
+        ${next ? `<button class="btn${pts >= next.cost ? ' primary' : ''}" id="cash-in"${pts >= next.cost ? '' : ' disabled'}>Cash in ${next.cost} for ${esc(lvlName(lvl + 1))}</button>`
+          : '<span class="lvl-max">Top level. Gold with 3 stars.</span>'}
       </div>`;
   }
 
@@ -352,7 +363,7 @@
     save.levels[state.id] = lvl + 1;
     persist();
     route();
-    toastMsg(`${state.name} leveled up to ${next.name}!`);
+    toastMsg(`${state.name} leveled up to ${lvlName(lvl + 1)}!`);
     if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
     if (window.Crew && window.Crew.onLevels) window.Crew.onLevels(save.levels).catch(() => {});
   }
