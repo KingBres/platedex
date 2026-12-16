@@ -21,6 +21,7 @@
   let reports = [];          // founder only: names people reported
   const reported = new Set(); // names I reported this session ('user:id' / 'club:id')
   let renamingClub = false;
+  let standings = [];        // every club's weekly progress (no player names)
   let founderId = null;
   let suggestions = [];      // friends of friends
   let requests = [];         // people asking to join my crew
@@ -252,7 +253,8 @@
       sb.rpc('friend_suggestions'), sb.rpc('my_requests'),
       sb.from('trips').select('user_id, started_at, ended_at, spotted, fresh, states, best').order('ended_at', { ascending: false }).limit(10),
     ]);
-    const { data: ci } = await sb.rpc('club_info');
+    const [{ data: ci }, { data: cs }] = await Promise.all([sb.rpc('club_info'), sb.rpc('club_standings')]);
+    standings = Array.isArray(cs) ? cs : [];
     const prevWon = club && club.challenge && club.challenge.won;
     club = ci || null;
     if (club && club.challenge.won) {
@@ -379,6 +381,21 @@
     </div>`;
   }
 
+  // Every club's progress on this week's goal. Club names and sizes only, never players.
+  function standingsHtml() {
+    if (!standings.length || (standings.length === 1 && standings[0].mine)) return '';
+    const info = CHALLENGES[standings[0].kind] || CHALLENGES.plates;
+    return `<h2 class="section-title">Club standings</h2>
+      <p class="lvl-hint" style="margin:0 0 8px">This week: ${esc(info.title)}. Every club races the same kind of goal, sized to the club.</p>
+      <ol class="club-stand">${standings.slice(0, 20).map((c, i) => {
+        const pct = Math.min(100, Math.round((c.reached / Math.max(1, c.target)) * 100));
+        return `<li class="${c.mine ? 'mine' : ''}${c.won ? ' won' : ''}"><span class="cs-rank">${i + 1}</span>
+          <span class="cs-who"><b>${esc(c.name)}${c.mine ? ' (yours)' : ''}</b><small>${c.size} member${c.size === 1 ? '' : 's'}${c.wins ? ` &middot; ${c.wins} weekly win${c.wins === 1 ? '' : 's'}` : ''}${c.season ? ` &middot; ${'&#9733;'.repeat(Math.min(3, c.season))}` : ''}${c.mine ? '' : ` &middot; ${reportBtn('club', String(c.id), 'Report')}`}</small>
+          <span class="cg-bar sm"><i style="width:${pct}%"></i><span>${c.won ? 'Goal reached!' : `${c.reached} / ${c.target}`}</span></span></span>
+</li>`;
+      }).join('')}</ol>`;
+  }
+
   // The crew feed: newest spots first, with reactions. Rare and shiny finds show the plate.
   function feedHtml(names, me) {
     const { plateIndex } = P();
@@ -497,6 +514,7 @@
       </div>
       ${crewGoalHtml()}
       ${clubHtml(me)}
+      ${standingsHtml()}
       ${requests.length ? `
       <h2 class="section-title">Crew requests</h2>
       <ul class="suggest">${requests.map((x) => `

@@ -705,3 +705,14 @@ button.bingo-cell { color: var(--ink); cursor: pointer; width: 100%; }
 .secret-plate b { font-family: var(--cond); font-weight: 800; font-size: 26px; color: var(--ink-soft); }
 .goal-plate { text-decoration: none; color: inherit; display: block; max-width: 260px; margin: 10px auto 8px; }
 .goal-card p { font-size: 15px; margin: 6px 0 0; }
+
+/* Club standings */
+.club-stand { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.club-stand li { display: flex; align-items: center; gap: 10px; background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 8px 10px; }
+.club-stand li.mine { background: #FFF6D6; }
+.club-stand .cs-rank { font-family: var(--cond); font-weight: 800; font-size: 20px; width: 22px; text-align: center; }
+.club-stand .cs-who { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.club-stand .cs-who small { color: var(--ink-soft); font-size: 13px; }
+.club-stand li.won .cs-who small::after { content: ''; }
+.cg-bar.sm { height: 18px; margin: 2px 0 0; }
+.cg-bar.sm span { font-size: 12px; line-height: 14px; }
