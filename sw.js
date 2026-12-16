@@ -1,5 +1,5 @@
 /* Platedex service worker: lets the app open with no signal (back roads!). */
-const VERSION = 'platedex-v63'; // Bump this AND the ?v= numbers in index.html together.
+const VERSION = 'platedex-v64'; // Bump this AND the ?v= numbers in index.html together.
 const SHELL = [
   './',
   'index.html',
@@ -15,6 +15,7 @@ const SHELL = [
   'badges.js',
   'season.js',
   'passport.js',
+  'news.js',
   'states-geo.json',
   'app.js',
   'plates.json',

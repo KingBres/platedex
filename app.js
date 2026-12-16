@@ -857,6 +857,7 @@
     const badges = badgeList().length;
     const states = catalog ? catalog.states.filter((s) => s.plates.some((p) => has(p.id))).length : 0;
     return [
+      ...(window.News ? window.News.menuItems() : []),
       ...(window.Season ? window.Season.menuItems() : []),
       ...(window.Passport ? window.Passport.menuItems() : []),
       ['trip', '#/trip', 'Road trip', trip ? 'In progress' : `${(save.trips || []).length} trip${(save.trips || []).length === 1 ? '' : 's'}`],
@@ -943,10 +944,11 @@
   function renderExtra(which) {
     setTab('');
     const F = window.Fun;
-    const titles = { passport: ['Pass', 'port'], rally: ['Snow day', 'rally'], daily: ['Plate of the', 'Day'], bingo: ['Weekly', 'bingo'], badges: ['Your', 'badges'], map: ['US', 'map'] };
+    const titles = { news: ['What\u2019s', 'new'], passport: ['Pass', 'port'], rally: ['Snow day', 'rally'], daily: ['Plate of the', 'Day'], bingo: ['Weekly', 'bingo'], badges: ['Your', 'badges'], map: ['US', 'map'] };
     const [a, b] = titles[which] || titles.map;
     let body = '';
-    if (which === 'passport' && window.Passport) body = window.Passport.html();
+    if (which === 'news' && window.News) { body = window.News.html(); window.News.markSeen(); }
+    else if (which === 'passport' && window.Passport) body = window.Passport.html();
     else if (which === 'rally' && window.Season) body = window.Season.rallyHtml();
     else if (which === 'daily' && F) body = F.dailyCard();
     else if (which === 'bingo' && F) body = F.bingoHtml();
@@ -1045,6 +1047,7 @@
       settleLevels({ noPush: true });
       route();
       if (!save.seenIntro) showIntro();
+      if (window.News) window.News.maybeShow();
       if (window.Crew) window.Crew.init().catch(() => {});
     })
     .catch(() => { app.innerHTML = '<p class="empty">Couldn&rsquo;t load the plates. Check your connection and reopen Platedex.</p>'; });
