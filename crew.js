@@ -90,10 +90,17 @@
     // Levels went from 3 steps to 9 (Bronze/Silver/Gold with 1-3 stars). Old synced values x3.
     const raw = (profile && profile.levels) || {};
     const remote = {};
-    for (const [st, l] of Object.entries(raw)) if (st !== '_v') remote[st] = raw._v === 2 ? Number(l) : Math.min(9, Number(l) * 3);
+    for (const [st, l] of Object.entries(raw)) if (st[0] !== '_') remote[st] = raw._v === 2 ? Number(l) : Math.min(9, Number(l) * 3);
     let pushLevels = false;
     for (const [st, l] of Object.entries(remote)) if ((Number(save.levels[st]) || 0) < l) { save.levels[st] = l; changed = true; }
     for (const [st, l] of Object.entries(save.levels)) if ((Number(remote[st]) || 0) < l) pushLevels = true;
+    // Plate of the Day points ride along (as _b) so every device agrees on what a state has earned.
+    const rb = (raw._b && typeof raw._b === 'object') ? raw._b : {};
+    save.bonus = save.bonus || {};
+    for (const [st, b] of Object.entries(rb)) if ((Number(save.bonus[st]) || 0) < Number(b)) { save.bonus[st] = Number(b); changed = true; }
+    for (const [st, b] of Object.entries(save.bonus)) if ((Number(rb[st]) || 0) < Number(b)) pushLevels = true;
+    // Then drop any stars the points don't cover (e.g. a plate unchecked on another device).
+    if (P().settleLevels && P().settleLevels({ noPush: true })) pushLevels = true;
     if (pushLevels && profile) await onLevels(save.levels);
     // Finished road trips go up (the database ignores ones it already has).
     for (const t of (save.trips || []).slice(0, 25)) await onTrip(t, true);
@@ -211,7 +218,7 @@
   }
   async function onLevels(levels) {
     if (!session || !profile) return;
-    const { data } = await sb.from('profiles').update({ levels: Object.assign({}, levels, { _v: 2 }) }).eq('id', session.user.id).select().single();
+    const { data } = await sb.from('profiles').update({ levels: Object.assign({}, levels, { _v: 2, _b: Object.assign({}, P().save.bonus || {}) }) }).eq('id', session.user.id).select().single();
     if (data) profile = data;
   }
   // A finished road trip: counts, states and the best plate only. No location.
@@ -286,7 +293,7 @@
   // A friend's leveled-up state cards, best first: little framed state shields.
   function frames(levels) {
     const v2 = levels && levels._v === 2;
-    const list = Object.entries(levels || {}).filter(([st, l]) => st !== '_v' && l > 0).map(([st, l]) => [st, v2 ? Number(l) : Math.min(9, Number(l) * 3)])
+    const list = Object.entries(levels || {}).filter(([st, l]) => st[0] !== '_' && l > 0).map(([st, l]) => [st, v2 ? Number(l) : Math.min(9, Number(l) * 3)])
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     if (!list.length) return '';
     const names = ['', 'Bronze', 'Silver', 'Gold'];

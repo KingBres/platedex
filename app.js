@@ -513,9 +513,10 @@
     if (window.Crew && window.Crew.onSighting) window.Crew.onSighting(id, Number(save.sightings[id]) || 0);
   }
 
-  // After an undo: a state can't keep stars its points no longer pay for.
-  function settleLevels() {
-    if (!catalog) return;
+  // A state can't keep stars its points no longer pay for (after an undo, an uncheck,
+  // or a save from before this check existed). Runs on every open and after crew sync.
+  function settleLevels(opts) {
+    if (!catalog) return false;
     let changed = false;
     for (const st of catalog.states) {
       let lvl = levelOf(st.id);
@@ -526,8 +527,9 @@
     }
     if (changed) {
       persist();
-      if (window.Crew && window.Crew.onLevels) window.Crew.onLevels(save.levels).catch(() => {});
+      if (!(opts && opts.noPush) && window.Crew && window.Crew.onLevels) window.Crew.onLevels(save.levels).catch(() => {});
     }
+    return changed;
   }
 
   // Everything you spot goes in a little log on this phone (never your location, just plate + time).
@@ -827,7 +829,7 @@
     return hit;
   }
 
-  window.Platedex = { get save() { return save; }, persist, unlockSecret, route, esc, plateArt, collect, sightAgain, showPlate, has, toastMsg, GRID,
+  window.Platedex = { get save() { return save; }, persist, unlockSecret, route, esc, plateArt, collect, sightAgain, showPlate, has, toastMsg, GRID, settleLevels,
     onEvent: (fn) => eventHooks.push(fn), get app() { return app; }, get plateIndex() { return plateIndex; }, get catalog() { return catalog; } };
 
   // ---------- Boot ----------
@@ -861,6 +863,7 @@
         s.plates = s.plates.filter((p) => { if (p.secret && !open.has(p.id)) { catalog.secret.push({ plate: p, state: s }); return false; } return true; });
       }
       for (const s of catalog.states) for (const p of s.plates) plateIndex[p.id] = { plate: p, state: s };
+      settleLevels({ noPush: true });
       route();
       if (!save.seenIntro) showIntro();
       if (window.Crew) window.Crew.init().catch(() => {});
