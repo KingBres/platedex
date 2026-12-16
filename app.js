@@ -349,7 +349,7 @@
       return `<p class="lvl-hint">Seen a plate here again? Tap its <b>+1</b>. Repeat sightings level up this state&rsquo;s card and give each plate its own Bronze, Silver and Gold frame.</p>`;
     }
     return `
-      <div class="lvl-panel${lvlClass(state.id)}">
+      <div class="lvl-panel${lvlClass(state.id)}">${hint('levels')}
         <div class="lvl-now"><span class="lvl-medal">${lvl ? lvlName(lvl) : 'No badge color yet'}</span><span class="lvl-pts">${pts} point${pts === 1 ? '' : 's'}</span></div>
         ${next ? `<button class="btn${pts >= next.cost ? ' primary' : ''}" id="cash-in"${pts >= next.cost ? '' : ' disabled'}>Cash in ${next.cost} for ${esc(lvlName(lvl + 1))}</button>`
           : '<span class="lvl-max">Top level. Gold with 3 stars.</span>'}
@@ -559,6 +559,72 @@
   }
   const eventHooks = [];
 
+  // ---------- Hints: a little "?" next to anything with rules ----------
+  // Players can turn them off from the menu (platedex.hints = 'off').
+  const HINTS = {
+    rival: ['Weekly rivals', [
+      'Each Monday you get matched with the friend whose plate count is closest to yours.',
+      'Whoever checks off more <b>new</b> plates from Monday to Sunday wins the week. +1 sightings don&rsquo;t count.',
+      'Only your first 5 new plates each day count, so one big day can&rsquo;t run away with it.',
+      'A plate a carmate confirmed with &ldquo;I saw it&rdquo; on a road trip party counts double.',
+      'Sunday is the final stretch: scores are hidden until Monday.',
+      'Your win-loss record stays on this phone. Your rival doesn&rsquo;t get told.']],
+    club: ['Clubs', [
+      'One club per player, up to 30 people. Anyone with the code or invite link can join, even outside your crew.',
+      'Every week your club gets one shared goal (plates, states or bingo squares), sized to how many people are in it.',
+      'Hit it and everyone in the club earns the <b>Club cap</b>. Win 3 weeks in one month for the <b>Season champ jacket</b>.',
+      'Fair play: each person&rsquo;s first 5 new plates a day count, and witnessed plates count double.',
+      'Sunday is the final stretch. The count is hidden until Monday.']],
+    standings: ['Club standings', [
+      'Every club races the same kind of goal each week, sized to the club, so small clubs can win too.',
+      'Clubs are ranked by how close they are to their own goal, not by raw numbers.',
+      'Only club names and sizes show here, never who&rsquo;s in them.']],
+    goal: ['Crew goal', [
+      'Everyone in your crew counts together: you plus your friends.',
+      'Get plates from enough different states between you and a secret shiny shows up in the dex for everyone, for good.']],
+    bingo: ['Weekly bingo', [
+      'A new 3&times;3 card every Monday, built around your home region.',
+      'Spot a plate that fits a square and it fills itself in. Tap a square to see what counts.',
+      'Three in a row is a bingo. Fill all nine for a blackout.',
+      'Undo or uncheck a plate and its square empties again.']],
+    daily: ['Plate of the Day', [
+      'One plate a day, picked from around your home region.',
+      'Spot it (new or +1) that day for <b>+3 points</b> toward its state badge.',
+      'Get it on back-to-back days to grow your streak.']],
+    levels: ['State badges', [
+      'Every +1 on a plate you own is a point for its state. Plate of the Day adds 3.',
+      'Cash in points to color the state&rsquo;s shield: Bronze, Silver, then Gold, each with 1 to 3 stars.',
+      'Costs: Bronze 2, 2, 1. Silver 3, 3, 4. Gold 6, 7, 7. That&rsquo;s 35 points to max a state.',
+      'Undo a sighting and its point comes back off. If a badge isn&rsquo;t paid for anymore, it drops.']],
+    tiers: ['Plate ranks', [
+      'Each plate ranks up on its own the more you see it: <b>Bronze</b> at 5 sightings, <b>Silver</b> at 15, <b>Gold</b> at 40.',
+      'Tap the <b>+1</b> bubble on a plate card to log another sighting fast.']],
+    rally: ['Snow Day Rally', [
+      'One door a day through Jan 6. Each door has a road challenge.',
+      'Do it that day to open the door and catch a snowflake. Missed doors stay shut.',
+      'Snowflakes unlock winter gear for your Spotter&rsquo;s license: 3, 7 and 12.',
+      'It&rsquo;s worked out from your spots, so undoing a spot can close a door again.']],
+    trip: ['Road trips', [
+      'Start a trip when you head out. Every plate you log while it&rsquo;s running goes on the trip.',
+      'End it to get a postcard you can share. Your crew sees how many plates and states, never where.',
+      'Riding together? Start a party and share the code. Everyone logs on one board, and whoever logs a plate first calls it.',
+      'Tap <b>I saw it</b> on a carmate&rsquo;s plate to confirm it. Confirmed plates count double in rivals and clubs.']],
+    badges: ['Badges', [
+      'Road-sign badges for milestones like your first shiny or a whole region.',
+      'They&rsquo;re worked out from your dex, so they come and go with your plates.']],
+  };
+  const hintsOn = () => localStorage.getItem('platedex.hints') !== 'off';
+  const hint = (key) => (hintsOn() && HINTS[key] ? `<button type="button" class="hint-btn" data-hint="${key}" aria-label="How ${esc(HINTS[key][0])} works">?</button>` : '');
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-hint]');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const [title, lines] = HINTS[b.dataset.hint];
+    openSheet(`<h2>${title}</h2><ul class="hint-list">${lines.map((l) => `<li>${l}</li>`).join('')}</ul>
+      <p class="hint-off">Don&rsquo;t need these? Turn hints off in the menu.</p>
+      <div class="actions"><button class="btn primary" data-close>Got it</button></div>`);
+  }, true);
+
   function tierLine(id) {
     const t = plateTier(id); const nx = PLATE_TIERS[t];
     return `${t ? `<b class="ptier-chip t${t}">${PLATE_TIERS[t - 1].name} plate</b> ` : ''}${nx ? `${nx.at - plateCount(id)} more sighting${nx.at - plateCount(id) === 1 ? '' : 's'} for ${nx.name}.` : 'Top rank. You really see this one everywhere.'}`;
@@ -580,7 +646,7 @@
       ${plate.spot ? `<p class="spot"><b>Spot it:</b> ${esc(plate.spot)}</p>` : ''}
       <p class="empty">Spotted ${when.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</p>
       <div class="again"><button class="btn" id="again">+1 Saw it again</button><span id="again-n">${sightLabel(id)}</span></div>
-      <p class="ptier-line" id="ptier-line">${tierLine(id)}</p>
+      <p class="ptier-line"><span id="ptier-line">${tierLine(id)}</span> ${hint('tiers')}</p>
       <button class="linkish" id="unsight" type="button"${Number(save.sightings[id]) ? '' : ' hidden'}>Oops, take back one sighting</button>
       <div class="actions"><button class="btn quiet" id="uncheck">Uncheck</button><button class="btn primary" data-close>Done</button></div>
     `, (el) => {
@@ -733,9 +799,18 @@
     el.innerHTML = `<div class="menu-panel" role="dialog" aria-label="Extras">
       <div class="menu-head"><span class="brand">Platedex</span><button class="menu-x" type="button" aria-label="Close menu">&times;</button></div>
       <nav class="menu-list">${menuItems().map(([k, href, label, sub]) => `<a href="${href}" data-k="${k}"><b>${esc(label)}</b><small>${esc(sub)}</small><span aria-hidden="true">&rsaquo;</span></a>`).join('')}</nav>
+      <button type="button" class="menu-theme" data-hints-toggle><b>Hints</b><small>${hintsOn() ? 'On' : 'Off'}: the little ? buttons</small><span class="switch${hintsOn() ? ' on' : ''}" aria-hidden="true"><i></i></span></button>
       ${window.Season && window.Season.winterSeason() ? `<button type="button" class="menu-theme" data-theme><b>Winter look</b><small>${window.Season.themeOff() ? 'Off' : 'On'}</small><span class="switch${window.Season.themeOff() ? '' : ' on'}" aria-hidden="true"><i></i></span></button>` : ''}
     </div>`;
     el.addEventListener('click', (e) => {
+      const ht = e.target.closest('[data-hints-toggle]');
+      if (ht) {
+        localStorage.setItem('platedex.hints', hintsOn() ? 'off' : 'on');
+        ht.querySelector('small').textContent = `${hintsOn() ? 'On' : 'Off'}: the little ? buttons`;
+        ht.querySelector('.switch').classList.toggle('on', hintsOn());
+        const y = window.scrollY; route(); window.scrollTo(0, y);
+        return;
+      }
       const th = e.target.closest('[data-theme]');
       if (th) {
         window.Season.toggleTheme();
@@ -804,7 +879,7 @@
     else body = tileMap();
     app.innerHTML = `
       <div class="topbar"><a class="back" href="#/">&lsaquo; Plates</a><span class="brand">Platedex</span></div>
-      <div class="hero"><h1>${esc(a)} <span>${esc(b)}</span></h1></div>
+      <div class="hero hero-hint"><h1>${esc(a)} <span>${esc(b)}</span></h1>${hint(which)}</div>
       <div class="extra-body">${body}</div>`;
     app.querySelectorAll('.extra-body details').forEach((d) => { d.open = true; });
   }
@@ -857,7 +932,7 @@
     return hit;
   }
 
-  window.Platedex = { get save() { return save; }, persist, unlockSecret, route, esc, plateArt, collect, sightAgain, showPlate, has, toastMsg, GRID, settleLevels,
+  window.Platedex = { get save() { return save; }, persist, unlockSecret, route, esc, plateArt, collect, sightAgain, showPlate, has, toastMsg, GRID, settleLevels, hint, openSheet, closeSheet,
     onEvent: (fn) => eventHooks.push(fn), get app() { return app; }, get plateIndex() { return plateIndex; }, get catalog() { return catalog; } };
 
   // ---------- Boot ----------

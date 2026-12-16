@@ -230,7 +230,7 @@ window.Trip = (() => {
       const show = lastPostcard; lastPostcard = null;
       app.innerHTML = `
         <div class="topbar"><a class="back" href="#/">&lsaquo; All states</a><span class="brand">Platedex</span></div>
-        <div class="hero"><h1>Road <span>trip</span></h1><p>Start a trip when you head out. Log plates fast, then get a postcard of the drive.</p></div>
+        <div class="hero hero-hint"><h1>Road <span>trip</span></h1>${P().hint ? P().hint('trip') : ''}<p>Start a trip when you head out. Log plates fast, then get a postcard of the drive.</p></div>
         ${show ? `<h2 class="section-title">Trip complete</h2>${postcard(show, { fresh: true })}<div class="actions trip-actions"><button class="btn primary" id="trip-pic">Save as picture</button><button class="btn" id="trip-share">Share as text</button></div>` : ''}
         ${partyMsg ? `<p class="crew-msg" role="alert">${esc(partyMsg)}</p>` : ''}
         <button class="btn primary big-go" id="trip-start">Start a road trip</button>

@@ -40,6 +40,8 @@
   let avTab = 'head';
 
   const esc = (s) => P().esc(s);
+  const hint = (k) => (P().hint ? P().hint(k) : '');
+  let friendClubs = {};       // user id -> { club_id, club_name } for me and my friends
 
   // ---------- Auth ----------
   async function init() {
@@ -301,7 +303,9 @@
       sb.rpc('friend_suggestions'), sb.rpc('my_requests'),
       sb.from('trips').select('user_id, started_at, ended_at, spotted, fresh, states, best').order('ended_at', { ascending: false }).limit(10),
     ]);
-    const [{ data: ci }, { data: cs }] = await Promise.all([sb.rpc('club_info'), sb.rpc('club_standings')]);
+    const [{ data: ci }, { data: cs }, { data: fc }] = await Promise.all([sb.rpc('club_info'), sb.rpc('club_standings'), sb.rpc('friend_clubs')]);
+    friendClubs = {};
+    for (const x of (Array.isArray(fc) ? fc : [])) friendClubs[x.user_id] = x;
     standings = Array.isArray(cs) ? cs : [];
     const { data: ws } = await sb.rpc('witnessed_spots', { since: new Date(Date.now() - 60 * 864e5).toISOString() });
     witnessed = new Set((Array.isArray(ws) ? ws : []).map((x) => `${x.user_id}|${x.plate_id}`));
@@ -345,7 +349,7 @@
       .filter((x) => x.s && x.s.hits > 1)
       .sort((a, b) => (b.s.full - a.s.full) || (b.s.lines - a.s.lines) || (b.s.hits - a.s.hits));
     if (!list.length) return '';
-    return `<h2 class="section-title">Bingo this week</h2>
+    return `<h2 class="section-title">Bingo this week ${hint('bingo')}</h2>
       <ol class="bingo-board">${list.map((x, i) => `<li${x.id === me ? ' class="me"' : ''}><span class="bb-rank">${i + 1}</span><b>${esc(x.name)}${x.id === me ? ' (you)' : ''}</b>
         <span class="bb-dots">${[...Array(9)].map((_, k) => `<i${k < x.s.hits ? ' class="on"' : ''}></i>`).join('')}</span>
         <span class="bb-n">${x.s.full ? 'BLACKOUT' : x.s.lines ? `${x.s.lines} BINGO${x.s.lines === 1 ? '' : 'S'}` : `${x.s.hits}/9`}</span></li>`).join('')}</ol>
@@ -361,7 +365,7 @@
     const others = rows.filter((r) => r.id !== me);
     if (!others.length) return '';
     if (!st || !st.on) {
-      return `<div class="rival-card off"><div><b>Weekly rivals</b><small>Get matched with a friend near your count. Most new plates by Sunday wins.</small></div><button class="btn" data-crew="rival-on">Find me a rival</button></div>`;
+      return `<div class="rival-card off">${hint('rival')}<div><b>Weekly rivals</b><small>Get matched with a friend near your count. Most new plates by Sunday wins.</small></div><button class="btn" data-crew="rival-on">Find me a rival</button></div>`;
     }
     const wkDate = weekStartDate(); const wk = wkDate.toISOString().slice(0, 10);
     st.weeks = st.weeks || {};
@@ -392,7 +396,7 @@
     }
     const lead = finalStretch ? 'Final stretch! Scores are hidden until Monday.' : a > b ? 'You&rsquo;re ahead!' : a < b ? `${esc(rival.name)} is ahead.` : 'All tied up.';
     const sun = new Date(end); sun.setDate(sun.getDate() - 1);
-    return `<div class="rival-card">
+    return `<div class="rival-card">${hint('rival')}
       <span class="rv-k">Weekly rival</span>
       <div class="rv-vs"><div><span class="row-av">${window.Avatar.render(profile.avatar, { size: 44, title: 'You' })}</span><b>You</b><em>${finalStretch ? '?' : a}</em></div><span class="rv-x">VS</span><div><span class="row-av">${window.Avatar.render(rival.avatar, { size: 44, title: rival.name })}</span><b>${esc(rival.name)}</b><em>${finalStretch ? '?' : b}</em></div></div>
       <p class="lvl-hint" style="margin:6px 0 0">${lead} New plates this week (5 a day max, witnessed count double). Ends ${esc(sun.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}.${w + l + t ? ` Your record: <b>${w}-${l}${t ? `-${t}` : ''}</b>.` : ''} <button class="linkish" data-crew="rival-off">Stop rivals</button></p>
@@ -408,7 +412,7 @@
   function clubHtml(me) {
     if (!club) {
       return `<div class="card club-card">
-        <h2 class="club-h">Clubs</h2>
+        ${hint('club')}<h2 class="club-h">Clubs</h2>
         <p class="lvl-hint" style="margin-top:0">Team up with anyone (they don&rsquo;t have to be in your crew). Every week your club gets a shared goal. Hit it and everyone earns the <b>Club cap</b>. Win 3 weeks in a month for the <b>Season champ jacket</b>.</p>
         <form data-crew-form="club-join" class="add-friend"><label for="club-code">Join a club by code</label>
           <div class="inline"><input id="club-code" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" required placeholder="ABC123"><button class="btn primary" type="submit">Join</button></div></form>
@@ -422,7 +426,7 @@
     const end = new Date(`${club.week}T12:00:00`); end.setDate(end.getDate() + 6);
     const mem = [...club.members].sort((a, b) => (ch.contrib[b.id] || 0) - (ch.contrib[a.id] || 0));
     return `<div class="card club-card${ch.won ? ' won' : ''}">
-      <div class="club-top"><h2 class="club-h">${esc(club.name)}</h2><span class="club-code">Code ${esc(club.code)}</span></div>
+      ${hint('club')}<div class="club-top"><h2 class="club-h">${esc(club.name)}</h2><span class="club-code">Code ${esc(club.code)}</span></div>
       <div class="club-goal">
         <span class="cg-k">This week: ${esc(info.title)}</span>
         <p>${esc(info.how(ch.target))}</p>
@@ -440,11 +444,42 @@
     </div>`;
   }
 
+  // A friend's club, opened from their leaderboard card. Same info as the standings
+  // (name, size, this week's goal, wins), plus which of your friends are in it.
+  function showClub(id) {
+    if (club && String(club.id) === String(id)) {
+      const el = document.querySelector('.club-card');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const c = standings.find((x) => String(x.id) === String(id));
+    const me = session.user.id;
+    const names = board.profiles.filter((p) => p.id !== me && friendClubs[p.id] && String(friendClubs[p.id].club_id) === String(id)).map((p) => p.name);
+    const nm = c ? c.name : (Object.values(friendClubs).find((x) => String(x.club_id) === String(id)) || {}).club_name || 'Club';
+    const info = c ? (CHALLENGES[c.kind] || CHALLENGES.plates) : null;
+    const pct = c && !c.hidden ? Math.min(100, Math.round((c.reached / Math.max(1, c.target)) * 100)) : 0;
+    const rank = c ? standings.indexOf(c) + 1 : 0;
+    P().openSheet(`
+      <div class="club-view">
+        <span class="cg-k">Club</span>
+        <h2>${esc(nm)}</h2>
+        ${c ? `<p class="cv-meta">${c.size} member${c.size === 1 ? '' : 's'} &middot; #${rank} of ${standings.length} this week${c.wins ? ` &middot; ${c.wins} weekly win${c.wins === 1 ? '' : 's'}` : ''}${c.season ? ` &middot; ${'&#9733;'.repeat(Math.min(3, c.season))} this month` : ''}</p>
+        <div class="club-goal"><span class="cg-k">This week: ${esc(info.title)}</span><p>${esc(info.how(c.target))}</p>
+          <div class="cg-bar${c.hidden ? ' hidden' : ''}"><i style="width:${pct}%"></i><span>${c.won ? 'Goal reached!' : c.hidden ? 'Final stretch: hidden until Monday' : `${c.reached} / ${c.target}`}</span></div></div>` : ''}
+        ${names.length ? `<p class="cv-friends">From your crew: <b>${names.map(esc).join(', ')}</b></p>` : ''}
+        <p class="lvl-hint">${club ? 'You&rsquo;re already in a club. You can only be in one at a time.' : 'Want in? Ask a member for the club code or invite link.'}</p>
+      </div>
+      <div class="actions">${standings.length > 1 ? '<button class="btn quiet" data-goto-standings>All standings</button>' : ''}<button class="btn primary" data-close>Done</button></div>`, (el) => {
+      const g = el.querySelector('[data-goto-standings]');
+      if (g) g.onclick = () => { P().closeSheet(); const t = document.getElementById('club-standings'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    });
+  }
+
   // Every club's progress on this week's goal. Club names and sizes only, never players.
   function standingsHtml() {
     if (!standings.length || (standings.length === 1 && standings[0].mine)) return '';
     const info = CHALLENGES[standings[0].kind] || CHALLENGES.plates;
-    return `<h2 class="section-title">Club standings</h2>
+    return `<h2 class="section-title" id="club-standings">Club standings ${hint('standings')}</h2>
       <p class="lvl-hint" style="margin:0 0 8px">This week: ${esc(info.title)}. Every club races the same kind of goal, sized to the club.</p>
       <ol class="club-stand">${standings.slice(0, 20).map((c, i) => {
         const pct = c.hidden ? 0 : Math.min(100, Math.round((c.reached / Math.max(1, c.target)) * 100));
@@ -503,14 +538,14 @@
     const hit = P().plateIndex[SECRET.id];
     if (hit) {
       const got = P().has(SECRET.id);
-      return `<div class="card goal-card won">
+      return `<div class="card goal-card won">${hint('goal')}
         <span class="cg-k">Crew goal reached</span>
         <a class="goal-plate" href="#/state/${esc(hit.state.id)}">${P().plateArt(hit.plate, hit.state, { mask: !got })}</a>
         <p>${got ? 'You found the secret shiny. Diplomatic immunity not included.' : `Secret shiny unlocked: the <b>${esc(hit.plate.name)}</b> plate. It&rsquo;s under ${esc(hit.state.name)}. ${esc(hit.plate.spot)}`}</p>
       </div>`;
     }
     const n = Math.min(SECRET.goal, crewStates().size);
-    return `<div class="card goal-card">
+    return `<div class="card goal-card">${hint('goal')}
       <span class="cg-k">Crew goal</span>
       <div class="goal-row"><div class="secret-plate" aria-hidden="true"><b>?</b></div>
         <p>Spot plates from <b>${SECRET.goal} different states</b> between you and your crew to reveal a <b>secret shiny</b> for everyone.</p></div>
@@ -589,7 +624,7 @@
           <li class="board-row${r.id === me ? ' me' : ''}">
             <span class="shield${i === 0 ? ' done' : ''}">${i + 1}</span>
             <span class="row-av">${window.Avatar.render(r.avatar, { size: 44, title: r.name })}</span>
-            <span class="who"><b>${esc(r.name)}${r.id === me ? ' (you)' : ''}</b><small>${r.id === board.founder && r.id !== me ? 'Your first friend &middot; ' : ''}${r.states} state${r.states === 1 ? '' : 's'}${r.id !== me && r.id !== board.founder ? ` &middot; ${reportBtn('user', r.id)}` : ''}</small>${frames(r.levels)}</span>
+            <span class="who"><b>${esc(r.name)}${r.id === me ? ' (you)' : ''}</b><small>${r.id === board.founder && r.id !== me ? 'Your first friend &middot; ' : ''}${r.states} state${r.states === 1 ? '' : 's'}${r.id !== me && r.id !== board.founder ? ` &middot; ${reportBtn('user', r.id)}` : ''}</small>${friendClubs[r.id] ? `<button type="button" class="club-chip" data-club-view="${esc(String(friendClubs[r.id].club_id))}" aria-label="See the club ${esc(friendClubs[r.id].club_name)}"><i aria-hidden="true">&#9873;</i>${esc(friendClubs[r.id].club_name)}<span aria-hidden="true">&rsaquo;</span></button>` : ''}${frames(r.levels)}</span>
             <span class="nums"><b>${r.plates}</b> plate${r.plates === 1 ? '' : 's'}${r.shinies ? `<em>${r.shinies} &#9733;</em>` : ''}</span>
             ${r.id !== me ? `<button class="rm" data-remove="${esc(r.id)}" aria-label="Remove ${esc(r.name)} from your crew">${confirmRemove === r.id ? (r.id === board.founder ? 'Remove for good? Tap again' : 'Tap again to remove') : '&times;'}</button>` : ''}
           </li>`).join('')}
@@ -901,6 +936,9 @@ ${feedHtml(names, me)}
         message = error ? 'Couldn’t do that. Try again.' : reset === '1' ? `Name reset${data ? ` to ${data}` : ''}. They’ll be asked to pick a new one.` : 'Report dismissed.';
         board = null; rerender();
       };
+    });
+    app.querySelectorAll('[data-club-view]').forEach((b) => {
+      b.onclick = () => showClub(b.dataset.clubView);
     });
     app.querySelectorAll('[data-remove]').forEach((b) => {
       b.onclick = async () => {
