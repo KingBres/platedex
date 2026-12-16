@@ -41,7 +41,9 @@
 
   const esc = (s) => P().esc(s);
   const hint = (k) => (P().hint ? P().hint(k) : '');
-  let friendClubs = {};       // user id -> { club_id, club_name } for me and my friends
+  let friendClubs = {};
+  let finders = {};           // plate id -> { user_id, name, avatar, found_at } for plates added from a suggestion
+  let suggestionsIn = [];     // founder only: players' plate suggestions       // user id -> { club_id, club_name } for me and my friends
 
   // ---------- Auth ----------
   async function init() {
@@ -64,7 +66,44 @@
     founderId = st ? st.founder_id : null;
     const { data: aw } = await sb.from('gear_awards').select('slot, item').eq('user_id', session.user.id);
     myAwards = new Set((Array.isArray(aw) ? aw : []).map((x) => `${x.slot}:${x.item}`));
+    await loadFinders();
     await syncAll();
+  }
+  async function loadFinders() {
+    const { data } = await sb.rpc('plate_finder_list');
+    finders = {};
+    for (const f of (Array.isArray(data) ? data : [])) finders[f.plate_id] = f;
+  }
+
+  // ---------- Plate suggestions ----------
+  async function suggest(state, look, colors, words) {
+    if (!session) throw new Error('Sign in on the Crew tab first.');
+    const { error } = await sb.rpc('suggest_plate', { st: state, look, colors, words });
+    if (error) throw new Error(/too many/.test(error.message || '') ? 'That’s 10 suggestions today. Try again tomorrow.' : 'Couldn’t send it. Check your connection and try again.');
+  }
+  // Founder inbox: suggestions with the same state and words are one row with a count.
+  function suggestionsHtml() {
+    if (!suggestionsIn.length) return '';
+    const groups = [];
+    for (const s of suggestionsIn) {
+      const key = s.words ? `${s.state}|${s.status}|${s.words.toLowerCase().replace(/[^a-z0-9]/g, '')}` : `id${s.id}`;
+      let g = groups.find((x) => x.key === key);
+      if (!g) { g = { key, list: [] }; groups.push(g); }
+      g.list.push(s);
+    }
+    const nameOf = (st) => { const s = P().catalog.states.find((x) => x.id === st); return s ? s.name : st; };
+    return `<div class="card inbox">
+      <h2 class="club-h">Plate suggestions</h2>
+      <p class="sub">Only you see this. Approve the good ones, then send them to Claude to draw.</p>
+      <ul>${groups.map((g) => {
+        const s = g.list[0];
+        const who = [...new Set(g.list.map((x) => x.name || 'A player'))];
+        const ids = g.list.map((x) => x.id).join(',');
+        return `<li><div class="top"><b>${esc(nameOf(s.state))}</b><em>${s.status === 'approved' ? 'Approved' : `${g.list.length} player${g.list.length === 1 ? '' : 's'}`}</em></div>
+          <p>${esc(s.look)}</p>
+          <small>${s.colors && s.colors.length ? `${esc(s.colors.join(', '))} &middot; ` : ''}${s.words ? `Words: ${esc(s.words)} &middot; ` : ''}${s.status === 'approved' ? 'Waiting to be drawn &middot; ' : ''}from ${esc(who.join(', '))}</small>
+          ${s.status === 'approved' ? '' : `<div class="acts"><button class="btn primary" data-sug="${ids}|approved">Approve</button><button class="btn quiet" data-sug="${ids}|exists">Already in game</button><button class="btn quiet" data-sug="${ids}|dismissed">Dismiss</button></div>`}</li>`;
+      }).join('')}</ul></div>`;
   }
 
   // Merge: plates spotted on this phone go up, plates spotted elsewhere come down.
@@ -375,9 +414,11 @@
     const mine = board.profiles.find((p) => p.id === session.user.id);
     if (mine) { profile.name = mine.name; profile.must_rename = mine.must_rename; }
     if (founderId === session.user.id) {
-      const { data: fr } = await sb.rpc('founder_reports');
+      const [{ data: fr }, { data: fs }] = await Promise.all([sb.rpc('founder_reports'), sb.rpc('founder_suggestions')]);
       reports = Array.isArray(fr) ? fr : [];
+      suggestionsIn = Array.isArray(fs) ? fs : [];
     }
+    await loadFinders();
     const [{ data: sug }, { data: req }, { data: tr }] = await Promise.all([
       sb.rpc('friend_suggestions'), sb.rpc('my_requests'),
       sb.from('trips').select('user_id, started_at, ended_at, spotted, fresh, states, best').order('ended_at', { ascending: false }).limit(10),
@@ -695,7 +736,7 @@
           <span class="who"><b>${esc(x.name)}</b><small>wants to join your crew</small></span>
           <span class="req-btns"><button class="btn primary" data-answer="${esc(x.id)}" data-yes="1">Accept</button><button class="btn quiet" data-answer="${esc(x.id)}">Not now</button></span></li>`).join('')}</ul>` : ''}
       ${friendsCount ? '' : '<p class="empty" style="margin-top:14px">Your crew is just you so far. Share your code and add your friends&rsquo; codes to see each other here.</p>'}
-      ${me === board.founder ? reportsHtml() : ''}
+      ${me === board.founder ? reportsHtml() + suggestionsHtml() : ''}
       ${rivalHtml(rows, me)}
       <h2 class="section-title">Leaderboard</h2>
       <ol class="board">
@@ -708,6 +749,7 @@
             ${r.id !== me ? `<button class="rm" data-remove="${esc(r.id)}" aria-label="Remove ${esc(r.name)} from your crew">${confirmRemove === r.id ? (r.id === board.founder ? 'Remove for good? Tap again' : 'Tap again to remove') : '&times;'}</button>` : ''}
           </li>`).join('')}
       </ol>
+      <div class="invite-row"><span><b>Grow your crew</b><small>Send a link, or let a friend scan your code in person.</small></span><span class="ir-btns"><button class="btn primary" data-crew="share">Invite</button><button class="btn" data-crew="qr">QR code</button></span></div>
       ${suggestions.length ? `
       <h2 class="section-title">People you might know</h2>
       <ul class="suggest">${suggestions.map((x) => `
@@ -1016,6 +1058,15 @@ ${feedHtml(names, me)}
         board = null; rerender();
       };
     });
+    app.querySelectorAll('[data-sug]').forEach((b) => {
+      b.onclick = async () => {
+        const [ids, status] = b.dataset.sug.split('|');
+        b.disabled = true;
+        for (const id of ids.split(',')) await sb.rpc('founder_set_suggestion', { sid: Number(id), new_status: status });
+        message = status === 'approved' ? 'Approved. Send it to Claude to draw and the finder gets the credit.' : status === 'exists' ? 'Marked as already in the game.' : 'Dismissed.';
+        board = null; rerender();
+      };
+    });
     app.querySelectorAll('[data-club-view]').forEach((b) => {
       b.onclick = () => showClub(b.dataset.clubView);
     });
@@ -1046,6 +1097,7 @@ ${feedHtml(names, me)}
     get me() { return session ? session.user.id : null; },
   };
 
-  window.Crew = { enabled, init, render, party, onCollect, onUncheck, onSighting, onLevels, onTrip, onBingo, get requestCount() { return requests.length; }, get backedUpAt() { return session && backupReady ? localStorage.getItem('platedex.backedUpAt') : null; }, get signedIn() { return Boolean(session && profile); },
+  window.Crew = { enabled, init, render, party, onCollect, onUncheck, onSighting, onLevels, onTrip, onBingo, get requestCount() { return requests.length; }, suggest, finderOf: (id) => finders[id] || null,
+    get isFinder() { return Boolean(session && Object.values(finders).some((f) => f.user_id === session.user.id)); }, get backedUpAt() { return session && backupReady ? localStorage.getItem('platedex.backedUpAt') : null; }, get signedIn() { return Boolean(session && profile); },
     get isFounder() { return Boolean(session && founderId && founderId === session.user.id); } };
 })();

@@ -16,7 +16,7 @@
     glasses: [['none', 'None'], ['round', 'Round'], ['square', 'Square'], ['aviators', 'Aviators', 'p10'], ['gold', 'Gold shades', 's3'], ['goggles', 'Snow goggles', 'w7']],
     facial: [['none', 'None'], ['stubble', 'Stubble'], ['mustache', 'Mustache'], ['goatee', 'Goatee'], ['beard', 'Full beard']],
     shirt: [['tee', 'Tee'], ['polo', 'Polo'], ['hoodie', 'Hoodie'], ['flannel', 'Flannel', 'ne'], ['varsity', 'Varsity jacket', 'p20'],
-      ['platetee', 'Plate tee', 'p35'], ['racing', 'Racing jacket', 'p50'], ['shiny', 'Shiny bomber', 's1'], ['seasonjacket', 'Season champ jacket', 'award'], ['sweater', 'Ugly sweater', 'w12'], ['roadjacket', 'Road warrior jacket', 'pp10']],
+      ['platetee', 'Plate tee', 'p35'], ['racing', 'Racing jacket', 'p50'], ['shiny', 'Shiny bomber', 's1'], ['seasonjacket', 'Season champ jacket', 'award'], ['sweater', 'Ugly sweater', 'w12'], ['roadjacket', 'Road warrior jacket', 'pp10'], ['findertee', 'Finder tee', 'finder']],
     hat: [['none', 'None'], ['beanie', 'Beanie'], ['trucker', 'Road trip cap', 'p5'], ['bucket', 'Bucket hat', 'state'], ['crown', 'Crown', 'award'], ['clubcap', 'Club cap', 'award'], ['earmuffs', 'Earmuffs', 'w3']],
   };
 
@@ -35,6 +35,7 @@
     w7: { label: 'Catch 7 snowflakes in the Snow Day Rally', test: (s) => s.flakes >= 7 },
     w12: { label: 'Catch 12 snowflakes in the Snow Day Rally', test: (s) => s.flakes >= 12 },
     pp10: { label: 'Get 10 Passport stamps', test: (s) => s.stamps >= 10 },
+    finder: { label: 'Suggest a plate that gets added to the game', test: (s) => s.finder },
     award: { label: 'Awarded by King Bres', test: () => false },
   };
 
@@ -47,6 +48,7 @@
       shinies: ids.filter((id) => plateIndex[id].plate.rarity === 'shiny').length,
       neStates: ne.size, fullState, founder: Boolean(founder),
       stamps: window.Passport ? window.Passport.count() : 0,
+      finder: Boolean(window.Crew && window.Crew.isFinder),
       flakes: window.Season && window.Season.flakes ? Math.max(window.Season.flakes(), ((window.Platedex && window.Platedex.save.rally) || []).length) : 0,
     };
   }
@@ -178,6 +180,9 @@
       case 'seasonjacket':
         fill = '#1F2A44';
         extra = `<g clip-path="url(#b${id})"><path d="M20 70 L34 70 L80 101 L64 101 Z" fill="#E0B02A"/></g><path d="M40 75 Q50 83 60 75" fill="none" stroke="#E0B02A" stroke-width="3"/><g fill="#E0B02A"><path d="M66 82 l1.6 3.4 l3.7 .4 l-2.8 2.5 l.8 3.6 l-3.3 -1.9 l-3.3 1.9 l.8 -3.6 l-2.8 -2.5 l3.7 -.4 Z"/></g>`; break;
+      case 'findertee':
+        // A tee with a magnifying glass over a little plate: you found one.
+        extra = `<path d="M40 75 Q50 81 60 75" fill="none" ${S} stroke-width="2"/><rect x="36" y="85" width="22" height="11" rx="2" fill="#fff" ${S} stroke-width="1.5"/><path d="M40 90.5 h6 M48 90.5 h6" stroke="${INK}" stroke-width="1.6"/><circle cx="58" cy="86" r="6" fill="rgba(255,255,255,.55)" stroke="#F2C230" stroke-width="2.4"/><path d="M62.5 90.5 L68 96" stroke="#F2C230" stroke-width="3" stroke-linecap="round"/>`; break;
       case 'roadjacket':
         // Denim jacket covered in sewn-on state patches.
         fill = '#3F5F8F';

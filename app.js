@@ -350,7 +350,9 @@
       <h2 class="section-title">Standard plates</h2>
       <div class="plate-grid">${standard.map((p) => plateCard(p, state)).join('')}</div>
       ${special.length ? `<h2 class="section-title">Specialty plates</h2><div class="plate-grid">${special.map((p) => plateCard(p, state)).join('')}</div>` : ''}
+      <div class="sg-card"><span class="sg-ico" aria-hidden="true">+</span><span><b>Missing a plate?</b><small>Seen a ${esc(state.name)} plate that isn&rsquo;t here? Tell us and it could get drawn into the game.</small></span><button class="btn" type="button" id="suggest">Suggest</button></div>
     `;
+    document.getElementById('suggest').onclick = () => suggestForm(state);
     justCollected = null;
     const cash = document.getElementById('cash-in');
     if (cash) cash.onclick = () => cashIn(state);
@@ -661,7 +663,7 @@
     const { plate, state } = plateIndex[id];
     const when = new Date(save.collected[id]);
     openSheet(`
-      <div class="big-plate">${plateArt(plate, state, { big: true })}</div>
+      ${bigPlate(plate, state)}
       <h2>${esc(plate.name)}</h2>
       <div class="meta">${esc(state.name)} &middot; ${esc(plate.years || 'Specialty')} &middot; <span class="rarity ${plate.rarity}">${plate.rarity === 'shiny' ? '&#9733; ' : ''}${RARITY_LABEL[plate.rarity]}</span></div>
       <p>${esc(plate.look)}</p>
@@ -672,6 +674,8 @@
       <button class="linkish" id="unsight" type="button"${Number(save.sightings[id]) ? '' : ' hidden'}>Oops, take back one sighting</button>
       <div class="actions"><button class="btn quiet" id="uncheck">Uncheck</button><button class="btn primary" data-close>Done</button></div>
     `, (el) => {
+      const fl = el.querySelector('.flip');
+      if (fl) fl.onclick = () => fl.classList.toggle('flipped');
       el.querySelector('#again').onclick = () => {
         sightAgain(id, { quiet: true });
         el.querySelector('#again-n').textContent = sightLabel(id);
@@ -700,6 +704,53 @@
         if (window.Crew) pendingSync = pendingSync.then(() => window.Crew.onUncheck(id)).catch(() => {});
       };
     });
+  }
+
+  // ---------- Suggest a plate ----------
+  const SG_COLORS = [['Red', '#C8312B'], ['Navy', '#1F3F8A'], ['Light blue', '#9CC3E4'], ['Green', '#2E7D4F'], ['Yellow', '#F2C230'], ['Orange', '#E07B26'], ['White', '#FFFFFF'], ['Black', '#1E1A1A'], ['Purple', '#7A3E9D'], ['Gray', '#A9ADB3']];
+  function suggestForm(state) {
+    if (!(window.Crew && window.Crew.signedIn)) {
+      openSheet(`<h2>Suggest a plate</h2><p>Sign in on the Crew tab first, so King Bres knows who found it. If it gets added, your name goes on it as the finder.</p>
+        <div class="actions"><button class="btn quiet" data-close>Not now</button><a class="btn primary" href="#/crew">Go to Crew</a></div>`);
+      return;
+    }
+    openSheet(`<h2>Suggest a ${esc(state.name)} plate</h2>
+      <form class="sgf" id="sgf">
+        <label for="sg-look">What does it look like?</label>
+        <textarea id="sg-look" maxlength="400" required placeholder="Colors, pictures, where the words are. The more the better."></textarea>
+        <label>Main colors</label>
+        <div class="chips">${SG_COLORS.map(([n, c]) => `<button type="button" class="chip" data-c="${n}" aria-pressed="false"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
+        <label for="sg-words">Any words on it?</label>
+        <input id="sg-words" maxlength="80" autocomplete="off" placeholder="A slogan or the name of a cause">
+        <p class="note">No photos, just your words. King Bres reviews every suggestion. If it gets added, your name goes on it as the finder.</p>
+        <p class="sg-err" id="sg-err" role="alert"></p>
+        <div class="actions"><button class="btn quiet" type="button" data-close>Cancel</button><button class="btn primary" type="submit">Send it</button></div>
+      </form>`, (el) => {
+      el.querySelectorAll('.chip').forEach((b) => { b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); }; });
+      el.querySelector('#sgf').onsubmit = async (e) => {
+        e.preventDefault();
+        const look = el.querySelector('#sg-look').value.trim();
+        const err = el.querySelector('#sg-err');
+        if (look.length < 5) { err.textContent = 'Tell us a little more about how it looks.'; return; }
+        const colors = [...el.querySelectorAll('.chip.on')].map((b) => b.dataset.c);
+        const btn = el.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
+        try {
+          await window.Crew.suggest(state.id, look, colors, el.querySelector('#sg-words').value.trim());
+          closeSheet();
+          toastMsg('Thanks! King Bres will take a look. If it gets added, you’re the finder.');
+        } catch (ex) { err.textContent = ex.message; btn.disabled = false; btn.textContent = 'Send it'; }
+      };
+    });
+  }
+
+  // The plate in the detail sheet. If a player found it (suggested it), it flips to show them.
+  function bigPlate(plate, state) {
+    const f = window.Crew && window.Crew.finderOf ? window.Crew.finderOf(plate.id) : null;
+    if (!f) return `<div class="big-plate">${plateArt(plate, state, { big: true })}</div>`;
+    const when = new Date(`${f.found_at}T12:00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    return `<button type="button" class="flip" aria-label="Flip to see who found this plate">
+      <span class="flip-in"><span class="flip-front big-plate">${plateArt(plate, state, { big: true })}<span class="finder-tag">Finder &#8635;</span></span>
+      <span class="flip-back"><span class="fb-av">${window.Avatar ? window.Avatar.render(f.avatar, { size: 84, title: f.name }) : ''}</span><span class="fb-txt"><small>Found by</small><b>${esc(f.name || 'A player')}</b><small>Added ${esc(when)}</small></span></span></span></button>`;
   }
 
   function shinyReveal(id, gear) {

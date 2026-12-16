@@ -911,3 +911,52 @@ body.winter .confetti i { width: 9px; height: 9px; border-radius: 50%; backgroun
 .pp-new-card .btn { width: 100%; }
 .pp-big { display: block; width: 200px; margin: 6px auto 0; transform: rotate(-7deg); }
 .pp-big svg { width: 200px; height: 200px; }
+
+/* ---------- Suggest a plate ---------- */
+.sg-card { margin: 22px 0 8px; background: #fff; border: 2px dashed var(--ink); border-radius: 10px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; }
+.sg-card .sg-ico { flex: none; width: 52px; height: 32px; border: 2px solid var(--ink); border-radius: 5px; background: #F6F1E4; display: flex; align-items: center; justify-content: center; font-family: var(--cond); font-weight: 800; font-size: 22px; color: var(--red); }
+.sg-card > span:nth-child(2) { flex: 1; min-width: 0; }
+.sg-card b { display: block; font-family: var(--cond); font-weight: 800; font-size: 19px; text-transform: uppercase; letter-spacing: .03em; }
+.sg-card small { display: block; color: var(--ink-soft); font-size: 13.5px; line-height: 1.3; }
+.sg-card .btn { flex: none; padding: 8px 12px; }
+.sgf label { display: block; font-family: var(--cond); font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; margin: 12px 0 5px; }
+.sgf input, .sgf textarea { width: 100%; box-sizing: border-box; border: 2px solid var(--ink); border-radius: 6px; padding: 9px 10px; font: inherit; font-size: 16px; background: #fff; }
+.sgf textarea { height: 84px; resize: none; }
+.sgf .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sgf .chip { border: 2px solid var(--ink); border-radius: 999px; padding: 4px 10px 4px 6px; font-family: var(--cond); font-weight: 700; font-size: 14px; text-transform: uppercase; display: inline-flex; gap: 6px; align-items: center; background: #fff; cursor: pointer; }
+.sgf .chip i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--ink); display: inline-block; }
+.sgf .chip.on { background: var(--ink); color: #fff; }
+.sgf .note { font-size: 12.5px; color: var(--ink-soft); margin: 10px 0 0; }
+.sgf .sg-err { color: var(--red-ink); font-size: 14px; margin: 6px 0 0; min-height: 1em; }
+.inbox .sub { font-size: 13px; color: var(--ink-soft); margin: 0 0 10px; }
+.inbox ul { margin: 0; padding: 0; }
+.inbox li { list-style: none; border-top: 2px dashed #C9D3DF; padding: 10px 0; }
+.inbox .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.inbox .top b { font-family: var(--cond); font-size: 18px; text-transform: uppercase; }
+.inbox .top em { font-style: normal; font-family: var(--cond); font-weight: 800; font-size: 13px; background: var(--yellow); border: 1.5px solid var(--ink); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+.inbox p { margin: 3px 0 6px; font-size: 14.5px; }
+.inbox small { color: var(--ink-soft); font-size: 12.5px; }
+.inbox .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.inbox .acts .btn { padding: 6px 10px; font-size: 14px; }
+.invite-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; background: #fff; border: 2px dashed var(--ink); border-radius: 10px; padding: 12px 14px; }
+.invite-row > span:first-child { flex: 1; min-width: 0; }
+.invite-row b { display: block; font-family: var(--cond); font-weight: 800; font-size: 18px; text-transform: uppercase; }
+.invite-row small { display: block; color: var(--ink-soft); font-size: 13px; }
+.invite-row .ir-btns { display: flex; flex-direction: column; gap: 6px; }
+.invite-row .btn { padding: 6px 12px; font-size: 14px; }
+
+/* Finder flip: the plate card turns over to show who found it */
+.flip { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; perspective: 900px; }
+.flip-in { display: grid; transition: transform .5s ease; transform-style: preserve-3d; }
+.flip.flipped .flip-in { transform: rotateY(180deg); }
+.flip-front, .flip-back { grid-area: 1 / 1; -webkit-backface-visibility: hidden; backface-visibility: hidden; position: relative; }
+.flip-back { transform: rotateY(180deg); display: flex; align-items: center; justify-content: center; gap: 16px; background: #F6F1E4; border: 3px solid var(--ink); border-radius: 10px; box-shadow: 4px 4px 0 var(--ink); }
+.flip-back .fb-av svg { border-radius: 8px; border: 2px solid var(--ink); display: block; }
+.fb-txt { display: flex; flex-direction: column; text-align: left; }
+.fb-txt small { font-family: var(--cond); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.fb-txt b { font-family: var(--cond); font-weight: 800; font-size: 26px; text-transform: uppercase; line-height: 1.05; }
+.finder-tag { position: absolute; right: 8px; bottom: -10px; background: var(--yellow); border: 2px solid var(--ink); border-radius: 4px; padding: 1px 7px; font-family: var(--cond); font-weight: 800; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; box-shadow: 2px 2px 0 var(--ink); }
+.flip-front, .flip-back { display: block; width: 100%; }
+.flip-back { display: flex; }
+.sheet .flip { max-width: 300px; margin: 0 auto; }
+.sheet .flip .big-plate { max-width: none; }
