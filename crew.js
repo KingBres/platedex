@@ -70,10 +70,24 @@
     if (!session) return;
     const save = P().save;
     const uid = session.user.id;
-    const local = Object.entries(save.collected).map(([plate_id, spotted_at]) => ({ user_id: uid, plate_id, spotted_at }));
+    // A plate the server had at the last sync but has no more was unchecked on another device:
+    // drop it here too instead of sending it back up. Plates the server never saw go up.
+    const { data: before, error: e0 } = await sb.from('spots').select('plate_id').eq('user_id', uid);
+    if (e0) return;
+    const onServer = new Set((before || []).map((r) => r.plate_id));
+    const known = new Set(save.syncedUser === uid ? (save.synced || []) : []);
+    let changed = false;
+    for (const id of Object.keys(save.collected)) {
+      if (onServer.has(id) || !known.has(id)) continue;
+      delete save.collected[id]; delete save.sightings[id];
+      if (save.log) save.log = save.log.filter((e) => e.p !== id);
+      changed = true;
+    }
+    const local = Object.entries(save.collected).filter(([id]) => !onServer.has(id)).map(([plate_id, spotted_at]) => ({ user_id: uid, plate_id, spotted_at }));
     if (local.length) await sb.from('spots').upsert(local, { onConflict: 'user_id,plate_id', ignoreDuplicates: true });
     const { data } = await sb.from('spots').select('plate_id, spotted_at, sightings').eq('user_id', uid);
-    let changed = false;
+    if (!data) return;
+    save.synced = data.map((r) => r.plate_id); save.syncedUser = uid;
     save.sightings = save.sightings || {};
     save.levels = save.levels || {};
     const pushSightings = [];
@@ -104,8 +118,10 @@
     if (pushLevels && profile) await onLevels(save.levels);
     // Finished road trips go up (the database ignores ones it already has).
     for (const t of (save.trips || []).slice(0, 25)) await onTrip(t, true);
-    if (window.Fun && window.Fun.pushScore) window.Fun.pushScore();
-    if (changed) { P().persist(); P().route(); }
+    if (window.Fun && window.Fun.recheck && changed) window.Fun.recheck();
+    else if (window.Fun && window.Fun.pushScore) window.Fun.pushScore();
+    P().persist();
+    if (changed) P().route();
   }
 
   async function sendCode(email) {
@@ -202,7 +218,8 @@
   // ---------- Hooks the app calls ----------
   async function onCollect(id, when) {
     if (!session) return null;
-    await sb.from('spots').upsert({ user_id: session.user.id, plate_id: id, spotted_at: when }, { onConflict: 'user_id,plate_id' });
+    const { error } = await sb.from('spots').upsert({ user_id: session.user.id, plate_id: id, spotted_at: when }, { onConflict: 'user_id,plate_id' });
+    if (!error) markSynced(id, true);
     // Was I the first in the crew to spot it?
     const { data } = await sb.from('spots').select('user_id').eq('plate_id', id).order('spotted_at', { ascending: true }).limit(1);
     return data && data[0] && data[0].user_id === session.user.id;
@@ -242,14 +259,34 @@
   }
   async function onUncheck(id) {
     if (!session) return;
-    await sb.from('spots').delete().eq('user_id', session.user.id).eq('plate_id', id);
+    const { error } = await sb.from('spots').delete().eq('user_id', session.user.id).eq('plate_id', id);
+    if (!error) markSynced(id, false);
+  }
+  function markSynced(id, on) {
+    const save = P().save;
+    if (save.syncedUser !== session.user.id) return;
+    const set = new Set(save.synced || []);
+    if (on) set.add(id); else set.delete(id);
+    save.synced = [...set];
+    P().persist();
+  }
+  // Supabase hands back at most 1000 rows per request; page through bigger tables.
+  async function allRows(make) {
+    const out = [];
+    for (let i = 0; i < 50; i++) {
+      const { data, error } = await make().range(i * 1000, i * 1000 + 999);
+      if (error) return { data: out.length ? out : null, error };
+      out.push(...(data || []));
+      if (!data || data.length < 1000) break;
+    }
+    return { data: out };
   }
 
   // ---------- Crew screen ----------
   async function loadBoard() {
     const [{ data: profiles }, { data: spots }, { data: settings }] = await Promise.all([
       sb.from('profiles').select('id, name, avatar, levels, bingo, must_rename'),
-      sb.from('spots').select('user_id, plate_id, spotted_at').order('spotted_at', { ascending: true }),
+      allRows(() => sb.from('spots').select('user_id, plate_id, spotted_at').order('spotted_at', { ascending: true }).order('user_id').order('plate_id')),
       sb.from('app_settings').select('founder_id').maybeSingle(),
     ]);
     board = { profiles: profiles || [], spots: spots || [], founder: settings ? settings.founder_id : null };
@@ -886,6 +923,7 @@ ${feedHtml(names, me)}
     },
     async info(pid) { const { data, error } = await sb.rpc('party_info', { pid }); if (error) throw error; return data; },
     async spot(pid, ev) { if (!session) return; await sb.from('party_spots').insert({ party_id: pid, user_id: session.user.id, plate_id: ev.p, kind: ev.k === 'new' ? 'new' : 'again', at: ev.t }); },
+    async unspot(pid, ev) { if (!session) return; await sb.from('party_spots').delete().eq('party_id', pid).eq('user_id', session.user.id).eq('plate_id', ev.p).eq('at', ev.t); },
     async end(pid) { await sb.rpc('end_party', { pid }); },
     async witness(sid) { const { data, error } = await sb.rpc('witness_spot', { sid }); if (error) throw error; return data; },
     get me() { return session ? session.user.id : null; },

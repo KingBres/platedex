@@ -120,6 +120,21 @@ window.Trip = (() => {
     if (t.party && C()) C().party.spot(t.party.id, ev).then(refreshParty).catch(() => {});
   }
 
+  // After an undo or uncheck: drop spots from the running trip that are no longer in the log
+  // (and take them off the shared party board too).
+  function recheck() {
+    const t = active();
+    if (!t || !t.events.length) return;
+    const log = P().save.log || [];
+    const oldest = log.length ? log[0].t : '';
+    const keys = new Set(log.map((e) => `${e.p}|${e.t}|${e.k}`));
+    const gone = t.events.filter((e) => e.t >= oldest && !keys.has(`${e.p}|${e.t}|${e.k}`));
+    if (!gone.length) return;
+    t.events = t.events.filter((e) => !gone.includes(e));
+    P().persist();
+    if (t.party && C() && C().party.unspot) gone.forEach((e) => C().party.unspot(t.party.id, e).catch(() => {}));
+  }
+
   const mins = (a, b) => Math.max(0, Math.round((new Date(b) - new Date(a)) / 60000));
   function dur(m) {
     const h = Math.floor(m / 60), r = m % 60;
@@ -128,7 +143,7 @@ window.Trip = (() => {
 
   function summary(t) {
     const idx = P().plateIndex;
-    const evs = t.events.filter((e) => idx[e.p]);
+    const evs = (t.events || []).filter((e) => idx[e.p]);
     const states = [...new Set(evs.map((e) => idx[e.p].state.id))];
     const fresh = evs.filter((e) => e.k === 'new');
     const order = { shiny: 0, rare: 1, uncommon: 2, common: 3 };
@@ -382,5 +397,5 @@ window.Trip = (() => {
   const hook = () => { if (window.Platedex && window.Platedex.onEvent) window.Platedex.onEvent(onEvent); else setTimeout(hook, 50); };
   hook();
 
-  return { render, homeCard, banner, confetti, active, summary, postcardBlob };
+  return { render, homeCard, banner, confetti, active, summary, postcardBlob, recheck };
 })();

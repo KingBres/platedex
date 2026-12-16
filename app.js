@@ -434,7 +434,7 @@
             <span class="rarity shiny">&#9733; Shiny</span><span>Barely any left. Bragging rights.</span>
           </div>
         </div>
-        <p class="empty">Plate art in Platedex is a sketch, not the official design. New states roll out as they&rsquo;re added. Your progress is saved on this phone.</p>
+        <p class="empty">Plate art in Platedex is a sketch, not the official design. New states roll out as they&rsquo;re added. Your progress is saved on this phone${window.Crew && window.Crew.signedIn ? ' and backed up to your crew account' : ''}.</p>
         <div class="actions" style="display:flex;gap:10px">
           <button class="btn" id="replay-intro">Replay intro</button>
           <button class="btn quiet" id="reset">Reset (${n})</button>
@@ -450,12 +450,26 @@
     document.getElementById('refresh-app').onclick = refreshApp;
     document.getElementById('reset').onclick = () => {
       if (!n) return;
+      // Signed in, the crew account would just bring every plate back. Point to the real way out.
+      if (window.Crew && window.Crew.signedIn) {
+        openSheet(`
+          <h2>Start over?</h2>
+          <p>Your ${n} plates are backed up to your crew account, so clearing this phone would just bring them back.</p>
+          <p>To truly start fresh, delete your account at the bottom of the Crew tab, then sign up again.</p>
+          <div class="actions"><button class="btn primary" data-close>Got it</button></div>
+        `);
+        return;
+      }
       openSheet(`
         <h2>Start over?</h2>
-        <p>This clears all ${n} plates you&rsquo;ve checked off on this phone.</p>
+        <p>This clears all ${n} plates you&rsquo;ve checked off on this phone, with their sightings, state badges, trips and bingo.</p>
         <div class="actions"><button class="btn quiet" data-close>Keep them</button><button class="btn primary" id="do-reset">Clear it</button></div>
       `, (el) => {
-        el.querySelector('#do-reset').onclick = () => { save.collected = {}; persist(); closeSheet(); route(); };
+        el.querySelector('#do-reset').onclick = () => {
+          for (const k of ['sightings', 'levels', 'bonus', 'daily', 'bingo']) save[k] = {};
+          save.collected = {}; save.log = []; save.trips = []; delete save.trip; save.synced = [];
+          persist(); closeSheet(); route();
+        };
       });
     };
   }
@@ -529,6 +543,8 @@
       persist();
       if (!(opts && opts.noPush) && window.Crew && window.Crew.onLevels) window.Crew.onLevels(save.levels).catch(() => {});
     }
+    if (window.Season && window.Season.settle) window.Season.settle(false);
+    if (window.Trip && window.Trip.recheck) window.Trip.recheck();
     return changed;
   }
 
@@ -593,7 +609,7 @@
         persist(); if (window.Fun && window.Fun.recheck) window.Fun.recheck();
         settleLevels();
         closeSheet(); route();
-        if (window.Crew) window.Crew.onUncheck(id).catch(() => {});
+        if (window.Crew) pendingSync = pendingSync.then(() => window.Crew.onUncheck(id)).catch(() => {});
       };
     });
   }
@@ -702,6 +718,7 @@
     const badges = badgeList().length;
     const states = catalog ? catalog.states.filter((s) => s.plates.some((p) => has(p.id))).length : 0;
     return [
+      ...(window.Season ? window.Season.menuItems() : []),
       ['trip', '#/trip', 'Road trip', trip ? 'In progress' : `${(save.trips || []).length} trip${(save.trips || []).length === 1 ? '' : 's'}`],
       F && ['daily', '#/extras/daily', 'Plate of the Day', daily ? 'Done today' : `Streak ${F.streak()}`],
       F && ['bingo', '#/extras/bingo', 'Weekly bingo', `${bingo.hit.filter(Boolean).length}/9 squares`],
@@ -716,8 +733,18 @@
     el.innerHTML = `<div class="menu-panel" role="dialog" aria-label="Extras">
       <div class="menu-head"><span class="brand">Platedex</span><button class="menu-x" type="button" aria-label="Close menu">&times;</button></div>
       <nav class="menu-list">${menuItems().map(([k, href, label, sub]) => `<a href="${href}" data-k="${k}"><b>${esc(label)}</b><small>${esc(sub)}</small><span aria-hidden="true">&rsaquo;</span></a>`).join('')}</nav>
+      ${window.Season && window.Season.winterSeason() ? `<button type="button" class="menu-theme" data-theme><b>Winter look</b><small>${window.Season.themeOff() ? 'Off' : 'On'}</small><span class="switch${window.Season.themeOff() ? '' : ' on'}" aria-hidden="true"><i></i></span></button>` : ''}
     </div>`;
-    el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('.menu-x') || e.target.closest('a')) closeMenu(); });
+    el.addEventListener('click', (e) => {
+      const th = e.target.closest('[data-theme]');
+      if (th) {
+        window.Season.toggleTheme();
+        th.querySelector('small').textContent = window.Season.themeOff() ? 'Off' : 'On';
+        th.querySelector('.switch').classList.toggle('on', !window.Season.themeOff());
+        return;
+      }
+      if (e.target === el || e.target.closest('.menu-x') || e.target.closest('a')) closeMenu();
+    });
     document.body.appendChild(el);
     requestAnimationFrame(() => el.classList.add('on'));
   }
@@ -767,10 +794,11 @@
   function renderExtra(which) {
     setTab('');
     const F = window.Fun;
-    const titles = { daily: ['Plate of the', 'Day'], bingo: ['Weekly', 'bingo'], badges: ['Your', 'badges'], map: ['US', 'map'] };
+    const titles = { rally: ['Snow day', 'rally'], daily: ['Plate of the', 'Day'], bingo: ['Weekly', 'bingo'], badges: ['Your', 'badges'], map: ['US', 'map'] };
     const [a, b] = titles[which] || titles.map;
     let body = '';
-    if (which === 'daily' && F) body = F.dailyCard();
+    if (which === 'rally' && window.Season) body = window.Season.rallyHtml();
+    else if (which === 'daily' && F) body = F.dailyCard();
     else if (which === 'bingo' && F) body = F.bingoHtml();
     else if (which === 'badges' && window.Badges) body = window.Badges.shelf(save.collected, plateIndex, catalog, true);
     else body = tileMap();
