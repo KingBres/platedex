@@ -188,6 +188,23 @@
   }
 
   // ---------- Screens ----------
+  // One state on the home list.
+  function stateRow(s) {
+    const st = stateStats(s);
+    const done = st.got === st.total;
+    const p = Math.round((st.got / st.total) * 100);
+    return `
+      <a class="state-row${lvlClass(s.id)}" href="#/state/${esc(s.id)}">
+        <span class="shield${done ? ' done' : ''}">${esc(s.id)}</span>
+        <span class="info">
+          <span class="name">${esc(s.name)}${levelOf(s.id) ? ` <i class="lvl-tag">${LEVELS[levelOf(s.id) - 1].name}</i>` : ''}</span>
+          <span class="sub"><span>${st.got} / ${st.total} spotted</span>${st.shinyTotal ? `<b>${st.shinyGot}/${st.shinyTotal} &#9733;</b>` : ''}</span>
+          <span class="meter" aria-hidden="true"><i style="width:${p}%"></i></span>
+        </span>
+        <span class="chev" aria-hidden="true">&rsaquo;</span>
+      </a>`;
+  }
+
   function renderHome() {
     setTab('states');
     const all = catalog.states.flatMap((s) => s.plates);
@@ -196,6 +213,7 @@
     const shinyGot = shinyAll.filter((p) => has(p.id)).length;
     const pct = all.length ? Math.round((got / all.length) * 100) : 0;
 
+    const az = localStorage.getItem('platedex.sort') === 'az';
     const regions = [];
     for (const s of catalog.states) {
       let r = regions.find((x) => x.name === s.region);
@@ -215,33 +233,24 @@
       ${window.Fun ? window.Fun.homeCards() : ''}
       ${tileMap()}
       ${window.Badges ? window.Badges.shelf(save.collected, plateIndex, catalog, regionOpen('Badges', 1)) : ''}
-      ${regions.map((r) => {
+      <div class="sort-toggle" role="group" aria-label="Sort states">
+        <button type="button" data-sort="region" aria-pressed="${!az}" class="${az ? '' : 'on'}">By region</button>
+        <button type="button" data-sort="az" aria-pressed="${az}" class="${az ? 'on' : ''}">A&ndash;Z</button>
+      </div>
+      ${(az ? [{ name: 'All states A–Z', states: [...catalog.states].sort((a, b) => a.name.localeCompare(b.name)) }] : regions).map((r) => {
         const rp = r.states.flatMap((s) => s.plates);
         const rGot = rp.filter((p) => has(p.id)).length;
-        const open = regionOpen(r.name, rGot);
+        const open = az ? regionOpen(r.name, 1) : regionOpen(r.name, rGot);
         return `
         <details class="region" data-region="${esc(r.name)}"${open ? ' open' : ''}>
         <summary class="section-title"><span>${esc(r.name)}</span><span class="region-count">${rGot}/${rp.length}</span></summary>
         <div class="state-list">
-          ${r.states.map((s) => {
-            const st = stateStats(s);
-            const done = st.got === st.total;
-            const p = Math.round((st.got / st.total) * 100);
-            return `
-              <a class="state-row${lvlClass(s.id)}" href="#/state/${esc(s.id)}">
-                <span class="shield${done ? ' done' : ''}">${esc(s.id)}</span>
-                <span class="info">
-                  <span class="name">${esc(s.name)}${levelOf(s.id) ? ` <i class="lvl-tag">${LEVELS[levelOf(s.id) - 1].name}</i>` : ''}</span>
-                  <span class="sub"><span>${st.got} / ${st.total} spotted</span>${st.shinyTotal ? `<b>${st.shinyGot}/${st.shinyTotal} &#9733;</b>` : ''}</span>
-                  <span class="meter" aria-hidden="true"><i style="width:${p}%"></i></span>
-                </span>
-                <span class="chev" aria-hidden="true">&rsaquo;</span>
-              </a>`;
-          }).join('')}
+          ${r.states.map(stateRow).join('')}
         </div>
         </details>`;
       }).join('')}
     `;
+    app.querySelectorAll('[data-sort]').forEach((b) => { b.onclick = () => { localStorage.setItem('platedex.sort', b.dataset.sort); const y = window.scrollY; renderHome(); window.scrollTo(0, y); }; });
     app.querySelectorAll('details.region').forEach((d) => d.addEventListener('toggle', () => {
       const m = regionPrefs(); m[d.dataset.region] = d.open; localStorage.setItem('platedex.regions', JSON.stringify(m));
     }));

@@ -716,3 +716,8 @@ button.bingo-cell { color: var(--ink); cursor: pointer; width: 100%; }
 .club-stand li.won .cs-who small::after { content: ''; }
 .cg-bar.sm { height: 18px; margin: 2px 0 0; }
 .cg-bar.sm span { font-size: 12px; line-height: 14px; }
+
+/* Home: sort states by region or A-Z */
+.sort-toggle { display: inline-flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; margin: 14px 0 2px; background: #fff; }
+.sort-toggle button { font-family: var(--cond); font-weight: 800; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; border: 0; background: none; padding: 6px 14px; color: var(--ink); cursor: pointer; }
+.sort-toggle button.on { background: var(--ink); color: #fff; }
