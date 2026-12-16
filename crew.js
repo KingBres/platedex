@@ -82,7 +82,7 @@
     for (const id of Object.keys(save.collected)) {
       if (onServer.has(id) || !known.has(id)) continue;
       delete save.collected[id]; delete save.sightings[id];
-      if (save.log) save.log = save.log.filter((e) => e.p !== id);
+      P().dropLog((e) => e.p === id);
       changed = true;
     }
     const local = Object.entries(save.collected).filter(([id]) => !onServer.has(id)).map(([plate_id, spotted_at]) => ({ user_id: uid, plate_id, spotted_at }));
@@ -120,11 +120,82 @@
     if (pushLevels && profile) await onLevels(save.levels);
     // Finished road trips go up (the database ignores ones it already has).
     for (const t of (save.trips || []).slice(0, 25)) await onTrip(t, true);
+    // Phone-only progress (log, trips, bingo, streaks, rally, settings) comes back from the account backup.
+    const { data: bk } = await sb.from('save_backups').select('data').eq('user_id', uid).maybeSingle();
+    if (bk && bk.data && mergeBackup(bk.data)) changed = true;
+    backupReady = true;
+    queueBackup(1500);
     if (window.Fun && window.Fun.recheck && changed) window.Fun.recheck();
     else if (window.Fun && window.Fun.pushScore) window.Fun.pushScore();
     P().persist();
     if (changed) P().route();
   }
+
+  // ---------- Account backup of phone-only progress ----------
+  // Plates, sightings and badges already live in their own tables. Everything else the app
+  // keeps on the phone goes here too, so a new phone (or a wiped one) gets it all back.
+  const PREF_KEYS = ['platedex.rivals', 'platedex.sort', 'platedex.theme', 'platedex.hints'];
+  let backupTimer = null; let backingUp = false; let backupReady = false;
+  function backupPayload() {
+    const s = P().save;
+    const prefs = {};
+    for (const k of PREF_KEYS) { const v = localStorage.getItem(k); if (v !== null) prefs[k] = v; }
+    return { v: 1, at: new Date().toISOString(), log: s.log || [], gone: s.gone || [], trips: s.trips || [], daily: s.daily || {},
+      bingo: s.bingo || {}, rally: s.rally || [], secrets: s.secrets || [], homeRegion: s.homeRegion || null, bonus: s.bonus || {},
+      collected: s.collected || {}, sightings: s.sightings || {}, levels: s.levels || {}, prefs };
+  }
+  // Fold a backup into this phone: everything from both sides, minus anything either side undid.
+  function mergeBackup(b) {
+    if (!b || typeof b !== 'object') return false;
+    const s = P().save; const key = P().logKey;
+    const snap = () => JSON.stringify([s.log, s.gone, s.trips, s.daily, s.secrets, s.rally, s.homeRegion]);
+    const before = snap();
+    const cutoff = new Date(Date.now() - 90 * 864e5).toISOString();
+    const gm = new Map();
+    for (const g of [...(s.gone || []), ...(Array.isArray(b.gone) ? b.gone : [])]) if (g && g.k && g.at >= cutoff && !gm.has(g.k)) gm.set(g.k, g);
+    s.gone = [...gm.values()].slice(-3000);
+    const lm = new Map();
+    for (const e of [...(Array.isArray(b.log) ? b.log : []), ...(s.log || [])]) if (e && e.p && e.t && !gm.has(key(e))) lm.set(key(e), e);
+    s.log = [...lm.values()].sort((x, y) => (x.t < y.t ? -1 : x.t > y.t ? 1 : 0)).slice(-3000);
+    const tm = new Map();
+    for (const t of [...(s.trips || []), ...(Array.isArray(b.trips) ? b.trips : [])]) if (t && t.start && !tm.has(t.start)) tm.set(t.start, t);
+    s.trips = [...tm.values()].sort((x, y) => (x.start < y.start ? 1 : -1)).slice(0, 25);
+    s.daily = Object.assign({}, (b.daily && typeof b.daily === 'object') ? b.daily : {}, s.daily || {});
+    s.rally = [...new Set([...(s.rally || []), ...(Array.isArray(b.rally) ? b.rally : [])])].sort();
+    if (!s.homeRegion && b.homeRegion) s.homeRegion = b.homeRegion;
+    for (const id of (Array.isArray(b.secrets) ? b.secrets : [])) if (!(s.secrets || []).includes(id)) P().unlockSecret(id);
+    for (const [k, v] of Object.entries(b.prefs || {})) if (PREF_KEYS.includes(k) && localStorage.getItem(k) === null) localStorage.setItem(k, v);
+    return snap() !== before;
+  }
+  function queueBackup(ms = 4000) {
+    if (!session || !backupReady) return;
+    clearTimeout(backupTimer);
+    backupTimer = setTimeout(pushBackup, ms);
+  }
+  // Read, merge, write: so two phones signed in to the same account never overwrite each other.
+  async function pushBackup() {
+    backupTimer = null;
+    if (!session || !backupReady) return;
+    if (backingUp) { queueBackup(); return; }
+    backingUp = true;
+    try {
+      const uid = session.user.id;
+      const { data, error } = await sb.from('save_backups').select('data').eq('user_id', uid).maybeSingle();
+      if (error) return; // offline: the next change tries again
+      if (data && data.data && mergeBackup(data.data)) {
+        if (window.Fun && window.Fun.recheck) window.Fun.recheck();
+        P().settleLevels();
+        P().persist();
+      }
+      const at = new Date().toISOString();
+      const { error: e2 } = await sb.from('save_backups').upsert({ user_id: uid, data: backupPayload(), updated_at: at }, { onConflict: 'user_id' });
+      if (!e2) localStorage.setItem('platedex.backedUpAt', at);
+    } catch (_) { /* offline */ } finally { backingUp = false; }
+  }
+  const hookPersist = () => { if (window.Platedex && window.Platedex.onPersist) window.Platedex.onPersist(() => { if (!backingUp) queueBackup(); }); else setTimeout(hookPersist, 50); };
+  hookPersist();
+  // Leaving the app: send anything waiting right away.
+  document.addEventListener('visibilitychange', () => { if (document.hidden && backupTimer) { clearTimeout(backupTimer); pushBackup(); } });
 
   async function sendCode(email) {
     const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
@@ -197,6 +268,7 @@
   }
 
   async function deleteAccount() {
+    backupReady = false; clearTimeout(backupTimer);
     const { error } = await sb.rpc('delete_my_account');
     if (error) throw error;
     await sb.auth.signOut({ scope: 'local' }).catch(() => {});
@@ -215,7 +287,7 @@
     } catch (_) { /* share sheet closed */ }
   }
 
-  async function signOut() { await sb.auth.signOut(); session = null; profile = null; board = null; }
+  async function signOut() { if (backupTimer) { clearTimeout(backupTimer); await pushBackup(); } backupReady = false; await sb.auth.signOut(); session = null; profile = null; board = null; }
 
   // ---------- Hooks the app calls ----------
   async function onCollect(id, when) {
@@ -967,6 +1039,6 @@ ${feedHtml(names, me)}
     get me() { return session ? session.user.id : null; },
   };
 
-  window.Crew = { enabled, init, render, party, onCollect, onUncheck, onSighting, onLevels, onTrip, onBingo, get requestCount() { return requests.length; }, get signedIn() { return Boolean(session && profile); },
+  window.Crew = { enabled, init, render, party, onCollect, onUncheck, onSighting, onLevels, onTrip, onBingo, get requestCount() { return requests.length; }, get backedUpAt() { return session && backupReady ? localStorage.getItem('platedex.backedUpAt') : null; }, get signedIn() { return Boolean(session && profile); },
     get isFounder() { return Boolean(session && founderId && founderId === session.user.id); } };
 })();

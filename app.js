@@ -22,7 +22,23 @@
     } catch (_) { /* fall through */ }
     return { collected: {}, seenIntro: false, sightings: {}, levels: {} };
   }
-  function persist() { localStorage.setItem(STORE_KEY, JSON.stringify(save)); }
+  // Every save also wakes the account backup (crew.js waits a few seconds, then uploads).
+  const persistHooks = [];
+  function persist() {
+    localStorage.setItem(STORE_KEY, JSON.stringify(save));
+    for (const fn of persistHooks) { try { fn(); } catch (_) { /* never block saving */ } }
+  }
+  // Remove spots from the log and remember them, so a backup from another phone
+  // can't bring back something you undid. Kept 90 days.
+  const logKey = (e) => `${e.p}|${e.t}|${e.k}`;
+  function dropLog(test) {
+    if (!save.log) return;
+    const gone = save.log.filter(test);
+    if (!gone.length) return;
+    save.log = save.log.filter((e) => !test(e));
+    const now = new Date().toISOString();
+    save.gone = [...(save.gone || []), ...gone.map((e) => ({ k: logKey(e), at: now }))].slice(-3000);
+  }
   const has = (id) => Boolean(save.collected[id]);
 
   // ---------- Helpers ----------
@@ -442,7 +458,7 @@
         <div class="card app-fix">
           <p><b>Plates look wrong or old?</b> Refresh the app. Your plates, name and crew stay safe.</p>
           <button class="btn" id="refresh-app">Refresh app</button>
-          <span class="app-ver">Version ${esc(appVersion())}</span>
+          <span class="app-ver">Version ${esc(appVersion())}${window.Crew && window.Crew.backedUpAt ? ` &middot; Backed up ${esc(new Date(window.Crew.backedUpAt).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}` : ''}</span>
         </div>
       </div>
     `;
@@ -520,7 +536,7 @@
     const n = Number(save.sightings[id]) || 0;
     if (!n) return;
     if (n > 1) save.sightings[id] = n - 1; else delete save.sightings[id];
-    if (save.log) { const i = save.log.map((e) => e.p + e.k).lastIndexOf(id + 'again'); if (i >= 0) save.log.splice(i, 1); }
+    if (save.log) { const i = save.log.map((e) => e.p + e.k).lastIndexOf(id + 'again'); if (i >= 0) { const ev = save.log[i]; dropLog((e) => e === ev); } }
     persist();
     if (window.Fun && window.Fun.recheck) window.Fun.recheck();
     settleLevels();
@@ -671,7 +687,7 @@
       el.querySelector('#uncheck').onclick = () => {
         delete save.collected[id]; delete save.sightings[id];
         // Unchecking means you never saw it: drop it from the log so bingo and Plate of the Day forget it too.
-        if (save.log) save.log = save.log.filter((e) => e.p !== id);
+        dropLog((e) => e.p === id);
         persist(); if (window.Fun && window.Fun.recheck) window.Fun.recheck();
         settleLevels();
         closeSheet(); route();
@@ -705,7 +721,7 @@
   let pendingSync = Promise.resolve();
   function undoCollect(id) {
     delete save.collected[id];
-    if (save.log) { const i = save.log.map((e) => e.p + e.k).lastIndexOf(id + 'new'); if (i >= 0) save.log.splice(i, 1); }
+    if (save.log) { const i = save.log.map((e) => e.p + e.k).lastIndexOf(id + 'new'); if (i >= 0) { const ev = save.log[i]; dropLog((e) => e === ev); } }
     persist(); justCollected = null;
     if (window.Fun && window.Fun.recheck) window.Fun.recheck();
     settleLevels();
@@ -932,7 +948,8 @@
     return hit;
   }
 
-  window.Platedex = { get save() { return save; }, persist, unlockSecret, route, esc, plateArt, collect, sightAgain, showPlate, has, toastMsg, GRID, settleLevels, hint, openSheet, closeSheet,
+  window.Platedex = { get save() { return save; }, persist, unlockSecret, route, esc, plateArt, collect, sightAgain, showPlate, has, toastMsg, GRID, settleLevels, hint, openSheet, closeSheet, dropLog, logKey,
+    onPersist: (fn) => persistHooks.push(fn),
     onEvent: (fn) => eventHooks.push(fn), get app() { return app; }, get plateIndex() { return plateIndex; }, get catalog() { return catalog; } };
 
   // ---------- Boot ----------

@@ -203,7 +203,10 @@ window.Fun = (() => {
     const { lines, hit } = bingoState();
     s.bingo[weekKey()] = { lines: lines.length, full: hit.every(Boolean) };
     const log = s.log || [];
+    // Days older than the log's first entry can't be checked (the log only keeps 3000 spots).
+    const oldest = log.length ? dayKey(new Date(log[0].t)) : '';
     for (const [key, id] of Object.entries(s.daily || {})) {
+      if (key < oldest) continue;
       if (log.some((e) => e.p === id && dayKey(new Date(e.t)) === key)) continue;
       delete s.daily[key];
       const hit2 = P().plateIndex[id];
