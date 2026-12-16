@@ -53,10 +53,18 @@
     if (session) {
       // The account may have been deleted on the server (for example after a reset)
       const { error } = await sb.auth.getUser();
-      if (error) { await sb.auth.signOut({ scope: 'local' }).catch(() => {}); session = null; }
+      // Only drop the sign-in when the server says the account or session is really gone.
+      // A dropped connection (bad signal, iPhone pausing the app) must never sign anyone out.
+      if (error && accountGone(error)) { await sb.auth.signOut({ scope: 'local' }).catch(() => {}); session = null; }
     }
     if (session) await afterSignIn();
     sb.auth.onAuthStateChange((_evt, s) => { session = s; if (!s) { profile = null; board = null; } });
+  }
+
+  function accountGone(error) {
+    const code = String(error.code || '');
+    if (/user_not_found|session_not_found|user_banned/.test(code)) return true;
+    return (error.status === 401 || error.status === 403) && /does not exist|not found/i.test(error.message || '');
   }
 
   async function afterSignIn() {
@@ -247,6 +255,7 @@
     const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
     if (error) throw error;
     pendingEmail = email;
+    try { localStorage.setItem('platedex.lastEmail', email); } catch (e) {}
   }
 
   async function verifyCode(code) {
@@ -849,7 +858,7 @@ ${feedHtml(names, me)}
           <p class="crew-lede">${localStorage.getItem(PENDING_ADD) ? 'You were invited to a crew! Sign in and you&rsquo;ll be friends right away.' : 'Sign in to share your dex with the crew and get on the leaderboard.'} We&rsquo;ll email you a sign-in code.</p>
           <form data-crew-form="email">
             <label for="crew-email">Email</label>
-            <input id="crew-email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+            <input id="crew-email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" value="${esc(localStorage.getItem('platedex.lastEmail') || '')}">
             <button class="btn primary" type="submit"${busy ? ' disabled' : ''}>${busy ? 'Sending&hellip;' : 'Send my code'}</button>
           </form>
         </div>`;
