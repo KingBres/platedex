@@ -205,6 +205,41 @@
        "text": "DUN·K1N"
       }
      }
+    },
+    {
+     "id": "ma-seuss",
+     "name": "Dr. Seuss",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "A standard white Massachusetts plate with the Cat in the Hat on the left and a stacked 'DR' before just 4 red numbers. Sales support the Springfield Museums, home of the Dr. Seuss museum. (Drawn here as a striped-hat nod, not the real character.)",
+     "spot": "Look for a tall red-and-white striped hat on the left and a stacked DR. Most common around Springfield.",
+     "art": {
+      "v": 2,
+      "bg": "linear-gradient(#F4F5F6,#E3E5E8)",
+      "scene": "ma-seuss",
+      "shift": "right",
+      "month": {
+       "text": "MAR"
+      },
+      "corner": "dash",
+      "state": {
+       "text": "Massachusetts",
+       "style": "script",
+       "color": "#1F6FB8"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "prefix": "DR",
+       "color": "#C8202A",
+       "font": "tall",
+       "text": "C4TS"
+      },
+      "slogan": {
+       "text": " ",
+       "style": "script",
+       "color": "#1F6FB8"
+      }
+     }
     }
    ]
   },

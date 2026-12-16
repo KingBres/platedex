@@ -910,6 +910,23 @@ window.PLATE_MOTIFS = (() => {
  <g transform="translate(14 12)"><circle r="9" fill="#fff" stroke="#C9A646" stroke-width="1.4"/><circle r="6.2" fill="none" stroke="#1C3A7A" stroke-width=".7"/><path transform="scale(1.3)" fill="#1C3A7A" d="M0 -2.4 l.7 1.6 1.8 .2 -1.4 1.2 .4 1.8 -1.5 -.9 -1.5 .9 .4 -1.8 -1.4 -1.2 1.8 -.2Z"/></g>
  <g transform="translate(186 12)"><circle r="9" fill="#fff" stroke="#C9A646" stroke-width="1.4"/><path transform="translate(-3.5 -2) scale(.6)" fill="#C8202A" d="M0 -2.4 l.7 1.6 1.8 .2 -1.4 1.2 .4 1.8 -1.5 -.9 -1.5 .9 .4 -1.8 -1.4 -1.2 1.8 -.2Z"/><path transform="translate(3.5 -2) scale(.6)" fill="#C8202A" d="M0 -2.4 l.7 1.6 1.8 .2 -1.4 1.2 .4 1.8 -1.5 -.9 -1.5 .9 .4 -1.8 -1.4 -1.2 1.8 -.2Z"/><path transform="translate(0 3) scale(.6)" fill="#C8202A" d="M0 -2.4 l.7 1.6 1.8 .2 -1.4 1.2 .4 1.8 -1.5 -.9 -1.5 .9 .4 -1.8 -1.4 -1.2 1.8 -.2Z"/></g>
  <text x="14" y="58" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="26" fill="#1C3A7A">D</text>`,
+    // Massachusetts Dr. Seuss plate (Springfield Museums): a nod, not the character. A tall
+    // red-and-white striped hat, a little lopsided, with a red bow tie under it.
+    'ma-seuss': `
+      <rect width="200" height="100" fill="#F7F7F4"/>
+      <g transform="translate(3 13) scale(.86)">
+      <g transform="rotate(-6 26 50)" stroke="#1E1E1E" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M14 66 Q12 40 15 14 Q26 10 37 14 Q40 40 38 66 Z" fill="#fff"/>
+        <path d="M14.6 56 Q26 58 37.6 56 L37.9 47 Q26 49 14 47 Z M13.6 38 Q26 40 38.4 38 L38.2 29 Q26 31 13.8 29 Z M14.6 20.5 Q26 22.5 37.4 20.5 L37 14 Q26 10 15 14 Z" fill="#D7262E"/>
+        <path d="M5 68 Q26 60 47 68 Q26 74 5 68 Z" fill="#D7262E"/>
+      </g>
+      <g stroke="#1E1E1E" stroke-width="1.6" stroke-linejoin="round" fill="#D7262E">
+        <path d="M26 80 L14 74 Q12 80 14 86 Z"/><path d="M26 80 L38 74 Q40 80 38 86 Z"/>
+        <circle cx="26" cy="80" r="3.2"/>
+      </g>
+      <path d="M44 20 l3 -3 M48 28 l4 -1 M8 24 l-3 -2" stroke="#D7262E" stroke-width="1.6" stroke-linecap="round"/>
+      </g>`,
+
     'tn-blue': `<rect width="200" height="100" fill="#1B2A5C"/>
  <rect x="3" y="3" width="194" height="94" rx="6" fill="none" stroke="#fff" stroke-width="1.2"/>
  <path d="M60 7 H143 L141 10 L147 13 L144 26 H54 L57 18 L55 14 Z" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
