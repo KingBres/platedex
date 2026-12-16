@@ -651,6 +651,37 @@
     b.onclick = openMenu;
     return b;
   }
+  // Plate text that's too wide for its plate (long names, fonts that differ by phone)
+  // gets shrunk on this device until it fits inside the edges.
+  function fitPlates(root = document) {
+    root.querySelectorAll('.plate.v2:not([data-fit])').forEach((pl) => {
+      const pr = pl.getBoundingClientRect();
+      if (!pr.width) return; // not on screen yet
+      pl.dataset.fit = '1';
+      const unit = (pl.clientWidth - 8) / 100; // 1cqi in px
+      const pad = pr.width * 0.035;
+      pl.querySelectorAll('.v2-state, .v2-serial, .v2-slogan').forEach((sp) => {
+        for (let k = 0; k < 4; k++) {
+          const range = document.createRange(); range.selectNodeContents(sp);
+          const r = range.getBoundingClientRect();
+          if (!r.width) return;
+          const box = sp.getBoundingClientRect();
+          // Serial: stay inside its own lane (it may be shifted to make room for art). Others: inside the plate.
+          const left = Math.max(pr.left + pad, sp.classList.contains('v2-serial') ? box.left : pr.left);
+          const right = Math.min(pr.right - pad, sp.classList.contains('v2-serial') ? box.right : pr.right);
+          const f = (right - left) / r.width;
+          if (f >= 1 || !unit) return;
+          const px = parseFloat(getComputedStyle(sp).fontSize) * f * 0.97;
+          sp.style.fontSize = `${(px / unit).toFixed(2)}cqi`;
+        }
+      });
+    });
+  }
+  let fitQueued = false;
+  const queueFit = () => { if (fitQueued) return; fitQueued = true; requestAnimationFrame(() => { fitQueued = false; fitPlates(); }); };
+  new MutationObserver(queueFit).observe(document.body, { childList: true, subtree: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { document.querySelectorAll('.plate[data-fit]').forEach((x) => { delete x.dataset.fit; x.querySelectorAll('[style*="cqi"]').forEach((sp) => { sp.style.fontSize = ''; }); }); fitPlates(); });
+
   // Every screen draws its own top bar; swap the Platedex tag for the menu button wherever it appears.
   new MutationObserver(() => app.querySelectorAll('.topbar .brand').forEach((x) => x.replaceWith(burger())))
     .observe(app, { childList: true, subtree: true });
