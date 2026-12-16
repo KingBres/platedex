@@ -13,6 +13,7 @@
         { tag: 'new', text: 'See which club your friends are in, right on their card. The little ? buttons explain the rules.' },
         { tag: 'new', text: 'Winter look and the Snow Day Rally: open a door every day until Jan 6 to win winter gear.', href: '#/extras/rally' },
         { tag: 'fix', text: 'You won\u2019t get signed out at random anymore.' },
+        { tag: 'fix', text: 'Flipping a found plate no longer shows the front through the back on iPhone.' },
         { tag: 'fix', text: 'Unchecking a plate by mistake now takes back the points it gave.' },
       ],
     },

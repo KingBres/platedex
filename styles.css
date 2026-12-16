@@ -986,3 +986,9 @@ body.winter .confetti i { width: 9px; height: 9px; border-radius: 50%; backgroun
 .news-page { background: var(--card); border-radius: 14px; padding: 4px 14px 10px; box-shadow: 0 2px 0 rgba(31,42,68,.12); }
 .sheet .news { max-height: 72vh; overflow-y: auto; }
 .sheet .news .news-ok { position: sticky; bottom: 0; }
+/* iPhone Safari lets the front's layered text show through backface-visibility,
+   so swap which face is visible at the halfway point of the turn as well. */
+.flip-front { visibility: visible; transition: visibility 0s linear .25s; }
+.flip-back { visibility: hidden; transition: visibility 0s linear .25s; }
+.flip.flipped .flip-front { visibility: hidden; }
+.flip.flipped .flip-back { visibility: visible; }
