@@ -501,6 +501,35 @@
     if (!quiet) toastMsg(`+1 ${plateIndex[id].plate.name} (${plateIndex[id].state.id})`);
   }
 
+  // Take back one "+1" (a mis-tap). Everything it earned goes back down too.
+  function unSight(id) {
+    const n = Number(save.sightings[id]) || 0;
+    if (!n) return;
+    if (n > 1) save.sightings[id] = n - 1; else delete save.sightings[id];
+    if (save.log) { const i = save.log.map((e) => e.p + e.k).lastIndexOf(id + 'again'); if (i >= 0) save.log.splice(i, 1); }
+    persist();
+    if (window.Fun && window.Fun.recheck) window.Fun.recheck();
+    settleLevels();
+    if (window.Crew && window.Crew.onSighting) window.Crew.onSighting(id, Number(save.sightings[id]) || 0);
+  }
+
+  // After an undo: a state can't keep stars its points no longer pay for.
+  function settleLevels() {
+    if (!catalog) return;
+    let changed = false;
+    for (const st of catalog.states) {
+      let lvl = levelOf(st.id);
+      if (!lvl) continue;
+      const earned = st.plates.reduce((a, p) => a + (has(p.id) ? (Number(save.sightings[p.id]) || 0) : 0), 0) + (Number((save.bonus || {})[st.id]) || 0);
+      while (lvl > 0 && earned < spentFor(lvl)) lvl -= 1;
+      if (lvl !== levelOf(st.id)) { if (lvl) save.levels[st.id] = lvl; else delete save.levels[st.id]; changed = true; }
+    }
+    if (changed) {
+      persist();
+      if (window.Crew && window.Crew.onLevels) window.Crew.onLevels(save.levels).catch(() => {});
+    }
+  }
+
   // Everything you spot goes in a little log on this phone (never your location, just plate + time).
   // Road trips, the weekly bingo card and the plate of the day all read from it.
   function logEvent(id, kind) {
@@ -534,23 +563,33 @@
       <p class="empty">Spotted ${when.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</p>
       <div class="again"><button class="btn" id="again">+1 Saw it again</button><span id="again-n">${sightLabel(id)}</span></div>
       <p class="ptier-line" id="ptier-line">${tierLine(id)}</p>
+      <button class="linkish" id="unsight" type="button"${Number(save.sightings[id]) ? '' : ' hidden'}>Oops, take back one sighting</button>
       <div class="actions"><button class="btn quiet" id="uncheck">Uncheck</button><button class="btn primary" data-close>Done</button></div>
     `, (el) => {
       el.querySelector('#again').onclick = () => {
         sightAgain(id, { quiet: true });
         el.querySelector('#again-n').textContent = sightLabel(id);
         el.querySelector('#ptier-line').innerHTML = tierLine(id);
+        el.querySelector('#unsight').hidden = false;
         const b = el.querySelector('#again'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
         if (!el.dataset.again) {
           el.dataset.again = '1';
           sheetRoot.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => route()));
         }
       };
+      el.querySelector('#unsight').onclick = () => {
+        unSight(id);
+        el.querySelector('#again-n').textContent = sightLabel(id);
+        el.querySelector('#ptier-line').innerHTML = tierLine(id);
+        el.querySelector('#unsight').hidden = !Number(save.sightings[id]);
+        if (!el.dataset.again) { el.dataset.again = '1'; sheetRoot.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => route())); }
+      };
       el.querySelector('#uncheck').onclick = () => {
         delete save.collected[id]; delete save.sightings[id];
         // Unchecking means you never saw it: drop it from the log so bingo and Plate of the Day forget it too.
         if (save.log) save.log = save.log.filter((e) => e.p !== id);
         persist(); if (window.Fun && window.Fun.recheck) window.Fun.recheck();
+        settleLevels();
         closeSheet(); route();
         if (window.Crew) window.Crew.onUncheck(id).catch(() => {});
       };
@@ -585,11 +624,22 @@
     if (save.log) { const i = save.log.map((e) => e.p + e.k).lastIndexOf(id + 'new'); if (i >= 0) save.log.splice(i, 1); }
     persist(); justCollected = null;
     if (window.Fun && window.Fun.recheck) window.Fun.recheck();
+    settleLevels();
     route();
     if (window.Crew) pendingSync = pendingSync.then(() => window.Crew.onUncheck(id)).catch(() => {});
   }
 
   let toastTimer = null;
+  function plusToast(id) {
+    document.querySelectorAll('.toast').forEach((t) => t.remove());
+    clearTimeout(toastTimer);
+    const t = document.createElement('div');
+    t.className = 'toast'; t.setAttribute('role', 'status');
+    t.innerHTML = `<span>+1 ${esc(plateIndex[id].plate.name)} (${esc(plateIndex[id].state.id)})</span><button type="button">Undo</button>`;
+    document.body.appendChild(t);
+    t.querySelector('button').onclick = () => { t.remove(); clearTimeout(toastTimer); unSight(id); const y = window.scrollY; route(); window.scrollTo(0, y); };
+    toastTimer = setTimeout(() => t.remove(), 5000);
+  }
   function undoToast(id, gear) {
     document.querySelectorAll('.toast').forEach((t) => t.remove());
     clearTimeout(toastTimer);
@@ -749,9 +799,10 @@
       e.preventDefault(); e.stopPropagation();
       const id = plus.dataset.plus;
       const before = plateTier(id);
-      sightAgain(id);
+      sightAgain(id, { quiet: true });
       const after = plateTier(id);
       const y = window.scrollY; route(); window.scrollTo(0, y);
+      plusToast(id);
       if (after > before) {
         setTimeout(() => { toastMsg(`${plateIndex[id].plate.name} reached ${PLATE_TIERS[after - 1].name}! Seen ${plateCount(id)} times.`); if (window.Trip) window.Trip.confetti(); }, 200);
       }
