@@ -444,6 +444,7 @@
       <div class="hero"><h1>Honor <span>code</span></h1></div>
       <div class="info-list">
         ${honorCard()}
+        ${window.Install && !window.Install.installed() ? `<h3 class="ins-h">Add to home screen</h3>${window.Install.card()}` : ''}
         <div class="card">
           <div class="legend">
             <span class="rarity">Common</span><span>Everywhere. The current plate.</span>
@@ -465,6 +466,7 @@
       </div>
     `;
     document.getElementById('replay-intro').onclick = showIntro;
+    if (window.Install) window.Install.wire(app);
     document.getElementById('refresh-app').onclick = refreshApp;
     document.getElementById('reset').onclick = () => {
       if (!n) return;
@@ -858,6 +860,7 @@
     const states = catalog ? catalog.states.filter((s) => s.plates.some((p) => has(p.id))).length : 0;
     return [
       ...(window.News ? window.News.menuItems() : []),
+      ...(window.Install ? window.Install.menuItems() : []),
       ...(window.Season ? window.Season.menuItems() : []),
       ...(window.Passport ? window.Passport.menuItems() : []),
       ['trip', '#/trip', 'Road trip', trip ? 'In progress' : `${(save.trips || []).length} trip${(save.trips || []).length === 1 ? '' : 's'}`],
@@ -944,10 +947,11 @@
   function renderExtra(which) {
     setTab('');
     const F = window.Fun;
-    const titles = { news: ['What\u2019s', 'new'], passport: ['Pass', 'port'], rally: ['Snow day', 'rally'], daily: ['Plate of the', 'Day'], bingo: ['Weekly', 'bingo'], badges: ['Your', 'badges'], map: ['US', 'map'] };
+    const titles = { install: ['Add to', 'home screen'], news: ['What\u2019s', 'new'], passport: ['Pass', 'port'], rally: ['Snow day', 'rally'], daily: ['Plate of the', 'Day'], bingo: ['Weekly', 'bingo'], badges: ['Your', 'badges'], map: ['US', 'map'] };
     const [a, b] = titles[which] || titles.map;
     let body = '';
-    if (which === 'news' && window.News) { body = window.News.html(); window.News.markSeen(); }
+    if (which === 'install' && window.Install) body = window.Install.card();
+    else if (which === 'news' && window.News) { body = window.News.html(); window.News.markSeen(); }
     else if (which === 'passport' && window.Passport) body = window.Passport.html();
     else if (which === 'rally' && window.Season) body = window.Season.rallyHtml();
     else if (which === 'daily' && F) body = F.dailyCard();
@@ -959,6 +963,7 @@
       <div class="hero hero-hint"><h1>${esc(a)} <span>${esc(b)}</span></h1>${hint(which)}</div>
       <div class="extra-body">${body}</div>`;
     app.querySelectorAll('.extra-body details').forEach((d) => { d.open = true; });
+    if (which === 'install' && window.Install) window.Install.wire(app);
   }
 
   function route() {
@@ -1048,6 +1053,7 @@
       route();
       if (!save.seenIntro) showIntro();
       if (window.News) window.News.maybeShow();
+      if (window.Install) window.Install.maybeNudge();
       if (window.Crew) window.Crew.init().catch(() => {});
     })
     .catch(() => { app.innerHTML = '<p class="empty">Couldn&rsquo;t load the plates. Check your connection and reopen Platedex.</p>'; });
