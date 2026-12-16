@@ -2376,10 +2376,10 @@
        "color": "#2E8A5A"
       },
       "serial": {
-       "pattern": "LLL DLL",
+       "pattern": "LLL DLL",
        "color": "#2E6A4A",
        "font": "tall sm",
-       "text": "M4N 1C"
+       "text": "M4N 1C"
       },
       "slogan": {
        "text": "Sunshine State",
@@ -3121,7 +3121,7 @@
       "scene": "oh-sunburst",
       "state": {
        "text": "Ohio",
-       "style": "script",
+       "style": "script sm",
        "color": "#FFFFFF"
       },
       "serial": {

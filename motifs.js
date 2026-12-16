@@ -369,9 +369,9 @@ window.PLATE_MOTIFS = (() => {
     'vt-deer': `
       <defs><linearGradient id="vtband" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C9A0"/><stop offset="1" stop-color="#FBF1E4"/></linearGradient></defs>
       <rect width="200" height="100" fill="#fff"/>
-      <rect width="200" height="22" fill="url(#vtband)"/>
-      <path d="M0 27 L0 22 L14 19 L26 21 L40 17 L58 20 L72 18 L92 21 L110 16 L128 20 L146 17 L162 20 L180 18 L200 20 V27 Z" fill="#1F6B3A"/>
-      <rect x="3" y="26" width="194" height="52" rx="3" fill="#1F6B3A"/>
+      <rect width="200" height="27" fill="url(#vtband)"/>
+      <path transform="translate(0 5)" d="M0 27 L0 22 L14 19 L26 21 L40 17 L58 20 L72 18 L92 21 L110 16 L128 20 L146 17 L162 20 L180 18 L200 20 V27 Z" fill="#1F6B3A"/>
+      <rect x="3" y="30" width="194" height="48" rx="3" fill="#1F6B3A"/>
       <rect x="0" y="80" width="200" height="20" fill="#1F55B8"/>
       <path d="M10 78 L12 62 C10 56 12 50 16 46 L14 40 C10 38 8 36 10 34 C14 36 16 36 18 36 L22 36 C24 36 26 36 30 34 C32 36 30 38 26 40 L24 46 C28 50 30 56 28 62 L30 78 Z" fill="#7A5634"/>
       <path d="M16 54 Q20 60 24 54 L24 66 Q20 70 16 66 Z" fill="#F3EEE4"/>
@@ -382,9 +382,9 @@ window.PLATE_MOTIFS = (() => {
     'vt-loon': `
       <defs><linearGradient id="vtband" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C9A0"/><stop offset="1" stop-color="#FBF1E4"/></linearGradient></defs>
       <rect width="200" height="100" fill="#fff"/>
-      <rect width="200" height="22" fill="url(#vtband)"/>
-      <path d="M0 27 L0 22 L14 19 L26 21 L40 17 L58 20 L72 18 L92 21 L110 16 L128 20 L146 17 L162 20 L180 18 L200 20 V27 Z" fill="#1F6B3A"/>
-      <rect x="3" y="26" width="194" height="52" rx="3" fill="#1F6B3A"/>
+      <rect width="200" height="27" fill="url(#vtband)"/>
+      <path transform="translate(0 5)" d="M0 27 L0 22 L14 19 L26 21 L40 17 L58 20 L72 18 L92 21 L110 16 L128 20 L146 17 L162 20 L180 18 L200 20 V27 Z" fill="#1F6B3A"/>
+      <rect x="3" y="30" width="194" height="48" rx="3" fill="#1F6B3A"/>
       <rect x="0" y="80" width="200" height="20" fill="#1F55B8"/>
       <path d="M8 78 C6 66 10 56 18 52 C16 46 18 38 24 36 C30 34 36 38 38 42 L54 46 L38 48 C36 52 34 56 36 60 C40 66 42 72 40 78 Z" fill="#1A1E1F"/>
       <path d="M38 42 L54 46 L38 47 Z" fill="#2E3436"/>
@@ -396,9 +396,9 @@ window.PLATE_MOTIFS = (() => {
     'vt-catamount': `
       <defs><linearGradient id="vtband" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C9A0"/><stop offset="1" stop-color="#FBF1E4"/></linearGradient></defs>
       <rect width="200" height="100" fill="#fff"/>
-      <rect width="200" height="22" fill="url(#vtband)"/>
-      <path d="M0 27 L0 22 L14 19 L26 21 L40 17 L58 20 L72 18 L92 21 L110 16 L128 20 L146 17 L162 20 L180 18 L200 20 V27 Z" fill="#1F6B3A"/>
-      <rect x="3" y="26" width="194" height="52" rx="3" fill="#1F6B3A"/>
+      <rect width="200" height="27" fill="url(#vtband)"/>
+      <path transform="translate(0 5)" d="M0 27 L0 22 L14 19 L26 21 L40 17 L58 20 L72 18 L92 21 L110 16 L128 20 L146 17 L162 20 L180 18 L200 20 V27 Z" fill="#1F6B3A"/>
+      <rect x="3" y="30" width="194" height="48" rx="3" fill="#1F6B3A"/>
       <rect x="0" y="80" width="200" height="20" fill="#1F55B8"/>
       <path d="M6 78 C4 66 6 56 10 50 C8 44 10 38 14 34 L13 27 L18 31 C22 30 26 30 30 31 L35 27 L34 34 C38 38 40 44 38 50 C42 56 44 66 42 78 Z" fill="#B8865A"/>
       <path d="M17 46 Q24 52 31 46 Q30 54 24 56 Q18 54 17 46 Z" fill="#F0E2CC"/>
@@ -667,7 +667,7 @@ window.PLATE_MOTIFS = (() => {
     // Sunburst (2004-2009): red top band, white sunburst rising from pale clouds, blue and red stripes below
     'oh-sunburst': `
       <rect width="200" height="100" fill="#fff"/>
-      <rect width="200" height="18" fill="#C8202A"/>
+      <rect width="200" height="22" fill="#C8202A"/>
       <g stroke="#C9DDF0" stroke-width="2">${[...Array(13)].map((_, i) => { const a = Math.PI * (i / 12); return `<path d="M${100 - Math.cos(a) * 20} ${76 - Math.sin(a) * 20} L${100 - Math.cos(a) * 56} ${76 - Math.sin(a) * 56}"/>`; }).join('')}</g>
       <path d="M80 76 A20 20 0 0 1 120 76 Z" fill="none" stroke="#C9DDF0" stroke-width="2"/>
       <path d="M0 76 C30 70 60 74 100 72 C140 70 170 74 200 72 V80 H0 Z" fill="#E6EEF6"/>
@@ -767,8 +767,8 @@ window.PLATE_MOTIFS = (() => {
     // ---------- Southeast and Midwest batch 2: FL, AL, MS, TN, KY, IN, IL, MI (from licenseplates.cc references, Dec 2026) ----------
     'fl-orange': `<rect width="200" height="100" fill="#fff"/>
  <path d="M70 20 H118 L120 26 L106 30 L104 28 L90 28 L86 26 L72 27 Z M104 28 C114 34 122 46 126 58 C130 70 128 82 122 88 C116 84 112 76 108 68 C104 60 102 44 98 36 C96 32 100 30 104 28 Z" fill="#2E8A5A"/>
- <circle cx="93" cy="58" r="11" fill="#F5962A"/><circle cx="112" cy="50" r="10" fill="#F5962A"/>
- <g fill="#fff"><circle cx="103" cy="56" r="3"/><circle cx="98" cy="53" r="2.4"/><circle cx="108" cy="60" r="2.4"/></g><path d="M94 46 q4 -6 10 -4" stroke="#2E6A3A" stroke-width="1.6" fill="none"/>`,
+ <ellipse cx="100" cy="56" rx="7" ry="9" fill="#F5962A" stroke="#C86E14" stroke-width=".8"/><ellipse cx="97.5" cy="52" rx="1.6" ry="2.4" fill="#FFC47A"/>
+ <path d="M100 47 q-1 -4 1 -6" stroke="#2E6A3A" stroke-width="1.4" fill="none"/><path d="M101 44 q6 -6 11 -2 q-5 4 -11 2 Z" fill="#2E8A5A"/>`,
     'fl-manatee': `<defs><linearGradient id="flmn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2EFA0"/><stop offset=".25" stop-color="#9CCBEA"/><stop offset="1" stop-color="#2E7FC8"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#flmn)"/>
  <g fill="#fff" opacity=".35">${[...Array(7)].map((_, i) => `<path d="M100 20 L${20 + i * 27} 100 L${30 + i * 27} 100 Z"/>`).join('')}</g>
