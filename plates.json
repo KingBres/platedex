@@ -240,6 +240,76 @@
        "color": "#1F6FB8"
       }
      }
+    },
+    {
+     "id": "ma-bruins",
+     "name": "Bruins",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "A white Massachusetts plate with the Bruins logo on the left and a stacked BR before 4 red numbers. Sales support youth hockey through the Boston Bruins Foundation. (Drawn here as a black-and-gold nod, not the real logo.)",
+     "spot": "Look for black and gold on the left, a stacked BR, and 'Invest in Youth Hockey' along the bottom.",
+     "art": {
+      "v": 2,
+      "bg": "linear-gradient(#F4F5F6,#E3E5E8)",
+      "scene": "ma-bruins",
+      "shift": "right",
+      "month": {
+       "text": "JAN"
+      },
+      "corner": "dash",
+      "state": {
+       "text": "Massachusetts",
+       "style": "script",
+       "color": "#1F6FB8"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "prefix": "BR",
+       "color": "#C8202A",
+       "font": "tall",
+       "text": "B34R"
+      },
+      "slogan": {
+       "text": "Invest in Youth Hockey",
+       "style": "script",
+       "color": "#1F6FB8"
+      }
+     }
+    },
+    {
+     "id": "ma-celtics",
+     "name": "Celtics",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "A white Massachusetts plate with the Celtics logo on the left and a stacked CR before 4 red numbers. Sales support Boston Children's Hospital through the Celtics Shamrock Foundation. (Drawn here as a shamrock-and-basketball nod, not the real logo.)",
+     "spot": "Look for a green shamrock on the left, a stacked CR, and 'Boston Children's Hospital' along the bottom.",
+     "art": {
+      "v": 2,
+      "bg": "linear-gradient(#F4F5F6,#E3E5E8)",
+      "scene": "ma-celtics",
+      "shift": "right",
+      "month": {
+       "text": "JAN"
+      },
+      "corner": "dash",
+      "state": {
+       "text": "Massachusetts",
+       "style": "script",
+       "color": "#1F6FB8"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "prefix": "CR",
+       "color": "#C8202A",
+       "font": "tall",
+       "text": "B4NR"
+      },
+      "slogan": {
+       "text": "Boston Children’s Hospital",
+       "style": "script",
+       "color": "#1F6FB8"
+      }
+     }
     }
    ]
   },

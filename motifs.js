@@ -927,6 +927,36 @@ window.PLATE_MOTIFS = (() => {
       <path d="M44 20 l3 -3 M48 28 l4 -1 M8 24 l-3 -2" stroke="#D7262E" stroke-width="1.6" stroke-linecap="round"/>
       </g>`,
 
+    'ma-bruins': `
+      <rect width="200" height="100" fill="#F7F7F4"/>
+      <g transform="translate(26 50)" stroke="#1E1E1E" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M-18 -22 L10 22 L17 22 L17 26 L7 26 L-21 -19 Z" fill="#1E1E1E"/>
+        <path d="M18 -22 L-10 22 L-17 22 L-17 26 L-7 26 L21 -19 Z" fill="#F2B51E"/>
+        <circle r="15" fill="#F2B51E"/>
+        <circle r="11.5" fill="#fff" stroke-width="1.4"/>
+        <g fill="#1E1E1E" stroke="none">
+          <path d="M-5.5 2 Q-6.5 8.5 0 9 Q6.5 8.5 5.5 2 Q0 -2.5 -5.5 2 Z"/>
+          <ellipse cx="-7" cy="-3" rx="2.2" ry="2.8" transform="rotate(-25 -7 -3)"/>
+          <ellipse cx="-2.6" cy="-6.6" rx="2.2" ry="2.9"/>
+          <ellipse cx="2.6" cy="-6.6" rx="2.2" ry="2.9"/>
+          <ellipse cx="7" cy="-3" rx="2.2" ry="2.8" transform="rotate(25 7 -3)"/>
+        </g>
+      </g>`,
+
+    'ma-celtics': `
+      <rect width="200" height="100" fill="#F7F7F4"/>
+      <g transform="translate(26 48)" stroke="#1E1E1E" stroke-width="1.8" stroke-linejoin="round">
+        <circle cx="5" cy="14" r="15" fill="#E77B2A"/>
+        <path d="M-10 14 Q5 9 20 14 M5 -1 Q0 14 5 29 M-6 3 Q5 12 16 3 M-6 25 Q5 16 16 25" fill="none" stroke-width="1.4"/>
+        <g fill="#1B8A3E" transform="translate(-4 -8) rotate(-12)">
+          <path d="M0 0 C-12 -4 -14 -18 -4 -18 C0 -18 1 -12 0 0 Z"/>
+          <path d="M0 0 C12 -4 14 -18 4 -18 C0 -18 -1 -12 0 0 Z"/>
+          <path d="M0 0 C-10 2 -14 14 -6 16 C-2 16 0 10 0 0 Z"/>
+          <path d="M0 0 C10 2 14 14 6 16 C2 16 0 10 0 0 Z"/>
+          <path d="M0 2 Q3 14 9 22" fill="none" stroke="#1B8A3E" stroke-width="3"/>
+        </g>
+      </g>`,
+
     'tn-blue': `<rect width="200" height="100" fill="#1B2A5C"/>
  <rect x="3" y="3" width="194" height="94" rx="6" fill="none" stroke="#fff" stroke-width="1.2"/>
  <path d="M60 7 H143 L141 10 L147 13 L144 26 H54 L57 18 L55 14 Z" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>

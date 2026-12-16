@@ -6,6 +6,7 @@
     {
       day: '2026-12-16',
       items: [
+        { tag: 'plate', text: 'Two new Massachusetts plates: Bruins and Celtics, both found by Lisa.', href: '#/state/MA' },
         { tag: 'plate', text: 'New Massachusetts plate: Dr. Seuss. Suggested by King Bres, our first plate found by a player.', href: '#/state/MA' },
         { tag: 'new', text: 'Missing a plate? Suggest it from the bottom of any state page. If it gets drawn, you get credit on the plate and the Finder tee.' },
         { tag: 'new', text: 'Passport: turn it on and get a stamp the first time you\u2019re in a new state. Only the state name is saved, never where you are.', href: '#/extras/passport' },
