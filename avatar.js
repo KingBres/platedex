@@ -16,7 +16,7 @@
     glasses: [['none', 'None'], ['round', 'Round'], ['square', 'Square'], ['aviators', 'Aviators', 'p10'], ['gold', 'Gold shades', 's3'], ['goggles', 'Snow goggles', 'w7']],
     facial: [['none', 'None'], ['stubble', 'Stubble'], ['mustache', 'Mustache'], ['goatee', 'Goatee'], ['beard', 'Full beard']],
     shirt: [['tee', 'Tee'], ['polo', 'Polo'], ['hoodie', 'Hoodie'], ['flannel', 'Flannel', 'ne'], ['varsity', 'Varsity jacket', 'p20'],
-      ['platetee', 'Plate tee', 'p35'], ['racing', 'Racing jacket', 'p50'], ['shiny', 'Shiny bomber', 's1'], ['seasonjacket', 'Season champ jacket', 'award'], ['sweater', 'Ugly sweater', 'w12']],
+      ['platetee', 'Plate tee', 'p35'], ['racing', 'Racing jacket', 'p50'], ['shiny', 'Shiny bomber', 's1'], ['seasonjacket', 'Season champ jacket', 'award'], ['sweater', 'Ugly sweater', 'w12'], ['roadjacket', 'Road warrior jacket', 'pp10']],
     hat: [['none', 'None'], ['beanie', 'Beanie'], ['trucker', 'Road trip cap', 'p5'], ['bucket', 'Bucket hat', 'state'], ['crown', 'Crown', 'award'], ['clubcap', 'Club cap', 'award'], ['earmuffs', 'Earmuffs', 'w3']],
   };
 
@@ -34,6 +34,7 @@
     w3: { label: 'Catch 3 snowflakes in the Snow Day Rally', test: (s) => s.flakes >= 3 },
     w7: { label: 'Catch 7 snowflakes in the Snow Day Rally', test: (s) => s.flakes >= 7 },
     w12: { label: 'Catch 12 snowflakes in the Snow Day Rally', test: (s) => s.flakes >= 12 },
+    pp10: { label: 'Get 10 Passport stamps', test: (s) => s.stamps >= 10 },
     award: { label: 'Awarded by King Bres', test: () => false },
   };
 
@@ -45,6 +46,7 @@
       plates: ids.length,
       shinies: ids.filter((id) => plateIndex[id].plate.rarity === 'shiny').length,
       neStates: ne.size, fullState, founder: Boolean(founder),
+      stamps: window.Passport ? window.Passport.count() : 0,
       flakes: window.Season && window.Season.flakes ? Math.max(window.Season.flakes(), ((window.Platedex && window.Platedex.save.rally) || []).length) : 0,
     };
   }
@@ -176,6 +178,10 @@
       case 'seasonjacket':
         fill = '#1F2A44';
         extra = `<g clip-path="url(#b${id})"><path d="M20 70 L34 70 L80 101 L64 101 Z" fill="#E0B02A"/></g><path d="M40 75 Q50 83 60 75" fill="none" stroke="#E0B02A" stroke-width="3"/><g fill="#E0B02A"><path d="M66 82 l1.6 3.4 l3.7 .4 l-2.8 2.5 l.8 3.6 l-3.3 -1.9 l-3.3 1.9 l.8 -3.6 l-2.8 -2.5 l3.7 -.4 Z"/></g>`; break;
+      case 'roadjacket':
+        // Denim jacket covered in sewn-on state patches.
+        fill = '#3F5F8F';
+        extra = `<path d="M40 75 L50 90 L60 75" fill="none" stroke="#E7D7A8" stroke-width="2.6"/><path d="M50 90 L50 101" stroke="${INK}" stroke-width="1.8"/><rect x="23" y="84" width="11" height="9" rx="1.5" fill="#C8312B" ${S} stroke-width="1.4" transform="rotate(-8 28 88)"/><circle cx="68" cy="86" r="5" fill="#F2C230" ${S} stroke-width="1.4"/><path d="M62 94 l5 -3 l5 3 l-2 5 h-6 Z" fill="#2E7D4F" ${S} stroke-width="1.4"/><path d="M27 97 h8" stroke="#E7D7A8" stroke-width="1.6" stroke-dasharray="2 1.5"/>`; break;
       case 'sweater': {
         // Knitted on purpose: zigzag bands, a lopsided tree and dots that don't quite line up.
         let zz = '';

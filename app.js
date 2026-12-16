@@ -625,6 +625,12 @@
       'End it to get a postcard you can share. Your crew sees how many plates and states, never where.',
       'Riding together? Start a party and share the code. Everyone logs on one board, and whoever logs a plate first calls it.',
       'Tap <b>I saw it</b> on a carmate&rsquo;s plate to confirm it. Confirmed plates count double in rivals and clubs.']],
+    passport: ['Passport', [
+      'Turn it on and, while Platedex is open, your phone checks which state you&rsquo;re in.',
+      'Your first time in a state, it stamps your Passport. You can&rsquo;t stamp by hand.',
+      'Only the state name and the date are saved. Your location is never stored or sent anywhere.',
+      'Rewards: 5 states for a badge, 10 for the Road warrior jacket, 25 to unlock a secret shiny.',
+      'It can&rsquo;t run in the background, so keep Platedex open when you cross a state line.']],
     badges: ['Badges', [
       'Road-sign badges for milestones like your first shiny or a whole region.',
       'They&rsquo;re worked out from your dex, so they come and go with your plates.']],
@@ -801,6 +807,7 @@
     const states = catalog ? catalog.states.filter((s) => s.plates.some((p) => has(p.id))).length : 0;
     return [
       ...(window.Season ? window.Season.menuItems() : []),
+      ...(window.Passport ? window.Passport.menuItems() : []),
       ['trip', '#/trip', 'Road trip', trip ? 'In progress' : `${(save.trips || []).length} trip${(save.trips || []).length === 1 ? '' : 's'}`],
       F && ['daily', '#/extras/daily', 'Plate of the Day', daily ? 'Done today' : `Streak ${F.streak()}`],
       F && ['bingo', '#/extras/bingo', 'Weekly bingo', `${bingo.hit.filter(Boolean).length}/9 squares`],
@@ -885,10 +892,11 @@
   function renderExtra(which) {
     setTab('');
     const F = window.Fun;
-    const titles = { rally: ['Snow day', 'rally'], daily: ['Plate of the', 'Day'], bingo: ['Weekly', 'bingo'], badges: ['Your', 'badges'], map: ['US', 'map'] };
+    const titles = { passport: ['Pass', 'port'], rally: ['Snow day', 'rally'], daily: ['Plate of the', 'Day'], bingo: ['Weekly', 'bingo'], badges: ['Your', 'badges'], map: ['US', 'map'] };
     const [a, b] = titles[which] || titles.map;
     let body = '';
-    if (which === 'rally' && window.Season) body = window.Season.rallyHtml();
+    if (which === 'passport' && window.Passport) body = window.Passport.html();
+    else if (which === 'rally' && window.Season) body = window.Season.rallyHtml();
     else if (which === 'daily' && F) body = F.dailyCard();
     else if (which === 'bingo' && F) body = F.bingoHtml();
     else if (which === 'badges' && window.Badges) body = window.Badges.shelf(save.collected, plateIndex, catalog, true);

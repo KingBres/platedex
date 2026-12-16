@@ -142,13 +142,14 @@
     for (const k of PREF_KEYS) { const v = localStorage.getItem(k); if (v !== null) prefs[k] = v; }
     return { v: 1, at: new Date().toISOString(), log: s.log || [], gone: s.gone || [], trips: s.trips || [], daily: s.daily || {},
       bingo: s.bingo || {}, rally: s.rally || [], secrets: s.secrets || [], homeRegion: s.homeRegion || null, bonus: s.bonus || {},
-      collected: s.collected || {}, sightings: s.sightings || {}, levels: s.levels || {}, prefs };
+      collected: s.collected || {}, sightings: s.sightings || {}, levels: s.levels || {}, prefs,
+      stamps: (s.passport && s.passport.stamps) || {} };
   }
   // Fold a backup into this phone: everything from both sides, minus anything either side undid.
   function mergeBackup(b) {
     if (!b || typeof b !== 'object') return false;
     const s = P().save; const key = P().logKey;
-    const snap = () => JSON.stringify([s.log, s.gone, s.trips, s.daily, s.secrets, s.rally, s.homeRegion]);
+    const snap = () => JSON.stringify([s.log, s.gone, s.trips, s.daily, s.secrets, s.rally, s.homeRegion, s.passport && s.passport.stamps]);
     const before = snap();
     const cutoff = new Date(Date.now() - 90 * 864e5).toISOString();
     const gm = new Map();
@@ -163,6 +164,12 @@
     s.daily = Object.assign({}, (b.daily && typeof b.daily === 'object') ? b.daily : {}, s.daily || {});
     s.rally = [...new Set([...(s.rally || []), ...(Array.isArray(b.rally) ? b.rally : [])])].sort();
     if (!s.homeRegion && b.homeRegion) s.homeRegion = b.homeRegion;
+    // Passport stamps: every state from either phone, keeping the earliest date.
+    if (b.stamps && typeof b.stamps === 'object') {
+      s.passport = s.passport || { on: false, stamps: {} };
+      s.passport.stamps = s.passport.stamps || {};
+      for (const [st, d] of Object.entries(b.stamps)) if (/^[A-Z]{2}$/.test(st) && /^\d{4}-\d\d-\d\d$/.test(d) && (!s.passport.stamps[st] || d < s.passport.stamps[st])) s.passport.stamps[st] = d;
+    }
     for (const id of (Array.isArray(b.secrets) ? b.secrets : [])) if (!(s.secrets || []).includes(id)) P().unlockSecret(id);
     for (const [k, v] of Object.entries(b.prefs || {})) if (PREF_KEYS.includes(k) && localStorage.getItem(k) === null) localStorage.setItem(k, v);
     return snap() !== before;

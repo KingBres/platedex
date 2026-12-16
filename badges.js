@@ -23,6 +23,7 @@ window.Badges = (() => {
     { id: 'rare5', name: 'Antique Dealer', how: 'Spot 5 rare plates', shape: 'diamond', mark: '5', test: (s) => s.rare >= 5 },
     { id: 'shiny1', name: 'Shiny Hunter', how: 'Find a shiny', shape: 'circle', mark: '★', test: (s) => s.shinies >= 1 },
     { id: 'shiny5', name: 'Chrome Collector', how: 'Find 5 shinies', shape: 'circle', mark: '5★', test: (s) => s.shinies >= 5 },
+    { id: 'pp5', name: 'Stamp Collector', how: 'Get 5 Passport stamps', shape: 'rect', mark: '5', test: (s) => s.stamps >= 5 },
   ];
 
   function stats(collected, plateIndex, catalog) {
@@ -44,6 +45,7 @@ window.Badges = (() => {
       specialty: ids.filter((id) => plateIndex[id].plate.specialty).length,
       rare: of('rare'),
       shinies: of('shiny'),
+      stamps: window.Passport ? window.Passport.count() : 0,
     };
   }
 

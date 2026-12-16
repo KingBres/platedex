@@ -3293,6 +3293,36 @@
       },
       "shift": "right"
      }
+    },
+    {
+     "id": "in-apportioned",
+     "name": "Apportioned (big rig)",
+     "rarity": "shiny",
+     "secret": true,
+     "look": "Indiana's covered-bridge plate with 'APPORTIONED' across the bottom. Issued to trucks that haul across state lines, which is why the Crossroads of America gets it.",
+     "spot": "On semis and box trucks: the bridge plate with APPORTIONED at the bottom, usually on the front bumper.",
+     "unlock": "You stamped 25 states in your Passport.",
+     "art": {
+      "v": 2,
+      "bg": "#F4F9FD",
+      "scene": "in-bridge",
+      "state": {
+       "text": "INDIANA",
+       "style": "serif",
+       "color": "#1F3F8A"
+      },
+      "serial": {
+       "pattern": "DDDDDDD",
+       "color": "#1F3F8A",
+       "font": "tall sm",
+       "text": "18WH33L"
+      },
+      "slogan": {
+       "text": "Apportioned",
+       "style": "caps",
+       "color": "#1F3F8A"
+      }
+     }
     }
    ]
   },
