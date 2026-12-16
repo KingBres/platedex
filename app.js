@@ -278,14 +278,22 @@
     return [...plates].sort((a, b) => RARITY_ORDER[a.rarity] - RARITY_ORDER[b.rarity]);
   }
 
+  // Per-plate upgrades: every time you see a plate counts. The everyday local plate
+  // you see constantly earns its own frame. (Repeats never count in competitions.)
+  const PLATE_TIERS = [{ name: 'Bronze', at: 5 }, { name: 'Silver', at: 15 }, { name: 'Gold', at: 40 }];
+  const plateCount = (id) => (has(id) ? 1 + (Number(save.sightings[id]) || 0) : 0);
+  const plateTier = (id) => PLATE_TIERS.filter((t) => plateCount(id) >= t.at).length;
+
   function plateCard(p, state) {
     const owned = has(p.id);
-    const status = owned ? '&#10003; Spotted' : (p.rarity === 'shiny' ? 'Shiny' : RARITY_LABEL[p.rarity]);
-    const cls = ['plate-card', owned ? 'owned' : 'missing', p.rarity === 'shiny' ? 'is-shiny' : '', justCollected === p.id ? 'just-got' : ''].join(' ');
+    const n = plateCount(p.id);
+    const tier = plateTier(p.id);
+    const status = owned ? (n > 1 ? `&#10003; &times;${n}` : '&#10003; Spotted') : (p.rarity === 'shiny' ? 'Shiny' : RARITY_LABEL[p.rarity]);
+    const cls = ['plate-card', owned ? 'owned' : 'missing', p.rarity === 'shiny' ? 'is-shiny' : '', justCollected === p.id ? 'just-got' : '', tier ? `ptier-${tier}` : ''].join(' ');
     const name = p.name;
     return `
       <button class="${cls}" data-plate="${esc(p.id)}" aria-label="${esc(owned ? `${p.name}, spotted. Open details` : `${name}, not spotted yet. Tap to check it off`)}">
-        ${plateArt(p, state, { faded: !owned })}
+        <span class="plate-wrap">${plateArt(p, state, { faded: !owned })}${owned ? `<span class="plus" data-plus="${esc(p.id)}" role="button" aria-label="Saw ${esc(p.name)} again">+1</span>` : ''}${tier ? `<span class="ptier-tag">${PLATE_TIERS[tier - 1].name}</span>` : ''}</span>
         <span class="label"><span class="nm">${esc(name)}</span><span class="st">${status}</span></span>
       </button>`;
   }
@@ -327,7 +335,7 @@
     const next = LEVELS[lvl];
     const sightings = state.plates.reduce((a, p) => a + (Number(save.sightings[p.id]) || 0), 0);
     if (!lvl && !sightings) {
-      return `<p class="lvl-hint">Seen a plate here again? Open it and tap <b>Saw it again</b>. Extra sightings level up this state&rsquo;s card.</p>`;
+      return `<p class="lvl-hint">Seen a plate here again? Tap its <b>+1</b>. Repeat sightings level up this state&rsquo;s card and give each plate its own Bronze, Silver and Gold frame.</p>`;
     }
     return `
       <div class="lvl-panel${lvlClass(state.id)}">
@@ -493,6 +501,11 @@
   }
   const eventHooks = [];
 
+  function tierLine(id) {
+    const t = plateTier(id); const nx = PLATE_TIERS[t];
+    return `${t ? `<b class="ptier-chip t${t}">${PLATE_TIERS[t - 1].name} plate</b> ` : ''}${nx ? `${nx.at - plateCount(id)} more sighting${nx.at - plateCount(id) === 1 ? '' : 's'} for ${nx.name}.` : 'Top rank. You really see this one everywhere.'}`;
+  }
+
   function sightLabel(id) {
     const n = Number(save.sightings[id]) || 0;
     return n ? `Seen ${n + 1} times` : 'Seen once';
@@ -509,11 +522,13 @@
       ${plate.spot ? `<p class="spot"><b>Spot it:</b> ${esc(plate.spot)}</p>` : ''}
       <p class="empty">Spotted ${when.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</p>
       <div class="again"><button class="btn" id="again">+1 Saw it again</button><span id="again-n">${sightLabel(id)}</span></div>
+      <p class="ptier-line" id="ptier-line">${tierLine(id)}</p>
       <div class="actions"><button class="btn quiet" id="uncheck">Uncheck</button><button class="btn primary" data-close>Done</button></div>
     `, (el) => {
       el.querySelector('#again').onclick = () => {
         sightAgain(id, { quiet: true });
         el.querySelector('#again-n').textContent = sightLabel(id);
+        el.querySelector('#ptier-line').innerHTML = tierLine(id);
         const b = el.querySelector('#again'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
         if (!el.dataset.again) {
           el.dataset.again = '1';
@@ -718,6 +733,19 @@
   }
 
   app.addEventListener('click', (e) => {
+    const plus = e.target.closest('[data-plus]');
+    if (plus) {
+      e.preventDefault(); e.stopPropagation();
+      const id = plus.dataset.plus;
+      const before = plateTier(id);
+      sightAgain(id);
+      const after = plateTier(id);
+      const y = window.scrollY; route(); window.scrollTo(0, y);
+      if (after > before) {
+        setTimeout(() => { toastMsg(`${plateIndex[id].plate.name} reached ${PLATE_TIERS[after - 1].name}! Seen ${plateCount(id)} times.`); if (window.Trip) window.Trip.confetti(); }, 200);
+      }
+      return;
+    }
     const card = e.target.closest('[data-plate]');
     if (!card) return;
     const id = card.dataset.plate;

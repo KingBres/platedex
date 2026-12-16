@@ -746,3 +746,26 @@ button.bingo-cell { color: var(--ink); cursor: pointer; width: 100%; }
 .menu-list span { grid-column: 2; grid-row: 1 / 3; align-self: center; font-size: 26px; }
 .extra-body { margin-top: 6px; }
 .extra-body details > summary { display: none; }
+
+/* Per-plate upgrades + quick +1 */
+.plate-card .plate-wrap { position: relative; display: block; }
+.plate-card .plus { position: absolute; right: -6px; top: -8px; z-index: 5; min-width: 34px; height: 30px; padding: 0 6px; border-radius: 999px;
+  background: var(--paper); color: var(--ink); border: 2px solid var(--ink); font-family: var(--cond); font-weight: 800; font-size: 15px;
+  display: inline-flex; align-items: center; justify-content: center; box-shadow: 2px 2px 0 var(--ink); }
+.plate-card .plus:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+.plate-card .ptier-tag { position: absolute; left: 8px; top: -9px; z-index: 5; font-family: var(--cond); font-weight: 800; font-size: 11px; letter-spacing: .1em;
+  text-transform: uppercase; padding: 1px 6px; border-radius: 3px; border: 1.5px solid var(--ink); }
+.plate-card.ptier-1 .plate { box-shadow: 0 0 0 3px #B87333, 4px 4px 0 var(--ink); }
+.plate-card.ptier-2 .plate { box-shadow: 0 0 0 3px #A9B4BE, 4px 4px 0 var(--ink); }
+.plate-card.ptier-3 .plate { box-shadow: 0 0 0 3px #D9A92A, 0 0 12px 3px rgba(217,169,42,.55), 4px 4px 0 var(--ink); }
+.plate-card.ptier-1 .ptier-tag, .ptier-chip.t1 { background: #E3A877; }
+.plate-card.ptier-2 .ptier-tag, .ptier-chip.t2 { background: #D7DEE4; }
+.plate-card.ptier-3 .ptier-tag, .ptier-chip.t3 { background: #F2C94C; }
+.ptier-chip { font-family: var(--cond); font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; border: 1.5px solid var(--ink); }
+.ptier-line { font-size: 14px; color: var(--ink-soft); margin: 6px 0 0; }
+.pt-witness { margin-left: 6px; font-family: var(--cond); font-weight: 800; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px;
+  border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }
+.pt-witness.on { background: #2E7D4F; color: #fff; border-color: #2E7D4F; }
+.pt-wit { margin-left: 6px; font-family: var(--cond); font-weight: 700; font-size: 13px; color: #2E7D4F; }
+.cg-bar.hidden { background: repeating-linear-gradient(135deg, #fff 0 8px, #EEE9DC 8px 16px); }
+.club-goal small.fair { display: block; margin-top: 4px; font-size: 12px; }

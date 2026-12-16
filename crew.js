@@ -21,7 +21,8 @@
   let reports = [];          // founder only: names people reported
   const reported = new Set(); // names I reported this session ('user:id' / 'club:id')
   let renamingClub = false;
-  let standings = [];        // every club's weekly progress (no player names)
+  let standings = [];
+  let witnessed = new Set();  // 'user|plate' spots a carmate confirmed (count double in rivals)        // every club's weekly progress (no player names)
   let founderId = null;
   let suggestions = [];      // friends of friends
   let requests = [];         // people asking to join my crew
@@ -255,6 +256,8 @@
     ]);
     const [{ data: ci }, { data: cs }] = await Promise.all([sb.rpc('club_info'), sb.rpc('club_standings')]);
     standings = Array.isArray(cs) ? cs : [];
+    const { data: ws } = await sb.rpc('witnessed_spots', { since: new Date(Date.now() - 60 * 864e5).toISOString() });
+    witnessed = new Set((Array.isArray(ws) ? ws : []).map((x) => `${x.user_id}|${x.plate_id}`));
     const prevWon = club && club.challenge && club.challenge.won;
     club = ci || null;
     if (club && club.challenge.won) {
@@ -320,7 +323,13 @@
       st.weeks[wk] = pick.id;
       localStorage.setItem(RIVAL_KEY, JSON.stringify(st));
     }
-    const count = (uid, from, to) => board.spots.filter((s) => s.user_id === uid && new Date(s.spotted_at) >= from && new Date(s.spotted_at) < to).length;
+    // Fair play: only the first 5 new plates per day count, and witnessed party plates count double.
+    const count = (uid, from, to) => {
+      const perDay = {};
+      return board.spots.filter((s) => s.user_id === uid && new Date(s.spotted_at) >= from && new Date(s.spotted_at) < to)
+        .reduce((a, s) => { const d = new Date(s.spotted_at).toDateString(); perDay[d] = (perDay[d] || 0) + 1; return perDay[d] > 5 ? a : a + (witnessed.has(`${uid}|${s.plate_id}`) ? 2 : 1); }, 0);
+    };
+    const finalStretch = new Date().getDay() === 0;
     const end = new Date(wkDate); end.setDate(end.getDate() + 7);
     const rid = st.weeks[wk]; const rival = others.find((r) => r.id === rid);
     const a = count(me, wkDate, end), b = count(rid, wkDate, end);
@@ -332,12 +341,12 @@
       const x = count(me, from, to), y = count(id, from, to);
       if (x > y) w += 1; else if (x < y) l += 1; else t += 1;
     }
-    const lead = a > b ? 'You&rsquo;re ahead!' : a < b ? `${esc(rival.name)} is ahead.` : 'All tied up.';
+    const lead = finalStretch ? 'Final stretch! Scores are hidden until Monday.' : a > b ? 'You&rsquo;re ahead!' : a < b ? `${esc(rival.name)} is ahead.` : 'All tied up.';
     const sun = new Date(end); sun.setDate(sun.getDate() - 1);
     return `<div class="rival-card">
       <span class="rv-k">Weekly rival</span>
-      <div class="rv-vs"><div><span class="row-av">${window.Avatar.render(profile.avatar, { size: 44, title: 'You' })}</span><b>You</b><em>${a}</em></div><span class="rv-x">VS</span><div><span class="row-av">${window.Avatar.render(rival.avatar, { size: 44, title: rival.name })}</span><b>${esc(rival.name)}</b><em>${b}</em></div></div>
-      <p class="lvl-hint" style="margin:6px 0 0">${lead} New plates this week. Ends ${esc(sun.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}.${w + l + t ? ` Your record: <b>${w}-${l}${t ? `-${t}` : ''}</b>.` : ''} <button class="linkish" data-crew="rival-off">Stop rivals</button></p>
+      <div class="rv-vs"><div><span class="row-av">${window.Avatar.render(profile.avatar, { size: 44, title: 'You' })}</span><b>You</b><em>${finalStretch ? '?' : a}</em></div><span class="rv-x">VS</span><div><span class="row-av">${window.Avatar.render(rival.avatar, { size: 44, title: rival.name })}</span><b>${esc(rival.name)}</b><em>${finalStretch ? '?' : b}</em></div></div>
+      <p class="lvl-hint" style="margin:6px 0 0">${lead} New plates this week (5 a day max, witnessed count double). Ends ${esc(sun.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}.${w + l + t ? ` Your record: <b>${w}-${l}${t ? `-${t}` : ''}</b>.` : ''} <button class="linkish" data-crew="rival-off">Stop rivals</button></p>
     </div>`;
   }
 
@@ -360,7 +369,7 @@
     }
     const ch = club.challenge;
     const info = CHALLENGES[ch.kind] || CHALLENGES.plates;
-    const pct = Math.min(100, Math.round((ch.reached / ch.target) * 100));
+    const pct = ch.hidden ? 0 : Math.min(100, Math.round((ch.reached / ch.target) * 100));
     const end = new Date(`${club.week}T12:00:00`); end.setDate(end.getDate() + 6);
     const mem = [...club.members].sort((a, b) => (ch.contrib[b.id] || 0) - (ch.contrib[a.id] || 0));
     return `<div class="card club-card${ch.won ? ' won' : ''}">
@@ -368,11 +377,12 @@
       <div class="club-goal">
         <span class="cg-k">This week: ${esc(info.title)}</span>
         <p>${esc(info.how(ch.target))}</p>
-        <div class="cg-bar"><i style="width:${pct}%"></i><span>${ch.reached} / ${ch.target}</span></div>
-        <small>${ch.won ? 'Goal reached! Everyone in the club earned the Club cap.' : `Ends ${esc(end.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}. Reward: Club cap.`}</small>
+        <div class="cg-bar${ch.hidden ? ' hidden' : ''}"><i style="width:${pct}%"></i><span>${ch.hidden ? `Final stretch: hidden until Monday` : `${ch.reached} / ${ch.target}`}</span></div>
+        <small>${ch.won ? 'Goal reached! Everyone in the club earned the Club cap.' : ch.hidden ? 'Sunday is the final stretch. Nobody can see the count, so just keep spotting. Results Monday.' : `Ends ${esc(end.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}. Reward: Club cap.`}</small>
+        ${ch.kind === 'bingo' ? '' : '<small class="fair">Fair play: each person&rsquo;s first 5 new plates a day count. Plates a carmate witnessed count double.</small>'}
       </div>
       <div class="club-season"><span>Season (this month)</span><b>${[0, 1, 2].map((i) => `<i class="${i < club.season_wins ? 'on' : ''}">&#9733;</i>`).join('')}</b><small>${club.season_wins >= 3 ? 'Season champs! Jacket unlocked.' : `${3 - club.season_wins} more weekly win${3 - club.season_wins === 1 ? '' : 's'} for the Season champ jacket`}</small></div>
-      <ul class="club-mem">${mem.map((m) => `<li><span class="row-av">${window.Avatar.render(m.avatar, { size: 34, title: m.name })}</span><b>${esc(m.name)}${m.id === me ? ' (you)' : ''}${m.id !== me ? reportBtn('user', m.id) : ''}</b><span>${ch.contrib[m.id] || 0}</span></li>`).join('')}</ul>
+      <ul class="club-mem">${mem.map((m) => `<li><span class="row-av">${window.Avatar.render(m.avatar, { size: 34, title: m.name })}</span><b>${esc(m.name)}${m.id === me ? ' (you)' : ''}${m.id !== me ? reportBtn('user', m.id) : ''}</b><span>${ch.hidden ? '?' : (ch.contrib[m.id] || 0)}</span></li>`).join('')}</ul>
       <div class="club-acts"><button class="btn" data-crew="club-invite">Invite to club</button><button class="btn quiet" data-crew="club-leave">${confirmLeave ? 'Tap again to leave' : 'Leave club'}</button></div>
       ${club.wins.length ? `<p class="lvl-hint">Weekly wins: <b>${club.wins.length}</b></p>` : ''}
       ${renamingClub ? `<form data-crew-form="club-rename" class="add-friend"><label for="club-rename">New club name</label>
@@ -388,10 +398,10 @@
     return `<h2 class="section-title">Club standings</h2>
       <p class="lvl-hint" style="margin:0 0 8px">This week: ${esc(info.title)}. Every club races the same kind of goal, sized to the club.</p>
       <ol class="club-stand">${standings.slice(0, 20).map((c, i) => {
-        const pct = Math.min(100, Math.round((c.reached / Math.max(1, c.target)) * 100));
+        const pct = c.hidden ? 0 : Math.min(100, Math.round((c.reached / Math.max(1, c.target)) * 100));
         return `<li class="${c.mine ? 'mine' : ''}${c.won ? ' won' : ''}"><span class="cs-rank">${i + 1}</span>
           <span class="cs-who"><b>${esc(c.name)}${c.mine ? ' (yours)' : ''}</b><small>${c.size} member${c.size === 1 ? '' : 's'}${c.wins ? ` &middot; ${c.wins} weekly win${c.wins === 1 ? '' : 's'}` : ''}${c.season ? ` &middot; ${'&#9733;'.repeat(Math.min(3, c.season))}` : ''}${c.mine ? '' : ` &middot; ${reportBtn('club', String(c.id), 'Report')}`}</small>
-          <span class="cg-bar sm"><i style="width:${pct}%"></i><span>${c.won ? 'Goal reached!' : `${c.reached} / ${c.target}`}</span></span></span>
+          <span class="cg-bar sm"><i style="width:${pct}%"></i><span>${c.won ? 'Goal reached!' : c.hidden ? 'Hidden until Monday' : `${c.reached} / ${c.target}`}</span></span></span>
 </li>`;
       }).join('')}</ol>`;
   }
@@ -865,6 +875,7 @@ ${feedHtml(names, me)}
     async info(pid) { const { data, error } = await sb.rpc('party_info', { pid }); if (error) throw error; return data; },
     async spot(pid, ev) { if (!session) return; await sb.from('party_spots').insert({ party_id: pid, user_id: session.user.id, plate_id: ev.p, kind: ev.k === 'new' ? 'new' : 'again', at: ev.t }); },
     async end(pid) { await sb.rpc('end_party', { pid }); },
+    async witness(sid) { const { data, error } = await sb.rpc('witness_spot', { sid }); if (error) throw error; return data; },
     get me() { return session ? session.user.id : null; },
   };
 

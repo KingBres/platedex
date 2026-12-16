@@ -53,6 +53,14 @@ window.Trip = (() => {
     const states = [...new Set(info.spots.filter((s) => idx[s.p]).map((s) => idx[s.p].state.id))];
     return { counts, calls, states, plates: Object.keys(firsts).length };
   }
+  // "I saw it too": confirm someone else's new plate. Witnessed spots count double in competitions.
+  function witnessBtn(s, me) {
+    const w = Array.isArray(s.w) ? s.w : [];
+    if (s.k !== 'new' || !s.id) return '';
+    if (s.u === me) return w.length ? ` <span class="pt-wit">&#10003; ${w.length} saw it</span>` : '';
+    const on = w.includes(me);
+    return ` <button class="pt-witness${on ? ' on' : ''}" data-witness="${s.id}">${on ? '&#10003; You saw it' : 'I saw it'}</button>`;
+  }
   function partyHtml(t) {
     const me = C() ? C().party.me : null;
     if (!partyInfo) return `<div class="party-card"><b>Party trip ${esc(t.party.code)}</b><p class="lvl-hint" style="margin:4px 0 0">Loading the shared board&hellip;</p></div>`;
@@ -65,7 +73,8 @@ window.Trip = (() => {
       <p class="pt-sum"><b>${b.plates}</b> plates from <b>${b.states.length}</b> state${b.states.length === 1 ? '' : 's'} together</p>
       <ol class="pt-board">${ranked.map((m, i) => `<li${m.id === me ? ' class="me"' : ''}><span class="row-av">${window.Avatar.render(m.avatar, { size: 32, title: m.name })}</span><b>${esc(m.name)}${m.id === partyInfo.host ? ' <small>driver</small>' : ''}</b><span><em>${b.calls[m.id] || 0}</em> called it</span></li>`).join('')}</ol>
       <p class="lvl-hint" style="margin:6px 0 0">First to log a plate &ldquo;calls it.&rdquo; Everyone still gets it in their own Platedex.</p>
-      ${partyInfo.spots.length ? `<ul class="feed pt-feed">${[...partyInfo.spots].reverse().slice(0, 8).filter((s) => idx[s.p]).map((s) => `<li><b>${esc(s.u === me ? 'You' : (names[s.u] || 'Someone'))}</b> ${esc(idx[s.p].state.id)} ${esc(idx[s.p].plate.name)} <small>${new Date(s.t).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</small></li>`).join('')}</ul>` : ''}
+      ${partyInfo.spots.length ? `<ul class="feed pt-feed">${[...partyInfo.spots].reverse().slice(0, 8).filter((s) => idx[s.p]).map((s) => `<li><b>${esc(s.u === me ? 'You' : (names[s.u] || 'Someone'))}</b> ${esc(idx[s.p].state.id)} ${esc(idx[s.p].plate.name)} <small>${new Date(s.t).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</small>${witnessBtn(s, me)}</li>`).join('')}</ul>
+      <p class="lvl-hint" style="margin:6px 0 0">Saw a friend&rsquo;s plate too? Tap <b>I saw it</b>. Witnessed plates count double in club goals and rivals.</p>` : ''}
       <button class="btn" id="party-invite">Invite to this car</button>
     </div>`;
   }
@@ -253,6 +262,12 @@ window.Trip = (() => {
       <button class="btn big-go end" id="trip-end">End trip and get the postcard</button>
     `;
     app.querySelectorAll('[data-qs]').forEach((b) => { b.onclick = () => { pickState = b.dataset.qs === pickState ? null : b.dataset.qs; render(app); }; });
+    app.querySelectorAll('[data-witness]').forEach((b) => {
+      b.onclick = async () => {
+        b.disabled = true;
+        try { await C().party.witness(Number(b.dataset.witness)); await refreshParty(); } catch (e) { P().toastMsg('Couldn’t confirm that one. Try again.'); b.disabled = false; }
+      };
+    });
     app.querySelectorAll('[data-qp]').forEach((b) => {
       b.onclick = () => {
         const id = b.dataset.qp;
