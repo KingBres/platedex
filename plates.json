@@ -1226,7 +1226,8 @@
        "text": "",
        "style": "caps",
        "color": "#14285C"
-      }
+      },
+      "shift": "right"
      }
     }
    ]
@@ -1446,7 +1447,8 @@
        "text": "Let Freedom Ring",
        "style": "caps",
        "color": "#C8202A"
-      }
+      },
+      "shift": "right"
      }
     },
     {

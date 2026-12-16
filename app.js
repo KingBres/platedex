@@ -82,6 +82,16 @@
   }
 
   // Detailed plates (art.v === 2), matched to real photos.
+  // A soft outline in the opposite tone of the text, so words stay readable over
+  // scenes. On a plain background it blends in and you don't see it.
+  function halo(color) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(color || '').trim());
+    if (!m) return '';
+    const n = parseInt(m[1], 16);
+    const l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+    return `--halo:${l > 0.6 ? 'rgba(18,24,40,.7)' : 'rgba(255,255,255,.92)'};`;
+  }
+
   function plateArtV2(plate, state, a, { big, faded, mask }) {
     const owned = has(plate.id);
     const cls = ['plate', 'v2'];
@@ -111,11 +121,11 @@
         <i class="bolt l"></i><i class="bolt r"></i>
         <span class="v2-top">
           ${a.month ? `<span class="month" style="color:${esc(a.month.color || '#C8312B')}">${esc(a.month.text)}</span>` : ''}
-          <span class="v2-state ${esc(st.style || 'caps')}" style="color:${esc(st.color || '#1D2F5C')}">${esc(st.text || state.name)}</span>
+          <span class="v2-state ${esc(st.style || 'caps')}" style="color:${esc(st.color || '#1D2F5C')};${halo(st.color || '#1D2F5C')}">${esc(st.text || state.name)}</span>
           ${corner}
         </span>
-        <span class="v2-serial ${esc(se.font || 'tall')}" style="color:${esc(se.color || '#C8312B')}">${prefix}${esc(serialText)}</span>
-        ${sl ? `<span class="v2-slogan ${esc(sl.style || 'script')}" style="color:${esc(sl.color || '#1D2F5C')}">${esc(sl.text)}</span>` : '<span class="v2-slogan"></span>'}
+        <span class="v2-serial ${esc(se.font || 'tall')}" style="color:${esc(se.color || '#C8312B')};${halo(se.color || '#C8312B')}">${prefix}${esc(serialText)}</span>
+        ${sl ? `<span class="v2-slogan ${esc(sl.style || 'script')}" style="color:${esc(sl.color || '#1D2F5C')};${halo(sl.color || '#1D2F5C')}">${esc(sl.text)}</span>` : '<span class="v2-slogan"></span>'}
         ${faded && plate.rarity === 'shiny' ? '<span class="shiny-tag">&#9733; SHINY</span>' : ''}
       </div>`;
   }
@@ -514,7 +524,11 @@
         }
       };
       el.querySelector('#uncheck').onclick = () => {
-        delete save.collected[id]; delete save.sightings[id]; persist(); closeSheet(); route();
+        delete save.collected[id]; delete save.sightings[id];
+        // Unchecking means you never saw it: drop it from the log so bingo and Plate of the Day forget it too.
+        if (save.log) save.log = save.log.filter((e) => e.p !== id);
+        persist(); if (window.Fun && window.Fun.recheck) window.Fun.recheck();
+        closeSheet(); route();
         if (window.Crew) window.Crew.onUncheck(id).catch(() => {});
       };
     });
@@ -546,7 +560,9 @@
   function undoCollect(id) {
     delete save.collected[id];
     if (save.log) { const i = save.log.map((e) => e.p + e.k).lastIndexOf(id + 'new'); if (i >= 0) save.log.splice(i, 1); }
-    persist(); justCollected = null; route();
+    persist(); justCollected = null;
+    if (window.Fun && window.Fun.recheck) window.Fun.recheck();
+    route();
     if (window.Crew) pendingSync = pendingSync.then(() => window.Crew.onUncheck(id)).catch(() => {});
   }
 

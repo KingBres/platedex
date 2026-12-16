@@ -194,6 +194,25 @@ window.Fun = (() => {
     pushScore();
   });
 
+  // After an undo or uncheck: take back anything that plate earned. Bingo squares and
+  // lines are recounted from the log, and a Plate of the Day bonus is returned if no
+  // spot of that plate is left for that day.
+  function recheck() {
+    const s = P().save;
+    s.bingo = s.bingo || {};
+    const { lines, hit } = bingoState();
+    s.bingo[weekKey()] = { lines: lines.length, full: hit.every(Boolean) };
+    const log = s.log || [];
+    for (const [key, id] of Object.entries(s.daily || {})) {
+      if (log.some((e) => e.p === id && dayKey(new Date(e.t)) === key)) continue;
+      delete s.daily[key];
+      const hit2 = P().plateIndex[id];
+      if (hit2 && s.bonus) s.bonus[hit2.state.id] = Math.max(0, (Number(s.bonus[hit2.state.id]) || 0) - DAILY_BONUS);
+    }
+    P().persist();
+    pushScore();
+  }
+
   // Send this week's bingo score to the crew (squares, lines), only when it changes.
   let lastScore = '';
   function pushScore() {
@@ -226,5 +245,5 @@ window.Fun = (() => {
   };
   hook();
 
-  return { homeCards, dailyPlate, bingoCard, bingoState, streak, weekKey, pushScore, homeRegion };
+  return { homeCards, dailyPlate, bingoCard, bingoState, streak, weekKey, pushScore, homeRegion, recheck };
 })();

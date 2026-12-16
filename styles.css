@@ -721,3 +721,11 @@ button.bingo-cell { color: var(--ink); cursor: pointer; width: 100%; }
 .sort-toggle { display: inline-flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; margin: 14px 0 2px; background: #fff; }
 .sort-toggle button { font-family: var(--cond); font-weight: 800; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; border: 0; background: none; padding: 6px 14px; color: var(--ink); cursor: pointer; }
 .sort-toggle button.on { background: var(--ink); color: #fff; }
+
+/* Readable plate text: an outline in the opposite tone (set per span as --halo). */
+.plate.v2 .v2-state, .plate.v2 .v2-slogan {
+  text-shadow: .07em 0 0 var(--halo, transparent), -.07em 0 0 var(--halo, transparent), 0 .07em 0 var(--halo, transparent), 0 -.07em 0 var(--halo, transparent),
+    .05em .05em 0 var(--halo, transparent), -.05em .05em 0 var(--halo, transparent), .05em -.05em 0 var(--halo, transparent), -.05em -.05em 0 var(--halo, transparent); }
+.plate.v2 .v2-serial {
+  text-shadow: .035em 0 0 var(--halo, transparent), -.035em 0 0 var(--halo, transparent), 0 .035em 0 var(--halo, transparent), 0 -.035em 0 var(--halo, transparent),
+    .025em .025em 0 var(--halo, transparent), -.025em .025em 0 var(--halo, transparent), .025em -.025em 0 var(--halo, transparent), -.025em -.025em 0 var(--halo, transparent); }

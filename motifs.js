@@ -47,9 +47,9 @@ window.PLATE_MOTIFS = (() => {
       <rect width="200" height="100" fill="url(#mwsky)"/>
       <rect x="0" y="80" width="200" height="20" fill="#D3E6F2"/>
       <path d="M0 82 Q20 78 40 82 T80 82" stroke="#fff" stroke-width="2" fill="none"/>
-      <path d="M12 16 C14 30 20 44 30 54 C28 66 30 76 34 86 L44 86 C42 74 42 64 46 56 C54 50 62 48 72 50 C62 42 50 42 42 48 C36 40 26 28 12 16Z" fill="#141414"/>
-      <path d="M30 88 q6 -5 12 0 q-6 3 -12 0Z" fill="#fff"/>
-      <path d="M48 30 l4 -3 l3 3 M58 40 l3 -2 l3 2" stroke="#2A2A2A" stroke-width="1.4" fill="none"/>`,
+      <path transform="translate(-2 24) scale(.7)" d="M12 16 C14 30 20 44 30 54 C28 66 30 76 34 86 L44 86 C42 74 42 64 46 56 C54 50 62 48 72 50 C62 42 50 42 42 48 C36 40 26 28 12 16Z" fill="#141414"/>
+      <path d="M30 88 q6 -5 12 0 q-6 3 -12 0Z" fill="#fff" transform="translate(-6 0)"/>
+      <path transform="translate(-2 24) scale(.7)" d="M48 30 l4 -3 l3 3 M58 40 l3 -2 l3 2" stroke="#2A2A2A" stroke-width="1.4" fill="none"/>`,
 
     // Cape Cod & Islands: Nauset Light and keeper's house at left, cliffs bottom right
     'ma-cape': `
@@ -155,7 +155,7 @@ window.PLATE_MOTIFS = (() => {
     // Big red lobster behind the serial (Maine 1987-99)
     lobster: `
       <rect x="0" y="0" width="200" height="100" fill="#fff"/>
-      <g fill="#E04A3A" opacity=".9">
+      <g fill="#E04A3A" opacity=".55">
         <ellipse cx="100" cy="56" rx="38" ry="13"/>
         <path d="M136 52 L160 44 L168 56 L160 68 L136 60Z"/>
         <path d="M64 50 L42 34 L28 30 L34 40 L44 42 L62 56Z"/>
@@ -371,8 +371,8 @@ window.PLATE_MOTIFS = (() => {
       <rect width="200" height="100" fill="#fff"/>
       <rect width="200" height="27" fill="url(#vtband)"/>
       <path transform="translate(0 5)" d="M0 27 L0 22 L14 19 L26 21 L40 17 L58 20 L72 18 L92 21 L110 16 L128 20 L146 17 L162 20 L180 18 L200 20 V27 Z" fill="#1F6B3A"/>
-      <rect x="3" y="30" width="194" height="48" rx="3" fill="#1F6B3A"/>
-      <rect x="0" y="80" width="200" height="20" fill="#1F55B8"/>
+      <rect x="3" y="30" width="194" height="44" rx="3" fill="#1F6B3A"/>
+      <rect x="0" y="74" width="200" height="26" fill="#1F55B8"/>
       <path d="M10 78 L12 62 C10 56 12 50 16 46 L14 40 C10 38 8 36 10 34 C14 36 16 36 18 36 L22 36 C24 36 26 36 30 34 C32 36 30 38 26 40 L24 46 C28 50 30 56 28 62 L30 78 Z" fill="#7A5634"/>
       <path d="M16 54 Q20 60 24 54 L24 66 Q20 70 16 66 Z" fill="#F3EEE4"/>
       <ellipse cx="20" cy="47" rx="3" ry="2.2" fill="#2A1C10"/>
@@ -384,8 +384,8 @@ window.PLATE_MOTIFS = (() => {
       <rect width="200" height="100" fill="#fff"/>
       <rect width="200" height="27" fill="url(#vtband)"/>
       <path transform="translate(0 5)" d="M0 27 L0 22 L14 19 L26 21 L40 17 L58 20 L72 18 L92 21 L110 16 L128 20 L146 17 L162 20 L180 18 L200 20 V27 Z" fill="#1F6B3A"/>
-      <rect x="3" y="30" width="194" height="48" rx="3" fill="#1F6B3A"/>
-      <rect x="0" y="80" width="200" height="20" fill="#1F55B8"/>
+      <rect x="3" y="30" width="194" height="44" rx="3" fill="#1F6B3A"/>
+      <rect x="0" y="74" width="200" height="26" fill="#1F55B8"/>
       <path d="M8 78 C6 66 10 56 18 52 C16 46 18 38 24 36 C30 34 36 38 38 42 L54 46 L38 48 C36 52 34 56 36 60 C40 66 42 72 40 78 Z" fill="#1A1E1F"/>
       <path d="M38 42 L54 46 L38 47 Z" fill="#2E3436"/>
       <circle cx="30" cy="41" r="1.4" fill="#C8202A"/>
@@ -398,8 +398,8 @@ window.PLATE_MOTIFS = (() => {
       <rect width="200" height="100" fill="#fff"/>
       <rect width="200" height="27" fill="url(#vtband)"/>
       <path transform="translate(0 5)" d="M0 27 L0 22 L14 19 L26 21 L40 17 L58 20 L72 18 L92 21 L110 16 L128 20 L146 17 L162 20 L180 18 L200 20 V27 Z" fill="#1F6B3A"/>
-      <rect x="3" y="30" width="194" height="48" rx="3" fill="#1F6B3A"/>
-      <rect x="0" y="80" width="200" height="20" fill="#1F55B8"/>
+      <rect x="3" y="30" width="194" height="44" rx="3" fill="#1F6B3A"/>
+      <rect x="0" y="74" width="200" height="26" fill="#1F55B8"/>
       <path d="M6 78 C4 66 6 56 10 50 C8 44 10 38 14 34 L13 27 L18 31 C22 30 26 30 30 31 L35 27 L34 34 C38 38 40 44 38 50 C42 56 44 66 42 78 Z" fill="#B8865A"/>
       <path d="M17 46 Q24 52 31 46 Q30 54 24 56 Q18 54 17 46 Z" fill="#F0E2CC"/>
       <path d="M22 46 h4 l-2 2.4 z" fill="#3A2416"/>
@@ -500,7 +500,7 @@ window.PLATE_MOTIFS = (() => {
     'ny-liberty': `
       <rect width="200" height="100" fill="#fff"/>
       <rect y="3" width="200" height="2.6" fill="#D8262F"/><rect y="93" width="200" height="2.6" fill="#D8262F"/>
-      <g fill="none" stroke="#D8262F" stroke-width="1.6" stroke-linejoin="round" opacity=".9">
+      <g transform="translate(-78 0)" fill="none" stroke="#D8262F" stroke-width="1.6" stroke-linejoin="round" opacity=".9">
         <path d="M92 14 L94 8 L96 13 M96 13 L98 4 L101 4 L100 12"/>
         <path d="M100 24 C96 26 94 32 95 40 C96 52 94 66 92 84 H112 C110 66 108 52 108 40 C108 32 106 26 104 24 Z"/>
         <path d="M100 24 C98 20 99 16 102 16 C105 16 106 20 104 24 M98 17 L96 14 M102 15 V12 M106 17 L108 14"/>
@@ -591,12 +591,12 @@ window.PLATE_MOTIFS = (() => {
     // Let Freedom Ring (America 250): white with a big soft gray Liberty Bell in the middle
     'pa-bell': `
       <rect width="200" height="100" fill="#fff"/>
-      <g fill="#D9D6CE" stroke="#B5B0A4" stroke-width=".8">
+      <g transform="translate(-62 10) scale(.85)"><g fill="#D9D6CE" stroke="#B5B0A4" stroke-width=".8">
         <rect x="94" y="16" width="12" height="5" rx="1.5"/>
         <path d="M86 26 C86 20 92 21 100 21 C108 21 114 20 114 26 C114 40 116 58 124 72 C124 76 76 76 76 72 C84 58 86 40 86 26 Z"/>
       </g>
       <path d="M98 40 L101 50 L98 58 L101 68" stroke="#8C877C" stroke-width="1" fill="none"/>
-      <path d="M78 70 H122" stroke="#B5B0A4" stroke-width="1"/>`,
+      <path d="M78 70 H122" stroke="#B5B0A4" stroke-width="1"/></g>`,
 
     // Conserve Wild Resources: golden sky fading to white, a saw-whet owl at right on pine boughs
     'pa-owl': `
@@ -734,14 +734,14 @@ window.PLATE_MOTIFS = (() => {
  <path d="M24 88 C22 80 26 74 32 74 L36 70 L38 76 C42 80 42 86 40 92 H26 Z" fill="#1E1E1E"/><circle cx="36" cy="32" r=".9" fill="#fff"/>`,
     'nc-flight': `<rect width="200" height="100" fill="#fff"/>
  <g stroke="#3A88C8" stroke-width="1" fill="none" opacity=".8">${[...Array(46)].map((_, i) => `<path d="M${i * 4.4} 92 q${(i % 3) - 1} -8 ${(i % 2 ? 3 : -3)} -${10 + (i * 7) % 12}"/>`).join('')}</g>
- <g transform="translate(92 4)" stroke="#3A88C8" stroke-width="1.1" fill="#CFE6F6"><rect x="0" y="6" width="44" height="3"/><rect x="0" y="14" width="44" height="3"/><path d="M8 9 v5 M22 9 v5 M36 9 v5" fill="none"/><path d="M-8 10 h8 M44 11 h6" fill="none"/></g>`,
+ <g transform="translate(164 4) scale(.62)" stroke="#3A88C8" stroke-width="1.1" fill="#CFE6F6"><rect x="0" y="6" width="44" height="3"/><rect x="0" y="14" width="44" height="3"/><path d="M8 9 v5 M22 9 v5 M36 9 v5" fill="none"/><path d="M-8 10 h8 M44 11 h6" fill="none"/></g>`,
     'nc-freedom': `<rect width="200" height="100" fill="#fff"/><rect y="74" width="200" height="1.6" fill="#7EC3EC"/>
- <path d="M70 14 C90 10 110 12 130 4 C120 14 100 20 80 20 Z" fill="#C9A06A" stroke="#8A6A3A" stroke-width=".6"/><path d="M76 18 L130 4" stroke="#8A6A3A" stroke-width=".8"/>`,
+ <g transform="translate(-30 70) scale(.5)"><path d="M70 14 C90 10 110 12 130 4 C120 14 100 20 80 20 Z" fill="#C9A06A" stroke="#8A6A3A" stroke-width=".8"/><path d="M76 18 L130 4" stroke="#8A6A3A" stroke-width="1"/></g>`,
     'sc-palmetto': `<defs><linearGradient id="scsun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F4E9C"/><stop offset=".25" stop-color="#9CC0E6"/><stop offset=".45" stop-color="#fff"/><stop offset=".62" stop-color="#FBD9A8"/><stop offset=".85" stop-color="#F07A1A"/><stop offset="1" stop-color="#1F4E9C"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#scsun)"/>
  <path d="M98 88 L100 50 L102 88 Z" fill="#1F3A6E"/>
  <g fill="#1F3A6E">${[...Array(9)].map((_, i) => `<ellipse cx="100" cy="44" rx="11" ry="3" transform="rotate(${i * 20} 100 48)"/>`).join('')}</g>
- <path d="M96 26 a6 6 0 1 0 8 -6 a5 5 0 1 1 -8 6 Z" fill="#1F3A6E"/>
+ <path transform="translate(-76 -4)" d="M96 26 a6 6 0 1 0 8 -6 a5 5 0 1 1 -8 6 Z" fill="#fff"/>
  <path d="M0 88 C40 84 80 86 200 86 V92 H0 Z" fill="#1F3A6E"/>`,
     'sc-plain': `<rect width="200" height="100" fill="#fff"/><rect y="9" width="200" height="1.8" fill="#1F3A8E"/><rect y="12" width="200" height="1.4" fill="#C8202A"/>`,
     'sc-smiling': `<defs><linearGradient id="scsm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F86D8"/><stop offset=".3" stop-color="#9CD3F2"/><stop offset=".5" stop-color="#fff"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#9CD3F2"/></linearGradient></defs>
@@ -766,7 +766,7 @@ window.PLATE_MOTIFS = (() => {
 
     // ---------- Southeast and Midwest batch 2: FL, AL, MS, TN, KY, IN, IL, MI (from licenseplates.cc references, Dec 2026) ----------
     'fl-orange': `<rect width="200" height="100" fill="#fff"/>
- <path d="M70 20 H118 L120 26 L106 30 L104 28 L90 28 L86 26 L72 27 Z M104 28 C114 34 122 46 126 58 C130 70 128 82 122 88 C116 84 112 76 108 68 C104 60 102 44 98 36 C96 32 100 30 104 28 Z" fill="#2E8A5A"/>
+ <path transform="translate(20 16) scale(.8)" d="M70 20 H118 L120 26 L106 30 L104 28 L90 28 L86 26 L72 27 Z M104 28 C114 34 122 46 126 58 C130 70 128 82 122 88 C116 84 112 76 108 68 C104 60 102 44 98 36 C96 32 100 30 104 28 Z" fill="#2E8A5A"/>
  <ellipse cx="100" cy="56" rx="7" ry="9" fill="#F5962A" stroke="#C86E14" stroke-width=".8"/><ellipse cx="97.5" cy="52" rx="1.6" ry="2.4" fill="#FFC47A"/>
  <path d="M100 47 q-1 -4 1 -6" stroke="#2E6A3A" stroke-width="1.4" fill="none"/><path d="M101 44 q6 -6 11 -2 q-5 4 -11 2 Z" fill="#2E8A5A"/>`,
     'fl-manatee': `<defs><linearGradient id="flmn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2EFA0"/><stop offset=".25" stop-color="#9CCBEA"/><stop offset="1" stop-color="#2E7FC8"/></linearGradient></defs>
@@ -937,7 +937,7 @@ window.PLATE_MOTIFS = (() => {
     'ky-unbridled': `<defs><linearGradient id="kyub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#7EA6D8"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#kyub)"/>
  <path d="M86 54 L110 50 L114 54 L104 58 L84 58 Z" fill="none" stroke="#1F3F8A" stroke-width="1.2"/>
- <path d="M128 6 C134 2 140 4 142 8 L148 10 L142 12 C140 16 134 18 130 16" fill="#1F3F8A"/><path d="M118 10 C124 6 130 8 132 10" stroke="#C8202A" stroke-width="1.4" fill="none"/>`,
+ <g transform="translate(36 0)"><path d="M128 6 C134 2 140 4 142 8 L148 10 L142 12 C140 16 134 18 130 16" fill="#1F3F8A"/><path d="M118 10 C124 6 130 8 132 10" stroke="#C8202A" stroke-width="1.4" fill="none"/></g>`,
     'ky-clouds': `<defs><linearGradient id="kycl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E8AD8"/><stop offset=".5" stop-color="#9CCBEA"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#kycl)"/>
  <path d="M10 86 C20 70 40 62 60 62 C70 50 90 46 110 50 C130 40 160 44 180 34 C190 38 196 48 196 60 L196 86 Z" fill="#fff"/>
