@@ -239,10 +239,7 @@
       </div>
       <div class="totals"><span>${got} of ${all.length} plates</span><span class="shiny-count">${shinyGot} of ${shinyAll.length} shinies</span></div>
       <div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Plates spotted"><i style="width:${pct}%"></i></div>
-      ${window.Trip ? window.Trip.homeCard() : ''}
-      ${window.Fun ? window.Fun.homeCards() : ''}
-      ${tileMap()}
-      ${window.Badges ? window.Badges.shelf(save.collected, plateIndex, catalog, regionOpen('Badges', 1)) : ''}
+      ${window.Trip && window.Trip.active() ? window.Trip.homeCard() : ''}
       <div class="sort-toggle" role="group" aria-label="Sort states">
         <button type="button" data-sort="region" aria-pressed="${!az}" class="${az ? '' : 'on'}">By region</button>
         <button type="button" data-sort="az" aria-pressed="${az}" class="${az ? 'on' : ''}">A&ndash;Z</button>
@@ -617,8 +614,68 @@
   }
 
   // ---------- Router ----------
+  // ---------- Extras menu ----------
+  // The fun extras live behind the menu button so the home screen opens straight to the plates.
+  function menuItems() {
+    const F = window.Fun;
+    const bingo = F ? F.bingoState() : null;
+    const daily = F ? (save.daily || {})[F.dayKey()] : null;
+    const trip = window.Trip && window.Trip.active();
+    const badges = badgeList().length;
+    const states = catalog ? catalog.states.filter((s) => s.plates.some((p) => has(p.id))).length : 0;
+    return [
+      ['trip', '#/trip', 'Road trip', trip ? 'In progress' : `${(save.trips || []).length} trip${(save.trips || []).length === 1 ? '' : 's'}`],
+      F && ['daily', '#/extras/daily', 'Plate of the Day', daily ? 'Done today' : `Streak ${F.streak()}`],
+      F && ['bingo', '#/extras/bingo', 'Weekly bingo', `${bingo.hit.filter(Boolean).length}/9 squares`],
+      window.Badges && ['badges', '#/extras/badges', 'Badges', `${badges} of ${window.Badges.LIST.length}`],
+      ['map', '#/extras/map', 'US map', `${states} state${states === 1 ? '' : 's'} spotted`],
+    ].filter(Boolean);
+  }
+  function openMenu() {
+    closeMenu();
+    const el = document.createElement('div');
+    el.className = 'menu-sheet';
+    el.innerHTML = `<div class="menu-panel" role="dialog" aria-label="Extras">
+      <div class="menu-head"><span class="brand">Platedex</span><button class="menu-x" type="button" aria-label="Close menu">&times;</button></div>
+      <nav class="menu-list">${menuItems().map(([k, href, label, sub]) => `<a href="${href}" data-k="${k}"><b>${esc(label)}</b><small>${esc(sub)}</small><span aria-hidden="true">&rsaquo;</span></a>`).join('')}</nav>
+    </div>`;
+    el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('.menu-x') || e.target.closest('a')) closeMenu(); });
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('on'));
+  }
+  function closeMenu() { document.querySelectorAll('.menu-sheet').forEach((m) => m.remove()); }
+  function burger() {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'burger'; b.setAttribute('aria-label', 'Menu');
+    b.innerHTML = '<i></i><i></i><i></i>';
+    b.onclick = openMenu;
+    return b;
+  }
+  // Every screen draws its own top bar; swap the Platedex tag for the menu button wherever it appears.
+  new MutationObserver(() => app.querySelectorAll('.topbar .brand').forEach((x) => x.replaceWith(burger())))
+    .observe(app, { childList: true, subtree: true });
+
+  function renderExtra(which) {
+    setTab('');
+    const F = window.Fun;
+    const titles = { daily: ['Plate of the', 'Day'], bingo: ['Weekly', 'bingo'], badges: ['Your', 'badges'], map: ['US', 'map'] };
+    const [a, b] = titles[which] || titles.map;
+    let body = '';
+    if (which === 'daily' && F) body = F.dailyCard();
+    else if (which === 'bingo' && F) body = F.bingoHtml();
+    else if (which === 'badges' && window.Badges) body = window.Badges.shelf(save.collected, plateIndex, catalog, true);
+    else body = tileMap();
+    app.innerHTML = `
+      <div class="topbar"><a class="back" href="#/">&lsaquo; Plates</a><span class="brand">Platedex</span></div>
+      <div class="hero"><h1>${esc(a)} <span>${esc(b)}</span></h1></div>
+      <div class="extra-body">${body}</div>`;
+    app.querySelectorAll('.extra-body details').forEach((d) => { d.open = true; });
+  }
+
   function route() {
     const h = location.hash || '#/';
+    const x = h.match(/^#\/extras\/(\w+)$/);
+    if (x) { renderExtra(x[1]); if (window.Trip) window.Trip.banner(); return; }
     const m = h.match(/^#\/state\/([A-Z]{2})$/);
     if (m) renderState(m[1]);
     else if (h === '#/shinies') renderShinies();
