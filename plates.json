@@ -1772,6 +1772,35 @@
       },
       "shift": "right"
      }
+    },
+    {
+     "id": "de-porcelain",
+     "name": "Black porcelain",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A glossy black plate with white letters and a white rim, made to look like Delaware's old porcelain plates. Only low numbers can get them, and they sell for a fortune.",
+     "spot": "Look for a shiny black plate with just a few white numbers. Usually on something nice.",
+     "art": {
+      "v": 2,
+      "bg": "#111",
+      "scene": "de-porcelain",
+      "state": {
+       "text": "DELAWARE",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "color": "#FFFFFF",
+       "font": "block",
+       "text": "F1RST"
+      },
+      "slogan": {
+       "text": " ",
+       "style": "caps",
+       "color": "#fff"
+      }
+     }
     }
    ]
   },
@@ -2116,6 +2145,36 @@
       },
       "shift": "right"
      }
+    },
+    {
+     "id": "va-jamestown",
+     "name": "Jamestown 400th",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A white plate with a little red sailing ship at the bottom left, red 'Virginia' on top and 'JAMESTOWN · AMERICA'S 400TH ANNIVERSARY' along the bottom. Made for 2007 and never brought back.",
+     "spot": "Look for the tiny red ship and '2007' in the bottom corners.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "va-jamestown",
+      "shift": "right",
+      "state": {
+       "text": "Virginia",
+       "style": "caps bold",
+       "color": "#B3122A"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#1D2F7A",
+       "font": "tall",
+       "text": "1607"
+      },
+      "slogan": {
+       "text": "Jamestown 1607 · 2007",
+       "style": "caps",
+       "color": "#B3122A"
+      }
+     }
     }
    ]
   },
@@ -2180,6 +2239,35 @@
        "color": "#111111"
       },
       "shift": "right"
+     }
+    },
+    {
+     "id": "wv-stripes",
+     "name": "Old striped Wild, Wonderful",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A white plate with a navy bar on top and gold 'West Virginia', and 'Wild, Wonderful' at the bottom between blue and gold stripes. The late-90s design.",
+     "spot": "Look for three thin stripes on each side of 'Wild, Wonderful'.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "wv-stripes",
+      "state": {
+       "text": "West Virginia",
+       "style": "caps bold",
+       "color": "#E9B12C"
+      },
+      "serial": {
+       "pattern": "DLL DDD",
+       "color": "#1D2F6B",
+       "font": "tall sm",
+       "text": "M0THMN"
+      },
+      "slogan": {
+       "text": "Wild, Wonderful",
+       "style": "script",
+       "color": "#1D2F6B"
+      }
      }
     }
    ]
@@ -2274,6 +2362,35 @@
        "color": "#FFFFFF"
       },
       "shift": "right"
+     }
+    },
+    {
+     "id": "nc-redflyer",
+     "name": "Red-letter First in Flight",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "The First in Flight plate with a pale blue Wright Flyer behind RED letters. Only made from 2007 to 2009, then switched to blue because people said red was hard to read.",
+     "spot": "Same as a normal NC plate, but the letters are red instead of blue.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "nc-redflyer",
+      "state": {
+       "text": "North Carolina",
+       "style": "caps bold",
+       "color": "#1D2F7A"
+      },
+      "serial": {
+       "pattern": "LLL-DDDD",
+       "color": "#C8202A",
+       "font": "tall sm",
+       "text": "K1TTYHK"
+      },
+      "slogan": {
+       "text": "FIRST IN FLIGHT",
+       "style": "caps",
+       "color": "#1D2F7A"
+      }
      }
     }
    ]
@@ -2493,6 +2610,35 @@
        "color": "#111111"
       }
      }
+    },
+    {
+     "id": "ga-mind",
+     "name": "...on my mind",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A white plate with a soft peach in the middle, black 'GEORGIA' on top and '...on my mind' in script along the bottom. The late-90s plate.",
+     "spot": "Look for the words '...on my mind' under the numbers.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ga-mind",
+      "state": {
+       "text": "GEORGIA",
+       "style": "caps bold",
+       "color": "#1E1E1E"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#1E1E1E",
+       "font": "tall",
+       "text": "P3C4N"
+      },
+      "slogan": {
+       "text": "...on my mind",
+       "style": "script",
+       "color": "#1E1E1E"
+      }
+     }
     }
    ]
   },
@@ -2647,6 +2793,36 @@
       },
       "shift": "right"
      }
+    },
+    {
+     "id": "fl-challenger",
+     "name": "Challenger Columbia",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A night-blue sky with seven white stars and a space shuttle climbing on a trail of fire. Made in memory of the Challenger and Columbia crews, it's one of Florida's oldest specialty plates.",
+     "spot": "Look for the dark blue sky with a shuttle launching on the left and seven stars.",
+     "art": {
+      "v": 2,
+      "bg": "#0E1E4A",
+      "scene": "fl-challenger",
+      "shift": "right",
+      "state": {
+       "text": "Florida",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#FFFFFF",
+       "font": "tall sm",
+       "text": "L1FT0FF"
+      },
+      "slogan": {
+       "text": "Challenger · Columbia",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
     }
    ]
   },
@@ -2712,6 +2888,35 @@
        "color": "#1D2F5C"
       }
      }
+    },
+    {
+     "id": "al-stars",
+     "name": "Stars Fell on Alabama",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A blue band on top with white 'Stars Fell On' and falling stars, music notes on the sides, red 'Alabama' along the bottom and a little red heart for the Heart of Dixie. The 2000s plate.",
+     "spot": "Look for the blue band with shooting stars across the top.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "al-stars",
+      "state": {
+       "text": "Stars Fell On",
+       "style": "caps",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "DD L DDD",
+       "color": "#1E1E1E",
+       "font": "tall sm",
+       "text": "M00NP13"
+      },
+      "slogan": {
+       "text": "Alabama",
+       "style": "script",
+       "color": "#C8202A"
+      }
+     }
     }
    ]
   },
@@ -2774,6 +2979,36 @@
        "text": "",
        "style": "caps",
        "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "ms-gold",
+     "name": "Gold seal",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A gold plate that fades darker toward the bottom with the state seal at the left, navy 'MISSISSIPPI' on top and the county along the bottom. Mississippi swaps plates every five years, so these are on their way out.",
+     "spot": "Look for the gold plate with a round seal on the left.",
+     "art": {
+      "v": 2,
+      "bg": "#F4D77E",
+      "scene": "ms-gold",
+      "shift": "right",
+      "state": {
+       "text": "MISSISSIPPI",
+       "style": "caps bold",
+       "color": "#1D2F6B"
+      },
+      "serial": {
+       "pattern": "LLL DDDD",
+       "color": "#1D2F6B",
+       "font": "tall sm",
+       "text": "C4TF1SH"
+      },
+      "slogan": {
+       "text": "HINDS",
+       "style": "caps",
+       "color": "#1D2F6B"
       }
      }
     }
@@ -2994,6 +3229,36 @@
        "color": "#FFFFFF"
       }
      }
+    },
+    {
+     "id": "ky-sun",
+     "name": "Smiling sun",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A big yellow sun with a red smile on the left, a blue-to-pink sky over green hills, 'Kentucky' on top and \"It's that friendly.\" along the bottom. Only made 2003 to 2005.",
+     "spot": "Look for the grinning sun on the left. You can't miss it.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ky-sun",
+      "shift": "right",
+      "state": {
+       "text": "Kentucky",
+       "style": "caps bold",
+       "color": "#1D2F7A"
+      },
+      "serial": {
+       "pattern": "DDD-LLL",
+       "color": "#1D2F7A",
+       "font": "tall",
+       "text": "SM1L3Y"
+      },
+      "slogan": {
+       "text": "It's that friendly.",
+       "style": "script",
+       "color": "#FFFFFF"
+      }
+     }
     }
    ]
   },
@@ -3058,6 +3323,35 @@
        "color": "#FFFFFF"
       },
       "shift": "left"
+     }
+    },
+    {
+     "id": "ar-red",
+     "name": "Red-letter Natural State",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A plain white plate with RED numbers and navy 'Arkansas' and 'The Natural State'. The late-90s plate, before the diamond showed up.",
+     "spot": "Look for red numbers on a plain white Arkansas plate with no diamond.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ar-red",
+      "state": {
+       "text": "Arkansas",
+       "style": "script",
+       "color": "#1D2F7A"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#C8202A",
+       "font": "tall sm",
+       "text": "D14M0ND"
+      },
+      "slogan": {
+       "text": "The Natural State",
+       "style": "script",
+       "color": "#1D2F7A"
+      }
      }
     }
    ]
@@ -3153,6 +3447,36 @@
        "color": "#1F2F8A"
       },
       "shift": "right"
+     }
+    },
+    {
+     "id": "la-200",
+     "name": "Bicentennial",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "The 2011 plate for Louisiana's 200th birthday: pale green grass along the bottom, a white pelican inside a green Louisiana on the left, and '1812' and '2012' in the corners. Only made for about two years.",
+     "spot": "Look for the green state shape with a pelican in it and the years 1812 and 2012.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "la-200",
+      "shift": "right",
+      "state": {
+       "text": "Louisiana",
+       "style": "script",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1D2F6B",
+       "font": "tall",
+       "text": "G4T0R"
+      },
+      "slogan": {
+       "text": "200 YEARS",
+       "style": "caps bold",
+       "color": "#1D2F6B"
+      }
      }
     }
    ]
@@ -3744,6 +4068,35 @@
        "color": "#FFFFFF"
       }
      }
+    },
+    {
+     "id": "wi-sail",
+     "name": "Sailboat and geese",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A white plate with navy 'WISCONSIN' on top, a little sunset with a sailboat, flying geese and a red barn at the top right, red numbers and 'AMERICA'S DAIRYLAND' along the bottom. The late-80s plate.",
+     "spot": "Look for the tiny sunset and sailboat in the top right corner.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "wi-sail",
+      "state": {
+       "text": "WISCONSIN   ",
+       "style": "caps bold",
+       "color": "#1D2F6B"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#C8202A",
+       "font": "tall",
+       "text": "SQU34K"
+      },
+      "slogan": {
+       "text": "AMERICA'S DAIRYLAND",
+       "style": "caps",
+       "color": "#1D2F6B"
+      }
+     }
     }
    ]
   },
@@ -3838,6 +4191,36 @@
       },
       "shift": "right"
      }
+    },
+    {
+     "id": "mn-slipper",
+     "name": "Critical Habitat: Lady's slipper",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A pale green plate with a pink-and-white showy lady's slipper (the state flower) on the left and 'CRITICAL HABITAT' along the bottom. Sales buy wildlife land; the loon one is far more common.",
+     "spot": "Look for a pink flower on the left instead of the loon.",
+     "art": {
+      "v": 2,
+      "bg": "#F3F7EE",
+      "scene": "mn-slipper",
+      "shift": "right",
+      "state": {
+       "text": "Minnesota",
+       "style": "script",
+       "color": "#1D2F7A"
+      },
+      "serial": {
+       "pattern": "DDDDD",
+       "color": "#1D2F7A",
+       "font": "tall sm",
+       "text": "SL1PP3R"
+      },
+      "slogan": {
+       "text": "CRITICAL HABITAT",
+       "style": "caps",
+       "color": "#3E7A3E"
+      }
+     }
     }
    ]
   },
@@ -3928,6 +4311,36 @@
       },
       "slogan": {
        "text": "",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "ia-blue",
+     "name": "Old blue Iowa",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A dark blue plate with a thin white border, white numbers, 'IOWA' on top, '86' in the corner and the county on the bottom. Iowa plates last as long as the car, so a few still roll around.",
+     "spot": "Look for a solid blue Iowa plate with white letters.",
+     "art": {
+      "v": 2,
+      "bg": "#1F3F8C",
+      "scene": "ia-blue",
+      "corner": "year",
+      "state": {
+       "text": "IOWA",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#FFFFFF",
+       "font": "block",
+       "text": "C4UCUS"
+      },
+      "slogan": {
+       "text": "POLK",
        "style": "caps",
        "color": "#FFFFFF"
       }
@@ -4026,6 +4439,35 @@
        "color": "#1F2F8A"
       }
      }
+    },
+    {
+     "id": "mo-wave",
+     "name": "Wavy Missouri",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A soft green-to-blue fade with green 'MISSOURI' over a wavy dark blue line and 'SHOW-ME STATE' at the bottom. From 1997 to 2008.",
+     "spot": "Look for the wavy line under the state name and the green-blue fade.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "mo-wave",
+      "state": {
+       "text": "MISSOURI",
+       "style": "caps bold",
+       "color": "#2E7A4E"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1D2F7A",
+       "font": "tall",
+       "text": "G00EY"
+      },
+      "slogan": {
+       "text": "SHOW-ME STATE",
+       "style": "caps",
+       "color": "#1D2F7A"
+      }
+     }
     }
    ]
   },
@@ -4089,6 +4531,35 @@
        "text": "",
        "style": "caps",
        "color": "#1D2F5C"
+      }
+     }
+    },
+    {
+     "id": "ks-wheat",
+     "name": "Wheat stalk",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A sky-blue to white to pale yellow fade with one tall golden wheat stalk right behind the numbers and blue 'KANSAS' on top. The late-90s plate.",
+     "spot": "Look for a single wheat stalk standing up the middle.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ks-wheat",
+      "state": {
+       "text": "KANSAS",
+       "style": "caps bold",
+       "color": "#1D2F7A"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#1D2F7A",
+       "font": "tall",
+       "text": "FL4T"
+      },
+      "slogan": {
+       "text": " ",
+       "style": "caps",
+       "color": "#1D2F7A"
       }
      }
     }
@@ -4161,7 +4632,7 @@
     {
      "id": "ne-outline",
      "name": "State outline",
-     "rarity": "rare",
+     "rarity": "shiny",
      "years": "2005-2011",
      "look": "A big red outline of Nebraska with red script 'Nebraska' and blue fading in at the bottom.",
      "spot": "A big red Nebraska outline.",
@@ -4251,6 +4722,35 @@
        "color": "#1F3FA8"
       }
      }
+    },
+    {
+     "id": "sd-beige",
+     "name": "Beige Rushmore",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "Mount Rushmore in soft tan and beige behind dark blue numbers, with 'South Dakota' on top and 'Great Faces. Great Places.' at the bottom. Swapped out starting in 2023, so they're getting scarce.",
+     "spot": "Look for a washed-out beige Rushmore instead of the full-color one.",
+     "art": {
+      "v": 2,
+      "bg": "#EFE3C8",
+      "scene": "sd-beige",
+      "state": {
+       "text": "South Dakota",
+       "style": "script",
+       "color": "#1D2F6B"
+      },
+      "serial": {
+       "pattern": "DL LDDD",
+       "color": "#1D2F6B",
+       "font": "tall sm",
+       "text": "B4DL4ND"
+      },
+      "slogan": {
+       "text": "Great Faces. Great Places.",
+       "style": "script",
+       "color": "#1D2F6B"
+      }
+     }
     }
    ]
   },
@@ -4314,6 +4814,35 @@
        "text": "North Dakota",
        "style": "caps",
        "color": "#111111"
+      }
+     }
+    },
+    {
+     "id": "nd-cent",
+     "name": "Centennial",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A light blue to white to orange fade with a short black bar reading 'CENTENNIAL' on top and a long black bar reading '1889 NORTH DAKOTA 1989' under the numbers. Made 1989 to 1992.",
+     "spot": "Look for the two black bars above and below the numbers.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "nd-cent",
+      "state": {
+       "text": "CENTENNIAL",
+       "style": "caps",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#1E1E1E",
+       "font": "tall",
+       "text": "F4RG0"
+      },
+      "slogan": {
+       "text": "1889 · NORTH DAKOTA · 1989",
+       "style": "caps bold",
+       "color": "#FFFFFF"
       }
      }
     }
@@ -4385,7 +4914,7 @@
     {
      "id": "tx-old",
      "name": "Space shuttle and cowboy",
-     "rarity": "rare",
+     "rarity": "shiny",
      "years": "2000-2009",
      "look": "White with a navy sky band showing a space shuttle and the moon, red 'TEXAS', a small red Texas, and a cowboy on horseback and oil derrick along the navy bottom.",
      "spot": "A shuttle in the top corner and a cowboy at the bottom.",
@@ -4536,6 +5065,35 @@
       },
       "shift": "left"
      }
+    },
+    {
+     "id": "ok-shield",
+     "name": "Old Native America",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A white plate with a big 'OKLAHOMA' on top, a tan Osage battle shield with hanging feathers in the middle, and red 'NATIVE AMERICA' at the bottom. The older stamped version from 1994 to 2008.",
+     "spot": "Look for the feathered shield right in the middle, behind the numbers.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ok-shield",
+      "state": {
+       "text": "OKLAHOMA",
+       "style": "caps bold",
+       "color": "#1D2F7A"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#1D2F7A",
+       "font": "tall sm",
+       "text": "TW1ST3R"
+      },
+      "slogan": {
+       "text": "NATIVE AMERICA",
+       "style": "caps bold",
+       "color": "#C8202A"
+      }
+     }
     }
    ]
   },
@@ -4606,7 +5164,7 @@
     {
      "id": "nm-balloon",
      "name": "Balloon Fiesta",
-     "rarity": "rare",
+     "rarity": "shiny",
      "years": "2017-now",
      "specialty": true,
      "look": "A big orange-and-red hot air balloon at left over a yellow-to-red sunset, 'Land of Enchantment' and 'NEW MEXICO USA'.",
@@ -4672,7 +5230,7 @@
     {
      "id": "az-maroon",
      "name": "Grand Canyon State",
-     "rarity": "uncommon",
+     "rarity": "shiny",
      "specialty": true,
      "look": "Deep maroon plate with a white rim, a white saguaro cactus in the middle, white 'ARIZONA' and 'GRAND CANYON STATE'.",
      "spot": "A maroon plate with a white cactus.",
@@ -4826,7 +5384,7 @@
     {
      "id": "mt-bigsky",
      "name": "Big Sky",
-     "rarity": "rare",
+     "rarity": "shiny",
      "years": "2000-2006",
      "look": "A huge blue sky fading down to pale snowy mountains, 'MONTANA' in red and 'Big Sky' in script along the bottom.",
      "spot": "Almost all sky: deep blue fading to white mountains.",
@@ -4891,7 +5449,7 @@
     {
      "id": "wy-rodeo",
      "name": "Rodeo",
-     "rarity": "rare",
+     "rarity": "shiny",
      "specialty": true,
      "look": "An old sepia photo look: a bronc rider on a bucking horse over the prairie, 'WYOMING' on top and 'RODEO, the official sport of Wyoming' at the bottom with little bucking horses in the corners.",
      "spot": "Brownish old-photo plate with a cowboy riding a bronc.",
@@ -5012,6 +5570,35 @@
       },
       "border": "#C8202A"
      }
+    },
+    {
+     "id": "co-denim",
+     "name": "Denim",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A blue jean plate: denim weave, gold stitching around the edge and even a little back pocket, with white numbers. An old Colorado option that's still renewed but almost never seen.",
+     "spot": "Look for the blue jeans texture and orange stitching.",
+     "art": {
+      "v": 2,
+      "bg": "#3D5E8C",
+      "scene": "co-denim",
+      "state": {
+       "text": "COLORADO",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL-DDD",
+       "color": "#FFFFFF",
+       "font": "tall",
+       "text": "J34NS"
+      },
+      "slogan": {
+       "text": " ",
+       "style": "caps",
+       "color": "#fff"
+      }
+     }
     }
    ]
   },
@@ -5075,6 +5662,36 @@
        "text": "Greatest Snow on Earth",
        "style": "caps",
        "color": "#1F2F6A"
+      }
+     }
+    },
+    {
+     "id": "ut-cent",
+     "name": "Centennial arch",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "The 1996 Centennial plate: Delicate Arch in rusty red on the left, a blue sky fading to sandstone, blue 'UTAH' on top and 'Centennial 1896 · 1996' at the bottom. About 60,000 are still out there.",
+     "spot": "Look for 'Centennial' along the bottom of an arch plate.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ut-cent",
+      "shift": "right",
+      "state": {
+       "text": "UTAH",
+       "style": "caps bold",
+       "color": "#1D2F6B"
+      },
+      "serial": {
+       "pattern": "DDD LLL",
+       "color": "#1D2F6B",
+       "font": "tall sm",
+       "text": "FRYS4UC"
+      },
+      "slogan": {
+       "text": "Centennial 1896 · 1996",
+       "style": "script",
+       "color": "#1D2F6B"
       }
      }
     }
@@ -5141,6 +5758,35 @@
        "color": "#FFFFFF"
       }
      }
+    },
+    {
+     "id": "id-tree",
+     "name": "Old tall-tree Scenic Idaho",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "The early-90s Scenic Idaho: red sky fading to white, pale blue mountains, a dark blue forest and one tall dark pine on the far right, with 'FAMOUS POTATOES' at the bottom.",
+     "spot": "Look for the single tall pine tree on the right edge.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "id-tree",
+      "state": {
+       "text": "IDAHO",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "DL DDDD",
+       "color": "#1D2F6B",
+       "font": "tall sm",
+       "text": "H4SHBRN"
+      },
+      "slogan": {
+       "text": "FAMOUS POTATOES",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
     }
    ]
   },
@@ -5204,6 +5850,36 @@
        "text": "The Silver State",
        "style": "caps",
        "color": "#1F3FA8"
+      }
+     }
+    },
+    {
+     "id": "nv-bighorn",
+     "name": "Bighorn sheep",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A white-to-silver plate with gray mountains and a bighorn sheep on the left, blue 'NEVADA' on top and 'THE SILVER STATE' at the bottom. Won Plate of the Year in 1985.",
+     "spot": "Look for the bighorn sheep and the silvery fade.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "nv-bighorn",
+      "shift": "right",
+      "state": {
+       "text": "NEVADA",
+       "style": "caps bold",
+       "color": "#1D2F7A"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#1D2F7A",
+       "font": "tall sm",
+       "text": "B1GH0RN"
+      },
+      "slogan": {
+       "text": "THE SILVER STATE",
+       "style": "caps",
+       "color": "#1D2F7A"
       }
      }
     }
@@ -5304,7 +5980,7 @@
     {
      "id": "wa-lighthouse",
      "name": "Lighthouses",
-     "rarity": "rare",
+     "rarity": "shiny",
      "specialty": true,
      "look": "Soft lavender watercolor sky and water with a white lighthouse and keeper's house on the left, black 'WASHINGTON' and 'Lighthouses' in serif.",
      "spot": "A purple-ish watercolor with a little lighthouse.",
@@ -5450,6 +6126,35 @@
        "text": "Salmon",
        "style": "serif bold upper",
        "color": "#FFFFFF"
+      }
+     }
+    },
+    {
+     "id": "or-yellow",
+     "name": "Old yellow Oregon",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A golden yellow plate with a thin border, blue numbers and 'OREGON' along the bottom. Oregon lets these stay on the car they came on, so a few classics still have them.",
+     "spot": "Look for a plain yellow plate with blue letters, often on an old truck.",
+     "art": {
+      "v": 2,
+      "bg": "#F2C230",
+      "scene": "or-yellow",
+      "state": {
+       "text": " ",
+       "style": "caps",
+       "color": "#1D2F7A"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#1D2F7A",
+       "font": "block",
+       "text": "B1GF00T"
+      },
+      "slogan": {
+       "text": "OREGON",
+       "style": "caps bold",
+       "color": "#1D2F7A"
       }
      }
     }
@@ -5633,6 +6338,35 @@
        "color": "#F5D21A"
       }
      }
+    },
+    {
+     "id": "ca-gold",
+     "name": "Blue and gold",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "The classic 1970s California plate: dark blue with gold letters and 'CALIFORNIA' across the top. Still legal on the car it came with, so they show up on old cars.",
+     "spot": "Look for gold letters on dark blue, usually on a classic car.",
+     "art": {
+      "v": 2,
+      "bg": "#1D2F6B",
+      "scene": "ca-gold",
+      "state": {
+       "text": "CALIFORNIA",
+       "style": "caps bold",
+       "color": "#F2C230"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#F2C230",
+       "font": "block",
+       "text": "GR00VY"
+      },
+      "slogan": {
+       "text": " ",
+       "style": "caps",
+       "color": "#F2C230"
+      }
+     }
     }
    ]
   },
@@ -5726,6 +6460,35 @@
        "color": "#1F2F8A"
       }
      }
+    },
+    {
+     "id": "ak-50",
+     "name": "Statehood 50th",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A yellow-to-orange sunburst over white mountains with an 'Alaska 50' badge and 'CELEBRATING STATEHOOD 1959-2009' in red. Only made in 2008 and 2009, but Alaska plates never expire.",
+     "spot": "Look for the round '50' badge in the top left and the orange sunburst.",
+     "art": {
+      "v": 2,
+      "bg": "#FFD24A",
+      "scene": "ak-50",
+      "state": {
+       "text": "ALASKA",
+       "style": "caps bold",
+       "color": "#1D2F6B"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#1D2F6B",
+       "font": "tall",
+       "text": "F1FTY"
+      },
+      "slogan": {
+       "text": "Celebrating Statehood 1959-2009",
+       "style": "caps",
+       "color": "#C8202A"
+      }
+     }
     }
    ]
   },
@@ -5788,6 +6551,36 @@
        "text": "Aloha State",
        "style": "caps",
        "color": "#FFFFFF"
+      },
+      "shift": "right"
+     }
+    },
+    {
+     "id": "hi-warrior",
+     "name": "Warrior head",
+     "rarity": "shiny",
+     "specialty": false,
+     "look": "A white plate with an orange Hawaiian warrior in a feathered helmet in the middle, brown numbers, 'HAWAII' on top and '81' in the corner. The 1980s plate, still on a few old island cars.",
+     "spot": "Look for the orange warrior profile behind brown numbers.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "hi-warrior",
+      "state": {
+       "text": "HAWAII",
+       "style": "caps bold",
+       "color": "#8A3E14"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#6A3010",
+       "font": "tall",
+       "text": "M4H4L0"
+      },
+      "slogan": {
+       "text": "ALOHA STATE",
+       "style": "caps",
+       "color": "#8A3E14"
       },
       "shift": "right"
      }
