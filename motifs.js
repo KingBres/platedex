@@ -1082,6 +1082,13 @@ window.PLATE_MOTIFS = (() => {
  <g transform="translate(10 32)"><path d="M0 4 H22 L20 14 L26 16 L24 30 L30 34 L22 40 L4 40 L4 14 L0 14 Z" fill="#3E8A3E" stroke="#1E5A2E" stroke-width="1.2"/>
  <path d="M10 26 Q8 20 13 18 Q18 18 18 22 L24 24 L18 25 Q16 30 10 30 Z" fill="#fff"/></g>
  <g font-family="Arial" font-weight="700" font-size="7" fill="#1D2F6B"><text x="8" y="86">1812</text><text x="176" y="20">2012</text></g>`,
+    // RI Electric/Hybrid: the 1996 wave plate, but the wave is green
+    'ri-ev': `
+      <rect width="200" height="100" fill="#FFFFFF"/>
+      <path d="M0 100 L0 88 C30 72 60 46 104 36 C134 30 158 34 170 42 C150 40 128 46 124 62 C120 78 140 86 160 80 C178 74 190 64 200 58 L200 100 Z" fill="#A9D8A0"/>
+      <path d="M2 87 C32 71 62 47 104 37" stroke="#7DBE73" stroke-width="1.2" fill="none"/>
+      <g fill="none" stroke="#1E2F6E" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="7.5" r="1.6"/><path d="M16 9 V20 M12.5 11.5 H19.5 M10.5 16 Q11 20.5 16 20.5 Q21 20.5 21.5 16"/></g>`,
+
     'tn-blue': `<rect width="200" height="100" fill="#1B2A5C"/>
  <rect x="3" y="3" width="194" height="94" rx="6" fill="none" stroke="#fff" stroke-width="1.2"/>
  <path d="M60 7 H143 L141 10 L147 13 L144 26 H54 L57 18 L55 14 Z" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>

@@ -595,6 +595,35 @@
      "spot": "White with a big gray wave curling across the middle."
     },
     {
+     "id": "ri-ev",
+     "name": "Electric/Hybrid",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "The old white Rhode Island wave plate, but the big wave is green instead of gray. Numbers start with EV and 'Electric/Hybrid' runs along the bottom. Made so first responders know the car is electric or hybrid.",
+     "spot": "Look for a green wave instead of a gray one, and EV at the start of the number.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ri-ev",
+      "state": {
+       "text": "Rhode Island",
+       "style": "serif",
+       "color": "#1E2F6E"
+      },
+      "serial": {
+       "pattern": "LL-DDD",
+       "color": "#1E2F6E",
+       "font": "tall sm",
+       "text": "EV-Z4P"
+      },
+      "slogan": {
+       "text": "Electric/Hybrid",
+       "style": "serif",
+       "color": "#1E2F6E"
+      }
+     }
+    },
+    {
      "id": "ri-shark",
      "name": "Atlantic Shark Institute",
      "rarity": "uncommon",
