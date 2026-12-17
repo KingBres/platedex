@@ -712,7 +712,7 @@
   const SG_COLORS = [['Red', '#C8312B'], ['Navy', '#1F3F8A'], ['Light blue', '#9CC3E4'], ['Green', '#2E7D4F'], ['Yellow', '#F2C230'], ['Orange', '#E07B26'], ['White', '#FFFFFF'], ['Black', '#1E1A1A'], ['Purple', '#7A3E9D'], ['Gray', '#A9ADB3']];
   function suggestForm(state) {
     if (!(window.Crew && window.Crew.signedIn)) {
-      openSheet(`<h2>Suggest a plate</h2><p>Sign in on the Crew tab first, so King Bres knows who found it. If it gets added, your name goes on it as the finder.</p>
+      openSheet(`<h2>Suggest a plate</h2><p>Sign in on the Crew tab first, so King Bres knows who found it. If it gets added, the first one to suggest it is the finder.</p>
         <div class="actions"><button class="btn quiet" data-close>Not now</button><a class="btn primary" href="#/crew">Go to Crew</a></div>`);
       return;
     }
@@ -724,7 +724,7 @@
         <div class="chips">${SG_COLORS.map(([n, c]) => `<button type="button" class="chip" data-c="${n}" aria-pressed="false"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
         <label for="sg-words">Any words on it?</label>
         <input id="sg-words" maxlength="80" autocomplete="off" placeholder="A slogan or the name of a cause">
-        <p class="note">No photos, just your words. King Bres reviews every suggestion. If it gets added, your name goes on it as the finder.</p>
+        <p class="note">No photos, just your words. Once 3 players suggest the same plate, it goes to King Bres to review. If it gets added, the first one to suggest it is the finder.</p>
         <p class="sg-err" id="sg-err" role="alert"></p>
         <div class="actions"><button class="btn quiet" type="button" data-close>Cancel</button><button class="btn primary" type="submit">Send it</button></div>
       </form>`, (el) => {
@@ -739,7 +739,7 @@
         try {
           await window.Crew.suggest(state.id, look, colors, el.querySelector('#sg-words').value.trim());
           closeSheet();
-          toastMsg('Thanks! King Bres will take a look. If it gets added, you’re the finder.');
+          toastMsg('Thanks! Once 3 players suggest it, King Bres takes a look.');
         } catch (ex) { err.textContent = ex.message; btn.disabled = false; btn.textContent = 'Send it'; }
       };
     });

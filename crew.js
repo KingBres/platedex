@@ -90,6 +90,7 @@
     if (error) throw new Error(/too many/.test(error.message || '') ? 'That’s 10 suggestions today. Try again tomorrow.' : 'Couldn’t send it. Check your connection and try again.');
   }
   // Founder inbox: suggestions with the same state and words are one row with a count.
+  const NEED_VOTES = 3;
   function suggestionsHtml() {
     if (!suggestionsIn.length) return '';
     const groups = [];
@@ -99,19 +100,28 @@
       if (!g) { g = { key, list: [] }; groups.push(g); }
       g.list.push(s);
     }
+    // A suggestion only reaches the inbox once 3 different players sent the same one (same state and
+    // same words). Approved ones always show until they're drawn. The first to suggest is the finder.
+    const players = (g) => new Set(g.list.map((x) => x.user_id)).size;
+    for (const g of groups) g.list.sort((a, b) => String(a.at).localeCompare(String(b.at)));
+    const ready = groups.filter((g) => g.list[0].status === 'approved' || players(g) >= NEED_VOTES);
+    const waiting = groups.length - ready.length;
+    if (!ready.length && !waiting) return '';
     const nameOf = (st) => { const s = P().catalog.states.find((x) => x.id === st); return s ? s.name : st; };
     return `<div class="card inbox">
       <h2 class="club-h">Plate suggestions</h2>
-      <p class="sub">Only you see this. Approve the good ones, then send them to Claude to draw.</p>
-      <ul>${groups.map((g) => {
+      <p class="sub">Only you see this. A plate shows up here once ${NEED_VOTES} players suggest it. Approved ones get drawn automatically.</p>
+      ${ready.length ? '' : '<p class="sub"><b>Nothing to review yet.</b></p>'}
+      <ul>${ready.map((g) => {
         const s = g.list[0];
         const who = [...new Set(g.list.map((x) => x.name || 'A player'))];
         const ids = g.list.map((x) => x.id).join(',');
-        return `<li><div class="top"><b>${esc(nameOf(s.state))}</b><em>${s.status === 'approved' ? 'Approved' : `${g.list.length} player${g.list.length === 1 ? '' : 's'}`}</em></div>
+        return `<li><div class="top"><b>${esc(nameOf(s.state))}</b><em>${s.status === 'approved' ? 'Approved' : `${players(g)} players`}</em></div>
           <p>${esc(s.look)}</p>
-          <small>${s.colors && s.colors.length ? `${esc(s.colors.join(', '))} &middot; ` : ''}${s.words ? `Words: ${esc(s.words)} &middot; ` : ''}${s.status === 'approved' ? 'Waiting to be drawn &middot; ' : ''}from ${esc(who.join(', '))}</small>
+          <small>${s.colors && s.colors.length ? `${esc(s.colors.join(', '))} &middot; ` : ''}${s.words ? `Words: ${esc(s.words)} &middot; ` : ''}${s.status === 'approved' ? 'Waiting to be drawn &middot; ' : ''}from ${esc(who.join(', '))} &middot; finder: ${esc(s.name || 'first player')}</small>
           ${s.status === 'approved' ? '' : `<div class="acts"><button class="btn primary" data-sug="${ids}|approved">Approve</button><button class="btn quiet" data-sug="${ids}|exists">Already in game</button><button class="btn quiet" data-sug="${ids}|dismissed">Dismiss</button></div>`}</li>`;
-      }).join('')}</ul></div>`;
+      }).join('')}</ul>
+      ${waiting ? `<p class="sub">${waiting} more plate${waiting === 1 ? ' is' : 's are'} waiting for more players to suggest ${waiting === 1 ? 'it' : 'them'}.</p>` : ''}</div>`;
   }
 
   // Merge: plates spotted on this phone go up, plates spotted elsewhere come down.
