@@ -310,6 +310,40 @@
        "color": "#1F6FB8"
       }
      }
+    },
+    {
+     "id": "ma-ev",
+     "name": "Electric Vehicle",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "A white Massachusetts plate with a green car with a plug on the left, red numbers and 'Electric Vehicle' along the bottom. Free for electric cars, plug-in hybrids and hybrids, so you'll see more every year.",
+     "spot": "Look for a little green car with a plug cord on the left side of a white plate.",
+     "art": {
+      "v": 2,
+      "bg": "linear-gradient(#F4F5F6,#E3E5E8)",
+      "scene": "ma-ev",
+      "shift": "right",
+      "month": {
+       "text": "JUN"
+      },
+      "corner": "dash",
+      "state": {
+       "text": "Massachusetts",
+       "style": "script",
+       "color": "#1F2F7A"
+      },
+      "serial": {
+       "pattern": "DLL DDD",
+       "color": "#C8202A",
+       "font": "tall",
+       "text": "V0LT5"
+      },
+      "slogan": {
+       "text": "Electric Vehicle",
+       "style": "caps",
+       "color": "#1F2F7A"
+      }
+     }
     }
    ]
   },

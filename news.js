@@ -4,6 +4,12 @@
 (() => {
   const NEWS = [
     {
+      day: '2026-12-17',
+      items: [
+        { tag: 'plate', text: 'New Massachusetts plate: Electric Vehicle, found by Brittany.', href: '#/state/MA' },
+      ],
+    },
+    {
       day: '2026-12-16',
       items: [
         { tag: 'tweak', text: 'Road trip quick spot lists states A to Z, so they stay in the same place every time.' },

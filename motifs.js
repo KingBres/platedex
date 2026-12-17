@@ -957,6 +957,18 @@ window.PLATE_MOTIFS = (() => {
         </g>
       </g>`,
 
+    'ma-ev': `
+      <rect width="200" height="100" fill="#F7F7F4"/>
+      <g transform="translate(5 50) scale(.66)" stroke="#1E1E1E" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M2 22 L3 13 Q4 9 9 8 L15 7 L21 0 Q23 -2 27 -2 L37 -2 Q41 -2 43 1 L48 7 Q52 8 53 12 L54 22 Z" fill="#2FA24A"/>
+        <path d="M23 6 L26 1 H33 V6 Z M36 6 V1 H40 L44 6 Z" fill="#DDF3E2"/>
+        <circle cx="13" cy="22" r="5.2" fill="#1E1E1E"/><circle cx="13" cy="22" r="2" fill="#ccc"/>
+        <circle cx="43" cy="22" r="5.2" fill="#1E1E1E"/><circle cx="43" cy="22" r="2" fill="#ccc"/>
+        <path d="M54 14 Q62 14 60 24 Q58 32 64 32" fill="none" stroke="#2FA24A" stroke-width="2.4"/>
+        <rect x="62" y="29" width="7" height="6" rx="1" fill="#2FA24A"/><path d="M69 30.5 H72 M69 33.5 H72" stroke="#1E1E1E" stroke-width="1.4"/>
+      </g>
+      <path d="M18 38 L14 45 H19 L16 51" fill="none" stroke="#F2C230" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`,
+
     'tn-blue': `<rect width="200" height="100" fill="#1B2A5C"/>
  <rect x="3" y="3" width="194" height="94" rx="6" fill="none" stroke="#fff" stroke-width="1.2"/>
  <path d="M60 7 H143 L141 10 L147 13 L144 26 H54 L57 18 L55 14 Z" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
