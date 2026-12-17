@@ -6,6 +6,7 @@
     {
       day: '2026-12-17',
       items: [
+        { tag: 'plate', text: 'New Colorado plate: Permanent Fleet, spotted by King Bres. Rental cars are full of them.', href: '#/state/CO' },
         { tag: 'plate', text: 'New Massachusetts plate: Electric Vehicle, found by Brittany.', href: '#/state/MA' },
       ],
     },

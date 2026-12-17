@@ -4981,6 +4981,37 @@
        "color": "#FFFFFF"
       }
      }
+    },
+    {
+     "id": "co-fleet",
+     "name": "Permanent Fleet",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "A white Colorado plate with a red band of snowy white mountains across the top, red numbers, 'COLORADO' in red along the bottom and FLT stacked on the left. It's the Permanent Fleet Registration plate for company fleets, so rental cars carry a lot of them.",
+     "spot": "Look for red mountains on top and a tiny stacked FLT on the left. Rental car lots are full of them.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "co-fleet",
+      "state": {
+       "text": " ",
+       "style": "caps bold",
+       "color": "#C8202A"
+      },
+      "serial": {
+       "pattern": "DDD·LLL",
+       "prefix": "FLT",
+       "color": "#C8202A",
+       "font": "tall sm",
+       "text": "R3NT4L"
+      },
+      "slogan": {
+       "text": "COLORADO",
+       "style": "caps",
+       "color": "#C8202A"
+      },
+      "border": "#C8202A"
+     }
     }
    ]
   },

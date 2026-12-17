@@ -138,7 +138,7 @@
     const serialText = (faded || mask) ? (se.text ? se.text.replace(/[A-Z0-9]/g, '?') : se.pattern.replace(/[DL]/g, '?'))
       : (se.text || serialFromPattern(plate.id, se.pattern));
     const prefix = se.prefix
-      ? `<span class="vprefix" style="color:${esc(se.prefixColor || se.color)}">${[...se.prefix].map(esc).join('<br>')}</span>` : '';
+      ? `<span class="vprefix${se.prefix.length > 2 ? ' p3' : ''}" style="color:${esc(se.prefixColor || se.color)}">${[...se.prefix].map(esc).join('<br>')}</span>` : '';
     const corner = a.corner === 'dash' ? `<i class="corner dash" style="background:${esc(a.cornerColor || '#1D2F8C')}"></i>`
       : a.corner === 'year' ? '<i class="corner year">YEAR</i>'
       : a.corner === 'sticker' ? '<i class="corner sticker">17</i>' : '';

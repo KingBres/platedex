@@ -969,6 +969,12 @@ window.PLATE_MOTIFS = (() => {
       </g>
       <path d="M18 38 L14 45 H19 L16 51" fill="none" stroke="#F2C230" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`,
 
+    'co-fleet': `<rect width="200" height="100" fill="#fff"/>
+ <path d="M0 0 H200 V30 H0 Z" fill="#C8202A"/>
+ <path d="M0 30 L10 22 L18 26 L30 14 L40 22 L52 12 L62 20 L74 8 L86 18 L96 12 L108 22 L120 10 L132 20 L142 14 L154 24 L166 12 L178 20 L190 14 L200 20 V34 H0 Z" fill="#fff"/>
+ <path d="M30 14 l-4 6 l5 -2 M74 8 l-5 7 l6 -2 M120 10 l-4 6 l5 -2 M166 12 l-4 6 l5 -2" stroke="#C9CDD3" stroke-width="1.4" fill="none"/>
+ <path d="M0 34 Q100 30 200 34" stroke="#E9ECEF" stroke-width="3" fill="none"/>
+`,
     'tn-blue': `<rect width="200" height="100" fill="#1B2A5C"/>
  <rect x="3" y="3" width="194" height="94" rx="6" fill="none" stroke="#fff" stroke-width="1.2"/>
  <path d="M60 7 H143 L141 10 L147 13 L144 26 H54 L57 18 L55 14 Z" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
