@@ -6,6 +6,7 @@
     {
       day: '2026-12-16',
       items: [
+        { tag: 'tweak', text: 'Road trip quick spot lists states A to Z, so they stay in the same place every time.' },
         { tag: 'new', text: 'How to put Platedex on your home screen, for iPhone and Android. It\u2019s in the menu.', href: '#/extras/install' },
         { tag: 'plate', text: 'Two new Massachusetts plates: Bruins and Celtics, both found by Lisa.', href: '#/state/MA' },
         { tag: 'plate', text: 'New Massachusetts plate: Dr. Seuss. Suggested by King Bres, our first plate found by a player.', href: '#/state/MA' },

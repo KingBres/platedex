@@ -259,7 +259,8 @@ window.Trip = (() => {
     const sm = summary(t);
     const idx = P().plateIndex;
     const recentStates = [...new Set([...t.events].reverse().map((e) => idx[e.p] && idx[e.p].state.id).filter(Boolean))];
-    const others = cat.states.map((x) => x.id).filter((id) => !recentStates.includes(id));
+    // Always A-Z by the letters on the button, so a state is in the same spot every time
+    const allStates = cat.states.map((x) => x.id).sort((a, b) => a.localeCompare(b));
     const picked = pickState && cat.states.find((x) => x.id === pickState);
     app.innerHTML = `
       <div class="topbar"><a class="back" href="#/">&lsaquo; All states</a><span class="brand">Platedex</span></div>
@@ -271,7 +272,7 @@ window.Trip = (() => {
       </div>
       <h2 class="section-title">Quick spot</h2>
       <p class="lvl-hint" style="margin-top:0">Tap a state, then the plate you just saw. New plates get checked off; ones you already have count as another sighting.</p>
-      <div class="qs-states">${[...recentStates, ...others].map((id) => `<button class="qs-st${id === pickState ? ' on' : ''}${recentStates.includes(id) ? ' recent' : ''}" data-qs="${esc(id)}">${esc(id)}</button>`).join('')}</div>
+      <div class="qs-states">${allStates.map((id) => `<button class="qs-st${id === pickState ? ' on' : ''}${recentStates.includes(id) ? ' recent' : ''}" data-qs="${esc(id)}">${esc(id)}</button>`).join('')}</div>
       ${picked ? `<div class="qs-plates">${picked.plates.map((p) => `<button class="qs-plate${P().has(p.id) ? ' owned' : ''}" data-qp="${esc(p.id)}">${P().plateArt(p, picked, { mask: !P().has(p.id) })}<span>${esc(p.name)}${P().has(p.id) ? ' &middot; +1' : ' &middot; new!'}</span></button>`).join('')}</div>` : ''}
       ${t.events.length ? `<h2 class="section-title">This trip</h2><ul class="feed">${[...t.events].reverse().slice(0, 12).filter((e) => idx[e.p]).map((e) => `<li><b>${esc(idx[e.p].state.id)}</b> ${esc(idx[e.p].plate.name)} <small>${e.k === 'new' ? 'new' : '+1'} &middot; ${new Date(e.t).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</small></li>`).join('')}</ul>` : ''}
       <button class="btn big-go end" id="trip-end">End trip and get the postcard</button>
