@@ -7,7 +7,6 @@
       day: '2026-12-17',
       items: [
         { tag: 'plate', text: 'New Massachusetts plate: Electric Vehicle, found by Brittany.', href: '#/state/MA' },
-        { tag: 'tweak', text: 'Plate suggestions now need 3 players asking for the same plate before King Bres reviews it. The first one to suggest it is still the finder.' },
       ],
     },
     {

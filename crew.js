@@ -90,7 +90,8 @@
     if (error) throw new Error(/too many/.test(error.message || '') ? 'That’s 10 suggestions today. Try again tomorrow.' : 'Couldn’t send it. Check your connection and try again.');
   }
   // Founder inbox: suggestions with the same state and words are one row with a count.
-  const NEED_VOTES = 3;
+  // Founder setting: how many different players must suggest a plate before it shows in the inbox.
+  const needVotes = () => Math.max(1, Math.min(9, Number(localStorage.getItem('platedex.sugVotes')) || 1));
   function suggestionsHtml() {
     if (!suggestionsIn.length) return '';
     const groups = [];
@@ -104,19 +105,20 @@
     // same words). Approved ones always show until they're drawn. The first to suggest is the finder.
     const players = (g) => new Set(g.list.map((x) => x.user_id)).size;
     for (const g of groups) g.list.sort((a, b) => String(a.at).localeCompare(String(b.at)));
-    const ready = groups.filter((g) => g.list[0].status === 'approved' || players(g) >= NEED_VOTES);
+    const ready = groups.filter((g) => g.list[0].status === 'approved' || players(g) >= needVotes());
     const waiting = groups.length - ready.length;
     if (!ready.length && !waiting) return '';
     const nameOf = (st) => { const s = P().catalog.states.find((x) => x.id === st); return s ? s.name : st; };
     return `<div class="card inbox">
       <h2 class="club-h">Plate suggestions</h2>
-      <p class="sub">Only you see this. A plate shows up here once ${NEED_VOTES} players suggest it. Approved ones get drawn automatically.</p>
+      <p class="sub">Only you see this. Approved ones get drawn automatically.</p>
+      <div class="sug-votes"><span>Show a plate once <b>${needVotes()}</b> player${needVotes() === 1 ? '' : 's'} suggest${needVotes() === 1 ? 's' : ''} it</span><button type="button" class="btn quiet" data-votes="-1" aria-label="Fewer players"${needVotes() <= 1 ? ' disabled' : ''}>&minus;</button><button type="button" class="btn quiet" data-votes="1" aria-label="More players">+</button></div>
       ${ready.length ? '' : '<p class="sub"><b>Nothing to review yet.</b></p>'}
       <ul>${ready.map((g) => {
         const s = g.list[0];
         const who = [...new Set(g.list.map((x) => x.name || 'A player'))];
         const ids = g.list.map((x) => x.id).join(',');
-        return `<li><div class="top"><b>${esc(nameOf(s.state))}</b><em>${s.status === 'approved' ? 'Approved' : `${players(g)} players`}</em></div>
+        return `<li><div class="top"><b>${esc(nameOf(s.state))}</b><em>${s.status === 'approved' ? 'Approved' : `${players(g)} player${players(g) === 1 ? '' : 's'}`}</em></div>
           <p>${esc(s.look)}</p>
           <small>${s.colors && s.colors.length ? `${esc(s.colors.join(', '))} &middot; ` : ''}${s.words ? `Words: ${esc(s.words)} &middot; ` : ''}${s.status === 'approved' ? 'Waiting to be drawn &middot; ' : ''}from ${esc(who.join(', '))} &middot; finder: ${esc(s.name || 'first player')}</small>
           ${s.status === 'approved' ? '' : `<div class="acts"><button class="btn primary" data-sug="${ids}|approved">Approve</button><button class="btn quiet" data-sug="${ids}|exists">Already in game</button><button class="btn quiet" data-sug="${ids}|dismissed">Dismiss</button></div>`}</li>`;
@@ -191,7 +193,7 @@
   // ---------- Account backup of phone-only progress ----------
   // Plates, sightings and badges already live in their own tables. Everything else the app
   // keeps on the phone goes here too, so a new phone (or a wiped one) gets it all back.
-  const PREF_KEYS = ['platedex.rivals', 'platedex.sort', 'platedex.theme', 'platedex.hints'];
+  const PREF_KEYS = ['platedex.rivals', 'platedex.sort', 'platedex.theme', 'platedex.hints', 'platedex.sugVotes'];
   let backupTimer = null; let backingUp = false; let backupReady = false;
   function backupPayload() {
     const s = P().save;
@@ -1077,12 +1079,15 @@ ${feedHtml(names, me)}
         board = null; rerender();
       };
     });
+    app.querySelectorAll('[data-votes]').forEach((b) => {
+      b.onclick = () => { localStorage.setItem('platedex.sugVotes', String(Math.max(1, Math.min(9, needVotes() + Number(b.dataset.votes))))); rerender(); };
+    });
     app.querySelectorAll('[data-sug]').forEach((b) => {
       b.onclick = async () => {
         const [ids, status] = b.dataset.sug.split('|');
         b.disabled = true;
         for (const id of ids.split(',')) await sb.rpc('founder_set_suggestion', { sid: Number(id), new_status: status });
-        message = status === 'approved' ? 'Approved. Send it to Claude to draw and the finder gets the credit.' : status === 'exists' ? 'Marked as already in the game.' : 'Dismissed.';
+        message = status === 'approved' ? 'Approved. It gets drawn at the next check and the finder gets the credit.' : status === 'exists' ? 'Marked as already in the game.' : 'Dismissed.';
         board = null; rerender();
       };
     });

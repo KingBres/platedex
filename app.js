@@ -724,7 +724,7 @@
         <div class="chips">${SG_COLORS.map(([n, c]) => `<button type="button" class="chip" data-c="${n}" aria-pressed="false"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
         <label for="sg-words">Any words on it?</label>
         <input id="sg-words" maxlength="80" autocomplete="off" placeholder="A slogan or the name of a cause">
-        <p class="note">No photos, just your words. Once 3 players suggest the same plate, it goes to King Bres to review. If it gets added, the first one to suggest it is the finder.</p>
+        <p class="note">No photos, just your words. King Bres reviews suggestions. If it gets added, the first one to suggest it is the finder.</p>
         <p class="sg-err" id="sg-err" role="alert"></p>
         <div class="actions"><button class="btn quiet" type="button" data-close>Cancel</button><button class="btn primary" type="submit">Send it</button></div>
       </form>`, (el) => {
@@ -739,7 +739,7 @@
         try {
           await window.Crew.suggest(state.id, look, colors, el.querySelector('#sg-words').value.trim());
           closeSheet();
-          toastMsg('Thanks! Once 3 players suggest it, King Bres takes a look.');
+          toastMsg('Thanks! King Bres will take a look. If it gets added, the first to suggest it is the finder.');
         } catch (ex) { err.textContent = ex.message; btn.disabled = false; btn.textContent = 'Send it'; }
       };
     });
