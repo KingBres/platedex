@@ -4,6 +4,12 @@
 (() => {
   const NEWS = [
     {
+      day: '2026-12-18',
+      items: [
+        { tag: 'new', text: 'Happy New Year from King Bres! Everyone who opens Platedex before Jan 1 gets 2027 party glasses for their license photo.', href: '#/crew' },
+      ],
+    },
+    {
       day: '2026-12-17',
       items: [
         { tag: 'plate', text: 'New Rhode Island plate: Electric/Hybrid (the wave goes green), found by Lisa.', href: '#/state/RI' },
@@ -73,12 +79,66 @@
     markSeen();
   }
 
-  // Called once the app has loaded. New players skip it (the intro covers everything).
+  // ---------- Gifts ----------
+  // New Year's 2027: anyone who opens Platedex before Jan 1, 2027 (their own clock) keeps the 2027 glasses for good.
+  // The claim lives in save.gifts, which backs up to the account like everything else.
+  const GIFT_END = new Date(2027, 0, 1);
+  function claimGifts() {
+    const s = P().save;
+    if (new Date() < GIFT_END && !(s.gifts && s.gifts.ny27)) {
+      s.gifts = Object.assign({}, s.gifts, { ny27: new Date().toISOString().slice(0, 10) });
+      P().persist();
+    }
+  }
+
+  function showGift(then) {
+    const s = P().save;
+    const C = window.Crew;
+    const look = Object.assign({}, (C && C.avatar) || {}, { glasses: 'ny27' });
+    const done = () => { s.giftSeen = Object.assign({}, s.giftSeen, { ny27: true }); P().persist(); };
+    P().openSheet(`<div class="gift">
+      <p class="gift-kicker">A gift from King Bres</p>
+      <div class="gift-photo">${window.Avatar.render(look, { size: 124, title: 'You in 2027 glasses' })}</div>
+      <h2>Happy New Year!</h2>
+      <p class="gift-big">You got the <b>2027 glasses</b>.</p>
+      <p class="gift-note">Thanks for play testing, smashing bugs and sending in plates. Platedex got a whole lot better this year because of you. See you on the road in 2027.</p>
+      <p class="gift-sign">&mdash; King Bres</p>
+      <button class="btn primary gift-ok" id="gift-wear">Put them on</button>
+      <button class="btn quiet gift-later" data-close>Maybe later</button>
+      <p class="gift-fine">Yours to keep. Find them under Glasses when you edit your license photo on the Crew tab.</p>
+    </div>`, (sheet) => {
+      const wearBtn = sheet.querySelector('#gift-wear');
+      wearBtn.onclick = async () => {
+        if (C && C.signedIn && C.avatar) {
+          wearBtn.disabled = true; wearBtn.textContent = 'Putting them on\u2026';
+          const ok = await C.wear('glasses', 'ny27');
+          P().closeSheet();
+          P().toastMsg(ok ? 'Looking sharp. Happy 2027!' : 'Couldn\u2019t save that. Try it from the Crew tab.');
+          if (location.hash.startsWith('#/crew')) P().route();
+        } else {
+          P().closeSheet();
+          location.hash = '#/crew';
+          P().toastMsg('Sign in and make your license photo, then pick 2027 glasses.');
+        }
+        if (then) setTimeout(then, 900);
+      };
+      sheet.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => { if (then) setTimeout(then, 400); }));
+    });
+    done();
+    if (window.Trip && window.Trip.confetti) window.Trip.confetti();
+  }
+
+  // Called once the app has loaded. New players skip the news (the intro covers everything).
   function maybeShow() {
     const s = P().save;
+    claimGifts();
     if (!s.seenIntro) { s.newsSeen = latest; return; }
     const days = unseen();
-    if (days.length) setTimeout(() => show(days), 600);
+    const news = days.length ? () => { markSeen(); show(days); } : null;
+    if (s.gifts && s.gifts.ny27 && !(s.giftSeen && s.giftSeen.ny27) && window.Avatar) {
+      if (news) markSeen(); // the gift popup comes first; the Road Report follows it
+      setTimeout(() => showGift(news), 1500);
+    } else if (news) setTimeout(news, 600);
   }
 
   window.News = {
@@ -86,5 +146,6 @@
     html: () => `<div class="news news-page">${NEWS.map(dayHtml).join('')}</div>`,
     menuItems: () => [['news', '#/extras/news', 'What\u2019s new', `Updated ${fmt(latest)}`]],
     markSeen,
+    showGift,
   };
 })();

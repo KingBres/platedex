@@ -202,13 +202,13 @@
     return { v: 1, at: new Date().toISOString(), log: s.log || [], gone: s.gone || [], trips: s.trips || [], daily: s.daily || {},
       bingo: s.bingo || {}, rally: s.rally || [], secrets: s.secrets || [], homeRegion: s.homeRegion || null, bonus: s.bonus || {},
       collected: s.collected || {}, sightings: s.sightings || {}, levels: s.levels || {}, prefs,
-      stamps: (s.passport && s.passport.stamps) || {} };
+      stamps: (s.passport && s.passport.stamps) || {}, gifts: s.gifts || {}, giftSeen: s.giftSeen || {} };
   }
   // Fold a backup into this phone: everything from both sides, minus anything either side undid.
   function mergeBackup(b) {
     if (!b || typeof b !== 'object') return false;
     const s = P().save; const key = P().logKey;
-    const snap = () => JSON.stringify([s.log, s.gone, s.trips, s.daily, s.secrets, s.rally, s.homeRegion, s.passport && s.passport.stamps]);
+    const snap = () => JSON.stringify([s.log, s.gone, s.trips, s.daily, s.secrets, s.rally, s.homeRegion, s.passport && s.passport.stamps, s.gifts]);
     const before = snap();
     const cutoff = new Date(Date.now() - 90 * 864e5).toISOString();
     const gm = new Map();
@@ -229,6 +229,9 @@
       s.passport.stamps = s.passport.stamps || {};
       for (const [st, d] of Object.entries(b.stamps)) if (/^[A-Z]{2}$/.test(st) && /^\d{4}-\d\d-\d\d$/.test(d) && (!s.passport.stamps[st] || d < s.passport.stamps[st])) s.passport.stamps[st] = d;
     }
+    // Gifts (like the 2027 glasses): once claimed on any phone, claimed everywhere.
+    if (b.gifts && typeof b.gifts === 'object') for (const [k, v] of Object.entries(b.gifts)) if (/^[a-z0-9]+$/.test(k) && v && !(s.gifts && s.gifts[k])) { s.gifts = s.gifts || {}; s.gifts[k] = v; }
+    if (b.giftSeen && typeof b.giftSeen === 'object') s.giftSeen = Object.assign({}, b.giftSeen, s.giftSeen || {});
     for (const id of (Array.isArray(b.secrets) ? b.secrets : [])) if (!(s.secrets || []).includes(id)) P().unlockSecret(id);
     for (const [k, v] of Object.entries(b.prefs || {})) if (PREF_KEYS.includes(k) && localStorage.getItem(k) === null) localStorage.setItem(k, v);
     return snap() !== before;
@@ -1121,7 +1124,13 @@ ${feedHtml(names, me)}
     get me() { return session ? session.user.id : null; },
   };
 
-  window.Crew = { enabled, init, render, party, onCollect, onUncheck, onSighting, onLevels, onTrip, onBingo, get requestCount() { return requests.length; }, suggest, finderOf: (id) => finders[id] || null,
-    get isFinder() { return Boolean(session && Object.values(finders).some((f) => f.user_id === session.user.id)); }, get backedUpAt() { return session && backupReady ? localStorage.getItem('platedex.backedUpAt') : null; }, get signedIn() { return Boolean(session && profile); },
+  // Put a piece of gear straight on (the gift popup's "Put them on").
+  async function wear(part, value) {
+    if (!session || !profile || !profile.avatar) return false;
+    const prev = draft; draft = Object.assign(window.Avatar.clean(profile.avatar), { [part]: value });
+    try { await saveAvatar(); return true; } catch (_) { return false; } finally { draft = prev; }
+  }
+  window.Crew = { enabled, init, wear, render, party, onCollect, onUncheck, onSighting, onLevels, onTrip, onBingo, get requestCount() { return requests.length; }, suggest, finderOf: (id) => finders[id] || null,
+    get isFinder() { return Boolean(session && Object.values(finders).some((f) => f.user_id === session.user.id)); }, get backedUpAt() { return session && backupReady ? localStorage.getItem('platedex.backedUpAt') : null; }, get signedIn() { return Boolean(session && profile); }, get avatar() { return (profile && profile.avatar) || null; },
     get isFounder() { return Boolean(session && founderId && founderId === session.user.id); } };
 })();

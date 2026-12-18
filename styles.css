@@ -1011,3 +1011,18 @@ body.winter .confetti i { width: 9px; height: 9px; border-radius: 50%; backgroun
 .ins-steps .shield { width: 30px; height: 34px; font-size: 15px; border-width: 2px; }
 .sug-votes { display: flex; align-items: center; gap: 8px; margin: 6px 0 10px; font-size: 14px; } .sug-votes span { flex: 1; } .sug-votes .btn { padding: 4px 12px; min-width: 0; }
 .plate.v2 .vprefix.p3 { font-size: .3em; line-height: .95; }
+
+/* New Year's gift popup (2027 glasses) */
+.gift { text-align: center; padding: 2px 4px 4px; }
+.gift-kicker { display: inline-block; margin: 2px 0 12px; padding: 4px 12px 3px; background: var(--ink); color: var(--yellow); font-family: var(--cond); font-weight: 800; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; border-radius: 4px; transform: rotate(-2deg); }
+.gift-photo { display: inline-block; padding: 7px 7px 22px; background: #fff; border: 2px solid var(--ink); border-radius: 4px; box-shadow: 3px 4px 0 rgba(31,42,68,.18); transform: rotate(2.5deg); position: relative; }
+.gift-photo::after { content: 'HAPPY 2027'; position: absolute; left: 0; right: 0; bottom: 3px; font-family: var(--cond); font-weight: 800; font-size: 13px; letter-spacing: .14em; color: var(--red); }
+.gift-photo svg { display: block; border-radius: 2px; }
+.gift h2 { margin: 12px 0 2px; font-family: var(--cond); font-weight: 800; font-size: 30px; text-transform: uppercase; letter-spacing: .02em; line-height: 1; }
+.gift-big { margin: 4px 0 10px; font-size: 18px; }
+.gift-big b { background: linear-gradient(transparent 58%, var(--yellow) 58%); padding: 0 2px; }
+.gift-note { margin: 0 auto; max-width: 30em; font-size: 15px; line-height: 1.4; color: var(--ink); }
+.gift-sign { margin: 6px 0 14px; font-family: var(--cond); font-weight: 700; font-size: 17px; font-style: italic; }
+.gift-ok { width: 100%; }
+.gift-later { width: 100%; margin-top: 4px; }
+.gift-fine { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-soft); }

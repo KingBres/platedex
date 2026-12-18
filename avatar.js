@@ -13,7 +13,7 @@
   const OPTIONS = {
     head: [['round', 'Round'], ['oval', 'Oval'], ['square', 'Square'], ['long', 'Long']],
     hair: [['bald', 'Bald'], ['buzz', 'Buzz'], ['part', 'Side part'], ['curly', 'Curly'], ['long', 'Long'], ['bun', 'Bun']],
-    glasses: [['none', 'None'], ['round', 'Round'], ['square', 'Square'], ['aviators', 'Aviators', 'p10'], ['gold', 'Gold shades', 's3'], ['goggles', 'Snow goggles', 'w7']],
+    glasses: [['none', 'None'], ['round', 'Round'], ['square', 'Square'], ['aviators', 'Aviators', 'p10'], ['gold', 'Gold shades', 's3'], ['goggles', 'Snow goggles', 'w7'], ['ny27', '2027 glasses', 'ny27']],
     facial: [['none', 'None'], ['stubble', 'Stubble'], ['mustache', 'Mustache'], ['goatee', 'Goatee'], ['beard', 'Full beard']],
     shirt: [['tee', 'Tee'], ['polo', 'Polo'], ['hoodie', 'Hoodie'], ['flannel', 'Flannel', 'ne'], ['varsity', 'Varsity jacket', 'p20'],
       ['platetee', 'Plate tee', 'p35'], ['racing', 'Racing jacket', 'p50'], ['shiny', 'Shiny bomber', 's1'], ['seasonjacket', 'Season champ jacket', 'award'], ['sweater', 'Ugly sweater', 'w12'], ['roadjacket', 'Road warrior jacket', 'pp10'], ['findertee', 'Finder tee', 'finder']],
@@ -36,6 +36,7 @@
     w12: { label: 'Catch 12 snowflakes in the Snow Day Rally', test: (s) => s.flakes >= 12 },
     pp10: { label: 'Get 10 Passport stamps', test: (s) => s.stamps >= 10 },
     finder: { label: 'Suggest a plate that gets added to the game', test: (s) => s.finder },
+    ny27: { label: 'New Year\u2019s gift: open Platedex before 2027', test: (s) => s.ny27 },
     award: { label: 'Awarded by King Bres', test: () => false },
   };
 
@@ -49,6 +50,7 @@
       neStates: ne.size, fullState, founder: Boolean(founder),
       stamps: window.Passport ? window.Passport.count() : 0,
       finder: Boolean(window.Crew && window.Crew.isFinder),
+      ny27: Boolean(window.Platedex && window.Platedex.save.gifts && window.Platedex.save.gifts.ny27),
       flakes: window.Season && window.Season.flakes ? Math.max(window.Season.flakes(), ((window.Platedex && window.Platedex.save.rally) || []).length) : 0,
     };
   }
@@ -146,6 +148,22 @@
         return one(42.5, 1) + one(57.5, -1) + `<path d="M48.5 ${y - 3} L51.5 ${y - 3}" stroke="${rim}" stroke-width="2"/><path d="M38.5 ${y - 2} l2.5 2" stroke="rgba(255,255,255,.6)" stroke-width="1.4" stroke-linecap="round"/>`;
       }
       case 'goggles': return `<path d="M${33} ${y - 2} Q${31} ${y - 1} ${30} ${y + 1}" stroke="#2E7D4F" stroke-width="3" fill="none"/><path d="M${67} ${y - 2} Q${69} ${y - 1} ${70} ${y + 1}" stroke="#2E7D4F" stroke-width="3" fill="none"/><path d="M34 ${y - 6} Q50 ${y - 9} 66 ${y - 6} Q68 ${y + 5} 58 ${y + 6} Q54 ${y + 6} 52 ${y + 2} Q50 ${y} 48 ${y + 2} Q46 ${y + 6} 42 ${y + 6} Q32 ${y + 5} 34 ${y - 6} Z" fill="#F2A33A" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M38 ${y - 3} Q44 ${y - 5} 48 ${y - 3}" stroke="rgba(255,255,255,.75)" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+      case 'ny27': {
+        // Party-store New Year's glasses: "2027" in glittery gold, the 0 and the 2 are the lenses.
+        // Drawn a little crooked on purpose, like they came out of a cracker.
+        const G = '#E8B92A';
+        const o = `stroke="${INK}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"`;
+        const glit = [[38, 40], [45.5, 39.5], [55, 40.2], [61.5, 41], [37.6, 49], [63, 48.5]].map(([x, yy]) => `<circle cx="${x}" cy="${yy}" r=".75" fill="#fff"/>`).join('');
+        return `<path d="M36.5 ${y - 1} L31 ${y - 3}" stroke="${INK}" stroke-width="2"/><path d="M63.5 ${y - 1} L69 ${y - 3}" stroke="${INK}" stroke-width="2"/>`
+          // the "0": left lens
+          + `<g transform="rotate(-4 42.5 ${y})"><path d="M35.9 ${y} a6.6 7.4 0 1 0 13.2 0 a6.6 7.4 0 1 0 -13.2 0 Z M38.6 ${y} a3.9 4.6 0 1 0 7.8 0 a3.9 4.6 0 1 0 -7.8 0 Z" fill="${G}" fill-rule="evenodd" ${o}/><ellipse cx="42.5" cy="${y}" rx="3.9" ry="4.6" fill="rgba(255,255,255,.22)"/></g>`
+          // the second "2": its loop is the right lens
+          + `<g transform="rotate(3 57.5 ${y})"><path d="M50.8 ${y - 3.2} Q51.2 ${y - 8.6} 57.5 ${y - 8.4} Q64.4 ${y - 8} 64 ${y - 1.4} Q63.5 ${y + 3.5} 55.8 ${y + 5.2} L64.6 ${y + 5.2} L64.6 ${y + 8.8} L50.2 ${y + 8.8} L50.2 ${y + 5.6} Q50.6 ${y + 3.6} 52.4 ${y + 2.6} Q50.8 ${y + 0.2} 50.8 ${y - 3.2} Z M53.6 ${y - 1.4} a3.9 4.4 0 1 0 7.8 0 a3.9 4.4 0 1 0 -7.8 0 Z" fill="${G}" fill-rule="evenodd" ${o}/><ellipse cx="57.5" cy="${y - 1.4}" rx="3.9" ry="4.4" fill="rgba(255,255,255,.22)"/></g>`
+          // the first "2" and the "7", leaning out on the sides
+          + `<text x="31.5" y="${y + 3.6}" text-anchor="middle" transform="rotate(-10 31.5 ${y})" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="12.5" fill="${G}" stroke="${INK}" stroke-width="1.1" paint-order="stroke">2</text>`
+          + `<text x="69" y="${y + 3.8}" text-anchor="middle" transform="rotate(9 69 ${y})" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="12.5" fill="${G}" stroke="${INK}" stroke-width="1.1" paint-order="stroke">7</text>`
+          + glit + `<path d="M39.6 ${y - 4.2} l1.6 1.8" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>`;
+      }
       default: return '';
     }
   }
