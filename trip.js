@@ -229,7 +229,7 @@ window.Trip = (() => {
       const past = s.trips || [];
       const show = lastPostcard; lastPostcard = null;
       app.innerHTML = `
-        <div class="topbar"><a class="back" href="#/">&lsaquo; All states</a><span class="brand">Platedex</span></div>
+        <div class="topbar"><a class="back" href="#/play">&lsaquo; Play</a><span class="brand">Platedex</span></div>
         <div class="hero hero-hint"><h1>Road <span>trip</span></h1>${P().hint ? P().hint('trip') : ''}<p>Start a trip when you head out. Log plates fast, then get a postcard of the drive.</p></div>
         ${show ? `<h2 class="section-title">Trip complete</h2>${postcard(show, { fresh: true })}<div class="actions trip-actions"><button class="btn primary" id="trip-pic">Save as picture</button><button class="btn" id="trip-share">Share as text</button></div>` : ''}
         ${partyMsg ? `<p class="crew-msg" role="alert">${esc(partyMsg)}</p>` : ''}
@@ -263,7 +263,7 @@ window.Trip = (() => {
     const allStates = cat.states.map((x) => x.id).sort((a, b) => a.localeCompare(b));
     const picked = pickState && cat.states.find((x) => x.id === pickState);
     app.innerHTML = `
-      <div class="topbar"><a class="back" href="#/">&lsaquo; All states</a><span class="brand">Platedex</span></div>
+      <div class="topbar"><a class="back" href="#/play">&lsaquo; Play</a><span class="brand">Platedex</span></div>
       ${t.party ? partyHtml(t) : ''}
       <div class="trip-live">
         <div class="tl-row"><span class="tb-dot"></span><b>On the road</b><span>${dur(sm.minutes)}</span></div>

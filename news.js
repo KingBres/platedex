@@ -6,6 +6,9 @@
     {
       day: '2026-12-19',
       items: [
+        { tag: 'new', text: 'New Play tab! Plate of the Day, bingo, road trips, badges and the Passport all live there now.', href: '#/play' },
+        { tag: 'new', text: 'Your day at a glance on the home screen: Plate of the Day, your bingo card, a road trip button and your next goal.', href: '#/' },
+        { tag: 'tweak', text: 'The menu at the top right is now Settings: hints, the winter look, what\u2019s new and help. Shinies got their own button so you don\u2019t tap it by accident.' },
         { tag: 'tweak', text: 'Faster! Platedex now opens instantly, even with one bar of signal, and the Crew tab is ready before you tap it.' },
         { tag: 'new', text: 'A red dot on the Crew tab means a friend request or new reactions are waiting for you.', href: '#/crew' },
         { tag: 'tweak', text: 'Shinies moved onto the States tab. Tap the \u2605 Shinies button next to A\u2013Z.', href: '#/' },

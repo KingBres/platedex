@@ -242,6 +242,42 @@
       </a>`;
   }
 
+  // ---------- Today at a glance (top of home) ----------
+  // The day's reasons to play, one tap each: Plate of the Day, this week's bingo, a road trip.
+  function todayRow() {
+    const F = window.Fun;
+    if (!F) return '';
+    const { plate, state } = F.dailyPlate();
+    const done = (save.daily || {})[F.dayKey()];
+    const st = F.streak();
+    const b = F.bingoState();
+    const hits = b.hit.filter(Boolean).length;
+    const toLine = Math.min(...[[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]].map((l) => l.filter((i) => !b.hit[i]).length).filter((n) => n > 0).concat([9]));
+    const bingoSub = hits === 9 ? 'Blackout!' : b.lines.length ? `${b.lines.length} bingo${b.lines.length === 1 ? '' : 's'}! Keep going` : `${toLine} more for a line`;
+    return `<div class="today-row">
+      <a class="today-tile${done ? ' done' : ''}" href="#/extras/daily"><span class="tt-k">${done ? 'Done today &#10003;' : 'Today'}</span><b>Plate of the Day</b>
+        <small>${esc(state.id)} ${esc(plate.name)}${st ? ` &middot; &#128293; ${st}` : ''}</small></a>
+      <a class="today-tile" href="#/extras/bingo"><span class="tt-k">This week</span><b>Bingo ${hits}/9</b><small>${bingoSub}</small></a>
+      <a class="today-tile go" href="#/trip"><span class="tt-k">Go</span><b>Road trip</b><small>Start one &rsaquo;</small></a>
+    </div>`;
+  }
+  // One small goal that's close, so every spot feels like it's getting you somewhere.
+  function nextUp() {
+    if (!catalog) return '';
+    let goal = null;
+    // A state with enough points to level up right now.
+    const ready = catalog.states.find((st) => { const n = LEVELS[levelOf(st.id)]; return n && statePoints(st) >= n.cost; });
+    if (ready) goal = { href: `#/state/${ready.id}`, html: `<span>${esc(ready.name)}</span> can level up to ${esc(lvlName(levelOf(ready.id) + 1))}. Tap to cash in.` };
+    // Otherwise, the started state closest to having every plate.
+    if (!goal) {
+      const close = catalog.states.map((st) => ({ st, got: st.plates.filter((p) => has(p.id)).length, left: st.plates.filter((p) => !has(p.id)).length }))
+        .filter((x) => x.got > 0 && x.left > 0).sort((a, b) => a.left - b.left || b.got - a.got)[0];
+      if (close) goal = { href: `#/state/${close.st.id}`, html: `<span>${close.left} more ${esc(close.st.name)} plate${close.left === 1 ? '' : 's'}</span> to complete the set` };
+    }
+    if (!goal) return '';
+    return `<a class="next-up" href="${goal.href}"><i aria-hidden="true">&#127919;</i><b>Next up:</b> ${goal.html}</a>`;
+  }
+
   function renderHome() {
     setTab('states');
     const all = catalog.states.flatMap((s) => s.plates);
@@ -268,11 +304,14 @@
       </div>
       <div class="totals"><span>${got} of ${all.length} plates</span><span class="shiny-count">${shinyGot} of ${shinyAll.length} shinies</span></div>
       <div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Plates spotted"><i style="width:${pct}%"></i></div>
-      ${window.Trip && window.Trip.active() ? window.Trip.homeCard() : ''}
-      <div class="sort-toggle" role="group" aria-label="Sort states">
-        <button type="button" data-sort="region" aria-pressed="${!az && !shinyView}" class="${az || shinyView ? '' : 'on'}">By region</button>
-        <button type="button" data-sort="az" aria-pressed="${az}" class="${az ? 'on' : ''}">A&ndash;Z</button>
-        <button type="button" data-sort="shiny" aria-pressed="${shinyView}" class="shiny-tab${shinyView ? ' on' : ''}">&#9733; Shinies</button>
+      ${window.Trip && window.Trip.active() ? window.Trip.homeCard() : todayRow()}
+      ${nextUp()}
+      <div class="sort-row">
+        <div class="sort-toggle" role="group" aria-label="Sort states">
+          <button type="button" data-sort="region" aria-pressed="${!az && !shinyView}" class="${az || shinyView ? '' : 'on'}">By region</button>
+          <button type="button" data-sort="az" aria-pressed="${az}" class="${az ? 'on' : ''}">A&ndash;Z</button>
+        </div>
+        <div class="sort-toggle shiny-bubble"><button type="button" data-sort="${shinyView ? 'region' : 'shiny'}" aria-pressed="${shinyView}" class="shiny-tab${shinyView ? ' on' : ''}">&#9733; Shinies</button></div>
       </div>
       ${shinyView ? `<p class="shiny-lede">Barely on the road anymore. ${shinyGot} of ${shinyAll.length} found.</p>${regions.map((r) => {
         const rows = r.states.flatMap((st) => st.plates.filter((p) => p.rarity === 'shiny').map((p) => plateCard(p, st)));
@@ -852,36 +891,61 @@
 
   // ---------- Router ----------
   // ---------- Extras menu ----------
-  // The fun extras live behind the menu button so the home screen opens straight to the plates.
-  function menuItems() {
+  // Games live on the Play tab; the top-right menu is settings and help.
+  // ---------- Play tab ----------
+  // Every game in one place, grouped by how often it comes around.
+  function playGroups() {
     const F = window.Fun;
     const bingo = F ? F.bingoState() : null;
     const daily = F ? (save.daily || {})[F.dayKey()] : null;
-    const trip = window.Trip && window.Trip.active();
     const badges = badgeList().length;
     const states = catalog ? catalog.states.filter((s) => s.plates.some((p) => has(p.id))).length : 0;
+    const dp = F ? F.dailyPlate() : null;
+    return [
+      ['Every day', [
+        F && ['daily', '#/extras/daily', 'Plate of the Day', `${esc(dp.state.id)} ${esc(dp.plate.name)} &middot; ${daily ? 'done today' : `streak ${F.streak()}`}`, !daily],
+        ...(window.Season ? window.Season.menuItems() : []),
+      ]],
+      ['Every week', [
+        F && ['bingo', '#/extras/bingo', 'Weekly bingo', `${bingo.hit.filter(Boolean).length} of 9 squares${bingo.lines.length ? ` &middot; ${bingo.lines.length} bingo${bingo.lines.length === 1 ? '' : 's'}` : ''}`],
+      ]],
+      ['Collections', [
+        window.Badges && ['badges', '#/extras/badges', 'Badges', `${badges} of ${window.Badges.LIST.length}`],
+        ...(window.Passport ? window.Passport.menuItems() : []),
+        ['map', '#/extras/map', 'US map', `${states} state${states === 1 ? '' : 's'} spotted`],
+        ['trips', '#/trip', 'Road trips', `${(save.trips || []).length} trip${(save.trips || []).length === 1 ? '' : 's'} so far`],
+      ]],
+    ].map(([t, list]) => [t, list.filter(Boolean)]).filter(([, list]) => list.length);
+  }
+  function renderPlay() {
+    setTab('play');
+    const trip = window.Trip && window.Trip.active();
+    app.innerHTML = `
+      <div class="topbar"><span class="eyebrow">Games and goals</span><span class="brand">Platedex</span></div>
+      <div class="hero"><h1>Let&rsquo;s <span>play</span></h1></div>
+      <a class="btn primary play-trip" href="#/trip">${trip ? 'Road trip in progress &rsaquo;' : '&#128663; Start a road trip'}</a>
+      ${playGroups().map(([title, list]) => `<h2 class="section-title">${title}</h2>
+        <nav class="menu-list play-list">${list.map(([k, href, label, sub, today]) => `<a href="${href}" data-k="${k}"><b>${esc(label)}${today ? ' <i class="play-today">Today</i>' : ''}</b><small>${sub}</small><span aria-hidden="true">&rsaquo;</span></a>`).join('')}</nav>`).join('')}`;
+  }
+
+  // ---------- Settings menu (top right) ----------
+  // Settings and help only. The games live on the Play tab.
+  function menuItems() {
     return [
       ...(window.News ? window.News.menuItems() : []),
       ...(window.Install ? window.Install.menuItems() : []),
-      ...(window.Season ? window.Season.menuItems() : []),
-      ...(window.Passport ? window.Passport.menuItems() : []),
-      ['trip', '#/trip', 'Road trip', trip ? 'In progress' : `${(save.trips || []).length} trip${(save.trips || []).length === 1 ? '' : 's'}`],
-      F && ['daily', '#/extras/daily', 'Plate of the Day', daily ? 'Done today' : `Streak ${F.streak()}`],
-      F && ['bingo', '#/extras/bingo', 'Weekly bingo', `${bingo.hit.filter(Boolean).length}/9 squares`],
-      window.Badges && ['badges', '#/extras/badges', 'Badges', `${badges} of ${window.Badges.LIST.length}`],
-      ['map', '#/extras/map', 'US map', `${states} state${states === 1 ? '' : 's'} spotted`],
-      ['info', '#/info', 'Honor code', 'How it works and app fixes'],
-    ].filter(Boolean);
+      ['info', '#/info', 'Honor code & help', 'How it works and app fixes'],
+    ];
   }
   function openMenu() {
     closeMenu();
     const el = document.createElement('div');
     el.className = 'menu-sheet';
-    el.innerHTML = `<div class="menu-panel" role="dialog" aria-label="Extras">
-      <div class="menu-head"><span class="brand">Platedex</span><button class="menu-x" type="button" aria-label="Close menu">&times;</button></div>
-      <nav class="menu-list">${menuItems().map(([k, href, label, sub]) => `<a href="${href}" data-k="${k}"><b>${esc(label)}</b><small>${esc(sub)}</small><span aria-hidden="true">&rsaquo;</span></a>`).join('')}</nav>
+    el.innerHTML = `<div class="menu-panel" role="dialog" aria-label="Settings">
+      <div class="menu-head"><span class="brand">Settings</span><button class="menu-x" type="button" aria-label="Close menu">&times;</button></div>
       <button type="button" class="menu-theme" data-hints-toggle><b>Hints</b><small>${hintsOn() ? 'On' : 'Off'}: the little ? buttons</small><span class="switch${hintsOn() ? ' on' : ''}" aria-hidden="true"><i></i></span></button>
       ${window.Season && window.Season.winterSeason() ? `<button type="button" class="menu-theme" data-theme><b>Winter look</b><small>${window.Season.themeOff() ? 'Off' : 'On'}</small><span class="switch${window.Season.themeOff() ? '' : ' on'}" aria-hidden="true"><i></i></span></button>` : ''}
+      <nav class="menu-list menu-help">${menuItems().map(([k, href, label, sub]) => `<a href="${href}" data-k="${k}"><b>${esc(label)}</b><small>${esc(sub)}</small><span aria-hidden="true">&rsaquo;</span></a>`).join('')}</nav>
     </div>`;
     el.addEventListener('click', (e) => {
       const ht = e.target.closest('[data-hints-toggle]');
@@ -948,7 +1012,8 @@
     .observe(app, { childList: true, subtree: true });
 
   function renderExtra(which) {
-    setTab('');
+    const game = !['install', 'news'].includes(which);
+    setTab(game ? 'play' : '');
     const F = window.Fun;
     const titles = { install: ['Add to', 'home screen'], news: ['What\u2019s', 'new'], passport: ['Pass', 'port'], rally: ['Snow day', 'rally'], daily: ['Plate of the', 'Day'], bingo: ['Weekly', 'bingo'], badges: ['Your', 'badges'], map: ['US', 'map'] };
     const [a, b] = titles[which] || titles.map;
@@ -962,7 +1027,7 @@
     else if (which === 'badges' && window.Badges) body = window.Badges.shelf(save.collected, plateIndex, catalog, true);
     else body = tileMap();
     app.innerHTML = `
-      <div class="topbar"><a class="back" href="#/">&lsaquo; Plates</a><span class="brand">Platedex</span></div>
+      <div class="topbar">${game ? '<a class="back" href="#/play">&lsaquo; Play</a>' : '<a class="back" href="#/">&lsaquo; Plates</a>'}<span class="brand">Platedex</span></div>
       <div class="hero hero-hint"><h1>${esc(a)} <span>${esc(b)}</span></h1>${hint(which)}</div>
       <div class="extra-body">${body}</div>`;
     app.querySelectorAll('.extra-body details').forEach((d) => { d.open = true; });
@@ -973,13 +1038,14 @@
     const h = location.hash || '#/';
     const x = h.match(/^#\/extras\/(\w+)$/);
     if (x) { renderExtra(x[1]); if (window.Trip) window.Trip.banner(); return; }
+    if (h === '#/play') { renderPlay(); if (window.Trip) window.Trip.banner(); return; }
     const m = h.match(/^#\/state\/([A-Z]{2})$/);
     if (m) renderState(m[1]);
     else if (h === '#/shinies') { localStorage.setItem('platedex.sort', 'shiny'); location.replace('#/'); return; }
     else if (h === '#/info') renderInfo();
     else if (h === '#/crew') { setTab('crew'); window.Crew ? window.Crew.render(app) : renderHome(); }
     else if (h === '#/me') { setTab('me'); window.Crew ? window.Crew.render(app) : renderInfo(); }
-    else if (h === '#/trip' && window.Trip) { setTab(''); window.Trip.render(app); }
+    else if (h === '#/trip' && window.Trip) { setTab('play'); window.Trip.render(app); }
     else renderHome();
     if (window.Trip) window.Trip.banner();
   }
