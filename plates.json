@@ -183,6 +183,41 @@
      }
     },
     {
+     "id": "ma-trooper",
+     "name": "State Police Association",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "A white Massachusetts plate with a navy trooper hat on the left, a stacked 'PS' before red numbers, and 'Protect and Serve' along the bottom. Money goes to the State Police Association.",
+     "spot": "Look for the trooper hat on the left and a tiny stacked PS.",
+     "art": {
+      "v": 2,
+      "bg": "linear-gradient(#F4F5F6,#E3E5E8)",
+      "scene": "ma-trooper",
+      "shift": "right",
+      "month": {
+       "text": "MAY"
+      },
+      "corner": "dash",
+      "state": {
+       "text": "Massachusetts",
+       "style": "script",
+       "color": "#1F2F7A"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "prefix": "PS",
+       "color": "#C8202A",
+       "font": "tall",
+       "text": "10-4"
+      },
+      "slogan": {
+       "text": "Protect and Serve",
+       "style": "caps",
+       "color": "#1F2F7A"
+      }
+     }
+    },
+    {
      "id": "ma-green",
      "name": "Green on white",
      "years": "1977-1993",
@@ -350,16 +385,16 @@
      "name": "Disaster Vehicle",
      "rarity": "shiny",
      "specialty": true,
-     "look": "A red Massachusetts plate with white letters, 'DISASTER VEHICLE' stacked small on the left and the number in the middle. Only given to charity trucks that help firefighters, police and disaster victims, so they're hard to find.",
+     "look": "A dark red Massachusetts plate with white letters: 'Massachusetts' in script on top, DISASTER VEHICLE in bold on the left and EMERGENCY along the bottom. Only given to charity trucks that help firefighters, police and disaster victims, so they're hard to find.",
      "spot": "Look for a red plate with DISASTER VEHICLE on the left, usually on a relief or canteen truck.",
      "art": {
       "v": 2,
-      "bg": "#C4211F",
+      "bg": "#9B2A35",
       "scene": "ma-disaster",
       "shift": "right",
       "state": {
        "text": "Massachusetts",
-       "style": "caps bold",
+       "style": "script",
        "color": "#FFFFFF"
       },
       "serial": {
@@ -369,7 +404,7 @@
        "text": "S0UP"
       },
       "slogan": {
-       "text": " ",
+       "text": "EMERGENCY",
        "style": "caps",
        "color": "#FFFFFF"
       }

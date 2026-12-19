@@ -1105,9 +1105,19 @@ window.PLATE_MOTIFS = (() => {
 
     // MA Disaster Vehicle: red plate like fire/ambulance plates, DISASTER VEHICLE stacked small at left
     'ma-disaster': `
-      <rect width="200" height="100" fill="#C4211F"/>
-      <g fill="#FFFFFF" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="9" text-anchor="middle" stroke="#FFFFFF" stroke-width=".4">
+      <rect width="200" height="100" fill="#9B2A35"/>
+      <g fill="#FFFFFF" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="10" text-anchor="middle" stroke="#FFFFFF" stroke-width=".4" transform="translate(5 0) rotate(-8 22 55)">
         <text x="22" y="50">DISASTER</text><text x="22" y="61">VEHICLE</text>
+      </g>`,
+
+    // MA State Police Association (2019): white plate, navy trooper campaign hat with a gold band at left
+    'ma-trooper': `
+      <rect width="200" height="100" fill="#F4F5F6"/>
+      <g transform="translate(-1 22) scale(1.3)" stroke="#1E1E1E" stroke-width="1.7" stroke-linejoin="round">
+        <path d="M3 30 Q22 22 41 30 Q22 36 3 30 Z" fill="#1F2F5C"/>
+        <path d="M11 27 L14 10 Q16 5 19 9 L22 5 L25 9 Q28 5 30 10 L33 27 Q22 24 11 27 Z" fill="#2B3F78"/>
+        <path d="M11.6 23.5 Q22 21 32.4 23.5 L33 27 Q22 24 11 27 Z" fill="#E2B43A" stroke-width="1.4"/>
+        <path d="M22 13 l2 4 4 .4 -3 2.6 1 4 -4 -2 -4 2 1 -4 -3 -2.6 4 -.4 Z" fill="#E2B43A" stroke-width="1.1"/>
       </g>`,
 
     'tn-blue': `<rect width="200" height="100" fill="#1B2A5C"/>
