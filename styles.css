@@ -1106,3 +1106,8 @@ body.winter .confetti i { width: 9px; height: 9px; border-radius: 50%; backgroun
 .me-link b { font-family: var(--cond); font-weight: 800; font-size: 19px; letter-spacing: .04em; text-transform: uppercase; }
 .me-link small { grid-column: 1; color: var(--ink-soft); font-size: 14px; }
 .me-link span { grid-row: 1 / 3; grid-column: 2; align-self: center; font: 700 26px/1 var(--cond); color: var(--ink-soft); }
+
+/* States tab: shinies view (replaces the old Shinies tab) */
+.sort-toggle .shiny-tab.on { background: var(--red); }
+.shiny-lede { margin: 12px 0 4px; color: var(--ink-soft); }
+.region .plate-grid { margin: 8px 0 14px; }

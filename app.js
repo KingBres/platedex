@@ -250,7 +250,9 @@
     const shinyGot = shinyAll.filter((p) => has(p.id)).length;
     const pct = all.length ? Math.round((got / all.length) * 100) : 0;
 
-    const az = localStorage.getItem('platedex.sort') === 'az';
+    const sortMode = localStorage.getItem('platedex.sort');
+    const az = sortMode === 'az';
+    const shinyView = sortMode === 'shiny';
     const regions = [];
     for (const s of catalog.states) {
       let r = regions.find((x) => x.name === s.region);
@@ -268,10 +270,18 @@
       <div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Plates spotted"><i style="width:${pct}%"></i></div>
       ${window.Trip && window.Trip.active() ? window.Trip.homeCard() : ''}
       <div class="sort-toggle" role="group" aria-label="Sort states">
-        <button type="button" data-sort="region" aria-pressed="${!az}" class="${az ? '' : 'on'}">By region</button>
+        <button type="button" data-sort="region" aria-pressed="${!az && !shinyView}" class="${az || shinyView ? '' : 'on'}">By region</button>
         <button type="button" data-sort="az" aria-pressed="${az}" class="${az ? 'on' : ''}">A&ndash;Z</button>
+        <button type="button" data-sort="shiny" aria-pressed="${shinyView}" class="shiny-tab${shinyView ? ' on' : ''}">&#9733; Shinies</button>
       </div>
-      ${(az ? [{ name: 'All states A–Z', states: [...catalog.states].sort((a, b) => a.name.localeCompare(b.name)) }] : regions).map((r) => {
+      ${shinyView ? `<p class="shiny-lede">Barely on the road anymore. ${shinyGot} of ${shinyAll.length} found.</p>${regions.map((r) => {
+        const rows = r.states.flatMap((st) => st.plates.filter((p) => p.rarity === 'shiny').map((p) => plateCard(p, st)));
+        if (!rows.length) return '';
+        const rGot = r.states.flatMap((st) => st.plates.filter((p) => p.rarity === 'shiny' && has(p.id))).length;
+        return `<details class="region" data-region="${esc(r.name)}"${regionOpen(r.name, rGot) ? ' open' : ''}>
+        <summary class="section-title"><span>${esc(r.name)}</span><span class="region-count">${rGot}/${rows.length} &#9733;</span></summary>
+        <div class="plate-grid">${rows.join('')}</div></details>`;
+      }).join('')}` : (az ? [{ name: 'All states A–Z', states: [...catalog.states].sort((a, b) => a.name.localeCompare(b.name)) }] : regions).map((r) => {
         const rp = r.states.flatMap((s) => s.plates);
         const rGot = rp.filter((p) => has(p.id)).length;
         const open = az ? regionOpen(r.name, 1) : regionOpen(r.name, rGot);
@@ -395,21 +405,6 @@
     t.innerHTML = `<span>${esc(text)}</span>`;
     document.body.appendChild(t);
     toastTimer = setTimeout(() => t.remove(), 4000);
-  }
-
-  function renderShinies() {
-    setTab('shinies');
-    const rows = catalog.states.flatMap((s) => s.plates.filter((p) => p.rarity === 'shiny').map((p) => ({ p, s })));
-    const got = rows.filter((r) => has(r.p.id)).length;
-    app.innerHTML = `
-      <div class="topbar"><span class="eyebrow">The rare stuff</span><span class="brand">Platedex</span></div>
-      <div class="hero"><h1>Shi<span>nies</span></h1><p>${got} of ${rows.length} found. These are barely on the road anymore.</p></div>
-      ${catalog.states.map((s) => {
-        const mine = rows.filter((r) => r.s === s);
-        if (!mine.length) return '';
-        return `<h2 class="section-title">${esc(s.name)}</h2><div class="plate-grid">${mine.map((r) => plateCard(r.p, s)).join('')}</div>`;
-      }).join('')}
-    `;
   }
 
   function honorCard() {
@@ -980,7 +975,7 @@
     if (x) { renderExtra(x[1]); if (window.Trip) window.Trip.banner(); return; }
     const m = h.match(/^#\/state\/([A-Z]{2})$/);
     if (m) renderState(m[1]);
-    else if (h === '#/shinies') renderShinies();
+    else if (h === '#/shinies') { localStorage.setItem('platedex.sort', 'shiny'); location.replace('#/'); return; }
     else if (h === '#/info') renderInfo();
     else if (h === '#/crew') { setTab('crew'); window.Crew ? window.Crew.render(app) : renderHome(); }
     else if (h === '#/me') { setTab('me'); window.Crew ? window.Crew.render(app) : renderInfo(); }
