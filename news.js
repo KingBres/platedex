@@ -6,6 +6,7 @@
     {
       day: '2026-12-19',
       items: [
+        { tag: 'tweak', text: 'Shinies moved onto the States tab. Tap the \u2605 Shinies button next to A\u2013Z.', href: '#/' },
         { tag: 'tweak', text: 'A tidier Crew tab. Your license, closet, club and account moved to the new Profile tab. The honor code lives in the menu now.', href: '#/me' },
         { tag: 'new', text: 'Crew seasons start Monday Dec 21! A fairer leaderboard: rarer plates score more, every week is a fresh race, and after 8 weeks the winner gets a trophy and the Champ cap. Your plates never reset.', href: '#/crew' },
         { tag: 'tweak', text: 'The beanie got cozier: ear flaps with braided tassels and a yarn tassel on top.', href: '#/me' },
