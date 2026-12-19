@@ -437,10 +437,10 @@
   }
 
   function renderInfo() {
-    setTab('info');
+    setTab('');
     const n = Object.keys(save.collected).length;
     app.innerHTML = `
-      <div class="topbar"><span class="eyebrow">How it works</span><span class="brand">Platedex</span></div>
+      <div class="topbar"><a class="back" href="#/me">&lsaquo; Profile</a><span class="brand">Platedex</span></div>
       <div class="hero"><h1>Honor <span>code</span></h1></div>
       <div class="info-list">
         ${honorCard()}
@@ -475,7 +475,7 @@
         openSheet(`
           <h2>Start over?</h2>
           <p>Your ${n} plates are backed up to your crew account, so clearing this phone would just bring them back.</p>
-          <p>To truly start fresh, delete your account at the bottom of the Crew tab, then sign up again.</p>
+          <p>To truly start fresh, delete your account at the bottom of the Profile tab, then sign up again.</p>
           <div class="actions"><button class="btn primary" data-close>Got it</button></div>
         `);
         return;
@@ -843,7 +843,7 @@
     const newBadges = badgeList().filter((k) => !badgesBefore.has(k)).map((k) => window.Badges.nameOf(k));
     const gear = [
       newBadges.length ? `Badge earned: ${newBadges.join(', ')}!` : '',
-      fresh.length ? `New gear unlocked: ${fresh.join(', ')}! Wear it from the Crew tab.` : '',
+      fresh.length ? `New gear unlocked: ${fresh.join(', ')}! Wear it from your closet on the Profile tab.` : '',
     ].filter(Boolean).join(' ');
     if (shiny) shinyReveal(id, gear);
     else { undoToast(id, gear); if (navigator.vibrate) navigator.vibrate(gear ? [30, 50, 30] : 25); }
@@ -875,6 +875,7 @@
       F && ['bingo', '#/extras/bingo', 'Weekly bingo', `${bingo.hit.filter(Boolean).length}/9 squares`],
       window.Badges && ['badges', '#/extras/badges', 'Badges', `${badges} of ${window.Badges.LIST.length}`],
       ['map', '#/extras/map', 'US map', `${states} state${states === 1 ? '' : 's'} spotted`],
+      ['info', '#/info', 'Honor code', 'How it works and app fixes'],
     ].filter(Boolean);
   }
   function openMenu() {
@@ -982,6 +983,7 @@
     else if (h === '#/shinies') renderShinies();
     else if (h === '#/info') renderInfo();
     else if (h === '#/crew') { setTab('crew'); window.Crew ? window.Crew.render(app) : renderHome(); }
+    else if (h === '#/me') { setTab('me'); window.Crew ? window.Crew.render(app) : renderInfo(); }
     else if (h === '#/trip' && window.Trip) { setTab(''); window.Trip.render(app); }
     else renderHome();
     if (window.Trip) window.Trip.banner();

@@ -204,7 +204,7 @@
     if (celebrate && rallyLive() && done.has(today) && !before.includes(today)) {
       const n = done.size;
       const prize = PRIZES.find((p) => p.at === n);
-      setTimeout(() => pop(`&#10052; ${esc(RALLY.name)}: today&rsquo;s door is open! ${n} snowflake${n === 1 ? '' : 's'}.${prize ? ` <b>${esc(prize.label)} unlocked!</b> Wear it from the Crew tab.` : ''}`), 900);
+      setTimeout(() => pop(`&#10052; ${esc(RALLY.name)}: today&rsquo;s door is open! ${n} snowflake${n === 1 ? '' : 's'}.${prize ? ` <b>${esc(prize.label)} unlocked!</b> Wear it from your closet on the Profile tab.` : ''}`), 900);
     }
   }
 
@@ -258,7 +258,7 @@
       <div class="rally-doors">${doors}</div>
       <h2 class="section-title">Winter gear</h2>
       <div class="rally-prizes">${prizes}</div>
-      <p class="rally-fine">Gear goes on your Spotter&rsquo;s license on the Crew tab. Undo or uncheck a spot and its door closes again. Honor system, as always.</p>`;
+      <p class="rally-fine">Gear goes in your closet on the Profile tab. Undo or uncheck a spot and its door closes again. Honor system, as always.</p>`;
   }
 
   function menuItems() {

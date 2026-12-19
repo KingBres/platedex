@@ -609,11 +609,7 @@
   // A friend's club, opened from their leaderboard card. Same info as the standings
   // (name, size, this week's goal, wins), plus which of your friends are in it.
   function showClub(id) {
-    if (club && String(club.id) === String(id)) {
-      const el = document.querySelector('.club-card');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
+    if (club && String(club.id) === String(id)) { scrollTarget = '.club-card'; location.hash = '#/me'; return; }
     const c = standings.find((x) => String(x.id) === String(id));
     const me = session.user.id;
     const names = board.profiles.filter((p) => p.id !== me && friendClubs[p.id] && String(friendClubs[p.id].club_id) === String(id)).map((p) => p.name);
@@ -633,7 +629,7 @@
       </div>
       <div class="actions">${standings.length > 1 ? '<button class="btn quiet" data-goto-standings>All standings</button>' : ''}<button class="btn primary" data-close>Done</button></div>`, (el) => {
       const g = el.querySelector('[data-goto-standings]');
-      if (g) g.onclick = () => { P().closeSheet(); const t = document.getElementById('club-standings'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      if (g) g.onclick = () => { P().closeSheet(); scrollTarget = '#club-standings'; location.hash = '#/me'; };
     });
   }
 
@@ -767,15 +763,15 @@
     const founderName = (board.profiles.find((p) => p.id === board.founder) || {}).name || 'the founder';
     return `
       <div class="card crew-card friend-card">
-        ${licenseHtml(rows.find((r) => r.id === me), fc)}
+        <div class="fc-row"><span class="row-av">${window.Avatar.render(profile.avatar, { size: 44, title: profile.name })}</span>
+          <span class="who"><small>Your friend code</small><b class="fc">${esc(fc)}</b></span>
+          <span class="ir-btns"><button class="btn primary" data-crew="share">Invite</button><button class="btn" data-crew="qr">QR</button></span></div>
         <form data-crew-form="friend" class="add-friend">
           <label for="crew-friend">Add a friend by their code</label>
           <div class="inline"><input id="crew-friend" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" required placeholder="ABC-123"><button class="btn primary" type="submit"${busy ? ' disabled' : ''}>Add</button></div>
         </form>
       </div>
       ${crewGoalHtml()}
-      ${clubHtml(me)}
-      ${standingsHtml()}
       ${requests.length ? `
       <h2 class="section-title">Crew requests</h2>
       <ul class="suggest">${requests.map((x) => `
@@ -783,7 +779,6 @@
           <span class="who"><b>${esc(x.name)}</b><small>wants to join your crew</small></span>
           <span class="req-btns"><button class="btn primary" data-answer="${esc(x.id)}" data-yes="1">Accept</button><button class="btn quiet" data-answer="${esc(x.id)}">Not now</button></span></li>`).join('')}</ul>` : ''}
       ${friendsCount ? '' : '<p class="empty" style="margin-top:14px">Your crew is just you so far. Share your code and add your friends&rsquo; codes to see each other here.</p>'}
-      ${me === board.founder ? reportsHtml() + suggestionsHtml() : ''}
       ${rivalHtml(rows, me)}
       ${race.champ}
       ${race.card}
@@ -799,7 +794,6 @@
           </li>`).join('')}
       </ol>
       ${race.week}
-      <div class="invite-row"><span><b>Grow your crew</b><small>Send a link, or let a friend scan your code in person.</small></span><span class="ir-btns"><button class="btn primary" data-crew="share">Invite</button><button class="btn" data-crew="qr">QR code</button></span></div>
       ${suggestions.length ? `
       <h2 class="section-title">People you might know</h2>
       <ul class="suggest">${suggestions.map((x) => `
@@ -815,9 +809,55 @@
 ${feedHtml(names, me)}
       <div class="actions" style="display:flex;gap:10px;margin-top:22px">
         <button class="btn" data-crew="refresh">Refresh</button>
+      </div>
+      ${showQr ? qrHtml() : ''}`;
+  }
+
+  // ---------- Profile tab ----------
+  // Everything only you see: your license, your closet, your club, and your account.
+  function closetHtml() {
+    const A = window.Avatar;
+    const open = new Set(A.unlocked(myStats()));
+    const special = [];
+    for (const [slot, list] of Object.entries(A.OPTIONS)) {
+      for (const [v, label, need] of list) {
+        if (!need) continue;
+        if (need === 'award' && !myAwards.has(`${slot}:${v}`)) continue;
+        special.push({ slot, v, label, need, got: need === 'award' || open.has(need) });
+      }
+    }
+    const got = special.filter((g) => g.got);
+    const next = special.find((g) => !g.got && A.UNLOCKS[g.need]);
+    const look = A.clean(profile.avatar);
+    return `<div class="card closet-card">
+      <div class="club-top"><h2 class="club-h">Your closet</h2><span class="club-code">${got.length} of ${special.length} earned</span></div>
+      ${got.length ? `<ul class="closet">${got.map((g) => `<li class="${look[g.slot] === g.v ? 'on' : ''}">${A.render(Object.assign({}, look, { [g.slot]: g.v }), { size: 56, title: g.label })}<span>${esc(g.label)}</span></li>`).join('')}</ul>`
+        : '<p class="lvl-hint" style="margin-top:0">Nothing special in here yet. Spot plates to earn gear.</p>'}
+      ${next ? `<p class="lvl-hint closet-next">Next up: <b>${esc(next.label)}</b>. ${esc(A.UNLOCKS[next.need].label)}.</p>` : ''}
+      <button class="btn primary closet-go" data-crew="edit">Change my look</button>
+    </div>`;
+  }
+
+  function meHtml() {
+    const { plateIndex } = P();
+    const me = session.user.id;
+    const mine = board.spots.filter((s) => s.user_id === me && plateIndex[s.plate_id]);
+    const row = { plates: mine.length, shinies: mine.filter((s) => plateIndex[s.plate_id].plate.rarity === 'shiny').length };
+    const fc = profile.friend_code ? `${profile.friend_code.slice(0, 3)}-${profile.friend_code.slice(3)}` : '';
+    const founder = me === board.founder;
+    const inbox = founder ? reportsHtml() + suggestionsHtml() : '';
+    return `
+      <div class="card crew-card">${licenseHtml(row, fc)}</div>
+      ${closetHtml()}
+      ${clubHtml(me)}
+      ${standingsHtml()}
+      ${inbox ? `<h2 class="section-title">Only you see these</h2>${inbox}` : ''}
+      <h2 class="section-title">Account</h2>
+      <a class="card me-link" href="#/info"><b>Honor code &amp; app help</b><small>How rarity works, refresh the app, replay the intro</small><span aria-hidden="true">&rsaquo;</span></a>
+      <div class="actions" style="display:flex;gap:10px;margin-top:14px">
         <button class="btn quiet" data-crew="signout">Sign out</button>
       </div>
-      ${me === board.founder ? '' : `<button class="delete-acct" data-crew="delete">${confirmDelete ? 'This deletes your account, plates and friends from the crew for good. Tap again to confirm.' : 'Delete my account'}</button>`}
+      ${founder ? '' : `<button class="delete-acct" data-crew="delete">${confirmDelete ? 'This deletes your account, plates and friends from the crew for good. Tap again to confirm.' : 'Delete my account'}</button>`}
       ${showQr ? qrHtml() : ''}`;
   }
 
@@ -937,7 +977,10 @@ ${feedHtml(names, me)}
       message = error ? (/leave/.test(error.message) ? 'You’re already in a club. Leave it first to join that one.' : 'That club invite didn’t work.') : `You joined ${data}!`;
       board = null;
     }
-    const head = `
+    const view = viewOf();
+    const head = view === 'me' ? `
+      <div class="topbar"><span class="eyebrow">Just for you</span><span class="brand">Platedex</span></div>
+      <div class="hero"><h1>Your <span>profile</span></h1></div>` : `
       <div class="topbar"><span class="eyebrow">Your friends</span><span class="brand">Platedex</span></div>
       <div class="hero"><h1>The <span>crew</span></h1></div>
       ${message ? `<p class="crew-msg" role="alert">${esc(message)}</p>` : ''}`;
@@ -954,14 +997,18 @@ ${feedHtml(names, me)}
     if (!board) {
       app.innerHTML = `${head}<p class="empty">Loading the crew&hellip;</p>`;
       try { await loadBoard(); } catch (_) { message = 'Couldn’t reach the crew. Check your signal.'; }
-      if (location.hash !== '#/crew') return;
+      if (viewOf() !== view) return;
     }
-    app.innerHTML = head + (board ? boardHtml() : '');
+    app.innerHTML = head + (board ? (view === 'me' ? meHtml() : boardHtml()) : '');
     wire(app);
+    if (scrollTarget) { const t = document.querySelector(scrollTarget); scrollTarget = ''; if (t) setTimeout(() => t.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }
   }
+  // The Crew tab and the Profile tab share this file: friends on one, just-you stuff on the other.
+  function viewOf() { return location.hash === '#/me' ? 'me' : location.hash === '#/crew' ? 'crew' : ''; }
+  let scrollTarget = '';
 
   function wire(app) {
-    const rerender = () => { if (location.hash === '#/crew') render(app); };
+    const rerender = () => { if (viewOf()) render(app); };
     app.querySelectorAll('[data-crew-form]').forEach((form) => {
       form.onsubmit = async (e) => {
         e.preventDefault();

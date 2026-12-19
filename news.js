@@ -6,8 +6,9 @@
     {
       day: '2026-12-19',
       items: [
+        { tag: 'tweak', text: 'A tidier Crew tab. Your license, closet, club and account moved to the new Profile tab. The honor code lives in the menu now.', href: '#/me' },
         { tag: 'new', text: 'Crew seasons start Monday Dec 21! A fairer leaderboard: rarer plates score more, every week is a fresh race, and after 8 weeks the winner gets a trophy and the Champ cap. Your plates never reset.', href: '#/crew' },
-        { tag: 'tweak', text: 'The beanie got cozier: ear flaps with braided tassels and a yarn tassel on top.', href: '#/crew' },
+        { tag: 'tweak', text: 'The beanie got cozier: ear flaps with braided tassels and a yarn tassel on top.', href: '#/me' },
       ],
     },
     {
@@ -114,7 +115,7 @@
       <p class="gift-sign">&mdash; King Bres</p>
       <button class="btn primary gift-ok" id="gift-wear">Put them on</button>
       <button class="btn quiet gift-later" data-close>Maybe later</button>
-      <p class="gift-fine">Yours to keep. Find them under Glasses when you edit your license photo on the Crew tab.</p>
+      <p class="gift-fine">Yours to keep. Find them under Glasses in your closet on the Profile tab.</p>
     </div>`, (sheet) => {
       const wearBtn = sheet.querySelector('#gift-wear');
       wearBtn.onclick = async () => {
@@ -122,11 +123,11 @@
           wearBtn.disabled = true; wearBtn.textContent = 'Putting them on\u2026';
           const ok = await C.wear('glasses', 'ny27');
           P().closeSheet();
-          P().toastMsg(ok ? 'Looking sharp. Happy 2027!' : 'Couldn\u2019t save that. Try it from the Crew tab.');
-          if (location.hash.startsWith('#/crew')) P().route();
+          P().toastMsg(ok ? 'Looking sharp. Happy 2027!' : 'Couldn\u2019t save that. Try it from the Profile tab.');
+          if (location.hash === '#/crew' || location.hash === '#/me') P().route();
         } else {
           P().closeSheet();
-          location.hash = '#/crew';
+          location.hash = '#/me';
           P().toastMsg('Sign in and make your license photo, then pick 2027 glasses.');
         }
         if (then) setTimeout(then, 900);
