@@ -38,7 +38,7 @@ To add a new state, add a new entry to `states` with `id` (two-letter code), `na
 | `styles.css` | The Road Atlas look |
 | `app.js` | Screens, tapping to collect, saving progress |
 | `plates.json` | The plate catalog |
-| `sw.js` | Lets the app open with no signal |
+| `sw.js` | Opens the app instantly from saved copies (even with no signal). Every push to main must bump its VERSION (tools/ship.sh does), or phones keep the old version |
 | `manifest.webmanifest`, `icons/` | Home screen name and icon |
 
 No build step. To try it on a computer, serve the folder with any static server, for example `npx http-server .`, and open it in a browser.

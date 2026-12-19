@@ -1,5 +1,8 @@
 /* Platedex service worker: lets the app open with no signal (back roads!). */
-const VERSION = 'platedex-v85'; // Bump this AND the ?v= numbers in index.html together.
+const VERSION = 'platedex-v86'; // Bump this AND the ?v= numbers in index.html together.
+const V = VERSION.replace(/\D/g, '');
+// Files index.html loads with ?v=: save them under those exact names so the first open is instant too.
+const VERSIONED = ['styles.css', 'config.js', 'motifs.js', 'avatar.js', 'race.js', 'crew.js', 'trip.js', 'fun.js', 'badges.js', 'season.js', 'passport.js', 'news.js', 'install.js', 'app.js'];
 const SHELL = [
   './',
   'index.html',
@@ -29,7 +32,7 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll([...SHELL, ...VERSIONED.map((f) => `${f}?v=${V}`)].map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -45,14 +48,20 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Our own files: always try the network first (skipping the browser's 10-minute cache),
-  // so new plates and new drawings arrive together. Fall back to the saved copy with no signal.
+  // Our own files: open straight from the saved copies, so Platedex starts instantly even with
+  // one bar of signal. Every update gets a new VERSION, and installing it saves fresh copies of
+  // every file at once (a matching set). The phone checks for a new version each time the app opens
+  // and swaps it in by itself a few seconds later (see the update code at the end of app.js).
   if (url.origin === location.origin) {
-    e.respondWith(
-      fetch(new Request(req, { cache: 'no-cache' }))
-        .then((res) => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); } return res; })
-        .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || (req.mode === 'navigate' ? caches.match('index.html') : undefined)))
-    );
+    const fresh = () => fetch(new Request(req, { cache: 'no-cache' }))
+      .then((res) => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); } return res; });
+    // Pages match without their ?add= / ?club= part. Files must match exactly (the ?v= number
+    // must agree), so a page from a newer update never runs old code.
+    const nav = req.mode === 'navigate';
+    const saved = nav
+      ? caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('index.html'))
+      : caches.match(req);
+    e.respondWith(saved.then((r) => r || fresh().catch(() => caches.match(req, { ignoreSearch: true }))));
     return;
   }
 

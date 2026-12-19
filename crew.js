@@ -68,14 +68,29 @@
   }
 
   async function afterSignIn() {
-    const { data } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
+    const uid = session.user.id;
+    const [{ data }, { data: st }, { data: aw }] = await Promise.all([
+      sb.from('profiles').select('*').eq('id', uid).maybeSingle(),
+      sb.from('app_settings').select('founder_id').maybeSingle(),
+      sb.from('gear_awards').select('slot, item').eq('user_id', uid),
+      loadFinders(),
+    ]);
     profile = data || null;
-    const { data: st } = await sb.from('app_settings').select('founder_id').maybeSingle();
     founderId = st ? st.founder_id : null;
-    const { data: aw } = await sb.from('gear_awards').select('slot, item').eq('user_id', session.user.id);
     myAwards = new Set((Array.isArray(aw) ? aw : []).map((x) => `${x.slot}:${x.item}`));
-    await loadFinders();
     await syncAll();
+    prefetchBoard();
+  }
+  // Get the Crew tab ready in the background, so tapping it shows friends right away.
+  let boardLoading = null;
+  function fetchBoard() {
+    if (!boardLoading) boardLoading = loadBoard().finally(() => { boardLoading = null; });
+    return boardLoading;
+  }
+  function rerender() { return viewOf() ? render(P().app) : Promise.resolve(); }
+  function prefetchBoard() {
+    if (!session || !profile || !profile.avatar || board) return;
+    fetchBoard().then(() => { if (viewOf()) rerender(); }, () => {});
   }
   async function loadFinders() {
     const { data } = await sb.rpc('plate_finder_list');
@@ -160,7 +175,7 @@
       if (theirs > mine) { save.sightings[r.plate_id] = theirs; changed = true; }
       else if (mine > theirs) pushSightings.push([r.plate_id, mine]);
     }
-    for (const [pid, n] of pushSightings) await sb.from('spots').update({ sightings: n }).eq('user_id', uid).eq('plate_id', pid);
+    await Promise.all(pushSightings.map(([pid, n]) => sb.from('spots').update({ sightings: n }).eq('user_id', uid).eq('plate_id', pid)));
     // State card levels: keep the higher level for each state.
     // Levels went from 3 steps to 9 (Bronze/Silver/Gold with 1-3 stars). Old synced values x3.
     const raw = (profile && profile.levels) || {};
@@ -178,7 +193,8 @@
     if (P().settleLevels && P().settleLevels({ noPush: true })) pushLevels = true;
     if (pushLevels && profile) await onLevels(save.levels);
     // Finished road trips go up (the database ignores ones it already has).
-    for (const t of (save.trips || []).slice(0, 25)) await onTrip(t, true);
+    const done = window.Trip ? (save.trips || []).slice(0, 25).filter((t) => t && t.end) : [];
+    if (done.length) { try { await sb.from('trips').upsert(done.map(tripRow), { onConflict: 'user_id,started_at', ignoreDuplicates: true }); } catch (_) { /* offline: next sync */ } }
     // Phone-only progress (log, trips, bingo, streaks, rally, settings) comes back from the account backup.
     const { data: bk } = await sb.from('save_backups').select('data').eq('user_id', uid).maybeSingle();
     if (bk && bk.data && mergeBackup(bk.data)) changed = true;
@@ -265,6 +281,12 @@
   hookPersist();
   // Leaving the app: send anything waiting right away.
   document.addEventListener('visibilitychange', () => { if (document.hidden && backupTimer) { clearTimeout(backupTimer); pushBackup(); } });
+  // Back on the screen after a while: quietly fetch the crew again so the Crew dot is current.
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !board || boardLoading || Date.now() - (board.at || 0) < 5 * 60 * 1000) return;
+    if (viewOf()) { rerender(); return; }
+    fetchBoard().catch(() => {});
+  });
 
   async function sendCode(email) {
     const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
@@ -444,53 +466,71 @@
   }
 
   // ---------- Crew screen ----------
+  // Everything the Crew and Profile tabs show, asked for all at once (one wait instead of eight).
   async function loadBoard() {
-    const [{ data: profiles }, { data: spots }, { data: settings }] = await Promise.all([
+    const uid = session.user.id;
+    const arr = (x) => (Array.isArray(x) ? x : []);
+    const none = Promise.resolve({ data: null });
+    const isFounder = founderId === uid;
+    const [{ data: profiles }, { data: spots }, { data: settings }, { data: fr }, { data: fs }, { data: fl },
+      { data: sug }, { data: req }, { data: tr }, { data: ci }, { data: cs }, { data: fc }, { data: ws }, { data: aw }, { data: rx }] = await Promise.all([
       sb.from('profiles').select('id, name, avatar, levels, bingo, season, must_rename'),
       allRows(() => sb.from('spots').select('user_id, plate_id, spotted_at').order('spotted_at', { ascending: true }).order('user_id').order('plate_id')),
       sb.from('app_settings').select('founder_id').maybeSingle(),
-    ]);
-    board = { profiles: profiles || [], spots: spots || [], founder: settings ? settings.founder_id : null };
-    founderId = board.founder;
-    const mine = board.profiles.find((p) => p.id === session.user.id);
-    if (mine) { profile.name = mine.name; profile.must_rename = mine.must_rename; profile.season = mine.season; }
-    onSeason();
-    if (founderId === session.user.id) {
-      const [{ data: fr }, { data: fs }] = await Promise.all([sb.rpc('founder_reports'), sb.rpc('founder_suggestions')]);
-      reports = Array.isArray(fr) ? fr : [];
-      suggestionsIn = Array.isArray(fs) ? fs : [];
-    }
-    await loadFinders();
-    const [{ data: sug }, { data: req }, { data: tr }] = await Promise.all([
+      isFounder ? sb.rpc('founder_reports') : none,
+      isFounder ? sb.rpc('founder_suggestions') : none,
+      sb.rpc('plate_finder_list'),
       sb.rpc('friend_suggestions'), sb.rpc('my_requests'),
       sb.from('trips').select('user_id, started_at, ended_at, spotted, fresh, states, best').order('ended_at', { ascending: false }).limit(10),
+      sb.rpc('club_info'), sb.rpc('club_standings'), sb.rpc('friend_clubs'),
+      sb.rpc('witnessed_spots', { since: new Date(Date.now() - 60 * 864e5).toISOString() }),
+      sb.from('gear_awards').select('slot, item').eq('user_id', uid),
+      sb.from('reactions').select('spot_user, plate_id, from_id, kind, created_at').order('created_at', { ascending: false }).limit(300),
     ]);
-    const [{ data: ci }, { data: cs }, { data: fc }] = await Promise.all([sb.rpc('club_info'), sb.rpc('club_standings'), sb.rpc('friend_clubs')]);
+    if (!profiles) throw new Error('offline');
+    board = { profiles: profiles || [], spots: spots || [], founder: settings ? settings.founder_id : null, at: Date.now() };
+    const wasFounder = isFounder;
+    founderId = board.founder;
+    const mine = board.profiles.find((p) => p.id === uid);
+    if (mine) { profile.name = mine.name; profile.must_rename = mine.must_rename; profile.season = mine.season; }
+    onSeason();
+    if (founderId === uid && !wasFounder) {
+      const [{ data: fr2 }, { data: fs2 }] = await Promise.all([sb.rpc('founder_reports'), sb.rpc('founder_suggestions')]);
+      reports = arr(fr2); suggestionsIn = arr(fs2);
+    } else if (founderId === uid) { reports = arr(fr); suggestionsIn = arr(fs); }
+    if (fl) { finders = {}; for (const f of arr(fl)) finders[f.plate_id] = f; }
     friendClubs = {};
-    for (const x of (Array.isArray(fc) ? fc : [])) friendClubs[x.user_id] = x;
-    standings = Array.isArray(cs) ? cs : [];
-    const { data: ws } = await sb.rpc('witnessed_spots', { since: new Date(Date.now() - 60 * 864e5).toISOString() });
-    witnessed = new Set((Array.isArray(ws) ? ws : []).map((x) => `${x.user_id}|${x.plate_id}`));
+    for (const x of arr(fc)) friendClubs[x.user_id] = x;
+    standings = arr(cs);
+    witnessed = new Set(arr(ws).map((x) => `${x.user_id}|${x.plate_id}`));
     const prevWon = club && club.challenge && club.challenge.won;
     club = ci || null;
+    if (aw) myAwards = new Set(arr(aw).map((x) => `${x.slot}:${x.item}`));
     if (club && club.challenge.won) {
       const key = `platedex.clubWon.${club.id}.${club.week}`;
       if (!localStorage.getItem(key)) {
         localStorage.setItem(key, '1');
         if (!prevWon) setTimeout(() => { P().toastMsg('Your club hit this week’s goal! Club cap unlocked.'); if (window.Trip) window.Trip.confetti(); }, 600);
       }
-      const { data: aw } = await sb.from('gear_awards').select('slot, item').eq('user_id', session.user.id);
-      myAwards = new Set((Array.isArray(aw) ? aw : []).map((x) => `${x.slot}:${x.item}`));
     }
-    const { data: rx } = await sb.from('reactions').select('spot_user, plate_id, from_id, kind, created_at').order('created_at', { ascending: false }).limit(300);
-    reactions = Array.isArray(rx) ? rx : [];
+    reactions = arr(rx);
     // Crew goal: enough states between you and your friends reveals the secret shiny for good.
     if (crewStates().size >= SECRET.goal && P().unlockSecret(SECRET.id)) {
       setTimeout(() => { P().toastMsg('Crew goal reached! A secret shiny is hiding in Washington, D.C.'); if (window.Trip) window.Trip.confetti(); }, 700);
     }
-    suggestions = Array.isArray(sug) ? sug : [];
-    requests = Array.isArray(req) ? req : [];
-    trips = Array.isArray(tr) ? tr : [];
+    suggestions = arr(sug);
+    requests = arr(req);
+    trips = arr(tr);
+    newsDot();
+  }
+  // A red dot on the Crew tab when a friend request or new reactions are waiting there.
+  function newsDot() {
+    const tab = document.querySelector('.tabs a[data-tab="crew"]');
+    if (!tab) return;
+    if (!session) { tab.classList.remove('news'); return; }
+    const seen = localStorage.getItem('platedex.rxSeen') || '';
+    const fresh = reactions.some((r) => r.spot_user === session.user.id && r.created_at > seen);
+    tab.classList.toggle('news', requests.length > 0 || fresh);
   }
 
   // A friend's leveled-up state cards, best first: little framed state shields.
@@ -996,11 +1036,20 @@ ${feedHtml(names, me)}
     }
     if (!board) {
       app.innerHTML = `${head}<p class="empty">Loading the crew&hellip;</p>`;
-      try { await loadBoard(); } catch (_) { message = 'Couldn’t reach the crew. Check your signal.'; }
+      try { await fetchBoard(); } catch (_) { message = 'Couldn’t reach the crew. Check your signal.'; }
       if (viewOf() !== view) return;
+    } else if (Date.now() - (board.at || 0) > 90 * 1000 && !boardLoading) {
+      // Show what we have now, then quietly swap in the latest (friends' new spots, reactions).
+      fetchBoard().then(() => {
+        if (viewOf() !== view || editing) return;
+        const a = document.activeElement;
+        if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
+        const y = window.scrollY; rerender().then(() => window.scrollTo(0, y));
+      }, () => {});
     }
     app.innerHTML = head + (board ? (view === 'me' ? meHtml() : boardHtml()) : '');
     wire(app);
+    newsDot();
     if (scrollTarget) { const t = document.querySelector(scrollTarget); scrollTarget = ''; if (t) setTimeout(() => t.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }
   }
   // The Crew tab and the Profile tab share this file: friends on one, just-you stuff on the other.
