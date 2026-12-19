@@ -7,11 +7,6 @@
       day: '2026-12-18',
       items: [
         { tag: 'new', text: 'Happy New Year from King Bres! Everyone who opens Platedex before Jan 1 gets 2027 party glasses for their license photo.', href: '#/crew' },
-      ],
-    },
-    {
-      day: '2026-12-18',
-      items: [
         { tag: 'plate', text: 'New Indiana plate: In God We Trust, the one with the big flag. Found by Lisa.', href: '#/state/IN' },
         { tag: 'plate', text: 'New Massachusetts shiny: Disaster Vehicle, the red plate on relief trucks. Found by Colin.', href: '#/state/MA' },
       ],
