@@ -10,6 +10,13 @@
       ],
     },
     {
+      day: '2026-12-18',
+      items: [
+        { tag: 'plate', text: 'New Indiana plate: In God We Trust, the one with the big flag. Found by Lisa.', href: '#/state/IN' },
+        { tag: 'plate', text: 'New Massachusetts shiny: Disaster Vehicle, the red plate on relief trucks. Found by Colin.', href: '#/state/MA' },
+      ],
+    },
+    {
       day: '2026-12-17',
       items: [
         { tag: 'plate', text: 'New Rhode Island plate: Electric/Hybrid (the wave goes green), found by Lisa.', href: '#/state/RI' },

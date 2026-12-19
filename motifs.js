@@ -1089,6 +1089,27 @@ window.PLATE_MOTIFS = (() => {
       <path d="M2 87 C32 71 62 47 104 37" stroke="#7DBE73" stroke-width="1.2" fill="none"/>
       <g fill="none" stroke="#1E2F6E" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="7.5" r="1.6"/><path d="M16 9 V20 M12.5 11.5 H19.5 M10.5 16 Q11 20.5 16 20.5 Q21 20.5 21.5 16"/></g>`,
 
+    // IN In God We Trust (2012): waving US flag fills the plate, star field at left, pale wash in the middle
+    'in-igwt': `
+      <rect width="200" height="100" fill="#F3EEEE"/>
+      <g fill="#C63A3A" opacity=".85">
+        <path d="M60 14 C100 6 140 22 200 12 L200 22 C140 32 100 16 60 24 Z"/>
+        <path d="M60 34 C100 26 140 42 200 32 L200 42 C140 52 100 36 60 44 Z" opacity=".55"/>
+        <path d="M0 58 C50 50 110 70 200 56 L200 66 C110 80 50 60 0 68 Z" opacity=".45"/>
+        <path d="M0 78 C50 70 110 90 200 76 L200 86 C110 100 50 80 0 88 Z"/>
+      </g>
+      <g transform="scale(.72)"><path d="M0 0 H70 C66 20 74 40 64 58 C44 54 20 62 0 60 Z" fill="#2B3F86"/>
+      <g fill="#FFFFFF"><path d="M14 12 l2 5 5 0 -4 3 2 5 -5 -3 -5 3 2 -5 -4 -3 5 0 Z"/><path d="M40 8 l2 5 5 0 -4 3 2 5 -5 -3 -5 3 2 -5 -4 -3 5 0 Z"/><path d="M26 30 l2 5 5 0 -4 3 2 5 -5 -3 -5 3 2 -5 -4 -3 5 0 Z"/><path d="M52 32 l2 5 5 0 -4 3 2 5 -5 -3 -5 3 2 -5 -4 -3 5 0 Z"/><path d="M8 44 l1.6 4 4 0 -3.2 2.4 1.6 4 -4 -2.4 -4 2.4 1.6 -4 -3.2 -2.4 4 0 Z"/></g>
+      </g>
+      <ellipse cx="112" cy="54" rx="70" ry="26" fill="#FFFFFF" opacity=".55"/>`,
+
+    // MA Disaster Vehicle: red plate like fire/ambulance plates, DISASTER VEHICLE stacked small at left
+    'ma-disaster': `
+      <rect width="200" height="100" fill="#C4211F"/>
+      <g fill="#FFFFFF" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="9" text-anchor="middle" stroke="#FFFFFF" stroke-width=".4">
+        <text x="22" y="50">DISASTER</text><text x="22" y="61">VEHICLE</text>
+      </g>`,
+
     'tn-blue': `<rect width="200" height="100" fill="#1B2A5C"/>
  <rect x="3" y="3" width="194" height="94" rx="6" fill="none" stroke="#fff" stroke-width="1.2"/>
  <path d="M60 7 H143 L141 10 L147 13 L144 26 H54 L57 18 L55 14 Z" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>

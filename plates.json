@@ -344,6 +344,36 @@
        "color": "#1F2F7A"
       }
      }
+    },
+    {
+     "id": "ma-disaster",
+     "name": "Disaster Vehicle",
+     "rarity": "shiny",
+     "specialty": true,
+     "look": "A red Massachusetts plate with white letters, 'DISASTER VEHICLE' stacked small on the left and the number in the middle. Only given to charity trucks that help firefighters, police and disaster victims, so they're hard to find.",
+     "spot": "Look for a red plate with DISASTER VEHICLE on the left, usually on a relief or canteen truck.",
+     "art": {
+      "v": 2,
+      "bg": "#C4211F",
+      "scene": "ma-disaster",
+      "shift": "right",
+      "state": {
+       "text": "Massachusetts",
+       "style": "caps bold",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "color": "#FFFFFF",
+       "font": "tall",
+       "text": "S0UP"
+      },
+      "slogan": {
+       "text": " ",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
     }
    ]
   },
@@ -3755,6 +3785,35 @@
       "shift": "right"
      },
      "years": "2013-2017"
+    },
+    {
+     "id": "in-igwt",
+     "name": "In God We Trust",
+     "rarity": "uncommon",
+     "specialty": false,
+     "look": "A big waving American flag fills the whole plate, stars on the left, 'INDIANA' across the top, black numbers and 'IN GOD WE TRUST' along the bottom. It's a free optional plate, and a lot of Hoosiers picked it.",
+     "spot": "Look for a full American flag behind the numbers.",
+     "art": {
+      "v": 2,
+      "bg": "#F3EEEE",
+      "scene": "in-igwt",
+      "state": {
+       "text": "INDIANA",
+       "style": "serif",
+       "color": "#1A1A1A"
+      },
+      "serial": {
+       "pattern": "LLL DDD",
+       "color": "#1A1A1A",
+       "font": "tall sm",
+       "text": "R3DWHT"
+      },
+      "slogan": {
+       "text": "IN GOD WE TRUST",
+       "style": "serif",
+       "color": "#1A1A1A"
+      }
+     }
     },
     {
      "id": "in-torch",
