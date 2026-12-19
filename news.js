@@ -22,7 +22,7 @@
       items: [
         { tag: 'plate', text: 'New Rhode Island plate: Electric/Hybrid (the wave goes green), found by Lisa.', href: '#/state/RI' },
         { tag: 'plate', text: 'Every state now has a shiny! 28 new rare plates, plus a few old favorites made shiny. Keep your eyes peeled.' },
-        { tag: 'plate', text: 'New Colorado plate: Permanent Fleet, spotted by King Bres. Rental cars are full of them.', href: '#/state/CO' },
+        { tag: 'plate', text: 'New Colorado plate: Permanent Fleet, found by Lisa. Rental cars are full of them.', href: '#/state/CO' },
         { tag: 'plate', text: 'New Massachusetts plate: Electric Vehicle, found by Brittany.', href: '#/state/MA' },
       ],
     },
