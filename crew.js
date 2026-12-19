@@ -401,6 +401,23 @@
     const { data } = await sb.from('profiles').update({ bingo: next }).eq('id', session.user.id).select().single();
     if (data) profile = data;
   }
+  // Crew seasons: my weekly scores (worked out from the spot log) go on my profile so friends see them.
+  // Champs from any phone are kept. Debounced so a burst of spots is one write.
+  let seasonTimer = null;
+  function onSeason() {
+    if (!session || !profile || !window.Race) return;
+    clearTimeout(seasonTimer);
+    seasonTimer = setTimeout(async () => {
+      try {
+        const next = window.Race.payload(profile.season || {});
+        if (JSON.stringify(next) === JSON.stringify(profile.season || {})) return;
+        const { data } = await sb.from('profiles').update({ season: next }).eq('id', session.user.id).select().single();
+        if (data) profile = data;
+      } catch (_) { /* offline: next time */ }
+    }, 1500);
+  }
+  const hookEvents = () => { if (window.Platedex && window.Platedex.onEvent) window.Platedex.onEvent(() => onSeason()); else setTimeout(hookEvents, 50); };
+  hookEvents();
   async function onUncheck(id) {
     if (!session) return;
     const { error } = await sb.from('spots').delete().eq('user_id', session.user.id).eq('plate_id', id);
@@ -429,14 +446,15 @@
   // ---------- Crew screen ----------
   async function loadBoard() {
     const [{ data: profiles }, { data: spots }, { data: settings }] = await Promise.all([
-      sb.from('profiles').select('id, name, avatar, levels, bingo, must_rename'),
+      sb.from('profiles').select('id, name, avatar, levels, bingo, season, must_rename'),
       allRows(() => sb.from('spots').select('user_id, plate_id, spotted_at').order('spotted_at', { ascending: true }).order('user_id').order('plate_id')),
       sb.from('app_settings').select('founder_id').maybeSingle(),
     ]);
     board = { profiles: profiles || [], spots: spots || [], founder: settings ? settings.founder_id : null };
     founderId = board.founder;
     const mine = board.profiles.find((p) => p.id === session.user.id);
-    if (mine) { profile.name = mine.name; profile.must_rename = mine.must_rename; }
+    if (mine) { profile.name = mine.name; profile.must_rename = mine.must_rename; profile.season = mine.season; }
+    onSeason();
     if (founderId === session.user.id) {
       const [{ data: fr }, { data: fs }] = await Promise.all([sb.rpc('founder_reports'), sb.rpc('founder_suggestions')]);
       reports = Array.isArray(fr) ? fr : [];
@@ -724,7 +742,12 @@
         shinies: mine.filter((s) => plateIndex[s.plate_id].plate.rarity === 'shiny').length,
         states: new Set(mine.map((s) => plateIndex[s.plate_id].state.id)).size,
       };
-    }).sort((a, b) => b.plates - a.plates || b.shinies - a.shinies || a.name.localeCompare(b.name));
+    });
+    const race = window.Race ? window.Race.view(board.profiles, session.user.id) : { active: false, card: '', rows: {}, week: '', champ: '' };
+    if (race.active) {
+      for (const r of rows) Object.assign(r, { season: race.rows[r.id] || { pts: 0, plates: 0, live: 0, wins: '' } });
+      rows.sort((a, b) => b.season.pts - a.season.pts || b.season.live - a.season.live || b.season.shinies - a.season.shinies || b.plates - a.plates || a.name.localeCompare(b.name));
+    } else rows.sort((a, b) => b.plates - a.plates || b.shinies - a.shinies || a.name.localeCompare(b.name));
 
     // First person to spot each shiny
     const firsts = [];
@@ -762,17 +785,20 @@
       ${friendsCount ? '' : '<p class="empty" style="margin-top:14px">Your crew is just you so far. Share your code and add your friends&rsquo; codes to see each other here.</p>'}
       ${me === board.founder ? reportsHtml() + suggestionsHtml() : ''}
       ${rivalHtml(rows, me)}
-      <h2 class="section-title">Leaderboard</h2>
+      ${race.champ}
+      ${race.card}
+      <h2 class="section-title">${race.active ? 'Season standings' : 'Leaderboard'}</h2>
       <ol class="board">
         ${rows.map((r, i) => `
           <li class="board-row${r.id === me ? ' me' : ''}">
             <span class="shield${i === 0 ? ' done' : ''}">${i + 1}</span>
             <span class="row-av">${window.Avatar.render(r.avatar, { size: 44, title: r.name })}</span>
-            <span class="who"><b>${esc(r.name)}${r.id === me ? ' (you)' : ''}</b><small>${r.id === board.founder && r.id !== me ? 'Your first friend &middot; ' : ''}${r.states} state${r.states === 1 ? '' : 's'}${r.id !== me && r.id !== board.founder ? ` &middot; ${reportBtn('user', r.id)}` : ''}</small>${friendClubs[r.id] ? `<button type="button" class="club-chip" data-club-view="${esc(String(friendClubs[r.id].club_id))}" aria-label="See the club ${esc(friendClubs[r.id].club_name)}"><i aria-hidden="true">&#9873;</i>${esc(friendClubs[r.id].club_name)}<span aria-hidden="true">&rsaquo;</span></button>` : ''}${frames(r.levels)}</span>
-            <span class="nums"><b>${r.plates}</b> plate${r.plates === 1 ? '' : 's'}${r.shinies ? `<em>${r.shinies} &#9733;</em>` : ''}</span>
+            <span class="who"><b>${esc(r.name)}${r.id === me ? ' (you)' : ''}</b><small>${r.id === board.founder && r.id !== me ? 'Your first friend &middot; ' : ''}${r.season ? `${r.season.plates} plate${r.season.plates === 1 ? '' : 's'} this season` : `${r.states} state${r.states === 1 ? '' : 's'}`}${r.id !== me && r.id !== board.founder ? ` &middot; ${reportBtn('user', r.id)}` : ''}</small>${friendClubs[r.id] ? `<button type="button" class="club-chip" data-club-view="${esc(String(friendClubs[r.id].club_id))}" aria-label="See the club ${esc(friendClubs[r.id].club_name)}"><i aria-hidden="true">&#9873;</i>${esc(friendClubs[r.id].club_name)}<span aria-hidden="true">&rsaquo;</span></button>` : ''}${r.season ? r.season.wins : ''}${frames(r.levels)}</span>
+            ${r.season ? `<span class="nums"><b>${r.season.pts}</b>pts</span>` : `<span class="nums"><b>${r.plates}</b> plate${r.plates === 1 ? '' : 's'}${r.shinies ? `<em>${r.shinies} &#9733;</em>` : ''}</span>`}
             ${r.id !== me ? `<button class="rm" data-remove="${esc(r.id)}" aria-label="Remove ${esc(r.name)} from your crew">${confirmRemove === r.id ? (r.id === board.founder ? 'Remove for good? Tap again' : 'Tap again to remove') : '&times;'}</button>` : ''}
           </li>`).join('')}
       </ol>
+      ${race.week}
       <div class="invite-row"><span><b>Grow your crew</b><small>Send a link, or let a friend scan your code in person.</small></span><span class="ir-btns"><button class="btn primary" data-crew="share">Invite</button><button class="btn" data-crew="qr">QR code</button></span></div>
       ${suggestions.length ? `
       <h2 class="section-title">People you might know</h2>
@@ -1130,7 +1156,7 @@ ${feedHtml(names, me)}
     const prev = draft; draft = Object.assign(window.Avatar.clean(profile.avatar), { [part]: value });
     try { await saveAvatar(); return true; } catch (_) { return false; } finally { draft = prev; }
   }
-  window.Crew = { enabled, init, wear, render, party, onCollect, onUncheck, onSighting, onLevels, onTrip, onBingo, get requestCount() { return requests.length; }, suggest, finderOf: (id) => finders[id] || null,
+  window.Crew = { enabled, init, wear, render, party, onCollect, onUncheck, onSighting, onLevels, onTrip, onBingo, onSeason, get requestCount() { return requests.length; }, suggest, finderOf: (id) => finders[id] || null,
     get isFinder() { return Boolean(session && Object.values(finders).some((f) => f.user_id === session.user.id)); }, get backedUpAt() { return session && backupReady ? localStorage.getItem('platedex.backedUpAt') : null; }, get signedIn() { return Boolean(session && profile); }, get avatar() { return (profile && profile.avatar) || null; },
     get isFounder() { return Boolean(session && founderId && founderId === session.user.id); } };
 })();

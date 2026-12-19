@@ -17,7 +17,7 @@
     facial: [['none', 'None'], ['stubble', 'Stubble'], ['mustache', 'Mustache'], ['goatee', 'Goatee'], ['beard', 'Full beard']],
     shirt: [['tee', 'Tee'], ['polo', 'Polo'], ['hoodie', 'Hoodie'], ['flannel', 'Flannel', 'ne'], ['varsity', 'Varsity jacket', 'p20'],
       ['platetee', 'Plate tee', 'p35'], ['racing', 'Racing jacket', 'p50'], ['shiny', 'Shiny bomber', 's1'], ['seasonjacket', 'Season champ jacket', 'award'], ['sweater', 'Ugly sweater', 'w12'], ['roadjacket', 'Road warrior jacket', 'pp10'], ['findertee', 'Finder tee', 'finder']],
-    hat: [['none', 'None'], ['beanie', 'Beanie'], ['trucker', 'Road trip cap', 'p5'], ['bucket', 'Bucket hat', 'state'], ['crown', 'Crown', 'award'], ['clubcap', 'Club cap', 'award'], ['earmuffs', 'Earmuffs', 'w3']],
+    hat: [['none', 'None'], ['beanie', 'Beanie'], ['trucker', 'Road trip cap', 'p5'], ['bucket', 'Bucket hat', 'state'], ['crown', 'Crown', 'award'], ['clubcap', 'Club cap', 'award'], ['champcap', 'Champ cap', 'champ'], ['earmuffs', 'Earmuffs', 'w3']],
   };
 
   // Milestones. `test` gets stats: { plates, shinies, neStates, fullState, founder }
@@ -37,6 +37,7 @@
     pp10: { label: 'Get 10 Passport stamps', test: (s) => s.stamps >= 10 },
     finder: { label: 'Suggest a plate that gets added to the game', test: (s) => s.finder },
     ny27: { label: 'New Year\u2019s gift: open Platedex before 2027', test: (s) => s.ny27 },
+    champ: { label: 'Win a crew season', test: (s) => s.champ },
     award: { label: 'Awarded by King Bres', test: () => false },
   };
 
@@ -51,6 +52,7 @@
       stamps: window.Passport ? window.Passport.count() : 0,
       finder: Boolean(window.Crew && window.Crew.isFinder),
       ny27: Boolean(window.Platedex && window.Platedex.save.gifts && window.Platedex.save.gifts.ny27),
+      champ: Boolean(window.Race && window.Race.isChamp()),
       flakes: window.Season && window.Season.flakes ? Math.max(window.Season.flakes(), ((window.Platedex && window.Platedex.save.rally) || []).length) : 0,
     };
   }
@@ -231,6 +233,12 @@
       case 'trucker': return `<path d="M${L} ${t + 9} Q${L} ${t - 9} 50 ${t - 9} Q${R} ${t - 9} ${R} ${t + 9} Z" fill="#1F2A44" ${S}/><path d="M${L + 6} ${t + 9} Q${L + 6} ${t - 7} 50 ${t - 7} Q${R - 6} ${t - 7} ${R - 6} ${t + 9} Z" fill="#fff" ${S} stroke-width="1.8"/><text x="50" y="${t + 5}" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="9" fill="#C8312B">P</text><path d="M${L - 3} ${t + 9} Q50 ${t + 5} ${R + 3} ${t + 9} Q${R + 1} ${t + 14} 50 ${t + 12} Q${L - 1} ${t + 14} ${L - 3} ${t + 9} Z" fill="#C8312B" ${S}/>`;
       case 'bucket': return `<path d="M${L + 2} ${t + 8} L${L + 5} ${t - 8} Q50 ${t - 12} ${R - 5} ${t - 8} L${R - 2} ${t + 8} Z" fill="#E9DFC4" ${S}/><path d="M${L - 7} ${t + 13} Q50 ${t + 2} ${R + 7} ${t + 13} Q50 ${t + 9} ${L - 7} ${t + 13} Z" fill="#E9DFC4" ${S}/><path d="M${L + 3} ${t + 3} Q50 ${t - 1} ${R - 3} ${t + 3}" fill="none" stroke="#2E7D4F" stroke-width="2.5"/>`;
       case 'clubcap': return `<path d="M${L} ${t + 9} Q${L} ${t - 9} 50 ${t - 9} Q${R} ${t - 9} ${R} ${t + 9} Z" fill="#2E7D4F" ${S}/><path d="M43 ${t - 4} L57 ${t} L43 ${t + 4} Z" fill="#F2C230" ${S} stroke-width="1.4"/><path d="M43 ${t - 5} V${t + 6}" stroke="${INK}" stroke-width="1.6"/><path d="M${L - 3} ${t + 9} Q50 ${t + 5} ${R + 3} ${t + 9} Q${R + 1} ${t + 14} 50 ${t + 12} Q${L - 1} ${t + 14} ${L - 3} ${t + 9} Z" fill="#1F5A38" ${S}/>`;
+      // Checkered-flag cap for a crew season champ.
+      case 'champcap': {
+        const sq = [];
+        for (let x = L - 2; x < R + 2; x += 5) for (let y = t - 10; y < t + 10; y += 5) if (((x - L + 2) / 5 + (y - t + 10) / 5) % 2 === 0) sq.push(`M${x} ${y}h5v5h-5z`);
+        return `<clipPath id="cc${L}${t}"><path d="M${L} ${t + 9} Q${L} ${t - 9} 50 ${t - 9} Q${R} ${t - 9} ${R} ${t + 9} Z"/></clipPath><path d="M${L} ${t + 9} Q${L} ${t - 9} 50 ${t - 9} Q${R} ${t - 9} ${R} ${t + 9} Z" fill="#fff"/><path d="${sq.join('')}" fill="${INK}" clip-path="url(#cc${L}${t})"/><path d="M${L} ${t + 9} Q${L} ${t - 9} 50 ${t - 9} Q${R} ${t - 9} ${R} ${t + 9} Z" fill="none" ${S}/><circle cx="50" cy="${t - 9}" r="2.6" fill="#F2C230" ${S} stroke-width="1.4"/><path d="M${L - 3} ${t + 9} Q50 ${t + 5} ${R + 3} ${t + 9} Q${R + 1} ${t + 14} 50 ${t + 12} Q${L - 1} ${t + 14} ${L - 3} ${t + 9} Z" fill="#C8312B" ${S}/>`;
+      }
       case 'earmuffs': return `<path d="M${50 - w - 1} ${t + 22} Q${50 - w - 3} ${t - 10} 50 ${t - 10} Q${50 + w + 3} ${t - 10} ${50 + w + 1} ${t + 22}" fill="none" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="${50 - w - 1}" cy="47" rx="7" ry="8.5" fill="#F4F4F0" ${S}/><ellipse cx="${50 + w + 1}" cy="47" rx="7" ry="8.5" fill="#F4F4F0" ${S}/><ellipse cx="${50 - w - 1}" cy="47" rx="3.8" ry="5" fill="#C8312B"/><ellipse cx="${50 + w + 1}" cy="47" rx="3.8" ry="5" fill="#C8312B"/>`;
       case 'crown': return `<path d="M${L + 1} ${t + 6} L${L - 1} ${t - 12} L${L + 9} ${t - 3} L50 ${t - 16} L${R - 9} ${t - 3} L${R + 1} ${t - 12} L${R - 1} ${t + 6} Z" fill="#F2C230" ${S}/><circle cx="50" cy="${t - 1}" r="2.6" fill="#C8312B" ${S} stroke-width="1.4"/><circle cx="${L + 6}" cy="${t + 1}" r="1.8" fill="#6FA8DC"/><circle cx="${R - 6}" cy="${t + 1}" r="1.8" fill="#6FA8DC"/>`;
       default: return '';

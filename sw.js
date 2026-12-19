@@ -1,5 +1,5 @@
 /* Platedex service worker: lets the app open with no signal (back roads!). */
-const VERSION = 'platedex-v78'; // Bump this AND the ?v= numbers in index.html together.
+const VERSION = 'platedex-v79'; // Bump this AND the ?v= numbers in index.html together.
 const SHELL = [
   './',
   'index.html',
@@ -9,6 +9,7 @@ const SHELL = [
   'vendor/supabase-2.120.0.js',
   'vendor/qrcode-generator-1.4.4.js',
   'avatar.js',
+  'race.js',
   'crew.js',
   'trip.js',
   'fun.js',

@@ -595,6 +595,13 @@
       'Hit it and everyone in the club earns the <b>Club cap</b>. Win 3 weeks in one month for the <b>Season champ jacket</b>.',
       'Fair play: each person&rsquo;s first 5 new plates a day count, and witnessed plates count double.',
       'Sunday is the final stretch. The count is hidden until Monday.']],
+    season: ['Crew seasons', [
+      'Built so whoever drives the most doesn&rsquo;t win every time.',
+      'Plates score by rarity: common 1, uncommon 3, rare 8, shiny 20. Each plate scores <b>once per season</b>, the first time you see it (new or +1).',
+      'Only your 5 best plates each day count.',
+      'Every Monday to Sunday is its own race. 1st, 2nd and 3rd in your crew earn <b>5, 3 and 1</b> season points. Win by 2 or by 200, it&rsquo;s still 5.',
+      'After 8 weeks, most season points wins the trophy and the <b>Champ cap</b>. Tie? Most shinies that season wins.',
+      'Only the race resets. Your plates, shinies, levels, badges and gear never do.']],
     standings: ['Club standings', [
       'Every club races the same kind of goal each week, sized to the club, so small clubs can win too.',
       'Clubs are ranked by how close they are to their own goal, not by raw numbers.',

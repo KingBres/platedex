@@ -4,6 +4,12 @@
 (() => {
   const NEWS = [
     {
+      day: '2026-12-19',
+      items: [
+        { tag: 'new', text: 'Crew seasons start Monday Dec 21! A fairer leaderboard: rarer plates score more, every week is a fresh race, and after 8 weeks the winner gets a trophy and the Champ cap. Your plates never reset.', href: '#/crew' },
+      ],
+    },
+    {
       day: '2026-12-18',
       items: [
         { tag: 'new', text: 'Happy New Year from King Bres! Everyone who opens Platedex before Jan 1 gets 2027 party glasses for their license photo.', href: '#/crew' },
