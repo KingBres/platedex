@@ -566,6 +566,7 @@
     persist();
     if (navigator.vibrate) navigator.vibrate(15);
     if (window.Crew && window.Crew.onSighting) window.Crew.onSighting(id, save.sightings[id]);
+    secretCheck();
     if (!quiet) toastMsg(`+1 ${plateIndex[id].plate.name} (${plateIndex[id].state.id})`);
   }
 
@@ -574,11 +575,13 @@
     const n = Number(save.sightings[id]) || 0;
     if (!n) return;
     if (n > 1) save.sightings[id] = n - 1; else delete save.sightings[id];
+    save.oops = (Number(save.oops) || 0) + 1;
     if (save.log) { const i = save.log.map((e) => e.p + e.k).lastIndexOf(id + 'again'); if (i >= 0) { const ev = save.log[i]; dropLog((e) => e === ev); } }
     persist();
     if (window.Fun && window.Fun.recheck) window.Fun.recheck();
     settleLevels();
     if (window.Crew && window.Crew.onSighting) window.Crew.onSighting(id, Number(save.sightings[id]) || 0);
+    secretCheck();
   }
 
   // A state can't keep stars its points no longer pay for (after an undo, an uncheck,
@@ -678,7 +681,8 @@
       'It can&rsquo;t run in the background, so keep Platedex open when you cross a state line.']],
     badges: ['Badges', [
       'Road-sign badges for milestones like your first shiny or a whole region.',
-      'They&rsquo;re worked out from your dex, so they come and go with your plates.']],
+      'They&rsquo;re worked out from your dex, so they come and go with your plates.',
+      'The dark ? signs are secret badges. Nobody tells you how to get them: the clue is all you get. Once you find one, it&rsquo;s yours for good.']],
   };
   const hintsOn = () => localStorage.getItem('platedex.hints') !== 'off';
   const hint = (key) => (hintsOn() && HINTS[key] ? `<button type="button" class="hint-btn" data-hint="${key}" aria-label="How ${esc(HINTS[key][0])} works">?</button>` : '');
@@ -821,6 +825,7 @@
   let pendingSync = Promise.resolve();
   function undoCollect(id) {
     delete save.collected[id];
+    save.oops = (Number(save.oops) || 0) + 1;
     if (save.log) { const i = save.log.map((e) => e.p + e.k).lastIndexOf(id + 'new'); if (i >= 0) { const ev = save.log[i]; dropLog((e) => e === ev); } }
     persist(); justCollected = null;
     if (window.Fun && window.Fun.recheck) window.Fun.recheck();
@@ -853,6 +858,32 @@
     toastTimer = setTimeout(() => t.remove(), gear ? 7000 : 5000);
   }
 
+  // Secret badges: record any just found, then show the big reveal once nothing else is on screen.
+  let secretQueue = [];
+  let secretTimer = null;
+  function secretCheck() {
+    if (!window.Badges || !catalog) return;
+    const fresh = window.Badges.claimSecrets(save.collected, plateIndex, catalog);
+    if (!fresh.length) return;
+    persist();
+    secretQueue.push(...fresh);
+    if (!secretTimer) secretTimer = setTimeout(showSecrets, 900);
+  }
+  function showSecrets() {
+    secretTimer = null;
+    if (!secretQueue.length) return;
+    if (document.querySelector('.reveal, .sheet')) { secretTimer = setTimeout(showSecrets, 700); return; }
+    const list = secretQueue; secretQueue = [];
+    const el = document.createElement('div');
+    el.className = 'reveal secret-reveal';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-label', 'Secret badge found');
+    el.innerHTML = window.Badges.revealHtml(list);
+    document.body.appendChild(el);
+    el.querySelector('.btn').onclick = () => { el.remove(); if (/^#\/extras\/badges$/.test(location.hash)) route(); };
+    if (navigator.vibrate) navigator.vibrate([40, 60, 40, 60, 40]);
+  }
+
   function badgeList() {
     return window.Badges && catalog ? window.Badges.earned(save.collected, plateIndex, catalog) : [];
   }
@@ -874,7 +905,7 @@
     route();
     const shiny = plateIndex[id].plate.rarity === 'shiny';
     const fresh = gearUnlocks().filter((k) => !before.has(k)).flatMap((k) => window.Avatar.gearFor(k));
-    const newBadges = badgeList().filter((k) => !badgesBefore.has(k)).map((k) => window.Badges.nameOf(k));
+    const newBadges = badgeList().filter((k) => !badgesBefore.has(k) && !k.startsWith('x-')).map((k) => window.Badges.nameOf(k));
     const gear = [
       newBadges.length ? `Badge earned: ${newBadges.join(', ')}!` : '',
       fresh.length ? `New gear unlocked: ${fresh.join(', ')}! Wear it from your closet on the Profile tab.` : '',
@@ -1035,6 +1066,7 @@
   }
 
   function route() {
+    setTimeout(secretCheck, 0);
     const h = location.hash || '#/';
     const x = h.match(/^#\/extras\/(\w+)$/);
     if (x) { renderExtra(x[1]); if (window.Trip) window.Trip.banner(); return; }

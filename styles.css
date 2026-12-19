@@ -1141,3 +1141,12 @@ body.winter .confetti i { width: 9px; height: 9px; border-radius: 50%; backgroun
 .play-today { font-style: normal; margin-left: 8px; background: var(--yellow); border: 2px solid var(--ink); border-radius: 8px; font-size: 11px; padding: 0 5px; vertical-align: 3px; letter-spacing: .06em; }
 .menu-help { margin-top: 14px; }
 .tabs a { min-width: 0; flex: 1; }
+
+/* Secret badges: dark "?" signs with a riddle until found, then their own hand-drawn sign. */
+.badge.secret:not(.on) .b-name { letter-spacing: .2em; }
+.badge.secret:not(.on) .b-how { font-style: italic; opacity: .85; }
+.badge.secret.on .badge-sign { filter: drop-shadow(2px 2px 0 #7B3FA0); }
+.badge.secret.on .b-name::after { content: ' \2605'; color: #7B3FA0; }
+.secret-reveal .secret-signs { position: relative; display: flex; gap: 14px; justify-content: center; animation: pop .6s cubic-bezier(.2,1.6,.4,1); }
+.secret-reveal .secret-signs svg { width: min(150px, 38vw); height: min(150px, 38vw); filter: drop-shadow(5px 5px 0 var(--yellow)); }
+.secret-reveal h2 { font-size: 52px; }

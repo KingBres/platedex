@@ -218,13 +218,14 @@
     return { v: 1, at: new Date().toISOString(), log: s.log || [], gone: s.gone || [], trips: s.trips || [], daily: s.daily || {},
       bingo: s.bingo || {}, rally: s.rally || [], secrets: s.secrets || [], homeRegion: s.homeRegion || null, bonus: s.bonus || {},
       collected: s.collected || {}, sightings: s.sightings || {}, levels: s.levels || {}, prefs,
-      stamps: (s.passport && s.passport.stamps) || {}, gifts: s.gifts || {}, giftSeen: s.giftSeen || {} };
+      stamps: (s.passport && s.passport.stamps) || {}, gifts: s.gifts || {}, giftSeen: s.giftSeen || {},
+      secretBadges: s.secretBadges || {}, oops: Number(s.oops) || 0 };
   }
   // Fold a backup into this phone: everything from both sides, minus anything either side undid.
   function mergeBackup(b) {
     if (!b || typeof b !== 'object') return false;
     const s = P().save; const key = P().logKey;
-    const snap = () => JSON.stringify([s.log, s.gone, s.trips, s.daily, s.secrets, s.rally, s.homeRegion, s.passport && s.passport.stamps, s.gifts]);
+    const snap = () => JSON.stringify([s.log, s.gone, s.trips, s.daily, s.secrets, s.rally, s.homeRegion, s.passport && s.passport.stamps, s.gifts, s.secretBadges, s.oops]);
     const before = snap();
     const cutoff = new Date(Date.now() - 90 * 864e5).toISOString();
     const gm = new Map();
@@ -248,6 +249,9 @@
     // Gifts (like the 2027 glasses): once claimed on any phone, claimed everywhere.
     if (b.gifts && typeof b.gifts === 'object') for (const [k, v] of Object.entries(b.gifts)) if (/^[a-z0-9]+$/.test(k) && v && !(s.gifts && s.gifts[k])) { s.gifts = s.gifts || {}; s.gifts[k] = v; }
     if (b.giftSeen && typeof b.giftSeen === 'object') s.giftSeen = Object.assign({}, b.giftSeen, s.giftSeen || {});
+    // Secret badges: found on any phone, found everywhere (earliest date wins). Oops count: the higher one.
+    if (b.secretBadges && typeof b.secretBadges === 'object') for (const [k, v] of Object.entries(b.secretBadges)) if (/^x-[a-z0-9]+$/.test(k) && typeof v === 'string' && (!(s.secretBadges || {})[k] || v < s.secretBadges[k])) { s.secretBadges = s.secretBadges || {}; s.secretBadges[k] = v; }
+    if (Number(b.oops) > (Number(s.oops) || 0)) s.oops = Number(b.oops);
     for (const id of (Array.isArray(b.secrets) ? b.secrets : [])) if (!(s.secrets || []).includes(id)) P().unlockSecret(id);
     for (const [k, v] of Object.entries(b.prefs || {})) if (PREF_KEYS.includes(k) && localStorage.getItem(k) === null) localStorage.setItem(k, v);
     return snap() !== before;
