@@ -136,6 +136,41 @@
     if (window.Trip && window.Trip.confetti) window.Trip.confetti();
   }
 
+  // ---------- Crew seasons launch ----------
+  // One popup per season, the first time someone opens the app after it's announced.
+  function seasonDue() {
+    const s = P().save; const R = window.Race;
+    if (!R || !R.logo(1, 10)) return false;
+    const cur = R.seasonOf();
+    return !(s.giftSeen && s.giftSeen.season1) && (!cur || cur.n === 1);
+  }
+  function showSeason(then) {
+    const s = P().save; const R = window.Race; const C = window.Crew;
+    const cur = R.seasonOf();
+    const start = R.seasonStart(1);
+    const me = C && C.avatar ? Object.assign({}, C.avatar, { hat: 'champcap' }) : null;
+    s.giftSeen = Object.assign({}, s.giftSeen, { season1: true }); P().persist();
+    P().openSheet(`<div class="ss-pop">
+      ${R.logo(1, 176)}
+      <p class="gift-kicker">New: crew seasons</p>
+      <h2>The leaderboard <span>just got fair</span></h2>
+      <p class="ss-sub">Driving the most doesn&rsquo;t win anymore. Spotting the good stuff does.</p>
+      <ul class="ss-points">
+        <li><span class="shield">1</span><span><b>Rare plates score big</b><small>Common 1, uncommon 3, rare 8, shiny 20. Each plate counts once a season.</small></span></li>
+        <li><span class="shield">2</span><span><b>Every week is a fresh race</b><small>Top 3 in your crew earn 5, 3 and 1 season points. A slow week only costs you one week.</small></span></li>
+        <li><span class="shield done">3</span><span><b>8 weeks. One champ.</b><small>The winner gets the trophy and the Champ cap. Ties go to whoever found more shinies.</small></span></li>
+      </ul>
+      ${me ? `<div class="ss-wear"><span class="row-av">${window.Avatar.render(me, { size: 64, title: 'You in the Champ cap' })}</span><span>Win it and<br>wear this</span></div>` : ''}
+      <p class="ss-start">${cur ? 'Season 1 is on. Go get it.' : `Starts ${start.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}. Everyone starts at zero.`}</p>
+      <button class="btn primary gift-ok" id="ss-go">I&rsquo;m in</button>
+      <button class="btn quiet gift-later" data-close>Later</button>
+      <p class="gift-fine">Your plates, shinies, levels and gear never reset. Only the race does.</p>
+    </div>`, (sheet) => {
+      sheet.querySelector('#ss-go').onclick = () => { P().closeSheet(); location.hash = '#/crew'; if (then) setTimeout(then, 900); };
+      sheet.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => { if (then) setTimeout(then, 400); }));
+    });
+  }
+
   // Called once the app has loaded. New players skip the news (the intro covers everything).
   function maybeShow() {
     const s = P().save;
@@ -143,10 +178,14 @@
     if (!s.seenIntro) { s.newsSeen = latest; return; }
     const days = unseen();
     const news = days.length ? () => { markSeen(); show(days); } : null;
+    // Gift first, then the season launch, then the Road Report.
+    const season = seasonDue() && window.Avatar ? () => showSeason(news) : null;
+    if (season && news) markSeen();
     if (s.gifts && s.gifts.ny27 && !(s.giftSeen && s.giftSeen.ny27) && window.Avatar) {
-      if (news) markSeen(); // the gift popup comes first; the Road Report follows it
-      setTimeout(() => showGift(news), 1500);
-    } else if (news) setTimeout(news, 600);
+      if (news) markSeen();
+      setTimeout(() => showGift(season || news), 1500);
+    } else if (season) setTimeout(season, 900);
+    else if (news) setTimeout(news, 600);
   }
 
   window.News = {
@@ -155,5 +194,6 @@
     menuItems: () => [['news', '#/extras/news', 'What\u2019s new', `Updated ${fmt(latest)}`]],
     markSeen,
     showGift,
+    showSeason,
   };
 })();

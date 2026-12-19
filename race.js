@@ -104,6 +104,51 @@
     return { list, st };
   }
 
+  // Season 1 logo: a plow truck bursting out of a road-badge. Drawn rough on purpose.
+  let logoN = 0;
+  function plowLogo(size, n) {
+    const INK = '#1F2A44', S = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+    const id = `pl${++logoN}`;
+    const flake = (x, y, r) => `<g transform="translate(${x} ${y})" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M0 ${-r}V${r}M${-r * .87} ${-r / 2}L${r * .87} ${r / 2}M${-r * .87} ${r / 2}L${r * .87} ${-r / 2}"/></g>`;
+    return `<svg class="season-logo" width="${size}" height="${size}" viewBox="0 0 200 200" role="img" aria-label="Snowplow Season ${n} logo">
+    <defs><clipPath id="${id}c"><circle cx="100" cy="100" r="63"/></clipPath>
+      <path id="${id}t" d="M28 100 A72 72 0 0 1 172 100"/><path id="${id}b" d="M27 100 A73 73 0 0 0 173 100"/></defs>
+    <circle cx="100" cy="100" r="96" fill="${INK}"/>
+    <circle cx="100" cy="100" r="91" fill="none" stroke="#F2C230" stroke-width="1.8" stroke-dasharray="7 5"/>
+    <text font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="19" letter-spacing="2.4" fill="#F4F4F0" text-anchor="middle"><textPath href="#${id}t" startOffset="50%">SNOWPLOW SEASON</textPath></text>
+    <text font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="14.5" letter-spacing="3" fill="#F2C230" text-anchor="middle" dominant-baseline="hanging"><textPath href="#${id}b" startOffset="50%">&#9733; SEASON ${n} &#9733;</textPath></text>
+    <circle cx="100" cy="100" r="64" fill="#BFD6EA" stroke="#F4F4F0" stroke-width="3"/>
+    <g clip-path="url(#${id}c)">
+      <path d="M30 70 Q60 58 92 66 T160 60 L175 30 L25 30Z" fill="#D8E6F3"/>
+      <path d="M28 104 L52 86 L70 100 L94 78 L118 98 L140 84 L172 106 L172 120 L28 120Z" fill="#8FA9C4" ${S} stroke-width="2.4"/>
+      <path d="M86 86 L94 78 L101 86 L96 84 L92 88Z M134 88 L140 84 L146 89 L141 88Z" fill="#fff"/>
+      <path d="M26 128 Q46 121 66 127 Q92 133 112 126 Q140 119 176 128 L176 176 L26 176Z" fill="#fff" ${S} stroke-width="2.4"/>
+      <path d="M40 152 Q70 146 100 150 Q130 154 162 148" fill="none" stroke="#C9D7E6" stroke-width="3" stroke-dasharray="10 8"/>
+      ${flake(58, 58, 4)}${flake(146, 50, 3.4)}${flake(122, 68, 2.6)}${flake(70, 76, 2.4)}
+    </g>
+    <!-- truck -->
+    <g>
+      <rect x="114" y="97" width="44" height="30" rx="2" fill="#F2C230" ${S} transform="rotate(-1 136 112)"/>
+      <path d="M118 104 H154 M118 112 H154 M118 120 H154" stroke="${INK}" stroke-width="1.6" opacity=".45"/>
+      <path d="M78 127 L80 99 Q81 92 88 92 L106 92 Q113 92 114 99 L116 127 Z" fill="#C8312B" ${S}/>
+      <path d="M85 108 L86 98 Q86 96 89 96 L103 96 Q106 96 107 99 L109 108 Z" fill="#DCEBF7" ${S} stroke-width="2.2"/>
+      <path d="M89 104 L96 97" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="72" y="116" width="10" height="10" rx="1.5" fill="#7C8796" ${S} stroke-width="2.2"/>
+      <rect x="93" y="84" width="12" height="7" rx="2" fill="#F2C230" ${S} stroke-width="2.2"/>
+      <path d="M90 80 L86 76 M99 79 V74 M108 80 L112 76" stroke="#F2C230" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M46 99 Q56 104 58 116 Q58 127 52 134 L66 131 L70 124 L70 106 L62 101 Z" fill="#F2C230" ${S}/>
+      <path d="M70 112 L80 114 M70 120 L78 121" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+      <rect x="57" y="111" width="12" height="7" rx="1" fill="#fff" stroke="${INK}" stroke-width="1.6"/>
+      <text x="63" y="116.6" font-family="Overpass Mono, monospace" font-weight="700" font-size="5.6" fill="${INK}" text-anchor="middle">S${n}</text>
+      <circle cx="94" cy="130" r="10" fill="${INK}"/><circle cx="94" cy="130" r="4" fill="#A9ADB3"/>
+      <circle cx="144" cy="130" r="10" fill="${INK}"/><circle cx="144" cy="130" r="4" fill="#A9ADB3"/>
+      <circle cx="44" cy="96" r="6" fill="#fff" ${S} stroke-width="2.2"/><circle cx="37" cy="104" r="4.4" fill="#fff" ${S} stroke-width="2"/><circle cx="50" cy="88" r="4" fill="#fff" ${S} stroke-width="2"/>
+      <circle cx="30" cy="110" r="3.4" fill="#fff" ${S} stroke-width="2"/><circle cx="38" cy="78" r="2.6" fill="#fff" ${S} stroke-width="1.8"/><circle cx="27" cy="96" r="2.2" fill="#fff" ${S} stroke-width="1.6"/>
+    </g>
+  </svg>`;
+  }
+  const logo = (n, size) => (n === 1 ? plowLogo(size, n) : '');
+
   const trophySvg = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 14 L70 13 L68 44 Q66 60 50 62 Q33 60 31 45 Z" fill="#F2C230" stroke="#1F2A44" stroke-width="3.5" stroke-linejoin="round"/><path d="M31 22 Q14 21 17 35 Q20 46 33 47" fill="none" stroke="#1F2A44" stroke-width="3.5"/><path d="M69 21 Q86 22 83 35 Q80 47 67 47" fill="none" stroke="#1F2A44" stroke-width="3.5"/><path d="M45 62 L44 74 L56 75 L55 62" fill="#F2C230" stroke="#1F2A44" stroke-width="3.5" stroke-linejoin="round"/><path d="M33 75 L67 74 L69 87 L31 88 Z" fill="#C8312B" stroke="#1F2A44" stroke-width="3.5" stroke-linejoin="round"/><path d="M40 21 Q41 38 47 50" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/><text x="50" y="44" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="20" fill="#1F2A44">1</text></svg>`;
 
   // Everything the Crew screen needs. profiles: the board's profiles; me: my id.
@@ -114,7 +159,7 @@
       const start = seasonStart(1);
       return {
         active: false,
-        card: `<div class="card ss-card">${hint}<span class="ss-kicker">Coming up</span><h2 class="ss-name">Season 1 starts ${esc(start.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' }))}</h2><p class="lvl-hint" style="margin-top:6px">A fairer leaderboard: rarer plates score more, every week is a fresh race, and 8 weeks crowns a champ. Your plates never reset.</p></div>`,
+        card: `<div class="card ss-card">${hint}<div class="ss-head">${logo(1, 76)}<div><span class="ss-kicker">Coming up</span><h2 class="ss-name">Season 1 starts ${esc(start.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' }))}</h2></div></div><p class="lvl-hint" style="margin-top:8px">A fairer leaderboard: rarer plates score more, every week is a fresh race, and 8 weeks crowns a champ. Your plates never reset.</p></div>`,
         rows: {}, week: '', champ: '',
       };
     }
@@ -124,9 +169,10 @@
     const pastChamps = profiles.flatMap((p) => ((p.id === me ? champs() : ((p.season || {}).champs || [])).map((n) => ({ n: Number(n), name: p.name })))).sort((a, b) => b.n - a.n);
     const card = `
       <div class="card ss-card">${hint}
+        <div class="ss-head">${logo(s.n, 76)}<div>
         <span class="ss-kicker">Season ${s.n} &middot; week ${s.week} of ${WEEKS}</span>
         <h2 class="ss-name">${esc(seasonName(s.n))}</h2>
-        <div class="ss-dates">${esc(short(seasonStart(s.n)))} &ndash; ${esc(short(seasonEnd(s.n)))} &middot; ${left === 0 ? 'Last week!' : `${left} week${left === 1 ? '' : 's'} left`}</div>
+        <div class="ss-dates">${esc(short(seasonStart(s.n)))} &ndash; ${esc(short(seasonEnd(s.n)))} &middot; ${left === 0 ? 'Last week!' : `${left} week${left === 1 ? '' : 's'} left`}</div></div></div>
         <div class="ss-weeks" aria-hidden="true">${Array.from({ length: WEEKS }, (_, i) => `<i class="${i + 1 < s.week ? 'done' : (i + 1 === s.week ? 'now' : '')}"></i>`).join('')}</div>
         <div class="ss-meta">Winner gets the trophy + Champ cap</div>
         ${pastChamps.length ? `<div class="ss-champs">${pastChamps.slice(0, 4).map((c) => `<span>${trophySvg(20)}S${c.n} ${esc(c.name)}</span>`).join('')}</div>` : ''}
@@ -179,5 +225,5 @@
     return { active: true, card, rows, week, champ };
   }
 
-  window.Race = { seasonOf, seasonStart, seasonName, myWeeks, payload, view, champs, addChamps, isChamp: () => champs().length > 0, PTS, PAY };
+  window.Race = { logo, WEEKS, seasonOf, seasonStart, seasonName, myWeeks, payload, view, champs, addChamps, isChamp: () => champs().length > 0, PTS, PAY };
 })();

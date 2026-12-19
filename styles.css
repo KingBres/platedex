@@ -1066,3 +1066,21 @@ body.winter .confetti i { width: 9px; height: 9px; border-radius: 50%; backgroun
 .champ .final li { display: grid; grid-template-columns: 24px 1fr auto; gap: 8px; align-items: center; background: #fff; color: var(--ink); border-radius: 6px; padding: 4px 10px; font: 700 17px var(--cond); text-transform: uppercase; }
 .champ .final li.me { background: #FFF6D6; }
 .champ .final em { font-style: normal; font-weight: 800; font-size: 19px; }
+.ss-head { display: flex; gap: 12px; align-items: center; padding-right: 26px; }
+.ss-head > svg { flex: none; }
+.ss-head .ss-name { font-size: 28px; }
+/* Season launch popup */
+.ss-pop { text-align: center; padding: 0 4px 4px; }
+.ss-pop .season-logo { display: block; margin: 0 auto 6px; filter: drop-shadow(4px 4px 0 rgba(31,42,68,.25)); }
+.ss-pop .gift-kicker { margin-bottom: 6px; }
+.ss-pop h2 { margin: 6px 0 4px; font: 800 38px/.92 var(--cond); text-transform: uppercase; }
+.ss-pop h2 span { color: var(--red); }
+.ss-pop .ss-sub { margin: 0 auto 14px; max-width: 26em; font-size: 16.5px; line-height: 1.4; }
+.ss-points { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; text-align: left; }
+.ss-points li { display: flex; gap: 10px; align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 8px 10px; box-shadow: 2px 2px 0 var(--ink); }
+.ss-points .shield { width: 34px; height: 38px; font-size: 16px; border-width: 2px; }
+.ss-points b { display: block; font: 800 18px/1.05 var(--cond); text-transform: uppercase; }
+.ss-points small { font-size: 14px; color: var(--ink-soft); }
+.ss-wear { display: flex; gap: 12px; align-items: center; justify-content: center; margin: 0 0 14px; font: 700 17px/1.1 var(--cond); text-transform: uppercase; text-align: left; }
+.ss-wear .row-av { border-radius: 8px; }
+.ss-start { margin: 0 0 12px; font: 800 18px var(--cond); letter-spacing: .06em; text-transform: uppercase; color: var(--red-ink); }
