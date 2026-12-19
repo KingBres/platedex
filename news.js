@@ -6,6 +6,7 @@
     {
       day: '2026-12-19',
       items: [
+        { tag: 'new', text: 'Secret badges! 10 dark \u201c?\u201d signs are hiding among your badges. Nobody tells you how to get them, you only get a clue. Can you find them all?', href: '#/extras/badges' },
         { tag: 'new', text: 'New Play tab! Plate of the Day, bingo, road trips, badges and the Passport all live there now.', href: '#/play' },
         { tag: 'new', text: 'Your day at a glance on the home screen: Plate of the Day, your bingo card, a road trip button and your next goal.', href: '#/' },
         { tag: 'tweak', text: 'The menu at the top right is now Settings: hints, the winter look, what\u2019s new and help. Shinies got their own button so you don\u2019t tap it by accident.' },
