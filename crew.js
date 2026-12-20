@@ -442,6 +442,23 @@
       } catch (_) { /* offline: next time */ }
     }, 1500);
   }
+  // Monday recap: once per week, after the board loads. Waits for any other popup to close first.
+  let recapTries = 0;
+  function maybeRecap() {
+    const save = P().save;
+    if (!window.Race || !board || !save.seenIntro) return;
+    const r = window.Race.recap(board.profiles, session.user.id);
+    if (!r || save.recapSeen === r.key) return;
+    if (document.querySelector('.sheet') || document.visibilityState !== 'visible') {
+      if (recapTries++ < 40) setTimeout(maybeRecap, 3000);
+      return;
+    }
+    recapTries = 0;
+    save.recapSeen = r.key; P().persist();
+    P().openSheet(r.html, (sheet) => {
+      sheet.querySelector('#rc-go').onclick = () => { P().closeSheet(); location.hash = '#/crew'; };
+    });
+  }
   const hookEvents = () => { if (window.Platedex && window.Platedex.onEvent) window.Platedex.onEvent(() => onSeason()); else setTimeout(hookEvents, 50); };
   hookEvents();
   async function onUncheck(id) {
@@ -498,6 +515,7 @@
     const mine = board.profiles.find((p) => p.id === uid);
     if (mine) { profile.name = mine.name; profile.must_rename = mine.must_rename; profile.season = mine.season; }
     onSeason();
+    maybeRecap();
     if (founderId === uid && !wasFounder) {
       const [{ data: fr2 }, { data: fs2 }] = await Promise.all([sb.rpc('founder_reports'), sb.rpc('founder_suggestions')]);
       reports = arr(fr2); suggestionsIn = arr(fs2);

@@ -1154,3 +1154,32 @@ body.winter .confetti i { width: 9px; height: 9px; border-radius: 50%; backgroun
 .secret-reveal .secret-signs { position: relative; display: flex; gap: 14px; justify-content: center; animation: pop .6s cubic-bezier(.2,1.6,.4,1); }
 .secret-reveal .secret-signs svg { width: min(150px, 38vw); height: min(150px, 38vw); filter: drop-shadow(5px 5px 0 var(--yellow)); }
 .secret-reveal h2 { font-size: 52px; }
+
+/* Monday recap (v92) */
+.rc-pop { text-align: center; padding: 0 4px 4px; }
+.rc-pop .gift-kicker { margin-bottom: 6px; }
+.rc-pop h2 { margin: 6px 0 2px; font: 800 36px/.92 var(--cond); text-transform: uppercase; }
+.rc-pop h2 span { color: var(--red); display: block; }
+.rc-sub { margin: 4px 0 14px; font: 700 15px var(--cond); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.rc-podium { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; text-align: left; }
+.rc-podium li { display: grid; grid-template-columns: 32px 48px 1fr 46px; align-items: center; gap: 10px; padding: 7px 10px; background: #fff; border: 2px solid var(--ink); border-radius: 8px; box-shadow: 2px 2px 0 var(--ink); }
+.rc-podium li.p1 { background: #FFF6D6; transform: rotate(-.6deg); }
+.rc-podium li.me { box-shadow: 3px 3px 0 var(--red); }
+.rc-podium .medal { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; font: 800 15px var(--cond); }
+.rc-podium .m1 { background: var(--yellow); } .rc-podium .m2 { background: #D9DEE6; } .rc-podium .m3 { background: #E3A86B; }
+.rc-podium .row-av { width: 44px; height: 44px; }
+.rc-noav { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; background: var(--paper, #F4F4F0); font: 800 22px var(--cond); }
+.rc-who { min-width: 0; }
+.rc-who b { display: block; font: 700 19px/1.05 var(--cond); text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rc-who small { font: 600 12.5px var(--cond); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
+.rc-podium .earn { font: 800 15px var(--cond); text-align: center; border: 2px solid var(--ink); border-radius: 6px; padding: 4px 0; background: #E6F2EA; }
+.rc-mine { margin: 0 auto 14px; max-width: 26em; font-size: 16px; line-height: 1.4; }
+.rc-mine b { background: linear-gradient(transparent 58%, var(--yellow) 58%); padding: 0 2px; }
+.rc-best { margin: 0 auto 12px; max-width: 280px; padding: 10px 12px 12px; background: #fff; border: 2px dashed var(--ink); border-radius: 8px; transform: rotate(1deg); }
+.rc-label { display: block; margin-bottom: 8px; font: 800 13px var(--cond); letter-spacing: .14em; text-transform: uppercase; color: var(--red-ink); }
+.rc-plate { max-width: 220px; margin: 0 auto 8px; }
+.rc-name { display: block; font: 700 15px/1.2 var(--cond); text-transform: uppercase; }
+.rc-name em { font-style: normal; color: var(--ink-soft); white-space: nowrap; }
+.rc-name em.r-shiny, .rc-name em.r-rare { color: var(--red-ink); }
+.rc-season { margin: 0 0 6px; font: 800 17px var(--cond); letter-spacing: .04em; text-transform: uppercase; }
+.rc-fresh { margin: 0 0 14px; font-size: 14.5px; color: var(--ink-soft); }
