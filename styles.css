@@ -463,6 +463,7 @@ button { font: inherit; color: inherit; }
 .plate.v2 .v2-state.sm { font-size: .68em; }
 .plate.v2.shift-wide .v2-serial { margin-left: 42%; }
 .plate.v2 .v2-state.upper { text-transform: uppercase; }
+.plate.v2 .v2-state.xs { font-size: .56em; letter-spacing: .05em; white-space: nowrap; }
 .app-fix { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .app-fix p { margin: 0; line-height: 1.4; }
 .app-ver { font-family: var(--cond); letter-spacing: .1em; text-transform: uppercase; font-size: 12px; opacity: .6; }

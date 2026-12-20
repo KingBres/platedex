@@ -6,7 +6,7 @@
     {
       day: '2026-12-20',
       items: [
-        { tag: 'plate', text: 'New South Carolina shiny: Nothing Could Be Finer, the souvenir plate with green hills and marsh grass. Look for it on front bumpers. Found by King Bres.', href: '#/state/SC' },
+        { tag: 'plate', text: 'New South Carolina plate: Where the Revolutionary War Was Won, the new standard plate with the blue Moultrie flag. Rolling out since January.', href: '#/state/SC' },
       ],
     },
     {

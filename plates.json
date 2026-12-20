@@ -2495,6 +2495,36 @@
    "region": "Southeast",
    "plates": [
     {
+     "id": "sc-liberty",
+     "name": "Where the Revolutionary War Was Won",
+     "rarity": "common",
+     "years": "2026-now",
+     "look": "White plate with a red, white and blue poster-style picture on the left of Sgt. Jasper raising the blue Moultrie flag (white crescent, LIBERTY across it), 'Where the Revolutionary War Was Won' over a red line at the top, and big black numbers. New standard plate since January 2026 for SC's 250th.",
+     "spot": "A blue flag with a white crescent on the left and a red line under the words at the top.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "sc-liberty",
+      "shift": "right",
+      "state": {
+       "text": "Where the Revolutionary War Was Won",
+       "style": "caps xs",
+       "color": "#1A2A5E"
+      },
+      "serial": {
+       "pattern": "LL LLL",
+       "color": "#151515",
+       "font": "tall sm",
+       "text": "WE WON"
+      },
+      "slogan": {
+       "text": "SOUTH CAROLINA",
+       "style": "caps",
+       "color": "#1A2A5E"
+      }
+     }
+    },
+    {
      "id": "sc-palmetto",
      "name": "Palmetto sunset",
      "rarity": "uncommon",
@@ -2578,35 +2608,6 @@
        "text": "South Carolina",
        "style": "serif",
        "color": "#1F6FC8"
-      }
-     }
-    },
-    {
-     "id": "sc-finer",
-     "name": "Nothing Could Be Finer",
-     "rarity": "shiny",
-     "specialty": true,
-     "look": "A souvenir-shop novelty plate, not a DMV issue: green rolling hills across the top with 'Nothing Could Be Finer' in white script, a big blue serial, and 'South Carolina' in blue script over tall marsh grass. South Carolina only requires a rear plate, so these turn up bolted to the front bumper.",
-     "spot": "Green hills across the top and marsh grass along the bottom, usually on a front bumper.",
-     "art": {
-      "v": 2,
-      "bg": "#FFFFFF",
-      "scene": "sc-finer",
-      "state": {
-       "text": "Nothing Could Be Finer",
-       "style": "script sm",
-       "color": "#FFFFFF"
-      },
-      "serial": {
-       "pattern": "LL LLLL",
-       "color": "#1A3FA8",
-       "font": "tall sm",
-       "text": "UR TEXT"
-      },
-      "slogan": {
-       "text": "South Carolina",
-       "style": "script",
-       "color": "#1A3FA8"
       }
      }
     }
