@@ -6,6 +6,7 @@
     {
       day: '2026-12-20',
       items: [
+        { tag: 'tweak', text: 'Next up now changes each time you open the app, and sticks to states near your Home Region, so it\u2019s always something you could actually spot.' },
         { tag: 'fix', text: 'Add to home screen is back in the \u2630 menu, with steps for iPhone and Android. It stays there even after you install, so you can show friends how.', href: '#/extras/install' },
         { tag: 'fix', text: 'Next up no longer says a state can level up when you haven\u2019t spotted a plate there. Plate of the Day points only count while that plate is checked off.' },
         { tag: 'plate', text: 'New South Carolina plate: Nothing Could Be Finer, the one with green hills and marsh grass. Found by King Bres.', href: '#/state/SC' },
