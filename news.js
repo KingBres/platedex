@@ -6,6 +6,7 @@
     {
       day: '2026-12-20',
       items: [
+        { tag: 'plate', text: 'New South Carolina plate: Nothing Could Be Finer, the one with green hills and marsh grass. Found by King Bres.', href: '#/state/SC' },
         { tag: 'new', text: 'Monday recap: open Platedex on a Monday to see last week\u2019s top 3 in your crew and your best plate.', href: '#/crew' },
         { tag: 'tweak', text: 'Season fine print: only one shiny a day counts toward the race, and week scores go back to zero every Monday, so new friends can win a week right away.', href: '#/crew' },
         { tag: 'tweak', text: 'One +1 per state per day now, so maxing a state takes 35 days and every badge means something. New plates always count. Everything you already earned stays.' },
