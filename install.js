@@ -28,13 +28,12 @@
     </ol>`;
 
   function card() {
-    if (installed()) {
-      return `<div class="card ins-card"><p class="ins-done"><b>You&rsquo;re all set.</b> Platedex is on your home screen.</p></div>`;
-    }
     const first = isAndroid ? 'android' : 'ios';
     const tab = (k, label) => `<button type="button" class="ins-tab${k === first ? ' on' : ''}" data-ins-tab="${k}">${label}</button>`;
     return `<div class="card ins-card">
-      <p class="ins-lede">Put Platedex on your home screen. It opens full screen like a real app, no browser bars.</p>
+      ${installed()
+        ? '<p class="ins-lede"><b>You&rsquo;re all set.</b> Platedex is on your home screen. Showing a friend? Here&rsquo;s how they do it.</p>'
+        : '<p class="ins-lede">Put Platedex on your home screen. It opens full screen like a real app, no browser bars.</p>'}
       ${deferred ? '<button class="btn primary ins-go" data-ins-go>Install Platedex</button>' : ''}
       <div class="ins-tabs" role="tablist">${tab('ios', 'iPhone')}${tab('android', 'Android')}</div>
       <div data-ins-pane="ios"${first === 'ios' ? '' : ' hidden'}>${iosSteps}</div>
@@ -74,6 +73,7 @@
 
   window.Install = {
     installed, card, wire, maybeNudge,
-    menuItems: () => (installed() ? [] : [['install', '#/extras/install', 'Add to home screen', 'Make Platedex an app']]),
+    // Always listed, even inside the app, so players can show friends how to install it
+    menuItems: () => [['install', '#/extras/install', 'Add to home screen', installed() ? 'Show a friend how, iPhone and Android' : 'Make Platedex an app, iPhone and Android']],
   };
 })();
