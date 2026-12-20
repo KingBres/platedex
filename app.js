@@ -81,9 +81,17 @@
   }
   const levelOf = (stateId) => Math.min(LEVELS.length, Math.max(0, Number(save.levels[stateId]) || 0));
   const spentFor = (lvl) => LEVELS.slice(0, lvl).reduce((a, l) => a + l.cost, 0);
+  // Plate of the Day points only count while that day's plate is still checked off.
+  // (An unchecked plate can come back through crew sync or the backup, so check here.)
+  function bonusOf(stateId) {
+    const stored = Number((save.bonus || {})[stateId]) || 0;
+    if (!stored) return 0;
+    const backed = Object.values(save.daily || {}).filter((id) => has(id) && plateIndex[id] && plateIndex[id].state.id === stateId).length * 3;
+    return Math.min(stored, backed);
+  }
   function statePoints(state) {
     const earned = state.plates.reduce((a, p) => a + (has(p.id) ? (Number(save.sightings[p.id]) || 0) : 0), 0);
-    const bonus = Number((save.bonus || {})[state.id]) || 0;
+    const bonus = bonusOf(state.id);
     return Math.max(0, earned + bonus - spentFor(levelOf(state.id)));
   }
   const tierOf = (stateId) => Math.ceil(levelOf(stateId) / 3);
@@ -605,7 +613,7 @@
     for (const st of catalog.states) {
       let lvl = levelOf(st.id);
       if (!lvl) continue;
-      const earned = st.plates.reduce((a, p) => a + (has(p.id) ? (Number(save.sightings[p.id]) || 0) : 0), 0) + (Number((save.bonus || {})[st.id]) || 0);
+      const earned = st.plates.reduce((a, p) => a + (has(p.id) ? (Number(save.sightings[p.id]) || 0) : 0), 0) + bonusOf(st.id);
       while (lvl > 0 && earned < spentFor(lvl)) lvl -= 1;
       if (lvl !== levelOf(st.id)) { if (lvl) save.levels[st.id] = lvl; else delete save.levels[st.id]; changed = true; }
     }
