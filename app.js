@@ -270,17 +270,36 @@
     </div>`;
   }
   // One small goal that's close, so every spot feels like it's getting you somewhere.
+  // It rotates each time the app opens, and sticks to states you can actually reach:
+  // your Home Region and its neighbors before anything far away.
+  const NEXT_SPIN = Math.floor(Math.random() * 1000); // picked once per app open
   function nextUp() {
     if (!catalog) return '';
+    const pick = (list) => list[NEXT_SPIN % list.length];
+    // A state with enough points to level up right now always wins.
+    const ready = catalog.states.filter((st) => { const n = LEVELS[levelOf(st.id)]; return n && statePoints(st) >= n.cost; });
     let goal = null;
-    // A state with enough points to level up right now.
-    const ready = catalog.states.find((st) => { const n = LEVELS[levelOf(st.id)]; return n && statePoints(st) >= n.cost; });
-    if (ready) goal = { href: `#/state/${ready.id}`, html: `<span>${esc(ready.name)}</span> can level up to ${esc(lvlName(levelOf(ready.id) + 1))}. Tap to cash in.` };
-    // Otherwise, the started state closest to having every plate.
-    if (!goal) {
-      const close = catalog.states.map((st) => ({ st, got: st.plates.filter((p) => has(p.id)).length, left: st.plates.filter((p) => !has(p.id)).length }))
-        .filter((x) => x.got > 0 && x.left > 0).sort((a, b) => a.left - b.left || b.got - a.got)[0];
-      if (close) goal = { href: `#/state/${close.st.id}`, html: `<span>${close.left} more ${esc(close.st.name)} plate${close.left === 1 ? '' : 's'}</span> to complete the set` };
+    if (ready.length) {
+      const st = pick(ready);
+      goal = { href: `#/state/${st.id}`, html: `<span>${esc(st.name)}</span> can level up to ${esc(lvlName(levelOf(st.id) + 1))}. Tap to cash in.` };
+    } else {
+      const near = (window.Fun && window.Fun.nearRegions) ? window.Fun.nearRegions() : null;
+      const rows = catalog.states.map((st) => ({ st, got: st.plates.filter((p) => has(p.id)).length, left: st.plates.filter((p) => !has(p.id)).length }))
+        .filter((x) => x.left > 0);
+      const isNear = (x) => !near || near.includes(x.st.region);
+      const close = (a, b) => a.left - b.left || b.got - a.got;
+      // Nearby states you've started, closest to done first.
+      let pool = rows.filter((x) => x.got > 0 && isNear(x)).sort(close).slice(0, 4);
+      // Not enough nearby? Add your home-region states you haven't started yet.
+      if (pool.length < 3) pool = pool.concat(rows.filter((x) => !x.got && near && x.st.region === near[0]).slice(0, 3 - pool.length));
+      // Still nothing nearby: fall back to any started state.
+      if (!pool.length) pool = rows.filter((x) => x.got > 0).sort(close).slice(0, 3);
+      if (pool.length) {
+        const x = pick(pool);
+        goal = { href: `#/state/${x.st.id}`, html: x.got
+          ? `<span>${x.left} more ${esc(x.st.name)} plate${x.left === 1 ? '' : 's'}</span> to complete the set`
+          : `Spot your first <span>${esc(x.st.name)}</span> plate` };
+      }
     }
     if (!goal) return '';
     return `<a class="next-up" href="${goal.href}"><i aria-hidden="true">&#127919;</i><b>Next up:</b> ${goal.html}</a>`;

@@ -248,5 +248,5 @@ window.Fun = (() => {
   };
   hook();
 
-  return { homeCards, dailyCard, bingoHtml, dailyPlate, bingoCard, bingoState, streak, weekKey, pushScore, homeRegion, recheck, dayKey };
+  return { homeCards, dailyCard, bingoHtml, dailyPlate, bingoCard, bingoState, streak, weekKey, pushScore, homeRegion, nearRegions, recheck, dayKey };
 })();
