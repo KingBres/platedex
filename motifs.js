@@ -797,6 +797,18 @@ window.PLATE_MOTIFS = (() => {
  <circle cx="100" cy="62" r="16" fill="#fff" stroke="#6FA0D0" stroke-width="1.4"/>
  <path d="M96 48 h8 v8 c6 2 8 8 6 12 c-2 4 -6 6 -10 6 c-4 0 -8 -2 -10 -6 c-2 -4 0 -10 6 -12 Z" fill="#6FA0D0"/><path d="M100 48 V30" stroke="#6FA0D0" stroke-width="2.4"/>`,
     'ms-black': `<rect width="200" height="100" fill="#111"/>`,
+    'sc-liberty': `<rect width="200" height="100" fill="#fff"/>
+ <rect x="0" y="22" width="200" height="2.2" fill="#C8202A"/>
+ <path d="M6 96 L10 40 L58 40 L54 96 Z" fill="#C8202A"/>
+ <path d="M12 30 L14 92" stroke="#6B4A2E" stroke-width="2.4"/>
+ <path d="M14 32 C26 28 38 36 52 31 L50 62 C38 66 26 58 14 62 Z" fill="#1F3F8F"/>
+ <path d="M20 40 a5 5 0 1 0 7 -5 a4 4 0 1 1 -7 5 Z" fill="#fff"/>
+ <text x="33" y="57" font-family="Georgia,serif" font-weight="700" font-size="6.4" fill="#fff" text-anchor="middle" transform="rotate(-6 33 57)">LIBERTY</text>
+ <circle cx="40" cy="70" r="4.5" fill="#F2D3B0" stroke="#151515" stroke-width=".8"/>
+ <path d="M35 68 L40 63 L45 68 Z" fill="#151515"/>
+ <path d="M33 96 L35 76 C38 74 42 74 45 76 L47 96 Z" fill="#1F3F8F" stroke="#151515" stroke-width=".8"/>
+ <path d="M36 78 L22 64" stroke="#F2D3B0" stroke-width="3" stroke-linecap="round"/>
+ <path d="M38 80 L44 96" stroke="#fff" stroke-width="1.6"/>`,
     'sc-hope': `<defs><linearGradient id="schp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2E6B"/><stop offset=".42" stop-color="#7C8DB8"/><stop offset=".62" stop-color="#fff"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#schp)"/>
  <g fill="#1B2E6B" opacity=".3"><path d="M98 80 C99 66 99 54 100 42 L102 42 C102 54 102 66 103 80 Z"/>

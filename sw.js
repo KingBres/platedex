@@ -1,5 +1,5 @@
 /* Platedex service worker: lets the app open with no signal (back roads!). */
-const VERSION = 'platedex-v88'; // Bump this AND the ?v= numbers in index.html together.
+const VERSION = 'platedex-v89'; // Bump this AND the ?v= numbers in index.html together.
 const V = VERSION.replace(/\D/g, '');
 // Files index.html loads with ?v=: save them under those exact names so the first open is instant too.
 const VERSIONED = ['styles.css', 'config.js', 'motifs.js', 'avatar.js', 'race.js', 'crew.js', 'trip.js', 'fun.js', 'badges.js', 'season.js', 'passport.js', 'news.js', 'install.js', 'app.js'];
