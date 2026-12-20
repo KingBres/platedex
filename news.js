@@ -4,6 +4,12 @@
 (() => {
   const NEWS = [
     {
+      day: '2026-12-20',
+      items: [
+        { tag: 'plate', text: 'New South Carolina shiny: Nothing Could Be Finer, the souvenir plate with green hills and marsh grass. Look for it on front bumpers. Found by King Bres.', href: '#/state/SC' },
+      ],
+    },
+    {
       day: '2026-12-19',
       items: [
         { tag: 'new', text: 'Secret badges! 10 dark \u201c?\u201d signs are hiding among your badges. Nobody tells you how to get them, you only get a clue. Can you find them all?', href: '#/extras/badges' },

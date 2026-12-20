@@ -2580,6 +2580,35 @@
        "color": "#1F6FC8"
       }
      }
+    },
+    {
+     "id": "sc-finer",
+     "name": "Nothing Could Be Finer",
+     "rarity": "shiny",
+     "specialty": true,
+     "look": "A souvenir-shop novelty plate, not a DMV issue: green rolling hills across the top with 'Nothing Could Be Finer' in white script, a big blue serial, and 'South Carolina' in blue script over tall marsh grass. South Carolina only requires a rear plate, so these turn up bolted to the front bumper.",
+     "spot": "Green hills across the top and marsh grass along the bottom, usually on a front bumper.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "sc-finer",
+      "state": {
+       "text": "Nothing Could Be Finer",
+       "style": "script sm",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LL LLLL",
+       "color": "#1A3FA8",
+       "font": "tall sm",
+       "text": "UR TEXT"
+      },
+      "slogan": {
+       "text": "South Carolina",
+       "style": "script",
+       "color": "#1A3FA8"
+      }
+     }
     }
    ]
   },
