@@ -7,6 +7,7 @@
       day: '2026-12-20',
       items: [
         { tag: 'tweak', text: 'One +1 per plate per day now. Maxing a state takes real road time (about a month), so every badge means something. Spot more kinds of plates in a state to level it faster. Everything you already earned stays.' },
+        { tag: 'plate', text: 'New South Carolina plate: Where the Revolutionary War Was Won, the new standard plate with the blue Moultrie flag. Rolling out since January.', href: '#/state/SC' },
       ],
     },
     {
