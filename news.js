@@ -6,6 +6,7 @@
     {
       day: '2026-12-20',
       items: [
+        { tag: 'fix', text: 'Add to home screen is back in the \u2630 menu, with steps for iPhone and Android. It stays there even after you install, so you can show friends how.', href: '#/extras/install' },
         { tag: 'fix', text: 'Next up no longer says a state can level up when you haven\u2019t spotted a plate there. Plate of the Day points only count while that plate is checked off.' },
         { tag: 'plate', text: 'New South Carolina plate: Nothing Could Be Finer, the one with green hills and marsh grass. Found by King Bres.', href: '#/state/SC' },
         { tag: 'new', text: 'Monday recap: open Platedex on a Monday to see last week\u2019s top 3 in your crew and your best plate.', href: '#/crew' },
