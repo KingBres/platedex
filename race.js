@@ -36,8 +36,9 @@
   const seasonName = (n) => `${NAMES[seasonStart(n).getMonth()]} Season`;
   const short = (d) => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
-  // My weekly scores for season n, from the spot log: { "1": { p: points, c: plates, s: shinies }, ... }
-  function myWeeks(n) {
+  // Every plate that scores in season n, from the spot log: [{ id, v, shiny, wk, t }].
+  // Per day: one shiny at most (one mis-tap can't decide a week), then the best 5.
+  function counted(n) {
     const { save, plateIndex } = P();
     const from = seasonStart(n), to = seasonStart(n + 1);
     const firsts = {};
@@ -49,17 +50,31 @@
     const days = {};
     for (const [id, t] of Object.entries(firsts)) {
       const r = plateIndex[id].plate.rarity;
-      (days[dayKey(t)] = days[dayKey(t)] || []).push({ v: PTS[r] || 1, shiny: r === 'shiny', wk: (weekIndex(t) % WEEKS) + 1 });
+      (days[dayKey(t)] = days[dayKey(t)] || []).push({ id, t, v: PTS[r] || 1, shiny: r === 'shiny', wk: (weekIndex(t) % WEEKS) + 1 });
     }
-    const w = {};
+    const out = [];
     for (const list of Object.values(days)) {
-      list.sort((a, b) => b.v - a.v);
-      list.slice(0, DAILY).forEach((x) => {
-        const o = (w[x.wk] = w[x.wk] || { p: 0, c: 0, s: 0 });
-        o.p += x.v; o.c += 1; if (x.shiny) o.s += 1;
-      });
+      list.sort((a, b) => b.v - a.v || a.t - b.t);
+      const first = list.find((x) => x.shiny);
+      out.push(...list.filter((x) => !x.shiny || x === first).slice(0, DAILY));
+    }
+    return out;
+  }
+
+  // My weekly scores for season n: { "1": { p: points, c: plates, s: shinies }, ... }
+  function myWeeks(n) {
+    const w = {};
+    for (const x of counted(n)) {
+      const o = (w[x.wk] = w[x.wk] || { p: 0, c: 0, s: 0 });
+      o.p += x.v; o.c += 1; if (x.shiny) o.s += 1;
     }
     return w;
+  }
+
+  // My best scoring plate in week wk of season n (rarest, then earliest).
+  function bestPlate(n, wk) {
+    const list = counted(n).filter((x) => x.wk === wk).sort((a, b) => b.v - a.v || a.t - b.t);
+    return list.length ? P().plateIndex[list[0].id] : null;
   }
 
   const champs = () => { try { return JSON.parse(localStorage.getItem(CHAMPS_KEY)) || []; } catch (_) { return []; } };
@@ -189,7 +204,7 @@
       : (gap > 0 ? `You&rsquo;re ${gap} behind 1st.${gap < 8 ? ' One rare plate (8) takes it.' : (gap < 20 ? ' One shiny (20) takes it.' : '')}` : ''));
     const week = `
       <h2 class="section-title">This week</h2>
-      <p class="lvl-hint" style="margin:-4px 0 10px">Rarity points for plates new this season. Ends Sunday at midnight.</p>
+      <p class="lvl-hint" style="margin:-4px 0 10px">Rarity points for plates new this season. Ends Sunday at midnight, then everyone starts at zero.</p>
       <ul class="wk">${wk.map((y) => {
         const pl = placeOf(y.x.p);
         return `<li class="${y.p.id === me ? 'me' : ''}"><span class="medal m${pl >= 1 && pl <= 3 ? pl : 0}">${pl || '&ndash;'}</span><span class="wk-who"><b>${esc(y.p.name)}${y.p.id === me ? ' (you)' : ''}</b><small>${y.x.c} plate${y.x.c === 1 ? '' : 's'}${y.x.s ? ` &middot; ${y.x.s} shiny!` : ''}</small></span><span class="pts">${y.x.p}<small>pts</small></span><span class="earn${pl >= 1 && pl <= 3 ? '' : ' zero'}">${pl >= 1 && pl <= 3 ? `+${PAY[pl - 1]}` : '&ndash;'}</span></li>`;
@@ -225,5 +240,48 @@
     return { active: true, card, rows, week, champ };
   }
 
-  window.Race = { logo, WEEKS, seasonOf, seasonStart, seasonName, myWeeks, payload, view, champs, addChamps, isChamp: () => champs().length > 0, PTS, PAY };
+  // ---------- Monday recap ----------
+  // The first time you open Platedex in a new week: last week's top 3 in your crew and your best plate.
+  // Returns null when there's nothing to recap (before week 2, or nobody scored).
+  function recap(profiles, me) {
+    const s = seasonOf();
+    if (!s || (s.n === 1 && s.week === 1)) return null;
+    const n = s.week > 1 ? s.n : s.n - 1;
+    const wk = s.week > 1 ? s.week - 1 : WEEKS;
+    const key = `${n}.${wk}`;
+    const mine = myWeeks(n);
+    const all = profiles.map((p) => ({ p, x: (p.id === me ? mine : ((p.season || {})[n] || {}))[wk] || { p: 0, c: 0, s: 0 } }));
+    if (!all.some((y) => y.x.p > 0)) return null;
+    const placeOf = (pts) => (pts > 0 ? 1 + all.filter((y) => y.x.p > pts).length : 0);
+    const top = all.filter((y) => y.x.p > 0).sort((a, b) => b.x.p - a.x.p || b.x.s - a.x.s || a.p.name.localeCompare(b.p.name)).slice(0, 3);
+    const meRow = all.find((y) => y.p.id === me);
+    const myPts = meRow ? meRow.x.p : 0;
+    const myPlace = placeOf(myPts);
+    const best = myPts ? bestPlate(n, wk) : null;
+    const st = standings(profiles, n, wk, me, mine);
+    const mySeason = st[me] ? st[me].total : 0;
+    const seasonPlace = mySeason > 0 ? 1 + Object.values(st).filter((r) => r.total > mySeason).length : 0;
+    const ord = (k) => ['1st', '2nd', '3rd'][k - 1] || `${k}th`;
+    const av = (p) => (window.Avatar && p.avatar ? window.Avatar.render(p.avatar, { size: 44, title: p.name }) : `<span class="rc-noav">${esc((p.name || '?').slice(0, 1))}</span>`);
+    const myLine = myPts
+      ? `${myPlace >= 1 && myPlace <= 3 ? `You took <b>${ord(myPlace)}</b> and earned <b>+${PAY[myPlace - 1]}</b> season points.` : `You scored <b>${myPts}</b> points. Top 3 earns season points.`}`
+      : 'You sat this one out. No problem: every week is a fresh race.';
+    const html = `<div class="rc-pop">
+      <p class="gift-kicker">Monday recap</p>
+      <h2>Week ${wk} <span>is in the books</span></h2>
+      <p class="rc-sub">${esc(seasonName(n))} &middot; Season ${n}</p>
+      <ol class="rc-podium">${top.map((y) => {
+        const pl = placeOf(y.x.p);
+        return `<li class="p${pl}${y.p.id === me ? ' me' : ''}"><span class="medal m${pl}">${pl}</span><span class="row-av">${av(y.p)}</span><span class="rc-who"><b>${esc(y.p.name)}${y.p.id === me ? ' (you)' : ''}</b><small>${y.x.p} pts${y.x.s ? ` &middot; ${y.x.s} shiny` : ''}</small></span><span class="earn">+${PAY[pl - 1]}</span></li>`;
+      }).join('')}</ol>
+      <p class="rc-mine">${myLine}</p>
+      ${best ? `<div class="rc-best"><span class="rc-label">Your best plate</span><div class="rc-plate">${P().plateArt(best.plate, best.state)}</div><span class="rc-name">${esc(best.state.name)} &middot; ${esc(best.plate.name || '')} <em class="r-${esc(best.plate.rarity)}">${esc(best.plate.rarity)} +${PTS[best.plate.rarity] || 1}</em></span></div>` : ''}
+      ${s.week > 1 && seasonPlace ? `<p class="rc-season">You&rsquo;re ${ord(seasonPlace)} in the season with ${mySeason} point${mySeason === 1 ? '' : 's'}.</p>` : ''}
+      <p class="rc-fresh">New week. Everyone&rsquo;s back to zero, so anyone can win it.</p>
+      <button class="btn primary gift-ok" id="rc-go">On to week ${s.week}</button>
+    </div>`;
+    return { key, html };
+  }
+
+  window.Race = { logo, WEEKS, seasonOf, seasonStart, seasonName, myWeeks, bestPlate, recap, payload, view, champs, addChamps, isChamp: () => champs().length > 0, PTS, PAY };
 })();

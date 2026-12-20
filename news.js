@@ -6,6 +6,8 @@
     {
       day: '2026-12-20',
       items: [
+        { tag: 'new', text: 'Monday recap: open Platedex on a Monday to see last week\u2019s top 3 in your crew and your best plate.', href: '#/crew' },
+        { tag: 'tweak', text: 'Season fine print: only one shiny a day counts toward the race, and week scores go back to zero every Monday, so new friends can win a week right away.', href: '#/crew' },
         { tag: 'tweak', text: 'One +1 per state per day now, so maxing a state takes 35 days and every badge means something. New plates always count. Everything you already earned stays.' },
         { tag: 'plate', text: 'New South Carolina plate: Where the Revolutionary War Was Won, the new standard plate with the blue Moultrie flag. Rolling out since January.', href: '#/state/SC' },
       ],
@@ -173,7 +175,7 @@
       <h2>The leaderboard <span>just got fair</span></h2>
       <p class="ss-sub">Driving the most doesn&rsquo;t win anymore. Spotting the good stuff does.</p>
       <ul class="ss-points">
-        <li><span class="shield">1</span><span><b>Rare plates score big</b><small>Common 1, uncommon 3, rare 8, shiny 20. Each plate counts once a season.</small></span></li>
+        <li><span class="shield">1</span><span><b>Rare plates score big</b><small>Common 1, uncommon 3, rare 8, shiny 20. Each plate counts once a season, and one shiny a day.</small></span></li>
         <li><span class="shield">2</span><span><b>Every week is a fresh race</b><small>Top 3 in your crew earn 5, 3 and 1 season points. A slow week only costs you one week.</small></span></li>
         <li><span class="shield done">3</span><span><b>8 weeks. One champ.</b><small>The winner gets the trophy and the Champ cap. Ties go to whoever found more shinies.</small></span></li>
       </ul>
