@@ -4,6 +4,12 @@
 (() => {
   const NEWS = [
     {
+      day: '2026-12-20',
+      items: [
+        { tag: 'tweak', text: 'One +1 per plate per day now. Maxing a state takes real road time (about a month), so every badge means something. Spot more kinds of plates in a state to level it faster. Everything you already earned stays.' },
+      ],
+    },
+    {
       day: '2026-12-19',
       items: [
         { tag: 'new', text: 'Secret badges! 10 dark \u201c?\u201d signs are hiding among your badges. Nobody tells you how to get them, you only get a clue. Can you find them all?', href: '#/extras/badges' },

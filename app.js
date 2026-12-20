@@ -369,7 +369,7 @@
     const name = p.name;
     return `
       <button class="${cls}" data-plate="${esc(p.id)}" aria-label="${esc(owned ? `${p.name}, spotted. Open details` : `${name}, not spotted yet. Tap to check it off`)}">
-        <span class="plate-wrap">${plateArt(p, state, { faded: !owned })}${owned ? `<span class="plus" data-plus="${esc(p.id)}" role="button" aria-label="Saw ${esc(p.name)} again">+1</span>` : ''}${tier ? `<span class="ptier-tag">${PLATE_TIERS[tier - 1].name}</span>` : ''}</span>
+        <span class="plate-wrap">${plateArt(p, state, { faded: !owned })}${owned ? (againLeft(p.id) ? `<span class="plus" data-plus="${esc(p.id)}" role="button" aria-label="Saw ${esc(p.name)} again">+1</span>` : `<span class="plus done" data-plus="${esc(p.id)}" role="button" aria-label="${esc(p.name)}: today's +1 is done">&#10003;</span>`) : ''}${tier ? `<span class="ptier-tag">${PLATE_TIERS[tier - 1].name}</span>` : ''}</span>
         <span class="label"><span class="nm">${esc(name)}</span><span class="st">${status}</span></span>
       </button>`;
   }
@@ -559,8 +559,19 @@
   }
   function closeSheet() { sheetRoot.innerHTML = ''; }
 
+  // Daily cap (v89, owner's rule): one "+1" per plate per day, counted on the phone's own
+  // calendar day. Only applies going forward: sightings from before stay as they are.
+  // An undo drops that day's log entry, so a mis-tap can be taken back and redone.
+  const AGAIN_PER_DAY = 1;
+  const dayOf = (t) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const againToday = (id) => { const today = dayOf(Date.now()); return (save.log || []).filter((e) => e.k === 'again' && e.p === id && dayOf(e.t) === today).length; };
+  const againLeft = (id) => Math.max(0, AGAIN_PER_DAY - againToday(id));
+  const cappedMsg = (id) => `Already counted ${plateIndex[id].plate.name} today. Next +1 tomorrow!`;
+
   // One more sighting of a plate you already have. Feeds state levels, trips, bingo and the daily plate.
+  // Returns false when today's +1 for this plate is already used.
   function sightAgain(id, { quiet = false } = {}) {
+    if (!againLeft(id)) { toastMsg(cappedMsg(id)); return false; }
     save.sightings[id] = (Number(save.sightings[id]) || 0) + 1;
     logEvent(id, 'again');
     persist();
@@ -568,6 +579,7 @@
     if (window.Crew && window.Crew.onSighting) window.Crew.onSighting(id, save.sightings[id]);
     secretCheck();
     if (!quiet) toastMsg(`+1 ${plateIndex[id].plate.name} (${plateIndex[id].state.id})`);
+    return true;
   }
 
   // Take back one "+1" (a mis-tap). Everything it earned goes back down too.
@@ -657,11 +669,13 @@
       'Get it on back-to-back days to grow your streak.']],
     levels: ['State badges', [
       'Every +1 on a plate you own is a point for its state. Plate of the Day adds 3.',
+      'Each plate can get one +1 a day, so a state takes about a month to max out. Spot more kinds of plates there to get it faster.',
       'Cash in points to color the state&rsquo;s shield: Bronze, Silver, then Gold, each with 1 to 3 stars.',
       'Costs: Bronze 2, 2, 1. Silver 3, 3, 4. Gold 6, 7, 7. That&rsquo;s 35 points to max a state.',
       'Undo a sighting and its point comes back off. If a badge isn&rsquo;t paid for anymore, it drops.']],
     tiers: ['Plate ranks', [
       'Each plate ranks up on its own the more you see it: <b>Bronze</b> at 5 sightings, <b>Silver</b> at 15, <b>Gold</b> at 40.',
+      'Each plate can get one +1 a day. After that its bubble shows a &#10003; until tomorrow.',
       'Tap the <b>+1</b> bubble on a plate card to log another sighting fast.']],
     rally: ['Snow Day Rally', [
       'One door a day through Jan 6. Each door has a road challenge.',
@@ -705,6 +719,12 @@
     const n = Number(save.sightings[id]) || 0;
     return n ? `Seen ${n + 1} times` : 'Seen once';
   }
+  // The "+1 Saw it again" button, or a done stamp once today's +1 is used.
+  function againBtn(id) {
+    return againLeft(id) ? '<button class="btn" id="again">+1 Saw it again</button>'
+      : '<button class="btn done" id="again" aria-disabled="true">&#10003; Counted today</button>';
+  }
+  const againNote = (id) => (againLeft(id) ? '' : 'One +1 per plate a day. Next one tomorrow.');
 
   function showPlate(id) {
     const { plate, state } = plateIndex[id];
@@ -716,15 +736,22 @@
       <p>${esc(plate.look)}</p>
       ${plate.spot ? `<p class="spot"><b>Spot it:</b> ${esc(plate.spot)}</p>` : ''}
       <p class="empty">Spotted ${when.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</p>
-      <div class="again"><button class="btn" id="again">+1 Saw it again</button><span id="again-n">${sightLabel(id)}</span></div>
+      <div class="again"><span id="again-b">${againBtn(id)}</span><span id="again-n">${sightLabel(id)}</span></div>
+      <p class="again-note" id="again-note"${againLeft(id) ? ' hidden' : ''}>${againNote(id)}</p>
       <p class="ptier-line"><span id="ptier-line">${tierLine(id)}</span> ${hint('tiers')}</p>
       <button class="linkish" id="unsight" type="button"${Number(save.sightings[id]) ? '' : ' hidden'}>Oops, take back one sighting</button>
       <div class="actions"><button class="btn quiet" id="uncheck">Uncheck</button><button class="btn primary" data-close>Done</button></div>
     `, (el) => {
       const fl = el.querySelector('.flip');
       if (fl) fl.onclick = () => fl.classList.toggle('flipped');
-      el.querySelector('#again').onclick = () => {
-        sightAgain(id, { quiet: true });
+      const syncAgain = () => {
+        el.querySelector('#again-b').innerHTML = againBtn(id);
+        el.querySelector('#again').onclick = onAgain;
+        const note = el.querySelector('#again-note'); note.textContent = againNote(id); note.hidden = !!againLeft(id);
+      };
+      const onAgain = () => {
+        if (!sightAgain(id, { quiet: true })) return;
+        syncAgain();
         el.querySelector('#again-n').textContent = sightLabel(id);
         el.querySelector('#ptier-line').innerHTML = tierLine(id);
         el.querySelector('#unsight').hidden = false;
@@ -734,8 +761,10 @@
           sheetRoot.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => route()));
         }
       };
+      el.querySelector('#again').onclick = onAgain;
       el.querySelector('#unsight').onclick = () => {
         unSight(id);
+        syncAgain();
         el.querySelector('#again-n').textContent = sightLabel(id);
         el.querySelector('#ptier-line').innerHTML = tierLine(id);
         el.querySelector('#unsight').hidden = !Number(save.sightings[id]);
@@ -1088,7 +1117,7 @@
       e.preventDefault(); e.stopPropagation();
       const id = plus.dataset.plus;
       const before = plateTier(id);
-      sightAgain(id, { quiet: true });
+      if (!sightAgain(id, { quiet: true })) return;
       const after = plateTier(id);
       const y = window.scrollY; route(); window.scrollTo(0, y);
       plusToast(id);

@@ -287,7 +287,7 @@ window.Trip = (() => {
     app.querySelectorAll('[data-qp]').forEach((b) => {
       b.onclick = () => {
         const id = b.dataset.qp;
-        if (P().has(id)) { P().sightAgain(id); render(app); } else { P().collect(id); }
+        if (P().has(id)) { if (P().sightAgain(id)) render(app); } else { P().collect(id); }
       };
     });
     app.querySelector('#trip-end').onclick = end;
