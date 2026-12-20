@@ -559,14 +559,15 @@
   }
   function closeSheet() { sheetRoot.innerHTML = ''; }
 
-  // Daily cap (v89, owner's rule): one "+1" per plate per day, counted on the phone's own
+  // Daily cap (owner's rule, v91): one "+1" per STATE per day, counted on the phone's own
   // calendar day. Only applies going forward: sightings from before stay as they are.
   // An undo drops that day's log entry, so a mis-tap can be taken back and redone.
   const AGAIN_PER_DAY = 1;
   const dayOf = (t) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-  const againToday = (id) => { const today = dayOf(Date.now()); return (save.log || []).filter((e) => e.k === 'again' && e.p === id && dayOf(e.t) === today).length; };
+  const stateOfPlate = (pid) => (plateIndex[pid] ? plateIndex[pid].state.id : '');
+  const againToday = (id) => { const today = dayOf(Date.now()); const st = stateOfPlate(id); return (save.log || []).filter((e) => e.k === 'again' && stateOfPlate(e.p) === st && dayOf(e.t) === today).length; };
   const againLeft = (id) => Math.max(0, AGAIN_PER_DAY - againToday(id));
-  const cappedMsg = (id) => `Already counted ${plateIndex[id].plate.name} today. Next +1 tomorrow!`;
+  const cappedMsg = (id) => `You already got today's +1 for ${plateIndex[id].state.name}. Next one tomorrow!`;
 
   // One more sighting of a plate you already have. Feeds state levels, trips, bingo and the daily plate.
   // Returns false when today's +1 for this plate is already used.
@@ -669,13 +670,13 @@
       'Get it on back-to-back days to grow your streak.']],
     levels: ['State badges', [
       'Every +1 on a plate you own is a point for its state. Plate of the Day adds 3.',
-      'Each plate can get one +1 a day, so a state takes about a month to max out. Spot more kinds of plates there to get it faster.',
+      'Each state gets one +1 a day, so maxing a state takes 35 days. New plates you check off always count.',
       'Cash in points to color the state&rsquo;s shield: Bronze, Silver, then Gold, each with 1 to 3 stars.',
       'Costs: Bronze 2, 2, 1. Silver 3, 3, 4. Gold 6, 7, 7. That&rsquo;s 35 points to max a state.',
       'Undo a sighting and its point comes back off. If a badge isn&rsquo;t paid for anymore, it drops.']],
     tiers: ['Plate ranks', [
       'Each plate ranks up on its own the more you see it: <b>Bronze</b> at 5 sightings, <b>Silver</b> at 15, <b>Gold</b> at 40.',
-      'Each plate can get one +1 a day. After that its bubble shows a &#10003; until tomorrow.',
+      'Each state gets one +1 a day. After that, that state&rsquo;s plates show a &#10003; until tomorrow.',
       'Tap the <b>+1</b> bubble on a plate card to log another sighting fast.']],
     rally: ['Snow Day Rally', [
       'One door a day through Jan 6. Each door has a road challenge.',
@@ -724,7 +725,7 @@
     return againLeft(id) ? '<button class="btn" id="again">+1 Saw it again</button>'
       : '<button class="btn done" id="again" aria-disabled="true">&#10003; Counted today</button>';
   }
-  const againNote = (id) => (againLeft(id) ? '' : 'One +1 per plate a day. Next one tomorrow.');
+  const againNote = (id) => (againLeft(id) ? '' : `One +1 per state a day. ${plateIndex[id].state.name}'s next one is tomorrow.`);
 
   function showPlate(id) {
     const { plate, state } = plateIndex[id];
