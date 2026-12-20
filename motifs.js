@@ -809,6 +809,12 @@ window.PLATE_MOTIFS = (() => {
  <path d="M33 96 L35 76 C38 74 42 74 45 76 L47 96 Z" fill="#1F3F8F" stroke="#151515" stroke-width=".8"/>
  <path d="M36 78 L22 64" stroke="#F2D3B0" stroke-width="3" stroke-linecap="round"/>
  <path d="M38 80 L44 96" stroke="#fff" stroke-width="1.6"/>`,
+    'sc-finer': `<rect width="200" height="100" fill="#fff"/>
+ <path d="M0 0 H200 V22 L188 19 L176 12 L166 17 L156 9 L146 14 L136 8 L124 15 L112 11 L100 17 L88 10 L76 15 L64 9 L52 14 L40 8 L28 13 L18 10 L8 16 L0 14 Z" fill="#3E9A5A"/>
+ <path d="M0 14 L8 16 L18 10 L28 13 L40 8 L52 14 L64 9 L76 15 L88 10 L100 17 L112 11 L124 15 L136 8 L146 14 L156 9 L166 17 L176 12 L188 19 L200 22 V24 H0 Z" fill="#2C7A44"/>
+ <path d="M0 100 V90 C30 86 60 92 100 88 C140 85 170 90 200 86 V100 Z" fill="#43B05C"/>
+ <g stroke="#3A9E50" stroke-width="1.6" fill="none" stroke-linecap="round">${[[8,60],[18,64],[26,58],[40,66],[58,62],[76,68],[132,64],[150,60],[164,66],[176,58],[190,63]].map(([x, y]) => `<path d="M${x} 90 Q${x - 3} ${(y + 90) / 2} ${x - 6} ${y}"/><path d="M${x + 2} 90 Q${x + 5} ${(y + 92) / 2} ${x + 9} ${y + 6}"/>`).join('')}</g>
+ <g fill="#5BC06E">${[[6,58],[38,64],[148,58],[174,56],[188,61]].map(([x, y]) => `<ellipse cx="${x - 5}" cy="${y}" rx="1.6" ry="4" transform="rotate(-20 ${x - 5} ${y})"/>`).join('')}</g>`,
     'sc-hope': `<defs><linearGradient id="schp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2E6B"/><stop offset=".42" stop-color="#7C8DB8"/><stop offset=".62" stop-color="#fff"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#schp)"/>
  <g fill="#1B2E6B" opacity=".3"><path d="M98 80 C99 66 99 54 100 42 L102 42 C102 54 102 66 103 80 Z"/>

@@ -2610,6 +2610,35 @@
        "color": "#1F6FC8"
       }
      }
+    },
+    {
+     "id": "sc-finer",
+     "name": "Nothing Could Be Finer",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "Green rolling hills across the top with 'Nothing Could Be Finer' in white script, a big blue serial, and 'South Carolina' in blue script over tall marsh grass. South Carolina has issued this design since 1991, mostly on custom-lettered plates.",
+     "spot": "Green hills across the top and marsh grass along the bottom.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "sc-finer",
+      "state": {
+       "text": "Nothing Could Be Finer",
+       "style": "script sm",
+       "color": "#FFFFFF"
+      },
+      "serial": {
+       "pattern": "LLL LLL",
+       "color": "#1A3FA8",
+       "font": "tall sm",
+       "text": "SWT TEA"
+      },
+      "slogan": {
+       "text": "South Carolina",
+       "style": "script",
+       "color": "#1A3FA8"
+      }
+     }
     }
    ]
   },
