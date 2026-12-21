@@ -17,6 +17,29 @@
   let busy = false;
   let message = '';
   let confirmRemove = null;
+  // "Tap again to remove" backs out on its own: tap anywhere else, switch tabs, or wait 5 seconds.
+  let removeTimer = null;
+  function cancelRemove(redraw = true) {
+    clearTimeout(removeTimer); removeTimer = null;
+    if (confirmRemove === null) return;
+    const id = confirmRemove;
+    confirmRemove = null;
+    // Just flip the button back to the x, no full redraw, so the tap that cancelled still works.
+    if (redraw) document.querySelectorAll('[data-remove]').forEach((b) => { if (b.dataset.remove === id) b.innerHTML = '&times;'; });
+  }
+  function armRemove(id) {
+    confirmRemove = id;
+    clearTimeout(removeTimer);
+    removeTimer = setTimeout(() => cancelRemove(), 5000);
+    rerender();
+  }
+  document.addEventListener('click', (e) => {
+    if (confirmRemove === null) return;
+    const b = e.target.closest && e.target.closest('[data-remove]');
+    if (!b || b.dataset.remove !== confirmRemove) cancelRemove();
+  }, true);
+  window.addEventListener('hashchange', () => cancelRemove(false));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelRemove(false); });
   let confirmLeave = false;
   let reports = [];          // founder only: names people reported
   const reported = new Set(); // names I reported this session ('user:id' / 'club:id')
@@ -1244,8 +1267,8 @@ ${feedHtml(names, me)}
     app.querySelectorAll('[data-remove]').forEach((b) => {
       b.onclick = async () => {
         const id = b.dataset.remove;
-        if (confirmRemove !== id) { confirmRemove = id; rerender(); return; }
-        confirmRemove = null;
+        if (confirmRemove !== id) { armRemove(id); return; }
+        cancelRemove(false);
         try { await removeFriend(id); board = null; message = ''; } catch (_) { message = 'Couldn’t remove that friend. Try again.'; }
         rerender();
       };
