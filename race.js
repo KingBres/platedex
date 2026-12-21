@@ -104,6 +104,7 @@
   function payload(prev) {
     const s = seasonOf();
     const out = { champs: addChamps(prev && prev.champs) };
+    if (window.Showcase) out.case = window.Showcase.effective();
     if (!s) return out;
     out[s.n] = myWeeks(s.n);
     if (s.n >= 1) out[s.n - 1] = myWeeks(s.n - 1);

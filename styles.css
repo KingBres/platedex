@@ -1183,3 +1183,27 @@ body.winter .confetti i { width: 9px; height: 9px; border-radius: 50%; backgroun
 .rc-name em.r-shiny, .rc-name em.r-rare { color: var(--red-ink); }
 .rc-season { margin: 0 0 6px; font: 800 17px var(--cond); letter-spacing: .04em; text-transform: uppercase; }
 .rc-fresh { margin: 0 0 14px; font-size: 14.5px; color: var(--ink-soft); }
+
+/* ---------- Display case ---------- */
+.dc { display: flex; gap: 5px; margin-top: 5px; }
+.dc-slot { all: unset; cursor: pointer; width: 34px; height: 34px; border-radius: 7px; background: linear-gradient(#F7F1E1, #EADFC3); border: 2px solid var(--ink); box-shadow: inset 0 -4px 0 rgba(31,42,68,.12); display: flex; align-items: center; justify-content: center; padding: 3px; box-sizing: border-box; }
+.dc-slot.gold { background: linear-gradient(#FFE79A, #F2C230); }
+.dc-slot svg { width: 100%; height: 100%; }
+.dc-slot:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.dc-card { margin-top: 16px; }
+.dc-case { background: #5B3A22; border: 3px solid var(--ink); border-radius: 10px; padding: 10px 10px 0; box-shadow: 3px 3px 0 var(--ink); }
+.dc-shelf { display: flex; gap: 6px; justify-content: space-around; background: linear-gradient(#FFFDF6, #F1E7CF); border: 2px solid var(--ink); border-radius: 6px 6px 0 0; padding: 12px 6px 8px; border-bottom: 8px solid #3E2716; }
+.dc-it { flex: 1; min-width: 0; text-align: center; }
+.dc-ic { width: 64px; height: 64px; margin: 0 auto; display: flex; align-items: center; justify-content: center; filter: drop-shadow(2px 3px 0 rgba(31,42,68,.25)); }
+.dc-ic svg { width: 100%; height: 100%; }
+.dc-it.empty .dc-ic { border: 2px dashed rgba(31,42,68,.35); border-radius: 10px; filter: none; width: 54px; height: 54px; }
+.dc-it b { display: block; font: 800 13px/1.05 var(--cond); text-transform: uppercase; margin-top: 4px; }
+.dc-it.empty b { color: var(--ink-soft); opacity: .6; }
+.dc-lbl { text-align: center; font: 800 12px var(--cond); letter-spacing: .2em; color: #F2C230; padding: 6px 0 7px; text-transform: uppercase; }
+.dc-pick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+.dc-pick button { all: unset; cursor: pointer; position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 5px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.dc-pick button svg { width: 100%; height: 100%; }
+.dc-pick button.on { background: #FFF6D6; box-shadow: 0 0 0 3px var(--red); }
+.dc-pick button.on::after { content: attr(data-n); position: absolute; top: -8px; right: -8px; width: 20px; height: 20px; border-radius: 50%; background: var(--red); color: #fff; font: 800 12px/20px var(--cond); text-align: center; border: 2px solid var(--ink); }
+.dc-pick button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.me-frames .frames { margin-top: 0; }
