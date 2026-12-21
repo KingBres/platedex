@@ -678,7 +678,8 @@
       'Only your 5 best plates each day count, and only <b>one shiny a day</b>, so one lucky (or wrong) tap can&rsquo;t decide a week.',
       'Every Monday to Sunday is its own race. 1st, 2nd and 3rd in your crew earn <b>5, 3 and 1</b> season points. Win by 2 or by 200, it&rsquo;s still 5.',
       'New here? Week scores go back to zero every Monday, so you can win a week the day you join.',
-      'After 8 weeks, most season points wins the trophy and the <b>Champ cap</b>. Tie? Most shinies that season wins.',
+      'At the end of a season, most season points wins the trophy and the <b>Champ cap</b>. Tie? Most shinies that season wins.',
+      'First up is a 2-week <b>Preseason</b> (Dec 21 to Jan 3). Then Season 1 starts Jan 4 and runs 8 weeks.',
       'Only the race resets. Your plates, shinies, levels, badges and gear never do.']],
     standings: ['Club standings', [
       'Every club races the same kind of goal each week, sized to the club, so small clubs can win too.',
