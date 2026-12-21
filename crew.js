@@ -232,7 +232,7 @@
   // ---------- Account backup of phone-only progress ----------
   // Plates, sightings and badges already live in their own tables. Everything else the app
   // keeps on the phone goes here too, so a new phone (or a wiped one) gets it all back.
-  const PREF_KEYS = ['platedex.rivals', 'platedex.sort', 'platedex.theme', 'platedex.hints', 'platedex.sugVotes'];
+  const PREF_KEYS = ['platedex.rivals', 'platedex.sort', 'platedex.theme', 'platedex.hints', 'platedex.sugVotes', 'platedex.case', 'platedex.caseTrophies'];
   let backupTimer = null; let backingUp = false; let backupReady = false;
   function backupPayload() {
     const s = P().save;
@@ -819,7 +819,7 @@
     const rows = board.profiles.map((p) => {
       const mine = board.spots.filter((s) => s.user_id === p.id && plateIndex[s.plate_id]);
       return {
-        id: p.id, name: p.name, avatar: p.avatar, plates: mine.length, levels: p.levels || {},
+        id: p.id, name: p.name, avatar: p.avatar, plates: mine.length, levels: p.levels || {}, showcase: p.id === session.user.id && window.Showcase ? window.Showcase.effective() : (p.season || {}).case,
         shinies: mine.filter((s) => plateIndex[s.plate_id].plate.rarity === 'shiny').length,
         states: new Set(mine.map((s) => plateIndex[s.plate_id].state.id)).size,
       };
@@ -873,7 +873,7 @@
           <li class="board-row${r.id === me ? ' me' : ''}">
             <span class="shield${i === 0 ? ' done' : ''}">${i + 1}</span>
             <span class="row-av">${window.Avatar.render(r.avatar, { size: 44, title: r.name })}</span>
-            <span class="who"><b>${esc(r.name)}${r.id === me ? ' (you)' : ''}</b><small>${r.id === board.founder && r.id !== me ? 'Your first friend &middot; ' : ''}${r.season ? `${r.season.plates} plate${r.season.plates === 1 ? '' : 's'} this season` : `${r.states} state${r.states === 1 ? '' : 's'}`}${r.id !== me && r.id !== board.founder ? ` &middot; ${reportBtn('user', r.id)}` : ''}</small>${friendClubs[r.id] ? `<button type="button" class="club-chip" data-club-view="${esc(String(friendClubs[r.id].club_id))}" aria-label="See the club ${esc(friendClubs[r.id].club_name)}"><i aria-hidden="true">&#9873;</i>${esc(friendClubs[r.id].club_name)}<span aria-hidden="true">&rsaquo;</span></button>` : ''}${r.season ? r.season.wins : ''}${frames(r.levels)}</span>
+            <span class="who"><b>${esc(r.name)}${r.id === me ? ' (you)' : ''}</b><small>${r.id === board.founder && r.id !== me ? 'Your first friend &middot; ' : ''}${r.season ? `${r.season.plates} plate${r.season.plates === 1 ? '' : 's'} this season` : `${r.states} state${r.states === 1 ? '' : 's'}`}${r.id !== me && r.id !== board.founder ? ` &middot; ${reportBtn('user', r.id)}` : ''}</small>${friendClubs[r.id] ? `<button type="button" class="club-chip" data-club-view="${esc(String(friendClubs[r.id].club_id))}" aria-label="See the club ${esc(friendClubs[r.id].club_name)}"><i aria-hidden="true">&#9873;</i>${esc(friendClubs[r.id].club_name)}<span aria-hidden="true">&rsaquo;</span></button>` : ''}${r.season ? r.season.wins : ''}${window.Showcase ? window.Showcase.rowHtml(r.showcase) : frames(r.levels)}</span>
             ${r.season ? `<span class="nums"><b>${r.season.pts}</b>pts</span>` : `<span class="nums"><b>${r.plates}</b> plate${r.plates === 1 ? '' : 's'}${r.shinies ? `<em>${r.shinies} &#9733;</em>` : ''}</span>`}
             ${r.id !== me ? `<button class="rm" data-remove="${esc(r.id)}" aria-label="Remove ${esc(r.name)} from your crew">${confirmRemove === r.id ? (r.id === board.founder ? 'Remove for good? Tap again' : 'Tap again to remove') : '&times;'}</button>` : ''}
           </li>`).join('')}
@@ -933,6 +933,8 @@ ${feedHtml(names, me)}
     const inbox = founder ? reportsHtml() + suggestionsHtml() : '';
     return `
       <div class="card crew-card">${licenseHtml(row, fc)}</div>
+      ${window.Showcase ? window.Showcase.cardHtml(profile.name) : ''}
+      ${frames(profile.levels) ? `<h2 class="section-title">State levels</h2><div class="me-frames">${frames(profile.levels)}</div>` : ''}
       ${closetHtml()}
       ${clubHtml(me)}
       ${standingsHtml()}
