@@ -202,6 +202,72 @@
     });
   }
 
+  // ---------- Version 100 ----------
+  // A one-time joke: a silly fake "error" window wobbles for ~2s, then snaps into a thank-you card.
+  // It only ever sets save.giftSeen.v100. Nothing else is touched.
+  const v100Due = () => { const g = P().save.giftSeen; return !(g && g.v100); };
+  function showV100(then) {
+    const s = P().save;
+    s.giftSeen = Object.assign({}, s.giftSeen, { v100: true }); P().persist();
+    const idx = P().plateIndex || {};
+    const ids = Object.keys(s.collected || {}).filter((id) => idx[id]);
+    const states = new Set(ids.map((id) => idx[id] && idx[id].state && idx[id].state.id).filter(Boolean)).size;
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const box = document.createElement('div');
+    box.className = 'v100-glitch';
+    box.setAttribute('role', 'alertdialog');
+    box.setAttribute('aria-label', 'Joke error message for version 100');
+    box.innerHTML = `<div class="v100-scan" aria-hidden="true"></div>
+      <div class="v100-win">
+        <div class="v100-bar"><span>PLATEDEX.EXE</span><i aria-hidden="true">_ &#9633; &times;</i></div>
+        <div class="v100-body">
+          <div class="v100-ico" aria-hidden="true">!</div>
+          <div>
+            <p class="v100-code">SYSTEM ERR0R #100</p>
+            <p>Too many updates. Version counter has run out of fingers.</p>
+            <p class="v100-small">Attempting to celebrate&hellip;</p>
+          </div>
+        </div>
+        <div class="v100-prog" aria-hidden="true"><b></b></div>
+        <div class="v100-btns" aria-hidden="true"><span>Panic</span><span>Don&rsquo;t panic</span></div>
+      </div>`;
+    document.body.appendChild(box);
+    document.body.classList.add('v100-shake');
+    let done = false;
+    const snap = () => {
+      if (done) return; done = true;
+      document.body.classList.remove('v100-shake');
+      box.classList.add('v100-out');
+      setTimeout(() => box.remove(), 260);
+      card();
+    };
+    box.addEventListener('click', snap);
+    setTimeout(snap, calm ? 1400 : 2300);
+
+    function card() {
+      const mine = ids.length
+        ? `<p class="v100-you">You&rsquo;ve spotted <b>${ids.length}</b> plate${ids.length === 1 ? '' : 's'} from <b>${states}</b> state${states === 1 ? '' : 's'}. That&rsquo;s what this is all for.</p>`
+        : '';
+      P().openSheet(`<div class="v100-pop">
+        <div class="v100-plate" aria-label="A license plate that says 100">
+          <span class="v100-top">PLATEDEX</span>
+          <span class="v100-num">100</span>
+          <span class="v100-bot">THANK YOU</span>
+        </div>
+        <p class="gift-kicker">Version 100</p>
+        <h2>Okay, nothing broke. <span>We just hit 100.</span></h2>
+        <p class="ss-sub">That was update number 100 since Platedex hit the road on Dec 15. Every plate you spot, every plate you suggest and every bug you report made it happen.</p>
+        ${mine}
+        <p class="v100-sign">Thanks for riding along.<br><b>&mdash; King Bres</b></p>
+        <button class="btn primary gift-ok" data-close>Keep spotting</button>
+        <p class="gift-fine">Your plates, shinies, levels and gear are all right where you left them. That error was a joke.</p>
+      </div>`, (sheet) => {
+        sheet.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => { if (then) setTimeout(then, 400); }));
+      });
+      if (window.Trip && window.Trip.confetti) window.Trip.confetti();
+    }
+  }
+
   // Called once the app has loaded. New players skip the news (the intro covers everything).
   function maybeShow() {
     const s = P().save;
@@ -212,9 +278,15 @@
     // Gift first, then the season launch, then the Road Report.
     const season = seasonDue() && window.Avatar ? () => showSeason(news) : null;
     if (season && news) markSeen();
-    if (s.gifts && s.gifts.ny27 && !(s.giftSeen && s.giftSeen.ny27) && window.Avatar) {
+    // Version 100 goes first of all, once. Then the gift, the season launch, the Road Report.
+    const gift = s.gifts && s.gifts.ny27 && !(s.giftSeen && s.giftSeen.ny27) && window.Avatar ? () => showGift(season || news) : null;
+    const rest = gift || season || news;
+    if (v100Due()) {
+      if (news && rest !== news) markSeen();
+      setTimeout(() => showV100(rest), 1200);
+    } else if (gift) {
       if (news) markSeen();
-      setTimeout(() => showGift(season || news), 1500);
+      setTimeout(gift, 1500);
     } else if (season) setTimeout(season, 900);
     else if (news) setTimeout(news, 600);
   }
@@ -226,5 +298,6 @@
     markSeen,
     showGift,
     showSeason,
+    showV100,
   };
 })();
