@@ -6,6 +6,7 @@
     {
       day: '2026-12-21',
       items: [
+        { tag: 'fix', text: 'Tapped the \u00d7 next to a friend by accident? \u201cTap again to remove\u201d now goes away if you tap anywhere else, switch tabs, or just wait a few seconds.' },
         { tag: 'tweak', text: 'Crew seasons kick off today with a 2-week Preseason! Race through Jan 3 and the winner is crowned the first champ, with the trophy and the Champ cap. Then Season 1 starts Jan 4 and runs 8 weeks.', href: '#/crew' },
       ],
     },
