@@ -1,6 +1,6 @@
 -- 022: "People you might know" also shows each person's points for THIS WEEK, so two competitive
--- players in the same wider crew can spot each other. Additive only: replaces one read-only
--- function, touches no player data. Shares one number: never the rest of the season, plates or region.
+-- players in the same wider crew can spot each other. Additive only: two new read-only
+-- functions, nothing dropped or changed. Shares one number: never the rest of the season, plates or region.
 
 -- This week's points from a profiles.season value. Weeks run Mon-Sun, New York time, and match
 -- race.js: season 0 = the 2-week Preseason from Dec 21, 2026; 8-week seasons from Jan 4, 2027.
@@ -17,26 +17,11 @@ returns int language sql stable set search_path = public as $$
 $$;
 revoke all on function public.week_points(jsonb, date) from public, anon, authenticated;
 
-drop function if exists public.friend_suggestions();
-create function public.friend_suggestions() returns table (id uuid, name text, avatar jsonb, mutual int, via_founder boolean, requested boolean, wants_me boolean, week_pts int)
+-- This week's points for exactly the people friend_suggestions() already shows the caller.
+-- friend_suggestions() itself is untouched, so phones on the older app version keep working.
+create or replace function public.suggestion_points() returns table (id uuid, week_pts int)
 language sql stable security definer set search_path = public as $$
-  with me as (select auth.uid() as uid), f as (select founder_id from public.app_settings limit 1),
-  mine as (select b from public.friendships, me where a = me.uid),
-  cand as (
-    select x.b as id, x.a as via from public.friendships x, me
-    where x.a in (select b from mine) and x.b <> me.uid and x.b not in (select b from mine)
-  )
-  select p.id, p.name, p.avatar,
-    (count(distinct c.via) filter (where c.via is distinct from (select founder_id from f)))::int as mutual,
-    bool_or(c.via = (select founder_id from f)) as via_founder,
-    exists (select 1 from public.friend_requests r, me where r.from_id = me.uid and r.to_id = p.id) as requested,
-    exists (select 1 from public.friend_requests r, me where r.to_id = me.uid and r.from_id = p.id) as wants_me,
-    public.week_points(p.season) as week_pts
-  from cand c join public.profiles p on p.id = c.id
-  where p.id is distinct from (select founder_id from f)
-  group by p.id, p.name, p.avatar, p.season
-  order by wants_me desc, week_pts desc, mutual desc, p.name
-  limit 30;
+  select s.id, public.week_points(p.season) from public.friend_suggestions() s join public.profiles p on p.id = s.id;
 $$;
-revoke all on function public.friend_suggestions() from public, anon;
-grant execute on function public.friend_suggestions() to authenticated;
+revoke all on function public.suggestion_points() from public, anon;
+grant execute on function public.suggestion_points() to authenticated;

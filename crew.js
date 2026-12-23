@@ -518,7 +518,7 @@
     const none = Promise.resolve({ data: null });
     const isFounder = founderId === uid;
     const [{ data: profiles }, { data: spots }, { data: settings }, { data: fr }, { data: fs }, { data: fl },
-      { data: sug }, { data: req }, { data: tr }, { data: ci }, { data: cs }, { data: fc }, { data: ws }, { data: aw }, { data: rx }] = await Promise.all([
+      { data: sug }, { data: req }, { data: tr }, { data: ci }, { data: cs }, { data: fc }, { data: ws }, { data: aw }, { data: rx }, { data: sp }] = await Promise.all([
       sb.from('profiles').select('id, name, avatar, levels, bingo, season, must_rename'),
       allRows(() => sb.from('spots').select('user_id, plate_id, spotted_at').order('spotted_at', { ascending: true }).order('user_id').order('plate_id')),
       sb.from('app_settings').select('founder_id').maybeSingle(),
@@ -531,6 +531,7 @@
       sb.rpc('witnessed_spots', { since: new Date(Date.now() - 60 * 864e5).toISOString() }),
       sb.from('gear_awards').select('slot, item').eq('user_id', uid),
       sb.from('reactions').select('spot_user, plate_id, from_id, kind, created_at').order('created_at', { ascending: false }).limit(300),
+      sb.rpc('suggestion_points'),
     ]);
     if (!profiles) throw new Error('offline');
     board = { profiles: profiles || [], spots: spots || [], founder: settings ? settings.founder_id : null, at: Date.now() };
@@ -564,7 +565,10 @@
     if (crewStates().size >= SECRET.goal && P().unlockSecret(SECRET.id)) {
       setTimeout(() => { P().toastMsg('Crew goal reached! A secret shiny is hiding in Washington, D.C.'); if (window.Trip) window.Trip.confetti(); }, 700);
     }
-    suggestions = arr(sug);
+    // This week's points for people you might know: anyone who asked you first, then the highest scores.
+    const weekPts = Object.fromEntries(arr(sp).map((x) => [x.id, Number(x.week_pts) || 0]));
+    suggestions = arr(sug).map((x) => Object.assign({}, x, { week_pts: weekPts[x.id] || 0 }))
+      .sort((a, b) => Boolean(b.wants_me) - Boolean(a.wants_me) || b.week_pts - a.week_pts);
     requests = arr(req);
     trips = arr(tr);
     newsDot();
@@ -837,7 +841,7 @@
     if (!suggestions.length) return '';
     const founderName = (board.profiles.find((p) => p.id === board.founder) || {}).name || 'the founder';
     const row = (x) => {
-      const pts = Number(x.week_pts) || 0;
+      const pts = x.week_pts;
       const why = x.wants_me ? 'Asked to join your crew' : (x.mutual ? `${x.mutual} mutual friend${x.mutual === 1 ? '' : 's'}` : `Also in ${esc(founderName)}&rsquo;s crew`);
       return `
         <li><span class="row-av">${window.Avatar.render(x.avatar, { size: 40, title: x.name })}</span>
