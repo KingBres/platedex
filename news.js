@@ -6,6 +6,7 @@
     {
       day: '2026-12-23',
       items: [
+        { tag: 'new', text: 'Find your next rival! People you might know shows each player\u2019s points this week, and it\u2019s under + Add friends too. Tap Ask, and you\u2019re crew if they say yes. They see your weekly points too, never your plates or region.', href: '#/crew' },
         { tag: 'tweak', text: 'Less clutter, more plates. Your states start higher on the home screen, the leaderboard is right at the top of Crew, and your friend code and QR live under + Add friends.', href: '#/' },
         { tag: 'tweak', text: 'The crew leaderboard has two tabs now: This week (live points) and Season (paid out every Sunday night).', href: '#/crew' },
       ],

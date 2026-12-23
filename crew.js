@@ -518,7 +518,7 @@
     const none = Promise.resolve({ data: null });
     const isFounder = founderId === uid;
     const [{ data: profiles }, { data: spots }, { data: settings }, { data: fr }, { data: fs }, { data: fl },
-      { data: sug }, { data: req }, { data: tr }, { data: ci }, { data: cs }, { data: fc }, { data: ws }, { data: aw }, { data: rx }] = await Promise.all([
+      { data: sug }, { data: req }, { data: tr }, { data: ci }, { data: cs }, { data: fc }, { data: ws }, { data: aw }, { data: rx }, { data: sp }] = await Promise.all([
       sb.from('profiles').select('id, name, avatar, levels, bingo, season, must_rename'),
       allRows(() => sb.from('spots').select('user_id, plate_id, spotted_at').order('spotted_at', { ascending: true }).order('user_id').order('plate_id')),
       sb.from('app_settings').select('founder_id').maybeSingle(),
@@ -531,6 +531,7 @@
       sb.rpc('witnessed_spots', { since: new Date(Date.now() - 60 * 864e5).toISOString() }),
       sb.from('gear_awards').select('slot, item').eq('user_id', uid),
       sb.from('reactions').select('spot_user, plate_id, from_id, kind, created_at').order('created_at', { ascending: false }).limit(300),
+      sb.rpc('suggestion_points'),
     ]);
     if (!profiles) throw new Error('offline');
     board = { profiles: profiles || [], spots: spots || [], founder: settings ? settings.founder_id : null, at: Date.now() };
@@ -564,7 +565,10 @@
     if (crewStates().size >= SECRET.goal && P().unlockSecret(SECRET.id)) {
       setTimeout(() => { P().toastMsg('Crew goal reached! A secret shiny is hiding in Washington, D.C.'); if (window.Trip) window.Trip.confetti(); }, 700);
     }
-    suggestions = arr(sug);
+    // This week's points for people you might know: anyone who asked you first, then the highest scores.
+    const weekPts = Object.fromEntries(arr(sp).map((x) => [x.id, Number(x.week_pts) || 0]));
+    suggestions = arr(sug).map((x) => Object.assign({}, x, { week_pts: weekPts[x.id] || 0 }))
+      .sort((a, b) => Boolean(b.wants_me) - Boolean(a.wants_me) || b.week_pts - a.week_pts);
     requests = arr(req);
     trips = arr(tr);
     newsDot();
@@ -831,8 +835,26 @@
         <div class="inline"><input id="crew-friend" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" required placeholder="ABC-123"><button class="btn primary" type="submit"${busy ? ' disabled' : ''}>Add</button></div>
       </form>`;
   }
+  // Friends of friends, with this week's points so competitive players can find each other.
+  // On the Crew page, and inside "Add friends" (where the report links are left out to keep it short).
+  function peopleHtml(inSheet) {
+    if (!suggestions.length) return '';
+    const founderName = (board.profiles.find((p) => p.id === board.founder) || {}).name || 'the founder';
+    const row = (x) => {
+      const pts = x.week_pts;
+      const why = x.wants_me ? 'Asked to join your crew' : (x.mutual ? `${x.mutual} mutual friend${x.mutual === 1 ? '' : 's'}` : `Also in ${esc(founderName)}&rsquo;s crew`);
+      return `
+        <li><span class="row-av">${window.Avatar.render(x.avatar, { size: 40, title: x.name })}</span>
+          <span class="who"><b>${esc(x.name)}</b>${pts ? `<span class="wk-pts">${pts} pt${pts === 1 ? '' : 's'} this week</span>` : ''}<small>${why}${inSheet ? '' : ` &middot; ${reportBtn('user', x.id)}`}</small></span>
+          ${x.requested ? '<span class="req-sent">Asked</span>' : `<button class="btn${x.wants_me ? ' primary' : ''}" data-suggest="${esc(x.id)}">${x.wants_me ? 'Accept' : 'Ask'}</button>`}</li>`;
+    };
+    return `
+      <h2 class="section-title">People you might know</h2>
+      <ul class="suggest">${suggestions.map(row).join('')}</ul>
+      <p class="lvl-hint" style="margin-top:6px">Tapping Ask sends a request. You&rsquo;re only added if they say yes.</p>`;
+  }
   function openFriends() {
-    P().openSheet(`<h2>Add friends</h2><div class="friend-sheet crew-card">${friendCodeHtml()}</div>`, (el) => {
+    P().openSheet(`<h2>Add friends</h2><div class="friend-sheet crew-card">${friendCodeHtml()}</div>${peopleHtml(true)}`, (el) => {
       wire(el);
       // The result shows on the Crew page, so get the sheet out of the way once it's sent.
       el.querySelector('form').addEventListener('submit', () => P().closeSheet());
@@ -870,7 +892,6 @@
     const day = (d) => new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
     const friendsCount = rows.length - 1;
-    const founderName = (board.profiles.find((p) => p.id === board.founder) || {}).name || 'the founder';
     return `
       ${friendsCount ? '' : `<div class="card crew-card friend-card">${friendCodeHtml()}</div>`}
       ${requests.length ? `
@@ -902,13 +923,7 @@
       ${race.active ? '</div>' : ''}
       ${crewGoalHtml()}
       ${rivalHtml(rows, me)}
-      ${suggestions.length ? `
-      <h2 class="section-title">People you might know</h2>
-      <ul class="suggest">${suggestions.map((x) => `
-        <li><span class="row-av">${window.Avatar.render(x.avatar, { size: 40, title: x.name })}</span>
-          <span class="who"><b>${esc(x.name)}</b><small>${x.wants_me ? 'Asked to join your crew' : (x.mutual ? `${x.mutual} mutual friend${x.mutual === 1 ? '' : 's'}` : `Also in ${esc(founderName)}&rsquo;s crew`)} &middot; ${reportBtn('user', x.id)}</small></span>
-          ${x.requested ? '<span class="req-sent">Asked</span>' : `<button class="btn${x.wants_me ? ' primary' : ''}" data-suggest="${esc(x.id)}">${x.wants_me ? 'Accept' : 'Ask'}</button>`}</li>`).join('')}</ul>
-      <p class="lvl-hint" style="margin-top:6px">Tapping Ask sends a request. You&rsquo;re only added if they say yes.</p>` : ''}
+      ${peopleHtml()}
       ${bingoBoardHtml(rows, me)}
       ${tripsHtml(names, me)}
       <h2 class="section-title">Shiny first finds</h2>
@@ -1240,6 +1255,12 @@ ${feedHtml(names, me)}
         const { data, error } = await sb.rpc('request_friend', { other: b.dataset.suggest });
         const [kind, who] = String(data || '').split(/:(.*)/s);
         message = error ? 'Couldn’t send that. Try their friend code instead.' : (kind === 'friends' ? `${who} is in your crew now.` : `Asked ${who}. They’ll be added if they say yes.`);
+        // In the Add friends sheet, stay put so you can ask someone else too.
+        if (b.closest('.sheet')) {
+          P().toastMsg(message); message = '';
+          if (error) { b.disabled = false; return; }
+          b.outerHTML = `<span class="req-sent">${kind === 'friends' ? 'Added' : 'Asked'}</span>`;
+        }
         board = null; rerender();
       };
     });
