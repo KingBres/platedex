@@ -831,8 +831,26 @@
         <div class="inline"><input id="crew-friend" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" required placeholder="ABC-123"><button class="btn primary" type="submit"${busy ? ' disabled' : ''}>Add</button></div>
       </form>`;
   }
+  // Friends of friends, with this week's points so competitive players can find each other.
+  // On the Crew page, and inside "Add friends" (where the report links are left out to keep it short).
+  function peopleHtml(inSheet) {
+    if (!suggestions.length) return '';
+    const founderName = (board.profiles.find((p) => p.id === board.founder) || {}).name || 'the founder';
+    const row = (x) => {
+      const pts = Number(x.week_pts) || 0;
+      const why = x.wants_me ? 'Asked to join your crew' : (x.mutual ? `${x.mutual} mutual friend${x.mutual === 1 ? '' : 's'}` : `Also in ${esc(founderName)}&rsquo;s crew`);
+      return `
+        <li><span class="row-av">${window.Avatar.render(x.avatar, { size: 40, title: x.name })}</span>
+          <span class="who"><b>${esc(x.name)}</b>${pts ? `<span class="wk-pts">${pts} pt${pts === 1 ? '' : 's'} this week</span>` : ''}<small>${why}${inSheet ? '' : ` &middot; ${reportBtn('user', x.id)}`}</small></span>
+          ${x.requested ? '<span class="req-sent">Asked</span>' : `<button class="btn${x.wants_me ? ' primary' : ''}" data-suggest="${esc(x.id)}">${x.wants_me ? 'Accept' : 'Ask'}</button>`}</li>`;
+    };
+    return `
+      <h2 class="section-title">People you might know</h2>
+      <ul class="suggest">${suggestions.map(row).join('')}</ul>
+      <p class="lvl-hint" style="margin-top:6px">Tapping Ask sends a request. You&rsquo;re only added if they say yes.</p>`;
+  }
   function openFriends() {
-    P().openSheet(`<h2>Add friends</h2><div class="friend-sheet crew-card">${friendCodeHtml()}</div>`, (el) => {
+    P().openSheet(`<h2>Add friends</h2><div class="friend-sheet crew-card">${friendCodeHtml()}</div>${peopleHtml(true)}`, (el) => {
       wire(el);
       // The result shows on the Crew page, so get the sheet out of the way once it's sent.
       el.querySelector('form').addEventListener('submit', () => P().closeSheet());
@@ -870,7 +888,6 @@
     const day = (d) => new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
     const friendsCount = rows.length - 1;
-    const founderName = (board.profiles.find((p) => p.id === board.founder) || {}).name || 'the founder';
     return `
       ${friendsCount ? '' : `<div class="card crew-card friend-card">${friendCodeHtml()}</div>`}
       ${requests.length ? `
@@ -902,13 +919,7 @@
       ${race.active ? '</div>' : ''}
       ${crewGoalHtml()}
       ${rivalHtml(rows, me)}
-      ${suggestions.length ? `
-      <h2 class="section-title">People you might know</h2>
-      <ul class="suggest">${suggestions.map((x) => `
-        <li><span class="row-av">${window.Avatar.render(x.avatar, { size: 40, title: x.name })}</span>
-          <span class="who"><b>${esc(x.name)}</b><small>${x.wants_me ? 'Asked to join your crew' : (x.mutual ? `${x.mutual} mutual friend${x.mutual === 1 ? '' : 's'}` : `Also in ${esc(founderName)}&rsquo;s crew`)} &middot; ${reportBtn('user', x.id)}</small></span>
-          ${x.requested ? '<span class="req-sent">Asked</span>' : `<button class="btn${x.wants_me ? ' primary' : ''}" data-suggest="${esc(x.id)}">${x.wants_me ? 'Accept' : 'Ask'}</button>`}</li>`).join('')}</ul>
-      <p class="lvl-hint" style="margin-top:6px">Tapping Ask sends a request. You&rsquo;re only added if they say yes.</p>` : ''}
+      ${peopleHtml()}
       ${bingoBoardHtml(rows, me)}
       ${tripsHtml(names, me)}
       <h2 class="section-title">Shiny first finds</h2>
@@ -1240,6 +1251,12 @@ ${feedHtml(names, me)}
         const { data, error } = await sb.rpc('request_friend', { other: b.dataset.suggest });
         const [kind, who] = String(data || '').split(/:(.*)/s);
         message = error ? 'Couldn’t send that. Try their friend code instead.' : (kind === 'friends' ? `${who} is in your crew now.` : `Asked ${who}. They’ll be added if they say yes.`);
+        // In the Add friends sheet, stay put so you can ask someone else too.
+        if (b.closest('.sheet')) {
+          P().toastMsg(message); message = '';
+          if (error) { b.disabled = false; return; }
+          b.outerHTML = `<span class="req-sent">${kind === 'friends' ? 'Added' : 'Asked'}</span>`;
+        }
         board = null; rerender();
       };
     });
