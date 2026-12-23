@@ -1208,3 +1208,11 @@ body.winter .confetti i { width: 9px; height: 9px; border-radius: 50%; backgroun
 .dc-pick button.on::after { content: attr(data-n); position: absolute; top: -8px; right: -8px; width: 20px; height: 20px; border-radius: 50%; background: var(--red); color: #fff; font: 800 12px/20px var(--cond); text-align: center; border: 2px solid var(--ink); }
 .dc-pick button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 .me-frames .frames { margin-top: 0; }
+
+/* Leaderboard tabs: This week / Season */
+.lb-tabs { display: flex; margin: 22px 0 12px; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; box-shadow: 3px 3px 0 var(--ink); }
+.lb-tabs button { all: unset; cursor: pointer; flex: 1; text-align: center; padding: 10px 0; font: 800 16px var(--cond); letter-spacing: .08em; text-transform: uppercase; background: #fff; color: var(--ink); }
+.lb-tabs button + button { border-left: 2px solid var(--ink); }
+.lb-tabs button.on { background: var(--ink); color: #fff; }
+.lb-tabs button:focus-visible { outline: 3px solid var(--red); outline-offset: -5px; }
+.lb-pane[hidden] { display: none; }

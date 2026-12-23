@@ -4,6 +4,12 @@
 (() => {
   const NEWS = [
     {
+      day: '2026-12-23',
+      items: [
+        { tag: 'tweak', text: 'The crew leaderboard has two tabs now: This week (live points) and Season (paid out every Sunday night).', href: '#/crew' },
+      ],
+    },
+    {
       day: '2026-12-21',
       items: [
         { tag: 'fix', text: 'The display case picker on your Profile fits the screen now, 3 to a row.', href: '#/me' },
