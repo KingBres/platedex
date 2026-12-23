@@ -1216,3 +1216,37 @@ body.winter .confetti i { width: 9px; height: 9px; border-radius: 50%; backgroun
 .lb-tabs button.on { background: var(--ink); color: #fff; }
 .lb-tabs button:focus-visible { outline: 3px solid var(--red); outline-offset: -5px; }
 .lb-pane[hidden] { display: none; }
+
+/* ---------- Declutter: plates first ---------- */
+/* Home: name and menu share one line, Today is a slim strip, so the state list starts higher. */
+.home-top .hero { margin: 0; }
+.home-top .hero h1 { font-size: 50px; }
+.home-top + .totals { margin-top: 12px; }
+.today-row { margin: 12px 0 0; gap: 6px; }
+.today-tile { padding: 6px 7px 7px; gap: 1px; box-shadow: 2px 2px 0 var(--ink); }
+.today-tile .tt-k { display: none; }
+.today-tile b { font-size: 15px; white-space: nowrap; letter-spacing: -.01em; }
+.today-tile small { display: block; white-space: nowrap; }
+.today-tile.done b::after { content: ' \2713'; color: #2E7D4F; }
+/* Crew: friends and the race first, everything else folds. */
+.crew-hero { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.crew-hero h1 { font-size: 54px; }
+.crew-hero .btn { flex: none; min-height: 44px; padding: 0 12px; font-size: 16px; }
+.ss-card { padding: 10px 12px; }
+.ss-head .ss-name { font-size: 24px; margin-top: 0; }
+.ss-card .ss-meta { font-size: 13px; color: var(--ink-soft); }
+.lb-tabs { margin-top: 14px; }
+.goal-slim { margin-top: 16px; }
+.goal-slim > summary, .dc-change > summary, .fc-qr > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; font: 800 17px var(--cond); letter-spacing: .04em; text-transform: uppercase; }
+.goal-slim > summary { padding: 0 14px; background: var(--card); border: 2px solid var(--ink); border-radius: 8px; }
+.goal-slim > summary::-webkit-details-marker, .dc-change > summary::-webkit-details-marker, .fc-qr > summary::-webkit-details-marker { display: none; }
+.goal-slim > summary::after, .dc-change > summary::after, .fc-qr > summary::after { content: '\203A'; margin-left: auto; font-size: 24px; line-height: 1; transition: transform .15s; }
+.goal-slim[open] > summary::after, .dc-change[open] > summary::after, .fc-qr[open] > summary::after { transform: rotate(90deg); }
+.goal-slim small { font: 600 14px var(--cond); color: var(--ink-soft); }
+.dc-change { margin-top: 8px; }
+.friend-sheet { margin-top: 14px; }
+.friend-sheet .qr-code { max-width: 220px; margin: 0 auto 14px; }
+.rx-more { margin-top: 8px; }
+.cf-item:has(.rx-more) { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cf-item .rx-more { flex: none; margin: 0; }
+.feed-more { width: 100%; margin-top: 12px; }

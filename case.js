@@ -70,6 +70,7 @@ window.Showcase = (() => {
     return `<span class="dc">${items.map(([id, x]) => `<button type="button" class="dc-slot${x.trophy ? ' gold' : ''}" data-case="${esc(id)}" aria-label="${esc(x.name)}">${x.icon}</button>`).join('')}</span>`;
   }
 
+  let pickerOpen = false; // stays open while you're picking
   // The Profile tab: the case itself and everything you could put in it.
   function cardHtml(name) {
     const show = effective();
@@ -80,8 +81,8 @@ window.Showcase = (() => {
     }).join('');
     return `<div class="card dc-card">
       <div class="dc-case"><div class="dc-shelf">${slots}</div><div class="dc-lbl">${esc(name)}&rsquo;s display case</div></div>
-      ${all.length ? `<p class="lvl-hint" style="margin-top:12px">Tap one to put it in slot 1. Friends see these 3 under your name on the Crew tab.</p>
-      <div class="dc-pick">${all.map((id) => { const x = info(id); const k = show.indexOf(id); return x ? `<button type="button" class="${k >= 0 ? 'on' : ''}" ${k >= 0 ? `data-n="${k + 1}"` : ''} data-case-pick="${esc(id)}" aria-pressed="${k >= 0}" aria-label="${esc(x.name)}">${x.icon}</button>` : ''; }).join('')}</div>`
+      ${all.length ? `<details class="dc-change"${pickerOpen ? ' open' : ''}><summary>Change what&rsquo;s in it</summary><p class="lvl-hint" style="margin-top:8px">Tap one to put it in slot 1. Friends see these 3 under your name on the Crew tab.</p>
+      <div class="dc-pick">${all.map((id) => { const x = info(id); const k = show.indexOf(id); return x ? `<button type="button" class="${k >= 0 ? 'on' : ''}" ${k >= 0 ? `data-n="${k + 1}"` : ''} data-case-pick="${esc(id)}" aria-pressed="${k >= 0}" aria-label="${esc(x.name)}">${x.icon}</button>` : ''; }).join('')}</div></details>`
         : '<p class="lvl-hint" style="margin-top:12px">Earn badges and season trophies to fill your case.</p>'}
     </div>`;
   }
@@ -91,6 +92,7 @@ window.Showcase = (() => {
     if (slot) { const x = info(slot.dataset.case); if (x) P().toastMsg(`${x.name}${x.how ? `: ${x.how}` : ''}`); return; }
     const pick = e.target.closest('[data-case-pick]');
     if (pick) {
+      pickerOpen = true;
       toggle(pick.dataset.casePick);
       if (window.Crew && window.Crew.onSeason) window.Crew.onSeason();
       P().route();

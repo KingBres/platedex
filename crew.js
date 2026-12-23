@@ -735,6 +735,8 @@
   }
 
   // The crew feed: newest spots first, with reactions. Rare and shiny finds show the plate.
+  let feedAll = false;        // "Show more" tapped
+  let reactOpen = '';         // 'user|plate' whose reaction buttons are open
   function feedHtml(names, me) {
     const { plateIndex } = P();
     const seen = localStorage.getItem('platedex.rxSeen') || '';
@@ -743,24 +745,28 @@
     if (forMe.length) localStorage.setItem('platedex.rxSeen', forMe[0].created_at);
     const when = (d) => { const m = Math.round((Date.now() - new Date(d)) / 60000); return m < 60 ? `${Math.max(1, m)}m` : m < 1440 ? `${Math.round(m / 60)}h` : new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
     const items = [...board.spots].reverse().filter((s) => plateIndex[s.plate_id]).slice(0, 25);
+    const shown = feedAll ? items : items.slice(0, 8);
     const forYou = forMe.length ? `<h2 class="section-title">For you${fresh ? ` <span class="rx-new">${fresh} new</span>` : ''}</h2>
       <ul class="feed rx-for">${forMe.map((r) => { const h = plateIndex[r.plate_id]; return h ? `<li${r.created_at > seen ? ' class="new"' : ''}><b>${esc(names[r.from_id] || 'A friend')}</b> said <em class="rx-chip">${REACTS[r.kind]}</em> to your ${esc(h.state.name)} ${esc(h.plate.name)} <small>${when(r.created_at)}</small></li>` : ''; }).join('')}</ul>` : '';
     return `${forYou}
       <h2 class="section-title">Crew feed</h2>
-      ${items.length ? `<ul class="cfeed">${items.map((s) => {
+      ${items.length ? `<ul class="cfeed">${shown.map((s) => {
         const h = plateIndex[s.plate_id];
         const big = ['rare', 'shiny'].includes(h.plate.rarity);
         const rx = reactions.filter((r) => r.spot_user === s.user_id && r.plate_id === s.plate_id);
         const mineRx = rx.find((r) => r.from_id === me);
         const counts = Object.keys(REACTS).map((k) => [k, rx.filter((r) => r.kind === k).length]).filter(([, n]) => n);
+        // Rare finds show every reaction. Everyday plates keep them behind one small button.
+        const openRx = big || rx.length || reactOpen === `${s.user_id}|${s.plate_id}`;
         const who = s.user_id === me ? 'You' : (names[s.user_id] || 'Someone');
         return `<li class="cf-item${big ? ' big ' + h.plate.rarity : ''}">
           <div class="cf-line"><b>${esc(who)}</b> spotted ${esc(h.state.name)} ${esc(h.plate.name)}${h.plate.rarity === 'shiny' ? ' <span class="rarity shiny">&#9733; shiny</span>' : h.plate.rarity === 'rare' ? ' <span class="rarity rare">rare</span>' : ''} <small>${when(s.spotted_at)}</small></div>
           ${big ? `<div class="cf-plate">${P().plateArt(h.plate, h.state)}</div>` : ''}
           ${s.user_id === me
             ? (counts.length ? `<div class="cf-rx">${counts.map(([k, n]) => `<span class="rx-chip">${REACTS[k]}${n > 1 ? ` &times;${n}` : ''}</span>`).join('')}</div>` : '')
+            : !openRx ? `<button class="rx-btn rx-more" data-rx-open="${esc(s.user_id)}|${esc(s.plate_id)}">React</button>`
             : `<div class="cf-rx">${Object.entries(REACTS).map(([k, label]) => { const n = rx.filter((r) => r.kind === k).length; return `<button class="rx-btn${mineRx && mineRx.kind === k ? ' on' : ''}" data-react="${esc(s.user_id)}|${esc(s.plate_id)}|${k}">${label}${n ? ` <i>${n}</i>` : ''}</button>`; }).join('')}</div>`}
-        </li>`; }).join('')}</ul>` : '<p class="empty">No plates yet. Go spot some.</p>'}`;
+        </li>`; }).join('')}</ul>${items.length > shown.length ? `<button class="btn feed-more" data-crew="feed-more">Show ${items.length - shown.length} more</button>` : ''}` : '<p class="empty">No plates yet. Go spot some.</p>'}`;
   }
 
   // Friends' finished road trips.
@@ -782,19 +788,17 @@
     const hit = P().plateIndex[SECRET.id];
     if (hit) {
       const got = P().has(SECRET.id);
-      return `<div class="card goal-card won">${hint('goal')}
-        <span class="cg-k">Crew goal reached</span>
+      return `<details class="goal-slim"><summary><b>Crew goal reached</b><small>${got ? 'You found the secret shiny' : 'Secret shiny unlocked'}</small></summary><div class="card goal-card won">${hint('goal')}
         <a class="goal-plate" href="#/state/${esc(hit.state.id)}">${P().plateArt(hit.plate, hit.state, { mask: !got })}</a>
         <p>${got ? 'You found the secret shiny. Diplomatic immunity not included.' : `Secret shiny unlocked: the <b>${esc(hit.plate.name)}</b> plate. It&rsquo;s under ${esc(hit.state.name)}. ${esc(hit.plate.spot)}`}</p>
-      </div>`;
+      </div></details>`;
     }
     const n = Math.min(SECRET.goal, crewStates().size);
-    return `<div class="card goal-card">${hint('goal')}
-      <span class="cg-k">Crew goal</span>
+    return `<details class="goal-slim"><summary><b>Crew goal: secret shiny</b><small>${n} / ${SECRET.goal} states</small></summary><div class="card goal-card">${hint('goal')}
       <div class="goal-row"><div class="secret-plate" aria-hidden="true"><b>?</b></div>
         <p>Spot plates from <b>${SECRET.goal} different states</b> between you and your crew to reveal a <b>secret shiny</b> for everyone.</p></div>
       <div class="cg-bar"><i style="width:${Math.round((n / SECRET.goal) * 100)}%"></i><span>${n} / ${SECRET.goal} states</span></div>
-    </div>`;
+    </div></details>`;
   }
 
   // ---------- Name safety ----------
@@ -812,6 +816,27 @@
         <li><span class="who"><b>${esc(r.name)}</b><small>${r.kind === 'club' ? 'Club' : 'Player'} &middot; reported ${r.count} time${r.count === 1 ? '' : 's'}</small></span>
           <span class="req-btns"><button class="btn primary" data-resolve="${r.kind}|${esc(r.id)}|1">Reset name</button><button class="btn quiet" data-resolve="${r.kind}|${esc(r.id)}|0">Dismiss</button></span></li>`).join('')}</ul>
     </div>`;
+  }
+
+  // Everything for adding friends: my code and QR, and a box for theirs.
+  // On Crew this opens from the "Add friends" button; with no friends yet it sits right on the page.
+  function friendCodeHtml() {
+    const fc = profile.friend_code ? `${profile.friend_code.slice(0, 3)}-${profile.friend_code.slice(3)}` : '';
+    return `<div class="fc-row">
+        <span class="who"><small>Your friend code</small><b class="fc">${esc(fc)}</b></span>
+        <span class="ir-btns"><button class="btn primary" data-crew="share">Invite</button></span></div>
+      <details class="fc-qr"><summary>Show my QR code</summary><div class="qr-code">${qrSvg()}</div></details>
+      <form data-crew-form="friend" class="add-friend">
+        <label for="crew-friend">Add a friend by their code</label>
+        <div class="inline"><input id="crew-friend" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" required placeholder="ABC-123"><button class="btn primary" type="submit"${busy ? ' disabled' : ''}>Add</button></div>
+      </form>`;
+  }
+  function openFriends() {
+    P().openSheet(`<h2>Add friends</h2><div class="friend-sheet crew-card">${friendCodeHtml()}</div>`, (el) => {
+      wire(el);
+      // The result shows on the Crew page, so get the sheet out of the way once it's sent.
+      el.querySelector('form').addEventListener('submit', () => P().closeSheet());
+    });
   }
 
   function boardHtml() {
@@ -844,20 +869,10 @@
     const me = session.user.id;
     const day = (d) => new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
-    const fc = profile.friend_code ? `${profile.friend_code.slice(0, 3)}-${profile.friend_code.slice(3)}` : '';
     const friendsCount = rows.length - 1;
     const founderName = (board.profiles.find((p) => p.id === board.founder) || {}).name || 'the founder';
     return `
-      <div class="card crew-card friend-card">
-        <div class="fc-row"><span class="row-av">${window.Avatar.render(profile.avatar, { size: 44, title: profile.name })}</span>
-          <span class="who"><small>Your friend code</small><b class="fc">${esc(fc)}</b></span>
-          <span class="ir-btns"><button class="btn primary" data-crew="share">Invite</button><button class="btn" data-crew="qr">QR</button></span></div>
-        <form data-crew-form="friend" class="add-friend">
-          <label for="crew-friend">Add a friend by their code</label>
-          <div class="inline"><input id="crew-friend" type="text" autocomplete="off" autocapitalize="characters" maxlength="8" required placeholder="ABC-123"><button class="btn primary" type="submit"${busy ? ' disabled' : ''}>Add</button></div>
-        </form>
-      </div>
-      ${crewGoalHtml()}
+      ${friendsCount ? '' : `<div class="card crew-card friend-card">${friendCodeHtml()}</div>`}
       ${requests.length ? `
       <h2 class="section-title">Crew requests</h2>
       <ul class="suggest">${requests.map((x) => `
@@ -865,7 +880,6 @@
           <span class="who"><b>${esc(x.name)}</b><small>wants to join your crew</small></span>
           <span class="req-btns"><button class="btn primary" data-answer="${esc(x.id)}" data-yes="1">Accept</button><button class="btn quiet" data-answer="${esc(x.id)}">Not now</button></span></li>`).join('')}</ul>` : ''}
       ${friendsCount ? '' : '<p class="empty" style="margin-top:14px">Your crew is just you so far. Share your code and add your friends&rsquo; codes to see each other here.</p>'}
-      ${rivalHtml(rows, me)}
       ${race.champ}
       ${race.card}
       ${race.active ? `<div class="lb-tabs" role="tablist" aria-label="Leaderboard">
@@ -886,6 +900,8 @@
           </li>`).join('')}
       </ol>
       ${race.active ? '</div>' : ''}
+      ${crewGoalHtml()}
+      ${rivalHtml(rows, me)}
       ${suggestions.length ? `
       <h2 class="section-title">People you might know</h2>
       <ul class="suggest">${suggestions.map((x) => `
@@ -1011,16 +1027,19 @@ ${feedHtml(names, me)}
       </div>`;
   }
 
-  function qrHtml() {
+  function qrSvg() {
     let svg = '';
     try {
       const q = window.qrcode(0, 'M'); q.addData(inviteUrl()); q.make();
       svg = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
     } catch (_) { svg = '<p>Couldn’t draw the code.</p>'; }
+    return svg;
+  }
+  function qrHtml() {
     return `<div class="qr-sheet" role="dialog" aria-label="Your invite QR code">
       <div class="qr-card">
         <div class="lic-strip"><span>Platedex</span><span>Join my crew</span></div>
-        <div class="qr-code">${svg}</div>
+        <div class="qr-code">${qrSvg()}</div>
         <p>Have a friend point their phone camera at this. It opens Platedex and adds you as friends once they sign in.</p>
         <button class="btn primary" data-crew="qr-close">Done</button>
       </div></div>`;
@@ -1076,7 +1095,7 @@ ${feedHtml(names, me)}
       <div class="topbar"><span class="eyebrow">Just for you</span><span class="brand">Platedex</span></div>
       <div class="hero"><h1>Your <span>profile</span></h1></div>` : `
       <div class="topbar"><span class="eyebrow">Your friends</span><span class="brand">Platedex</span></div>
-      <div class="hero"><h1>The <span>crew</span></h1></div>
+      <div class="hero crew-hero"><h1>The <span>crew</span></h1>${board && board.profiles.length > 1 && !editing ? '<button class="btn" type="button" data-crew="friends">+ Add friends</button>' : ''}</div>
       ${message ? `<p class="crew-msg" role="alert">${esc(message)}</p>` : ''}`;
     if (!enabled) {
       app.innerHTML = `${head}<div class="card"><p class="crew-lede" style="margin:0">Crew features are almost ready. Soon you&rsquo;ll see your friends&rsquo; dex, a leaderboard and who found each shiny first.</p></div>`;
@@ -1111,7 +1130,8 @@ ${feedHtml(names, me)}
   let scrollTarget = '';
 
   function wire(app) {
-    const rerender = () => { if (viewOf()) render(app); };
+    // Always redraw the page itself: these buttons can also sit in a sheet (Add friends).
+    const rerender = () => { if (viewOf()) render(P().app); };
     // Leaderboard tabs: This week (live) and Season (paid out each Sunday). Just shows and hides.
     app.querySelectorAll('[data-lb]').forEach((b) => {
       b.onclick = () => {
@@ -1155,10 +1175,12 @@ ${feedHtml(names, me)}
     app.querySelectorAll('[data-crew]').forEach((b) => {
       b.onclick = async () => {
         const a = b.dataset.crew;
+        if (a === 'friends') { openFriends(); return; }
+        if (a === 'feed-more') { feedAll = true; const y = window.scrollY; await render(app); window.scrollTo(0, y); return; }
         if (a === 'refresh') { board = null; message = ''; }
         if (a === 'restart') { pendingEmail = ''; message = ''; }
         if (a === 'signout') { await signOut(); }
-        if (a === 'share') { await shareCode(); }
+        if (a === 'share') { await shareCode(); P().closeSheet(); }
         if (a === 'qr') { showQr = true; }
         if (a === 'club-invite' && club) {
           const url = `${location.origin}${location.pathname}?club=${club.code}`;
@@ -1220,6 +1242,9 @@ ${feedHtml(names, me)}
         message = error ? 'Couldn’t send that. Try their friend code instead.' : (kind === 'friends' ? `${who} is in your crew now.` : `Asked ${who}. They’ll be added if they say yes.`);
         board = null; rerender();
       };
+    });
+    app.querySelectorAll('[data-rx-open]').forEach((b) => {
+      b.onclick = () => { reactOpen = b.dataset.rxOpen; const y = window.scrollY; rerender(); window.scrollTo(0, y); };
     });
     app.querySelectorAll('[data-react]').forEach((b) => {
       b.onclick = async () => {

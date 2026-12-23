@@ -202,12 +202,10 @@
     const pastChamps = profiles.flatMap((p) => ((p.id === me ? champs() : ((p.season || {}).champs || [])).map((n) => ({ n: Number(n), name: p.name })))).sort((a, b) => b.n - a.n);
     const card = `
       <div class="card ss-card">${hint}
-        <div class="ss-head">${logo(s.n, 76)}<div>
-        <span class="ss-kicker">${label(s.n)} &middot; week ${s.week} of ${W}</span>
+        <div class="ss-head">${logo(s.n, 56)}<div>
         <h2 class="ss-name">${esc(seasonName(s.n))}</h2>
-        <div class="ss-dates">${esc(short(seasonStart(s.n)))} &ndash; ${esc(short(seasonEnd(s.n)))} &middot; ${left === 0 ? 'Last week!' : `${left} week${left === 1 ? '' : 's'} left`}</div></div></div>
-        <div class="ss-weeks" aria-hidden="true">${Array.from({ length: W }, (_, i) => `<i class="${i + 1 < s.week ? 'done' : (i + 1 === s.week ? 'now' : '')}"></i>`).join('')}</div>
-        <div class="ss-meta">Winner gets the trophy + Champ cap</div>
+        <div class="ss-dates">${esc(short(seasonStart(s.n)))} &ndash; ${esc(short(seasonEnd(s.n)))} &middot; week ${s.week} of ${W}${left === 0 ? ' (last!)' : ''}</div>
+        <div class="ss-meta">Winner gets the trophy + Champ cap</div></div></div>
         ${pastChamps.length ? `<div class="ss-champs">${pastChamps.slice(0, 4).map((c) => `<span>${trophySvg(20)}${c.n === 0 ? 'Pre' : `S${c.n}`} ${esc(c.name)}</span>`).join('')}</div>` : ''}
       </div>`;
 
