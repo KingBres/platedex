@@ -12,6 +12,7 @@
   const P = () => window.Platedex; // app helpers, set by app.js
   let session = null;
   let profile = null;
+  let lbTab = 'week';          // leaderboard tab: 'week' or 'season'
   let board = null;           // { profiles, spots } cached from the last fetch
   let pendingEmail = '';
   let busy = false;
@@ -867,7 +868,13 @@
       ${rivalHtml(rows, me)}
       ${race.champ}
       ${race.card}
-      <h2 class="section-title">${race.active ? 'Season standings' : 'Leaderboard'}</h2>
+      ${race.active ? `<div class="lb-tabs" role="tablist" aria-label="Leaderboard">
+        <button type="button" role="tab" data-lb="week" aria-selected="${lbTab === 'week'}" class="${lbTab === 'week' ? 'on' : ''}">This week</button>
+        <button type="button" role="tab" data-lb="season" aria-selected="${lbTab === 'season'}" class="${lbTab === 'season' ? 'on' : ''}">Season</button>
+      </div>
+      <div class="lb-pane" data-lb-pane="week"${lbTab === 'week' ? '' : ' hidden'}>${race.week}</div>
+      <div class="lb-pane" data-lb-pane="season"${lbTab === 'season' ? '' : ' hidden'}>
+      <p class="lvl-hint" style="margin:0 0 10px">Season points are paid out when each week ends: 5 for 1st, 3 for 2nd, 1 for 3rd.</p>` : '<h2 class="section-title">Leaderboard</h2>'}
       <ol class="board">
         ${rows.map((r, i) => `
           <li class="board-row${r.id === me ? ' me' : ''}">
@@ -878,7 +885,7 @@
             ${r.id !== me ? `<button class="rm" data-remove="${esc(r.id)}" aria-label="Remove ${esc(r.name)} from your crew">${confirmRemove === r.id ? (r.id === board.founder ? 'Remove for good? Tap again' : 'Tap again to remove') : '&times;'}</button>` : ''}
           </li>`).join('')}
       </ol>
-      ${race.week}
+      ${race.active ? '</div>' : ''}
       ${suggestions.length ? `
       <h2 class="section-title">People you might know</h2>
       <ul class="suggest">${suggestions.map((x) => `
@@ -1105,6 +1112,14 @@ ${feedHtml(names, me)}
 
   function wire(app) {
     const rerender = () => { if (viewOf()) render(app); };
+    // Leaderboard tabs: This week (live) and Season (paid out each Sunday). Just shows and hides.
+    app.querySelectorAll('[data-lb]').forEach((b) => {
+      b.onclick = () => {
+        lbTab = b.dataset.lb;
+        app.querySelectorAll('[data-lb]').forEach((x) => { const on = x.dataset.lb === lbTab; x.classList.toggle('on', on); x.setAttribute('aria-selected', String(on)); });
+        app.querySelectorAll('[data-lb-pane]').forEach((x) => { x.hidden = x.dataset.lbPane !== lbTab; });
+      };
+    });
     app.querySelectorAll('[data-crew-form]').forEach((form) => {
       form.onsubmit = async (e) => {
         e.preventDefault();

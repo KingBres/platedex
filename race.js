@@ -221,7 +221,6 @@
     const tip = wk.length < 2 ? '' : (myPts && myPts === topPts ? 'You&rsquo;re in front. Hold it till Sunday.'
       : (gap > 0 ? `You&rsquo;re ${gap} behind 1st.${gap < 8 ? ' One rare plate (8) takes it.' : (gap < 20 ? ' One shiny (20) takes it.' : '')}` : ''));
     const week = `
-      <h2 class="section-title">This week</h2>
       <p class="lvl-hint" style="margin:-4px 0 10px">Rarity points for plates new this season. Ends Sunday at midnight, then everyone starts at zero.</p>
       <ul class="wk">${wk.map((y) => {
         const pl = placeOf(y.x.p);
