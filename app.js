@@ -297,7 +297,7 @@
       if (pool.length) {
         const x = pick(pool);
         goal = { href: `#/state/${x.st.id}`, html: x.got
-          ? `<span>${x.left} more ${esc(x.st.name)} plate${x.left === 1 ? '' : 's'}</span> to complete the set`
+          ? `<span>${x.left} more ${esc(x.st.name)} plate${x.left === 1 ? '' : 's'}</span>`
           : `Spot your first <span>${esc(x.st.name)}</span> plate` };
       }
     }
@@ -324,11 +324,7 @@
     }
 
     app.innerHTML = `
-      <div class="topbar"><span class="eyebrow">${catalog.states.filter((s) => s.id !== 'DC').length} states${catalog.states.some((s) => s.id === 'DC') ? ' + D.C.' : ''} on the map</span><span class="brand">Platedex</span></div>
-      <div class="hero">
-        <h1>Plate<span>dex</span></h1>
-        <p>Spot it. Tap it. It&rsquo;s yours.</p>
-      </div>
+      <div class="topbar home-top"><div class="hero"><h1>Plate<span>dex</span></h1></div><span class="brand">Platedex</span></div>
       <div class="totals"><span>${got} of ${all.length} plates</span><span class="shiny-count">${shinyGot} of ${shinyAll.length} shinies</span></div>
       <div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Plates spotted"><i style="width:${pct}%"></i></div>
       ${window.Trip && window.Trip.active() ? window.Trip.homeCard() : todayRow()}
