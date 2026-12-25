@@ -187,7 +187,7 @@
       ? '<div class="pp-now warn"><span>Location is blocked for Platedex.</span></div><p class="pp-help">To fix it on iPhone: Settings &rsaquo; Privacy &amp; Security &rsaquo; Location Services &rsaquo; Safari Websites &rsaquo; While Using. Then open Platedex again.</p>'
       : `<div class="pp-now"><span>${here ? `Right now: ${esc(stateName(here))}` : lastError ? 'Can&rsquo;t tell where you are right now' : 'Checking which state you&rsquo;re in&hellip;'}</span>${here && stamps()[here] ? '<em>&#10003; Stamped</em>' : ''}</div>`;
     return `${INK_FILTER}
-      <p class="pp-lede">A secret list you can&rsquo;t check off by hand. Cross a state line with Platedex open and it stamps itself.</p>
+      <p class="pp-lede">A secret list you can&rsquo;t check off by hand. Cross a state line with Platedex open, and your Passport stamps itself.</p>
       <div class="card pp-card">
         <button type="button" class="pp-on" data-pp-toggle aria-pressed="${p.on}"><span class="switch${p.on ? ' on' : ''}" aria-hidden="true"><i></i></span>
           <span><b>Passport is ${p.on ? 'on' : 'off'}</b><small>While Platedex is open, your phone checks which state you&rsquo;re in. Only the <strong>state name</strong> is saved. Never where you are.</small></span></button>

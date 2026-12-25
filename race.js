@@ -222,7 +222,7 @@
       <p class="lvl-hint" style="margin:-4px 0 10px">Rarity points for plates new this season. Ends Sunday at midnight, then everyone starts at zero.</p>
       <ul class="wk">${wk.map((y) => {
         const pl = placeOf(y.x.p);
-        return `<li class="${y.p.id === me ? 'me' : ''}"><span class="medal m${pl >= 1 && pl <= 3 ? pl : 0}">${pl || '&ndash;'}</span><span class="wk-who"><b>${esc(y.p.name)}${y.p.id === me ? ' (you)' : ''}</b><small>${y.x.c} plate${y.x.c === 1 ? '' : 's'}${y.x.s ? ` &middot; ${y.x.s} shiny!` : ''}</small></span><span class="pts">${y.x.p}<small>pts</small></span><span class="earn${pl >= 1 && pl <= 3 ? '' : ' zero'}">${pl >= 1 && pl <= 3 ? `+${PAY[pl - 1]}` : '&ndash;'}</span></li>`;
+        return `<li class="${y.p.id === me ? 'me' : ''}"><span class="medal m${pl >= 1 && pl <= 3 ? pl : 0}">${pl || '&ndash;'}</span><span class="wk-who"><b>${esc(y.p.name)}${y.p.id === me ? ' (you)' : ''}</b><small>${y.x.c} plate${y.x.c === 1 ? '' : 's'}${y.x.s ? ` &middot; ${y.x.s} ${y.x.s === 1 ? 'shiny' : 'shinies'}!` : ''}</small></span><span class="pts">${y.x.p}<small>${y.x.p === 1 ? 'pt' : 'pts'}</small></span><span class="earn${pl >= 1 && pl <= 3 ? '' : ' zero'}">${pl >= 1 && pl <= 3 ? `+${PAY[pl - 1]}` : '&ndash;'}</span></li>`;
       }).join('')}</ul>
       ${tip ? `<p class="lvl-hint" style="margin-top:10px">${tip}</p>` : ''}`;
 
@@ -239,7 +239,7 @@
             ${trophySvg(72)}
             <h2>${w.id === me ? 'You win!' : `${esc(w.name)} wins!`}</h2>
             <div class="champ-av">${window.Avatar.render(Object.assign({}, w.avatar || {}, { hat: 'champcap' }), { size: 84, title: w.name })}</div>
-            <p>${list[0].s.places.filter((x) => x === 1).length} weekly win${list[0].s.places.filter((x) => x === 1).length === 1 ? '' : 's'} &middot; ${list[0].s.total} season points. ${w.id === me ? 'The trophy and Champ cap are yours. Wear it from Edit look.' : 'Everyone starts at zero again.'}</p>
+            <p>${list[0].s.places.filter((x) => x === 1).length} weekly win${list[0].s.places.filter((x) => x === 1).length === 1 ? '' : 's'} &middot; ${list[0].s.total} season point${list[0].s.total === 1 ? '' : 's'}. ${w.id === me ? 'The trophy and Champ cap are yours. Put the cap on from Edit look.' : 'Everyone starts at zero again.'}</p>
             <ol class="final">${list.slice(0, 5).map((x, i) => `<li${x.p.id === me ? ' class="me"' : ''}><span>${i + 1}</span><b>${esc(x.p.name)}</b><em>${x.s.total}</em></li>`).join('')}</ol>
           </div>`;
       }
@@ -276,10 +276,10 @@
     const st = standings(profiles, n, wk, me, mine);
     const mySeason = st[me] ? st[me].total : 0;
     const seasonPlace = mySeason > 0 ? 1 + Object.values(st).filter((r) => r.total > mySeason).length : 0;
-    const ord = (k) => ['1st', '2nd', '3rd'][k - 1] || `${k}th`;
+    const ord = (k) => `${k}${(k % 100 > 10 && k % 100 < 14) ? 'th' : (['th', 'st', 'nd', 'rd'][k % 10] || 'th')}`;
     const av = (p) => (window.Avatar && p.avatar ? window.Avatar.render(p.avatar, { size: 44, title: p.name }) : `<span class="rc-noav">${esc((p.name || '?').slice(0, 1))}</span>`);
     const myLine = myPts
-      ? `${myPlace >= 1 && myPlace <= 3 ? `You took <b>${ord(myPlace)}</b> and earned <b>+${PAY[myPlace - 1]}</b> season points.` : `You scored <b>${myPts}</b> points. Top 3 earns season points.`}`
+      ? `${myPlace >= 1 && myPlace <= 3 ? `You took <b>${ord(myPlace)}</b> and earned <b>+${PAY[myPlace - 1]}</b> season point${PAY[myPlace - 1] === 1 ? '' : 's'}.` : `You scored <b>${myPts}</b> point${myPts === 1 ? '' : 's'}. The top 3 earn season points.`}`
       : 'You sat this one out. No problem: every week is a fresh race.';
     const html = `<div class="rc-pop">
       <p class="gift-kicker">Monday recap</p>
@@ -287,7 +287,7 @@
       <p class="rc-sub">${esc(seasonName(n))} &middot; ${label(n)}</p>
       <ol class="rc-podium">${top.map((y) => {
         const pl = placeOf(y.x.p);
-        return `<li class="p${pl}${y.p.id === me ? ' me' : ''}"><span class="medal m${pl}">${pl}</span><span class="row-av">${av(y.p)}</span><span class="rc-who"><b>${esc(y.p.name)}${y.p.id === me ? ' (you)' : ''}</b><small>${y.x.p} pts${y.x.s ? ` &middot; ${y.x.s} shiny` : ''}</small></span><span class="earn">+${PAY[pl - 1]}</span></li>`;
+        return `<li class="p${pl}${y.p.id === me ? ' me' : ''}"><span class="medal m${pl}">${pl}</span><span class="row-av">${av(y.p)}</span><span class="rc-who"><b>${esc(y.p.name)}${y.p.id === me ? ' (you)' : ''}</b><small>${y.x.p} pt${y.x.p === 1 ? '' : 's'}${y.x.s ? ` &middot; ${y.x.s} ${y.x.s === 1 ? 'shiny' : 'shinies'}` : ''}</small></span><span class="earn">+${PAY[pl - 1]}</span></li>`;
       }).join('')}</ol>
       <p class="rc-mine">${myLine}</p>
       ${best ? `<div class="rc-best"><span class="rc-label">Your best plate</span><div class="rc-plate">${P().plateArt(best.plate, best.state)}</div><span class="rc-name">${esc(best.state.name)} &middot; ${esc(best.plate.name || '')} <em class="r-${esc(best.plate.rarity)}">${esc(best.plate.rarity)} +${PTS[best.plate.rarity] || 1}</em></span></div>` : ''}

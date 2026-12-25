@@ -125,7 +125,7 @@
     canada: { text: 'Santa’s route: a plate from a state that touches Canada.', test: (ev) => ev.some((e) => CANADA.has(e.state.id)) },
     coast: { text: 'Salt air: a plate from a state on the ocean.', test: (ev) => ev.some((e) => OCEAN.has(e.state.id)) },
     warm: { text: 'Dreaming of summer: a plate from a warm-weather state.', test: (ev) => ev.some((e) => WARM.has(e.state.id)) },
-    away: { text: 'Out of towner: a plate from outside your home region.', test: (ev, x) => ev.some((e) => e.state.region !== x.home) },
+    away: { text: 'Out-of-towner: a plate from outside your home region.', test: (ev, x) => ev.some((e) => e.state.region !== x.home) },
     home: { text: 'Hometown hero: a plate from your home region.', test: (ev, x) => ev.some((e) => e.state.region === x.home) },
     specialty: { text: 'Fancy: a specialty plate (not the standard one).', test: (ev) => ev.some((e) => e.plate.specialty) },
     rare: { text: 'Treasure hunt: an uncommon, rare or shiny plate.', test: (ev) => ev.some((e) => e.plate.rarity !== 'common') },
@@ -204,7 +204,7 @@
     if (celebrate && rallyLive() && done.has(today) && !before.includes(today)) {
       const n = done.size;
       const prize = PRIZES.find((p) => p.at === n);
-      setTimeout(() => pop(`&#10052; ${esc(RALLY.name)}: today&rsquo;s door is open! ${n} snowflake${n === 1 ? '' : 's'}.${prize ? ` <b>${esc(prize.label)} unlocked!</b> Wear it from your closet on the Profile tab.` : ''}`), 900);
+      setTimeout(() => pop(`&#10052; ${esc(RALLY.name)}: today&rsquo;s door is open! ${n} snowflake${n === 1 ? '' : 's'}.${prize ? ` <b>${esc(prize.label)} unlocked!</b> It&rsquo;s in your closet on the Profile tab.` : ''}`), 900);
     }
   }
 
@@ -242,7 +242,7 @@
       <div class="rally-today${done.has(today) ? ' done' : ''}">
         <span class="rt-date">${esc(t.mon)} ${t.n}${t.note ? ` &middot; ${esc(t.note)}` : ''}</span>
         <p class="rt-ch">${esc(CH[t.ch].text)}</p>
-        <span class="rt-status">${done.has(today) ? '&#10052; Done! Come back tomorrow for the next door.' : ev.length ? `${ev.length} spot${ev.length === 1 ? '' : 's'} today, not this one yet. Keep your eyes open.` : 'Nothing logged yet today.'}</span>
+        <span class="rt-status">${done.has(today) ? '&#10052; Done! Come back tomorrow for the next door.' : ev.length ? `${ev.length} spot${ev.length === 1 ? '' : 's'} today, but not this one yet. Keep your eyes open.` : 'Nothing logged yet today.'}</span>
       </div>` : `<div class="rally-today"><p class="rt-ch">${before ? 'The rally starts soon.' : 'The rally is over. Thanks for driving!'}</p><span class="rt-status">You opened ${n} of ${DAYS.length} doors.</span></div>`;
     const doors = DAYS.map((d) => {
       const isDone = done.has(d.key);

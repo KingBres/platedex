@@ -44,6 +44,9 @@
   // ---------- Helpers ----------
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  // "a" or "an" before a state name (an Ohio plate, a Utah plate).
+  const aState = (name) => `${/^[AIO]/.test(name) ? 'an' : 'a'} ${name}`;
+
   // A made-up but stable serial for each plate, so your dex feels like real plates.
   function serialFor(id) {
     let h = 2166136261;
@@ -415,14 +418,14 @@
         <h1 class="${state.name.length > 9 ? 'long' : ''}">${esc(state.name)}</h1>
       </div>
       <div class="state-progress">
-        <div class="row"><span>${st.got} of ${st.total} spotted</span>${shinyLeft ? `<span class="left">${shinyLeft} shiny left</span>` : (st.shinyTotal ? '<span class="left">All shinies found</span>' : '')}</div>
+        <div class="row"><span>${st.got} of ${st.total} spotted</span>${shinyLeft ? `<span class="left">${shinyLeft} ${shinyLeft === 1 ? 'shiny' : 'shinies'} left</span>` : (st.shinyTotal ? '<span class="left">All shinies found</span>' : '')}</div>
         <div class="meter" aria-hidden="true"><i style="width:${pct}%"></i></div>
       </div>
       ${levelPanel(state)}
       <h2 class="section-title">Standard plates</h2>
       <div class="plate-grid">${standard.map((p) => plateCard(p, state)).join('')}</div>
       ${special.length ? `<h2 class="section-title">Specialty plates</h2><div class="plate-grid">${special.map((p) => plateCard(p, state)).join('')}</div>` : ''}
-      <div class="sg-card"><span class="sg-ico" aria-hidden="true">+</span><span><b>Missing a plate?</b><small>Seen a ${esc(state.name)} plate that isn&rsquo;t here? Tell us and it could get drawn into the game.</small></span><button class="btn" type="button" id="suggest">Suggest</button></div>
+      <div class="sg-card"><span class="sg-ico" aria-hidden="true">+</span><span><b>Missing a plate?</b><small>Seen ${esc(aState(state.name))} plate that isn&rsquo;t here? Tell us, and it could get drawn into the game.</small></span><button class="btn" type="button" id="suggest">Suggest</button></div>
     `;
     document.getElementById('suggest').onclick = () => suggestForm(state);
     justCollected = null;
@@ -531,7 +534,7 @@
       if (window.Crew && window.Crew.signedIn) {
         openSheet(`
           <h2>Start over?</h2>
-          <p>Your ${n} plates are backed up to your crew account, so clearing this phone would just bring them back.</p>
+          <p>${n === 1 ? 'Your plate is' : `Your ${n} plates are`} backed up to your crew account, so clearing this phone wouldn&rsquo;t remove ${n === 1 ? 'it' : 'them'} for good.</p>
           <p>To truly start fresh, delete your account at the bottom of the Profile tab, then sign up again.</p>
           <div class="actions"><button class="btn primary" data-close>Got it</button></div>
         `);
@@ -539,7 +542,7 @@
       }
       openSheet(`
         <h2>Start over?</h2>
-        <p>This clears all ${n} plates you&rsquo;ve checked off on this phone, with their sightings, state badges, trips and bingo.</p>
+        <p>This clears ${n === 1 ? 'the 1 plate' : `all ${n} plates`} you&rsquo;ve checked off on this phone, along with your sightings, state badges, trips and bingo.</p>
         <div class="actions"><button class="btn quiet" data-close>Keep them</button><button class="btn primary" id="do-reset">Clear it</button></div>
       `, (el) => {
         el.querySelector('#do-reset').onclick = () => {
@@ -562,7 +565,7 @@
       <p class="lede">Every state, every plate. Spot them on the road and fill your dex.</p>
       <ol>
         <li><span class="shield">1</span><span>Pick a state and see every plate it has on the road.</span></li>
-        <li><span class="shield">2</span><span>See one? Tap it. That&rsquo;s it, it&rsquo;s yours.</span></li>
+        <li><span class="shield">2</span><span>See one? Tap it. That&rsquo;s it. It&rsquo;s yours.</span></li>
         <li><span class="shield">3</span><span>Old, rare designs are <strong>shinies</strong>. Good luck.</span></li>
       </ol>
       ${honorCard()}
@@ -590,7 +593,7 @@
   const stateOfPlate = (pid) => (plateIndex[pid] ? plateIndex[pid].state.id : '');
   const againToday = (id) => { const today = dayOf(Date.now()); const st = stateOfPlate(id); return (save.log || []).filter((e) => e.k === 'again' && stateOfPlate(e.p) === st && dayOf(e.t) === today).length; };
   const againLeft = (id) => Math.max(0, AGAIN_PER_DAY - againToday(id));
-  const cappedMsg = (id) => `You already got today's +1 for ${plateIndex[id].state.name}. Next one tomorrow!`;
+  const cappedMsg = (id) => `You already got today’s +1 for ${plateIndex[id].state.name}. Next one tomorrow!`;
 
   // One more sighting of a plate you already have. Feeds state levels, trips, bingo and the daily plate.
   // Returns false when today's +1 for this plate is already used.
@@ -661,7 +664,7 @@
       'Only your first 5 new plates each day count, so one big day can&rsquo;t run away with it.',
       'A plate a carmate confirmed with &ldquo;I saw it&rdquo; on a road trip party counts double.',
       'Sunday is the final stretch: scores are hidden until Monday.',
-      'Your win-loss record stays on this phone. Your rival doesn&rsquo;t get told.']],
+      'Your win-loss record stays on this phone. Your rival isn&rsquo;t told.']],
     club: ['Clubs', [
       'One club per player, up to 30 people. Anyone with the code or invite link can join, even outside your crew.',
       'Every week your club gets one shared goal (plates, states or bingo squares), sized to how many people are in it.',
@@ -674,7 +677,7 @@
       'Only your 5 best plates each day count, and only <b>one shiny a day</b>, so one lucky (or wrong) tap can&rsquo;t decide a week.',
       'Every Monday to Sunday is its own race. 1st, 2nd and 3rd in your crew earn <b>5, 3 and 1</b> season points. Win by 2 or by 200, it&rsquo;s still 5.',
       'New here? Week scores go back to zero every Monday, so you can win a week the day you join.',
-      'At the end of a season, most season points wins the trophy and the <b>Champ cap</b>. Tie? Most shinies that season wins.',
+      'At the end of a season, the player with the most season points wins the trophy and the <b>Champ cap</b>. Tie? Most shinies that season wins.',
       'First up is a 2-week <b>Preseason</b> (Dec 21 to Jan 3). Then Season 1 starts Jan 4 and runs 8 weeks.',
       'Only the race resets. Your plates, shinies, levels, badges and gear never do.']],
     standings: ['Club standings', [
@@ -683,7 +686,7 @@
       'Only club names and sizes show here, never who&rsquo;s in them.']],
     goal: ['Crew goal', [
       'Everyone in your crew counts together: you plus your friends.',
-      'Get plates from enough different states between you and a secret shiny shows up in the dex for everyone, for good.']],
+      'Spot plates from enough different states between you, and a secret shiny shows up in the dex for everyone, for good.']],
     bingo: ['Weekly bingo', [
       'A new 3&times;3 card every Monday, built around your home region.',
       'Spot a plate that fits a square and it fills itself in. Tap a square to see what counts.',
@@ -706,7 +709,7 @@
     rally: ['Snow Day Rally', [
       'One door a day through Jan 6. Each door has a road challenge.',
       'Do it that day to open the door and catch a snowflake. Missed doors stay shut.',
-      'Snowflakes unlock winter gear for your Spotter&rsquo;s license: 3, 7 and 12.',
+      'Snowflakes unlock winter gear for your Spotter&rsquo;s license at 3, 7 and 12.',
       'It&rsquo;s worked out from your spots, so undoing a spot can close a door again.']],
     trip: ['Road trips', [
       'Start a trip when you head out. Every plate you log while it&rsquo;s running goes on the trip.',
@@ -750,7 +753,7 @@
     return againLeft(id) ? '<button class="btn" id="again">+1 Saw it again</button>'
       : '<button class="btn done" id="again" aria-disabled="true">&#10003; Counted today</button>';
   }
-  const againNote = (id) => (againLeft(id) ? '' : `One +1 per state a day. ${plateIndex[id].state.name}'s next one is tomorrow.`);
+  const againNote = (id) => (againLeft(id) ? '' : `One +1 per state per day. ${plateIndex[id].state.name}’s next one is tomorrow.`);
 
   function showPlate(id) {
     const { plate, state } = plateIndex[id];
@@ -816,10 +819,10 @@
         <div class="actions"><button class="btn quiet" data-close>Not now</button><a class="btn primary" href="#/crew">Go to Crew</a></div>`);
       return;
     }
-    openSheet(`<h2>Suggest a ${esc(state.name)} plate</h2>
+    openSheet(`<h2>Suggest ${esc(aState(state.name))} plate</h2>
       <form class="sgf" id="sgf">
         <label for="sg-look">What does it look like?</label>
-        <textarea id="sg-look" maxlength="400" required placeholder="Colors, pictures, where the words are. The more the better."></textarea>
+        <textarea id="sg-look" maxlength="400" required placeholder="Colors, pictures, where the words are. The more, the better."></textarea>
         <label>Main colors</label>
         <div class="chips">${SG_COLORS.map(([n, c]) => `<button type="button" class="chip" data-c="${n}" aria-pressed="false"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
         <label for="sg-words">Any words on it?</label>
@@ -1101,7 +1104,7 @@
     const game = !['install', 'news'].includes(which);
     setTab(game ? 'play' : '');
     const F = window.Fun;
-    const titles = { install: ['Add to', 'home screen'], news: ['What\u2019s', 'new'], passport: ['Pass', 'port'], rally: ['Snow day', 'rally'], daily: ['Plate of the', 'Day'], bingo: ['Weekly', 'bingo'], badges: ['Your', 'badges'], map: ['US', 'map'] };
+    const titles = { install: ['Add to', 'home screen'], news: ['What\u2019s', 'new'], passport: ['Pass', 'port'], rally: ['Snow Day', 'Rally'], daily: ['Plate of the', 'Day'], bingo: ['Weekly', 'bingo'], badges: ['Your', 'badges'], map: ['US', 'map'] };
     const [a, b] = titles[which] || titles.map;
     let body = '';
     if (which === 'install' && window.Install) body = window.Install.card();
@@ -1114,7 +1117,7 @@
     else body = tileMap();
     app.innerHTML = `
       <div class="topbar">${game ? '<a class="back" href="#/play">&lsaquo; Play</a>' : '<a class="back" href="#/">&lsaquo; Plates</a>'}<span class="brand">Platedex</span></div>
-      <div class="hero hero-hint"><h1>${esc(a)} <span>${esc(b)}</span></h1>${hint(which)}</div>
+      <div class="hero hero-hint"><h1>${esc(a)}${which === 'passport' ? '' : ' '}<span>${esc(b)}</span></h1>${hint(which)}</div>
       <div class="extra-body">${body}</div>`;
     app.querySelectorAll('.extra-body details').forEach((d) => { d.open = true; });
     if (which === 'install' && window.Install) window.Install.wire(app);

@@ -393,7 +393,7 @@
     if (error) throw error;
     await sb.auth.signOut({ scope: 'local' }).catch(() => {});
     session = null; profile = null; board = null; pendingEmail = '';
-    message = 'Your account and everything in it is deleted. Your plates are still on this phone.';
+    message = 'Your account and everything in it have been deleted. Your plates are still on this phone.';
   }
 
   async function shareCode() {
@@ -651,7 +651,7 @@
     return `<div class="rival-card">${hint('rival')}
       <span class="rv-k">Weekly rival</span>
       <div class="rv-vs"><div><span class="row-av">${window.Avatar.render(profile.avatar, { size: 44, title: 'You' })}</span><b>You</b><em>${finalStretch ? '?' : a}</em></div><span class="rv-x">VS</span><div><span class="row-av">${window.Avatar.render(rival.avatar, { size: 44, title: rival.name })}</span><b>${esc(rival.name)}</b><em>${finalStretch ? '?' : b}</em></div></div>
-      <p class="lvl-hint" style="margin:6px 0 0">${lead} New plates this week (5 a day max, witnessed count double). Ends ${esc(sun.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}.${w + l + t ? ` Your record: <b>${w}-${l}${t ? `-${t}` : ''}</b>.` : ''} <button class="linkish" data-crew="rival-off">Stop rivals</button></p>
+      <p class="lvl-hint" style="margin:6px 0 0">${lead} New plates this week (5 a day max, witnessed plates count double). Ends ${esc(sun.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}.${w + l + t ? ` Your record: <b>${w}-${l}${t ? `-${t}` : ''}</b>.` : ''} <button class="linkish" data-crew="rival-off">Stop rivals</button></p>
     </div>`;
   }
 
@@ -916,7 +916,7 @@
             <span class="shield${i === 0 ? ' done' : ''}">${i + 1}</span>
             <span class="row-av">${window.Avatar.render(r.avatar, { size: 44, title: r.name })}</span>
             <span class="who"><b>${esc(r.name)}${r.id === me ? ' (you)' : ''}</b><small>${r.id === board.founder && r.id !== me ? 'Your first friend &middot; ' : ''}${r.season ? `${r.season.plates} plate${r.season.plates === 1 ? '' : 's'} this season` : `${r.states} state${r.states === 1 ? '' : 's'}`}${r.id !== me && r.id !== board.founder ? ` &middot; ${reportBtn('user', r.id)}` : ''}</small>${friendClubs[r.id] ? `<button type="button" class="club-chip" data-club-view="${esc(String(friendClubs[r.id].club_id))}" aria-label="See the club ${esc(friendClubs[r.id].club_name)}"><i aria-hidden="true">&#9873;</i>${esc(friendClubs[r.id].club_name)}<span aria-hidden="true">&rsaquo;</span></button>` : ''}${r.season ? r.season.wins : ''}${window.Showcase ? window.Showcase.rowHtml(r.showcase) : frames(r.levels)}</span>
-            ${r.season ? `<span class="nums"><b>${r.season.pts}</b>pts</span>` : `<span class="nums"><b>${r.plates}</b> plate${r.plates === 1 ? '' : 's'}${r.shinies ? `<em>${r.shinies} &#9733;</em>` : ''}</span>`}
+            ${r.season ? `<span class="nums"><b>${r.season.pts}</b>${r.season.pts === 1 ? 'pt' : 'pts'}</span>` : `<span class="nums"><b>${r.plates}</b> plate${r.plates === 1 ? '' : 's'}${r.shinies ? `<em>${r.shinies} &#9733;</em>` : ''}</span>`}
             ${r.id !== me ? `<button class="rm" data-remove="${esc(r.id)}" aria-label="Remove ${esc(r.name)} from your crew">${confirmRemove === r.id ? (r.id === board.founder ? 'Remove for good? Tap again' : 'Tap again to remove') : '&times;'}</button>` : ''}
           </li>`).join('')}
       </ol>

@@ -24,7 +24,7 @@ window.Showcase = (() => {
     if (kind === 't' && /^\d+$/.test(key)) {
       const n = Number(key);
       const season = window.Race ? window.Race.seasonName(n) : (n === 0 ? 'Preseason' : `Season ${n}`);
-      return { icon: trophySvg(n), name: `${n === 0 ? 'Preseason' : `Season ${n}`} champ`, how: `Won ${season} in their crew.`, trophy: true };
+      return { icon: trophySvg(n), name: `${n === 0 ? 'Preseason' : `Season ${n}`} champ`, how: `Won the ${season} in their crew.`, trophy: true };
     }
     const b = kind === 'b' ? badgeOf(key) : null;
     if (!b) return null;
