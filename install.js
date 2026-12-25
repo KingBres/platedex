@@ -38,7 +38,7 @@
       <div class="ins-tabs" role="tablist">${tab('ios', 'iPhone')}${tab('android', 'Android')}</div>
       <div data-ins-pane="ios"${first === 'ios' ? '' : ' hidden'}>${iosSteps}</div>
       <div data-ins-pane="android"${first === 'android' ? '' : ' hidden'}>${androidSteps}</div>
-      <p class="ins-note"><b>Keep your plates:</b> sign in on the Crew tab first. On iPhone the home screen app starts fresh, and signing in brings everything with you.</p>
+      <p class="ins-note"><b>Keep your plates:</b> sign in on the Crew tab first. On iPhone, the home screen app starts fresh, and signing in brings everything with you.</p>
     </div>`;
   }
 
@@ -74,6 +74,6 @@
   window.Install = {
     installed, card, wire, maybeNudge,
     // Always listed, even inside the app, so players can show friends how to install it
-    menuItems: () => [['install', '#/extras/install', 'Add to home screen', installed() ? 'Show a friend how, iPhone and Android' : 'Make Platedex an app, iPhone and Android']],
+    menuItems: () => [['install', '#/extras/install', 'Add to home screen', installed() ? 'Show a friend how (iPhone and Android)' : 'Make Platedex an app (iPhone and Android)']],
   };
 })();

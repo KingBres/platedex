@@ -29,7 +29,7 @@
     p50: { label: 'Spot 50 plates', test: (s) => s.plates >= 50 },
     s1: { label: 'Find a shiny', test: (s) => s.shinies >= 1 },
     s3: { label: 'Find 3 shinies', test: (s) => s.shinies >= 3 },
-    ne: { label: 'Spot a plate from all 6 New England states', test: (s) => s.neStates >= 6 },
+    ne: { label: 'Spot a plate from each of the 6 New England states', test: (s) => s.neStates >= 6 },
     state: { label: 'Spot every plate in one state', test: (s) => s.fullState },
     w3: { label: 'Catch 3 snowflakes in the Snow Day Rally', test: (s) => s.flakes >= 3 },
     w7: { label: 'Catch 7 snowflakes in the Snow Day Rally', test: (s) => s.flakes >= 7 },

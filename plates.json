@@ -2499,7 +2499,7 @@
      "name": "Where the Revolutionary War Was Won",
      "rarity": "common",
      "years": "2026-now",
-     "look": "White plate with a red, white and blue poster-style picture on the left of Sgt. Jasper raising the blue Moultrie flag (white crescent, LIBERTY across it), 'Where the Revolutionary War Was Won' over a red line at the top, and big black numbers. New standard plate since January 2026 for SC's 250th.",
+     "look": "White plate with a red, white and blue poster-style picture of Sgt. Jasper raising the blue Moultrie flag (white crescent, LIBERTY across it) on the left, 'Where the Revolutionary War Was Won' over a red line at the top, and big black numbers. New standard plate since January 2026 for SC's 250th.",
      "spot": "A blue flag with a white crescent on the left and a red line under the words at the top.",
      "art": {
       "v": 2,
@@ -2584,7 +2584,7 @@
     },
     {
      "id": "sc-smiling",
-     "name": "Smiling Faces, Beautiful Places",
+     "name": "Smiling Faces. Beautiful Places.",
      "rarity": "shiny",
      "years": "1998-2008",
      "look": "Blue sky at top and bottom with a green palmetto tree in the middle and 'Smiling Faces. Beautiful Places.' in script.",
@@ -3388,7 +3388,7 @@
      "name": "Smiling sun",
      "rarity": "shiny",
      "specialty": false,
-     "look": "A big yellow sun with a red smile on the left, a blue-to-pink sky over green hills, 'Kentucky' on top and \"It's that friendly.\" along the bottom. Only made 2003 to 2005.",
+     "look": "A big yellow sun with a red smile on the left, a blue-to-pink sky over green hills, 'Kentucky' on top and \"It's that friendly.\" along the bottom. Only made from 2003 to 2005.",
      "spot": "Look for the grinning sun on the left. You can't miss it.",
      "art": {
       "v": 2,
@@ -3424,7 +3424,7 @@
      "id": "ar-std",
      "name": "The Natural State",
      "rarity": "common",
-     "look": "White plate with 'Arkansas' on top, a faint diamond in the middle (from Crater of Diamonds State Park) and 'The Natural State' at the bottom. Drawn from memory.",
+     "look": "White plate with 'Arkansas' on top, a faint diamond in the middle (from Crater of Diamonds State Park) and 'The Natural State' at the bottom.",
      "spot": "White with a tiny diamond in the middle.",
      "art": {
       "v": 2,
@@ -3761,7 +3761,7 @@
      "rarity": "rare",
      "years": "2003-2004",
      "look": "Red top band reading '1803 Ohio Bicentennial 2003', the swooshy bicentennial 'Ohio' mark at left, and a blue band reading 'BIRTHPLACE OF AVIATION'.",
-     "spot": "A red-white-blue plate with 1803 and 2003 on top.",
+     "spot": "A red, white and blue plate with 1803 and 2003 on top.",
      "art": {
       "v": 2,
       "bg": "#FFFFFF",
@@ -4040,7 +4040,7 @@
      "name": "Land of Lincoln (blue)",
      "rarity": "shiny",
      "years": "1983-2001",
-     "look": "White plate with a light blue band on top, blue italic 'Illinois' and 'Land of Lincoln'. Red-white-blue classic from the 80s and 90s.",
+     "look": "White plate with a light blue band on top, blue italic 'Illinois' and 'Land of Lincoln'. A red, white and blue classic from the 80s and 90s.",
      "spot": "A light blue strip across the top.",
      "art": {
       "v": 2,
@@ -5004,7 +5004,7 @@
      "name": "Centennial",
      "rarity": "shiny",
      "specialty": false,
-     "look": "A light blue to white to orange fade with a short black bar reading 'CENTENNIAL' on top and a long black bar reading '1889 NORTH DAKOTA 1989' under the numbers. Made 1989 to 1992.",
+     "look": "A light blue to white to orange fade with a short black bar reading 'CENTENNIAL' on top and a long black bar reading '1889 NORTH DAKOTA 1989' under the numbers. Made from 1989 to 1992.",
      "spot": "Look for the two black bars above and below the numbers.",
      "art": {
       "v": 2,
@@ -5098,7 +5098,7 @@
      "name": "Space shuttle and cowboy",
      "rarity": "shiny",
      "years": "2000-2009",
-     "look": "White with a navy sky band showing a space shuttle and the moon, red 'TEXAS', a small red Texas, and a cowboy on horseback and oil derrick along the navy bottom.",
+     "look": "White with a navy sky band showing a space shuttle and the moon, red 'TEXAS', a small red Texas, and a cowboy on horseback and an oil derrick along the navy bottom.",
      "spot": "A shuttle in the top corner and a cowboy at the bottom.",
      "art": {
       "v": 2,
@@ -5669,7 +5669,7 @@
      "id": "co-green",
      "name": "Green mountains",
      "rarity": "common",
-     "look": "White plate with a dark green row of snowy peaks across the top, white 'COLORADO' in the mountains and a dark green serial. Drawn from memory.",
+     "look": "White plate with a dark green row of snowy peaks across the top, white 'COLORADO' in the mountains and a dark green serial.",
      "spot": "White with a green mountain range across the top.",
      "art": {
       "v": 2,
@@ -5698,7 +5698,7 @@
      "name": "Black and white",
      "rarity": "uncommon",
      "specialty": true,
-     "look": "Colorado's retro black plate with white lettering, brought back as an option. Drawn from memory.",
+     "look": "Colorado's retro black plate with white lettering, brought back as an option.",
      "spot": "All-black with white letters.",
      "art": {
       "v": 2,
@@ -5759,7 +5759,7 @@
      "rarity": "shiny",
      "specialty": false,
      "look": "A blue jean plate: denim weave, gold stitching around the edge and even a little back pocket, with white numbers. An old Colorado option that's still renewed but almost never seen.",
-     "spot": "Look for the blue jeans texture and orange stitching.",
+     "spot": "Look for the blue jeans texture and gold stitching.",
      "art": {
       "v": 2,
       "bg": "#3D5E8C",
@@ -6135,7 +6135,7 @@
      "rarity": "uncommon",
      "specialty": true,
      "look": "A bull elk standing in front of snowy blue mountains, black 'WASHINGTON' on top and 'WASHINGTON'S WILDLIFE' along the bottom.",
-     "spot": "A big brown elk on the left with antlers.",
+     "spot": "A big brown elk with antlers on the left.",
      "art": {
       "v": 2,
       "bg": "#E3EBF3",
@@ -6165,7 +6165,7 @@
      "rarity": "shiny",
      "specialty": true,
      "look": "Soft lavender watercolor sky and water with a white lighthouse and keeper's house on the left, black 'WASHINGTON' and 'Lighthouses' in serif.",
-     "spot": "A purple-ish watercolor with a little lighthouse.",
+     "spot": "A purplish watercolor with a little lighthouse.",
      "art": {
       "v": 2,
       "bg": "#F1EAF5",
@@ -6398,7 +6398,7 @@
        "text": "GN4RLY"
       },
       "slogan": {
-       "text": "Protect our Coast and Ocean",
+       "text": "Protect Our Coast and Ocean",
        "style": "caps xs",
        "color": "#FFFFFF"
       }
@@ -6526,7 +6526,7 @@
      "name": "Blue and gold",
      "rarity": "shiny",
      "specialty": false,
-     "look": "The classic 1970s California plate: dark blue with gold letters and 'CALIFORNIA' across the top. Still legal on the car it came with, so they show up on old cars.",
+     "look": "The classic 1970s California plate: dark blue with gold letters and 'CALIFORNIA' across the top. Still legal on the car it came with, so it still shows up on old cars.",
      "spot": "Look for gold letters on dark blue, usually on a classic car.",
      "art": {
       "v": 2,
@@ -6709,7 +6709,7 @@
     },
     {
      "id": "hi-park",
-     "name": "Haleakala",
+     "name": "Haleakalā",
      "rarity": "uncommon",
      "specialty": true,
      "look": "A nēnē goose at left over Haleakalā crater at sunset in purples and oranges, white 'HAWAII' and 'ALOHA STATE · HALEAKALĀ NATIONAL PARK'.",
