@@ -18,14 +18,20 @@
     return m === 12 || (m === 1 && day <= 6);
   }
   const themeOff = () => localStorage.getItem(THEME_KEY) === 'off';
-  const winterOn = () => winterSeason() && !themeOff();
+  // Dec 31 and Jan 1 belong to the New Year's 2027 look (newyear.js). Same on/off switch.
+  const newYear = () => Boolean(window.NewYear && window.NewYear.active());
+  const winterOn = () => winterSeason() && !newYear() && !themeOff();
+  const lookName = () => (newYear() ? 'New Year’s look' : 'Winter look');
 
   let snow = null;
   function applyTheme() {
     const on = winterOn();
     document.body.classList.toggle('winter', on);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = on ? '#DCE7F1' : '#E6EDE6';
+    const ny = newYear() && !themeOff();
+    document.body.classList.toggle('nye', ny);
+    if (window.NewYear) { if (ny) window.NewYear.start(); else window.NewYear.stop(); }
+    if (meta) meta.content = ny ? '#18214A' : on ? '#DCE7F1' : '#E6EDE6';
     if (on) { lights(); hills(); startSnow(); } else { stopSnow(); document.querySelectorAll('.w-lights, .w-hills').forEach((x) => x.remove()); }
   }
   function toggleTheme() {
@@ -209,11 +215,11 @@
   }
 
   // A little note that drops from the top, separate from the Undo toast at the bottom.
-  function pop(html) {
+  function pop(html, href = '#/extras/rally') {
     document.querySelectorAll('.rally-pop').forEach((x) => x.remove());
     const el = document.createElement('a');
     el.className = 'rally-pop';
-    el.href = '#/extras/rally';
+    el.href = href;
     el.setAttribute('role', 'status');
     el.innerHTML = html;
     document.body.appendChild(el);
@@ -277,6 +283,19 @@
   applyTheme();
   // Crossing midnight with the app open (or into Dec 1 / out of Jan 6).
   setInterval(applyTheme, 10 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) applyTheme(); });
+  // Right at midnight: swap looks on time, and ring in 2027 if someone is up playing.
+  const midnight = () => {
+    const now = new Date();
+    const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    setTimeout(() => {
+      applyTheme();
+      const today = new Date();
+      if (!document.hidden && document.body.classList.contains('nye') && dayKey(today) === window.NewYear.DAY && today.getHours() === 0) pop('&#127878; <b>Happy New Year!</b> It&rsquo;s 2027. What will your first plate be?', '#/');
+      midnight();
+    }, next - now + 500);
+  };
+  midnight();
 
-  window.Season = { winterOn, winterSeason, toggleTheme, themeOff, applyTheme, rallyHtml, menuItems, flakes, settle, rallyVisible, DAYS, PRIZES, CH };
+  window.Season = { winterOn, winterSeason, lookName, toggleTheme, themeOff, applyTheme, rallyHtml, menuItems, flakes, settle, rallyVisible, DAYS, PRIZES, CH };
 })();

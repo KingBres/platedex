@@ -243,6 +243,8 @@
   }
 
   // ---------- Screens ----------
+  // New Year's costume for a state's shield. The class only shows while that look is on.
+  const costume = (s) => (window.NewYear ? window.NewYear.costume(catalog.states.indexOf(s)) : '');
   // One state on the home list.
   function stateRow(s) {
     const st = stateStats(s);
@@ -250,7 +252,7 @@
     const p = Math.round((st.got / st.total) * 100);
     return `
       <a class="state-row" href="#/state/${esc(s.id)}">
-        <span class="shield${done ? ' done' : ''}${lvlClass(s.id)}">${esc(s.id)}${starsHtml(s.id)}</span>
+        <span class="shield${done ? ' done' : ''}${lvlClass(s.id)}${costume(s)}">${esc(s.id)}${starsHtml(s.id)}</span>
         <span class="info">
           <span class="name">${esc(s.name)}</span>
           <span class="sub"><span>${st.got} / ${st.total} spotted</span>${st.shinyTotal ? `<b>${st.shinyGot}/${st.shinyTotal} &#9733;</b>` : ''}</span>
@@ -421,7 +423,7 @@
     app.innerHTML = `
       <div class="topbar"><a class="back" href="#/">&lsaquo; All states</a><span class="brand">Platedex</span></div>
       <div class="state-head">
-        <span class="shield${lvlClass(state.id)}"><small>STATE</small>${idx}${starsHtml(state.id)}</span>
+        <span class="shield${lvlClass(state.id)}${costume(state)}"><small>STATE</small>${idx}${starsHtml(state.id)}</span>
         <h1 class="${state.name.length > 9 ? 'long' : ''}">${esc(state.name)}</h1>
       </div>
       <div class="state-progress">
@@ -1040,7 +1042,7 @@
     el.innerHTML = `<div class="menu-panel" role="dialog" aria-label="Settings">
       <div class="menu-head"><span class="brand">Settings</span><button class="menu-x" type="button" aria-label="Close menu">&times;</button></div>
       <button type="button" class="menu-theme" data-hints-toggle><b>Hints</b><small>${hintsOn() ? 'On' : 'Off'}: the little ? buttons</small><span class="switch${hintsOn() ? ' on' : ''}" aria-hidden="true"><i></i></span></button>
-      ${window.Season && window.Season.winterSeason() ? `<button type="button" class="menu-theme" data-theme><b>Winter look</b><small>${window.Season.themeOff() ? 'Off' : 'On'}</small><span class="switch${window.Season.themeOff() ? '' : ' on'}" aria-hidden="true"><i></i></span></button>` : ''}
+      ${window.Season && window.Season.winterSeason() ? `<button type="button" class="menu-theme" data-theme><b>${window.Season.lookName()}</b><small>${window.Season.themeOff() ? 'Off' : 'On'}</small><span class="switch${window.Season.themeOff() ? '' : ' on'}" aria-hidden="true"><i></i></span></button>` : ''}
       <nav class="menu-list menu-help">${menuItems().map(([k, href, label, sub]) => `<a href="${href}" data-k="${k}"><b>${esc(label)}</b><small>${esc(sub)}</small><span aria-hidden="true">&rsaquo;</span></a>`).join('')}</nav>
     </div>`;
     el.addEventListener('click', (e) => {
