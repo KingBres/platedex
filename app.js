@@ -153,6 +153,13 @@
     const corner = a.corner === 'dash' ? `<i class="corner dash" style="background:${esc(a.cornerColor || '#1D2F8C')}"></i>`
       : a.corner === 'year' ? '<i class="corner year">YEAR</i>'
       : a.corner === 'sticker' ? '<i class="corner sticker">17</i>' : '';
+    // Room for the art, in plate units (a plate is 200 wide, with an 8-unit margin on each side).
+    // gap = split the serial around art in the middle; lane = keep it beside art at the edge.
+    const pct = (n) => `${(n / 1.84).toFixed(2)}%`;
+    const gap = se.gap;
+    const room = gap ? `width:100%;margin:0;grid-template-columns:${pct(gap.x - gap.w / 2 - 8)} minmax(0,1fr);column-gap:${pct(gap.w)};`
+      : se.lane ? `align-self:stretch;margin:0 ${pct(192 - se.lane[1])} 0 ${pct(se.lane[0] - 8)};` : '';
+    const serialHtml = gap ? `<span class="half">${esc(serialText.slice(0, gap.at))}</span><span class="half">${esc(serialText.slice(gap.at))}</span>` : esc(serialText);
     return `
       <div class="${cls.join(' ')}" style="background:${esc(a.bg)};${a.border ? `border-color:${esc(a.border)};box-shadow:inset 0 0 0 2px #fff, inset 0 0 0 4px ${esc(a.border)}, 3px 3px 0 var(--ink);` : ''}${big ? 'border-width:3px' : ''}">
         ${scene}${emblem}
@@ -162,7 +169,7 @@
           <span class="v2-state ${esc(st.style || 'caps')}" style="color:${esc(st.color || '#1D2F5C')};${halo(st.color || '#1D2F5C')}">${esc(st.text || state.name)}</span>
           ${corner}
         </span>
-        <span class="v2-serial ${esc(se.font || 'tall')}" style="color:${esc(se.color || '#C8312B')};${halo(se.color || '#C8312B')}">${prefix}${esc(serialText)}</span>
+        <span class="v2-serial ${esc(se.font || 'tall')}${gap ? ' split' : ''}" style="${room}color:${esc(se.color || '#C8312B')};${halo(se.color || '#C8312B')}">${prefix}${serialHtml}</span>
         ${sl ? `<span class="v2-slogan ${esc(sl.style || 'script')}" style="color:${esc(sl.color || '#1D2F5C')};${halo(sl.color || '#1D2F5C')}">${esc(sl.text)}</span>` : '<span class="v2-slogan"></span>'}
         ${faded && plate.rarity === 'shiny' ? '<span class="shiny-tag">&#9733; SHINY</span>' : ''}
       </div>`;
@@ -1075,6 +1082,19 @@
       const unit = (pl.clientWidth - 8) / 100; // 1cqi in px
       const pad = pr.width * 0.035;
       pl.querySelectorAll('.v2-state, .v2-serial, .v2-slogan').forEach((sp) => {
+        // Split serial: shrink both halves together until each one fits its own side of the gap.
+        const halves = [...sp.querySelectorAll('.half')];
+        if (halves.length) {
+          for (let k = 0; k < 4; k++) {
+            const f = Math.min(...halves.map((h) => {
+              const range = document.createRange(); range.selectNodeContents(h);
+              return h.getBoundingClientRect().width / (range.getBoundingClientRect().width || 1);
+            }));
+            if (f >= 1 || !(f > 0) || !unit) return;
+            sp.style.fontSize = `${(parseFloat(getComputedStyle(sp).fontSize) * f * 0.98 / unit).toFixed(2)}cqi`;
+          }
+          return;
+        }
         for (let k = 0; k < 4; k++) {
           const range = document.createRange(); range.selectNodeContents(sp);
           const r = range.getBoundingClientRect();

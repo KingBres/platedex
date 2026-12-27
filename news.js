@@ -4,6 +4,12 @@
 (() => {
   const NEWS = [
     {
+      day: '2026-12-27',
+      items: [
+        { tag: 'tweak', text: 'Plate pictures are easier to see! The letters now leave room for the art on 71 plates, like Lincoln on Illinois, the wagon on Oregon, and the lobster on Maine.', href: '#/' },
+      ],
+    },
+    {
       day: '2026-12-23',
       items: [
         { tag: 'new', text: 'Find your next rival! \u201cPeople you might know\u201d now shows each player\u2019s points this week, and you can also find it under \u201c+\u00a0Add friends.\u201d Tap \u201cAsk\u201d to send a request, and if they say yes, you\u2019re in each other\u2019s crew. They can see your weekly points too, but never your plates or region.', href: '#/crew' },
