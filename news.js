@@ -2,7 +2,14 @@
 // Add the newest day at the TOP. Keep items short and in plain words.
 // tag: new | plate | fix | tweak. href (optional) opens that page when tapped.
 (() => {
-  const NEWS = [
+  // A future day stays hidden until that day comes, so surprises can ship early.
+  const ALL_NEWS = [
+    {
+      day: '2026-12-31',
+      items: [
+        { tag: 'new', text: 'Platedex is dressed up for New Year\u2019s, on Dec 31 and Jan 1 only! Keep an eye on the ball at the top of the home screen. It drops a little lower all day until midnight.', href: '#/' },
+      ],
+    },
     {
       day: '2026-12-27',
       items: [
@@ -99,6 +106,10 @@
       ],
     },
   ];
+
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const NEWS = ALL_NEWS.filter((e) => e.day <= today).sort((a, b) => (a.day < b.day ? 1 : -1));
 
   const TAGS = { new: 'New', plate: 'Plate', fix: 'Fixed', tweak: 'Tweak' };
   const P = () => window.Platedex;
