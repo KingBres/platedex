@@ -155,14 +155,14 @@ window.PLATE_MOTIFS = (() => {
     // Big red lobster behind the serial (Maine 1987-99)
     lobster: `
       <rect x="0" y="0" width="200" height="100" fill="#fff"/>
-      <g fill="#E04A3A" opacity=".55">
+      <g transform="translate(100 54) rotate(90) scale(.5 .62) translate(-94 -56)"><g fill="#E04A3A" opacity=".55">
         <ellipse cx="100" cy="56" rx="38" ry="13"/>
         <path d="M136 52 L160 44 L168 56 L160 68 L136 60Z"/>
         <path d="M64 50 L42 34 L28 30 L34 40 L44 42 L62 56Z"/>
         <path d="M64 62 L42 78 L28 82 L34 72 L44 70 L62 56Z"/>
         <path d="M26 26 q-8 4 -6 12 q6 -2 10 -6Z M26 86 q-8 -4 -6 -12 q6 2 10 6Z"/>
       </g>
-      <path d="M70 50 q-20 -30 -60 -40 M70 62 q-20 30 -60 40" stroke="#E04A3A" stroke-width="1.2" fill="none"/>`,
+      <path d="M70 50 q-20 -30 -60 -40 M70 62 q-20 30 -60 40" stroke="#E04A3A" stroke-width="1.6" fill="none"/></g>`,
 
     // Gray Liberty Bell behind the serial (PA 2025)
     'liberty-bell': `
@@ -260,10 +260,10 @@ window.PLATE_MOTIFS = (() => {
     'ri-shark': `
       <defs><linearGradient id="rishk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4FAFD"/><stop offset="1" stop-color="#CFE6F2"/></linearGradient></defs>
       <rect width="200" height="100" fill="url(#rishk)"/>
-      <path d="M18 58 C40 40 80 34 120 38 C140 40 156 46 168 52 L186 40 L182 56 L192 70 L170 62 C150 70 120 74 90 72 C70 71 52 68 40 66 L30 74 L32 64 C26 62 20 60 18 58 Z" fill="#9AA7B2"/>
+      <g transform="translate(51 26) scale(.47 .56)"><path d="M18 58 C40 40 80 34 120 38 C140 40 156 46 168 52 L186 40 L182 56 L192 70 L170 62 C150 70 120 74 90 72 C70 71 52 68 40 66 L30 74 L32 64 C26 62 20 60 18 58 Z" fill="#9AA7B2"/>
       <path d="M96 38 L104 22 L112 39 Z" fill="#8896A2"/>
       <path d="M24 60 C46 66 80 70 112 68 C130 67 150 64 166 60 C150 70 120 74 90 72 C66 71 44 67 24 60 Z" fill="#E8EEF2"/>
-      <path d="M64 54 L76 62 L66 62 Z" fill="#8896A2"/><circle cx="34" cy="55" r="1.4" fill="#2B3440"/>
+      <path d="M64 54 L76 62 L66 62 Z" fill="#8896A2"/><circle cx="34" cy="55" r="1.4" fill="#2B3440"/></g>
       <g fill="#2B3A55"><path d="M10 9 C16 6 24 6 30 9 L34 6 L33 10 L35 13 L30 11 C24 14 16 13 10 11 Z"/><path d="M190 9 C184 6 176 6 170 9 L166 6 L167 10 L165 13 L170 11 C176 14 184 13 190 11 Z"/></g>`,
 
     // Plum Beach Lighthouse: sunset sky, the dark "sparkplug" light on its caisson at left, dark band along the bottom
@@ -627,7 +627,7 @@ window.PLATE_MOTIFS = (() => {
     'pa-www': `
       <defs><linearGradient id="pawww" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3F87"/><stop offset=".25" stop-color="#9CC0E6"/><stop offset=".4" stop-color="#fff"/><stop offset=".72" stop-color="#fff"/><stop offset=".9" stop-color="#FBE48A"/><stop offset="1" stop-color="#F4B81A"/></linearGradient></defs>
       <rect width="200" height="100" fill="url(#pawww)"/>
-      <path d="M97 50 h6 l1 2 h-1 v3 h-6 v-3 h-1 Z" fill="#1B3F87"/>`,
+      <path transform="translate(-120 -61) scale(2.2)" d="M97 50 h6 l1 2 h-1 v3 h-6 v-3 h-1 Z" fill="#1B3F87"/>`,
 
     // Keystone State (1987-1999): deep blue with a thin yellow inner border
     'pa-1987': `<rect width="200" height="100" fill="#1D3C9C"/><rect x="5" y="5" width="190" height="90" rx="4" fill="none" stroke="#F7C51E" stroke-width="2"/>`,
@@ -657,10 +657,10 @@ window.PLATE_MOTIFS = (() => {
       <defs><linearGradient id="ohbt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F86D8"/><stop offset=".5" stop-color="#BFE0F6"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
       <rect width="200" height="100" fill="url(#ohbt)"/>
       <path d="M0 62 C20 40 60 42 80 50 C100 40 140 44 150 56 C120 66 60 70 0 72 Z" fill="#fff"/>
-      <g fill="#F8D23A" opacity=".85">${[...Array(6)].map((_, i) => `<path d="M140 92 L${92 + i * 14} 46 L${98 + i * 14} 46 Z"/>`).join('')}</g>
+      <g transform="translate(-40 0)" fill="#F8D23A" opacity=".85">${[...Array(6)].map((_, i) => `<path d="M140 92 L${92 + i * 14} 46 L${98 + i * 14} 46 Z"/>`).join('')}</g>
       <path d="M0 100 V88 C40 80 90 86 120 90 C150 82 180 84 200 86 V100 Z" fill="#3E8A3A"/>
       <path d="M10 88 V80 h4 v-4 h4 v4 h3 v-8 h4 v8 h4 v-4 h3 v6 Z M40 86 h40 v2 h-40 Z" fill="#555"/>
-      <path d="M118 88 V80 L124 75 L130 80 V88 Z" fill="#B5352B"/>
+      <path transform="translate(-32 0)" d="M118 88 V80 L124 75 L130 80 V88 Z" fill="#B5352B"/>
       <path d="M190 90 V62" stroke="#6B4A2E" stroke-width="3"/><circle cx="188" cy="56" r="12" fill="#6FB43A"/><circle cx="198" cy="64" r="8" fill="#5FA032"/>
       <g transform="translate(166 22)" fill="#8A6A3A"><rect width="20" height="2"/><rect y="5" width="20" height="2"/><path d="M4 0 V7 M16 0 V7" stroke="#8A6A3A"/><path d="M20 3 h6" stroke="#8A6A3A" stroke-width="1.6"/></g>`,
 
@@ -684,7 +684,7 @@ window.PLATE_MOTIFS = (() => {
     // The Heart of It All (1991-1996): white, a small blue Ohio shape in the middle
     'oh-heart': `
       <rect width="200" height="100" fill="#fff"/>
-      <path d="M97 58 L104 57 L105 63 L103 66 L98 66 L97 62 Z" fill="#1F3FA8"/>`,
+      <path transform="translate(-101 -65) scale(2)" d="M97 58 L104 57 L105 63 L103 66 L98 66 L97 62 Z" fill="#1F3FA8"/>`,
 
     // ---------- Mid-Atlantic and Southeast batch 1: DE, MD, DC, VA, WV, NC, SC, GA (from licenseplates.cc references, Dec 2026) ----------
     'de-blue': `<rect width="200" height="100" fill="#1B2D5C"/><rect x="3" y="3" width="194" height="94" rx="4" fill="none" stroke="#E9B93A" stroke-width="1.6"/>`,
@@ -704,7 +704,7 @@ window.PLATE_MOTIFS = (() => {
  <g stroke="#fff" stroke-width=".8" opacity=".4"><path d="M60 50 l-20 50 M80 50 l-10 50 M100 50 v50 M120 50 l10 50"/></g>`,
     'md-heron': `<defs><linearGradient id="mdhr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#E4F2FA"/><stop offset="1" stop-color="#B5DDF2"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#mdhr)"/>
- <g fill="none" stroke="#2F7FC8" stroke-width="1.6" stroke-linecap="round"><path d="M70 24 q8 -4 10 4 q0 8 -8 14 q-8 8 -4 16 q6 8 18 4 q8 -4 6 -12 l-12 -8"/><path d="M80 26 l14 -2"/><path d="M78 62 l-2 18 M84 62 l2 18"/></g>
+ <g transform="translate(19 2)" fill="none" stroke="#2F7FC8" stroke-width="1.6" stroke-linecap="round"><path d="M70 24 q8 -4 10 4 q0 8 -8 14 q-8 8 -4 16 q6 8 18 4 q8 -4 6 -12 l-12 -8"/><path d="M80 26 l14 -2"/><path d="M78 62 l-2 18 M84 62 l2 18"/></g>
  <g stroke="#2E7A3A" stroke-width="1.6">${[...Array(10)].map((_, i) => `<path d="M${4 + i * 3} 100 q${(i % 3) - 1} -14 ${(i % 2 ? 6 : -4)} -${20 + (i * 7) % 16}"/>`).join('')}${[...Array(10)].map((_, i) => `<path d="M${168 + i * 3} 100 q${(i % 3) - 1} -14 ${(i % 2 ? 6 : -4)} -${24 + (i * 7) % 20}"/>`).join('')}</g>
  <g fill="#6B4A2E"><rect x="176" y="40" width="3" height="10" rx="1.5"/><rect x="186" y="34" width="3" height="10" rx="1.5"/></g>`,
     'dc-tax': `<rect width="200" height="100" fill="#fff"/><rect y="20" width="200" height="1.8" fill="#C8202A"/><rect y="78" width="200" height="1.8" fill="#C8202A"/>
@@ -783,7 +783,7 @@ window.PLATE_MOTIFS = (() => {
     'al-sunset': `<defs><linearGradient id="alss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE6A0"/><stop offset=".55" stop-color="#F7C36A"/><stop offset=".75" stop-color="#F0A64A"/><stop offset=".76" stop-color="#2E4E7A"/><stop offset="1" stop-color="#1E3A5E"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#alss)"/>
  <g fill="#9A8A9A" opacity=".55"><ellipse cx="60" cy="56" rx="40" ry="10"/><ellipse cx="90" cy="48" rx="26" ry="10"/><ellipse cx="150" cy="58" rx="30" ry="8"/></g>
- <circle cx="140" cy="74" r="9" fill="#FCE58A"/><path d="M110 82 h60" stroke="#FCE58A" stroke-width="1.4" opacity=".7"/>
+ <circle cx="104" cy="70" r="9" fill="#FCE58A"/><path d="M74 82 h60" stroke="#FCE58A" stroke-width="1.4" opacity=".7"/>
  <g stroke="#4A3A2A" stroke-width="1.6">${[...Array(9)].map((_, i) => `<path d="M${4 + i * 5} ${100 - i * 2} V${78 - i * 2}"/>`).join('')}</g><path d="M2 84 L46 70 M2 90 L46 76" stroke="#4A3A2A" stroke-width=".8"/>
  <path d="M168 82 q12 -12 24 0 Z" fill="#C8202A"/><path d="M180 82 v16" stroke="#555" stroke-width="1"/>`,
     'al-hills': `<defs><linearGradient id="alhl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2E8A8"/><stop offset=".4" stop-color="#E8E4B8"/></linearGradient></defs>
@@ -906,8 +906,8 @@ window.PLATE_MOTIFS = (() => {
     'sd-sky': `<defs><linearGradient id="sdsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5DB7E8"/><stop offset=".7" stop-color="#E6F4FC"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#sdsk)"/>
  <g fill="#fff" opacity=".85"><ellipse cx="40" cy="60" rx="30" ry="7"/><ellipse cx="150" cy="54" rx="36" ry="8"/><ellipse cx="100" cy="66" rx="40" ry="6"/></g>
- <path d="M70 100 L74 84 L82 78 L90 82 L96 76 L104 80 L112 74 L120 80 L128 78 L134 86 L138 100 Z" fill="#B9B3A6"/>
- <g fill="#8E887C">${[82, 96, 110, 124].map((x) => `<ellipse cx="${x}" cy="86" rx="4.5" ry="6"/>`).join('')}</g>`,
+ <g transform="translate(1 -30)"><path d="M70 100 L64 132 H144 L138 100 L70 100 L74 84 L82 78 L90 82 L96 76 L104 80 L112 74 L120 80 L128 78 L134 86 L138 100 Z" fill="#B9B3A6"/>
+ <g fill="#8E887C">${[82, 96, 110, 124].map((x) => `<ellipse cx="${x}" cy="86" rx="4.5" ry="6"/>`).join('')}</g></g>`,
     'wy-rodeo': `<defs><linearGradient id="wyro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#C9C2B4"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#wyro)"/>
  <path d="M0 70 C40 66 80 72 120 68 C160 64 180 70 200 68 V100 H0 Z" fill="#B3AA98"/>
@@ -1007,7 +1007,7 @@ window.PLATE_MOTIFS = (() => {
  <g><rect x="6" y="82" width="40" height="3" fill="#1D2F6B"/><rect x="6" y="87" width="40" height="3" fill="#E9B12C"/><rect x="6" y="92" width="40" height="3" fill="#1D2F6B"/>
  <rect x="154" y="82" width="40" height="3" fill="#1D2F6B"/><rect x="154" y="87" width="40" height="3" fill="#E9B12C"/><rect x="154" y="92" width="40" height="3" fill="#1D2F6B"/></g>`,
     'nc-redflyer': `<rect width="200" height="100" fill="#fff"/>
- <g transform="translate(100 52)" stroke="#9CC3E6" stroke-width="2" fill="none" opacity=".9">
+ <g transform="translate(100 54) scale(.45 .9)" stroke="#9CC3E6" stroke-width="2" fill="none" opacity=".9">
   <path d="M-62 -10 H62 M-62 4 H62"/><path d="M-50 -10 V4 M-30 -10 V4 M-10 -10 V4 M10 -10 V4 M30 -10 V4 M50 -10 V4"/>
   <path d="M-80 -6 H-62 M-80 0 H-62 M62 -4 L80 -8 L80 4 Z"/></g>`,
     'ga-mind': `<rect width="200" height="100" fill="#fff"/>
@@ -1055,7 +1055,7 @@ window.PLATE_MOTIFS = (() => {
     'sd-beige': `<rect width="200" height="100" fill="#EFE3C8"/>
  <g transform="translate(100 60)" fill="#D2B98C" stroke="#A88A5A" stroke-width="1.2">
   <path d="M-80 40 Q-70 -10 -50 -20 Q-30 -40 -10 -30 Q10 -44 30 -30 Q50 -38 66 -16 Q80 0 84 40 Z"/>
-  ${[-44,-16,12,40].map((x,i)=>`<ellipse cx="${x}" cy="${-8+(i%2)*3}" rx="10" ry="14"/><path d="M${x-4} ${-10+(i%2)*3} h3 M${x+1} ${-10+(i%2)*3} h3" stroke="#A88E60"/>`).join('')}</g>`,
+  <g transform="translate(0 0) scale(.66 .8)">${[-44,-16,12,40].map((x,i)=>`<ellipse cx="${x}" cy="${-8+(i%2)*3}" rx="10" ry="14"/><path d="M${x-4} ${-10+(i%2)*3} h3 M${x+1} ${-10+(i%2)*3} h3" stroke="#A88E60"/>`).join('')}</g></g>`,
     'nd-cent': `<defs><linearGradient id="ndc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDDF3"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F8CFA2"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#ndc)"/>
  <rect x="62" y="8" width="76" height="12" fill="#1E1E1E"/>
@@ -1149,7 +1149,7 @@ window.PLATE_MOTIFS = (() => {
  <path d="M0 64 C40 54 70 62 110 58 C150 54 170 60 200 56 V100 H0 Z" fill="#8CCBA8"/>
  <path d="M0 78 C40 70 80 76 120 72 C150 70 180 74 200 72 V100 H0 Z" fill="#4E9A6A"/>
  <path d="M0 90 C60 84 140 88 200 86 V100 H0 Z" fill="#2E6A4A"/>
- <path d="M66 40 L108 38 L106 44 L64 46 Z" fill="#1A1A1A"/>`,
+ <path transform="translate(17 8) scale(.96 1)" d="M66 40 L108 38 L106 44 L64 46 Z" fill="#1A1A1A"/>`,
     'tn-sun': `<rect width="200" height="100" fill="#fff"/>
  <path d="M60 60 L140 58 L136 74 L56 76 Z" fill="#3EC8B8"/>
  <path d="M80 59 A20 20 0 0 1 120 58 Z" fill="#F5962A"/>
@@ -1178,7 +1178,7 @@ window.PLATE_MOTIFS = (() => {
  <g fill="#fff">${[...Array(19)].map((_, i) => { const a = i / 19 * Math.PI * 2; return `<circle cx="${30 + Math.cos(a) * 14}" cy="${54 + Math.sin(a) * 14}" r="1.2"/>`; }).join('')}</g>`,
     'il-lincoln': `<defs><linearGradient id="illn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#2E4FA8"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#illn)"/>
- <g opacity=".75"><path d="M88 86 C88 72 92 66 100 64 C108 66 112 72 112 86 Z" fill="#7E8EBE"/><ellipse cx="100" cy="52" rx="10" ry="13" fill="#C9D0E6"/><path d="M90 46 C90 34 110 34 110 46 C106 42 94 42 90 46 Z" fill="#5A6A9E"/><path d="M92 58 C94 68 106 68 108 58 C106 64 94 64 92 58 Z" fill="#5A6A9E"/></g>`,
+ <g opacity=".9" transform="translate(-20 -8) scale(1.2 1.1)"><path d="M88 86 C88 72 92 66 100 64 C108 66 112 72 112 86 Z" fill="#7E8EBE"/><ellipse cx="100" cy="52" rx="10" ry="13" fill="#C9D0E6"/><path d="M90 46 C90 34 110 34 110 46 C106 42 94 42 90 46 Z" fill="#5A6A9E"/><path d="M92 58 C94 68 106 68 108 58 C106 64 94 64 92 58 Z" fill="#5A6A9E"/><path d="M94 49 h4 M102 49 h4 M100 50 v5" stroke="#5A6A9E" stroke-width="1.3" fill="none"/></g>`,
     'il-1983': `<rect width="200" height="100" fill="#fff"/><rect width="200" height="22" fill="#A8D0F2"/><rect y="22" width="200" height="2" fill="#1F3FA8"/><rect y="26" width="200" height="1" fill="#1F3FA8"/>
  <path d="M66 100 V90 Q66 86 70 86 H130 Q134 86 134 90 V100" fill="none" stroke="#9AA3B0" stroke-width="1"/>`,
     'mi-pure': `<rect width="200" height="100" fill="#fff"/><path d="M0 76 C50 70 120 80 200 70 V100 H0 Z" fill="#1F55C8"/><path d="M0 78 C50 72 120 82 200 72" stroke="#7EB0F0" stroke-width="1.4" fill="none"/>`,
@@ -1203,8 +1203,8 @@ window.PLATE_MOTIFS = (() => {
     'mn-black': `<rect width="200" height="100" fill="#111"/><path d="M92 42 L104 42 L104 46 L108 50 L106 58 L108 64 L96 64 L96 52 L92 48 Z" fill="none" stroke="#fff" stroke-width="1.2"/>`,
     'ia-farm': `<defs><linearGradient id="iafm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FAEE8"/><stop offset=".4" stop-color="#fff"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#iafm)"/>
- <g fill="#fff" stroke="#D8DEE4" stroke-width=".8"><path d="M60 40 h14 v-10 h10 v14 h12 v-8 h10 v12 h20 V60 H60 Z"/></g>
- <g fill="none" stroke="#B5BCC4" stroke-width=".9"><path d="M140 80 V40 q8 -8 16 0 V80 M136 80 V56 h-10 v24 M100 80 V66 l10 -8 l10 8 V80 M20 80 h170 M40 80 l6 -8 h10 l6 8"/></g>`,
+ <g fill="#fff" stroke="#D8DEE4" stroke-width=".8"><path transform="translate(-44 0)" d="M60 40 h14 v-10 h10 v14 h12 v-8 h10 v12 h20 V60 H60 Z"/></g>
+ <g fill="none" stroke="#B5BCC4" stroke-width=".9"><path d="M20 80 h170"/><path transform="translate(-28 0)" d="M140 80 V40 q8 -8 16 0 V80 M136 80 V56 h-10 v24 M100 80 V66 l10 -8 l10 8 V80 M40 80 l6 -8 h10 l6 8"/></g>`,
     'ia-sky': `<rect width="200" height="100" fill="#fff"/><rect width="200" height="24" fill="#2E9AC8"/>
  <path d="M0 24 V16 h6 v-6 h4 v10 h6 v-14 h5 v14 h8 v-4 h6 v8 h6 V24 Z M150 24 V14 h8 v-6 h4 v6 h8 v10 Z" fill="#fff"/><path d="M178 6 V24 M178 6 l-6 -3 M178 6 l6 -3 M178 6 v-6" stroke="#fff" stroke-width="1.2"/>
  <rect y="76" width="200" height="24" fill="#A8C84A"/><g stroke="#7AA03A" stroke-width="1">${[...Array(60)].map((_, i) => `<path d="M${i * 3.4} 78 l${(i % 3) - 1} -${6 + (i * 7) % 8}"/>`).join('')}</g>`,
@@ -1212,11 +1212,11 @@ window.PLATE_MOTIFS = (() => {
     'mo-seal': `<rect width="200" height="100" fill="#fff"/>
  <g fill="none" stroke="#C8202A" stroke-width="1"><path d="M0 8 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path d="M0 11 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#1F3FA8"/></g>
  <g fill="none" stroke="#1F3FA8" stroke-width="1"><path d="M0 90 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path d="M0 93 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#C8202A"/></g>
- <circle cx="100" cy="54" r="28" fill="none" stroke="#DCE0E6" stroke-width="2"/><circle cx="100" cy="54" r="21" fill="none" stroke="#DCE0E6" stroke-width="1"/>`,
+ <circle cx="100" cy="54" r="28" fill="none" stroke="#DCE0E6" stroke-width="2"/><circle cx="100" cy="54" r="21" fill="none" stroke="#DCE0E6" stroke-width="1"/><path d="M90 46 h20 v10 q0 8 -10 12 q-10 -4 -10 -12 Z M90 54 h20 M100 46 v8" fill="none" stroke="#C3CAD4" stroke-width="1.4"/><g fill="#C3CAD4"><circle cx="93" cy="41" r="1.2"/><circle cx="100" cy="39" r="1.2"/><circle cx="107" cy="41" r="1.2"/></g>`,
     'mo-bird': `<defs><linearGradient id="mobd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#7EC0EC"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#mobd)"/>
  <path d="M70 28 H118 L120 40 L126 46 L128 62 L134 70 L130 80 L110 80 L108 86 L76 84 Z" fill="none" stroke="#1F3FA8" stroke-width="1.2"/>
- <path d="M88 82 C88 76 92 72 98 72 L102 70 L104 74 L108 76 L102 78 C100 82 96 84 92 84 Z" fill="#2F64C8"/><path d="M94 78 q4 4 8 0" fill="#E8922A"/>`,
+ <g transform="translate(-2 -14)"><path d="M88 82 C88 76 92 72 98 72 L102 70 L104 74 L108 76 L102 78 C100 82 96 84 92 84 Z" fill="#2F64C8"/><path d="M94 78 q4 4 8 0" fill="#E8922A"/></g>`,
     'mo-1998': `<defs><linearGradient id="mo98" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff"/><stop offset=".85" stop-color="#B5D6EE"/><stop offset=".86" stop-color="#2E8A4A"/><stop offset="1" stop-color="#1E6A3A"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#mo98)"/><path d="M68 22 q8 -3 16 0 t16 0 t16 0 t16 0" stroke="#1F3FA8" stroke-width="1.4" fill="none"/>`,
     'ar-std': `<rect width="200" height="100" fill="#fff"/><path d="M100 44 L108 52 L100 64 L92 52 Z" fill="#E2EEF6" stroke="#9AB4CC" stroke-width="1"/><path d="M92 52 H108 M96 48 L100 64 L104 48" stroke="#9AB4CC" stroke-width=".6" fill="none"/>`,
@@ -1242,7 +1242,7 @@ window.PLATE_MOTIFS = (() => {
     'tx-old': `<rect width="200" height="100" fill="#fff"/><path d="M0 0 H200 V20 C140 26 60 26 0 20 Z" fill="#1F2F8A"/><circle cx="184" cy="10" r="4" fill="#fff"/><circle cx="186" cy="9" r="4" fill="#1F2F8A"/>
  <path d="M8 10 h20 l6 3 l-6 3 h-20 Z" fill="#fff"/><rect y="88" width="200" height="12" fill="#1F2F8A"/>
  <path d="M0 88 C40 84 60 86 100 84 C140 82 160 86 200 84 V88 Z" fill="#1F2F8A"/>
- <g fill="#1F2F8A"><path d="M130 84 l4 -10 h10 l2 -6 l3 6 l-2 10 Z"/><circle cx="138" cy="66" r="2"/></g><path d="M96 46 h4 v-4 h2 v4 h4 l-2 6 l-4 2 l-2 -2 Z" fill="#C8202A"/>`,
+ <g transform="translate(34 0)" fill="#1F2F8A"><path d="M130 84 l4 -10 h10 l2 -6 l3 6 l-2 10 Z"/><circle cx="138" cy="66" r="2"/></g><path d="M96 46 h4 v-4 h2 v4 h4 l-2 6 l-4 2 l-2 -2 Z" fill="#C8202A"/>`,
     'ok-bird': `<defs><linearGradient id="okbd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8F3FB"/><stop offset="1" stop-color="#9CCBEA"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#okbd)"/>
  <path d="M10 30 C40 20 70 26 96 44 L120 34 L150 30 L124 46 L200 60 L120 54 L130 100 H100 L104 60 C70 56 40 44 10 30 Z" fill="#fff"/>
@@ -1274,8 +1274,8 @@ window.PLATE_MOTIFS = (() => {
     'sd-rushmore': `<defs><linearGradient id="sdrm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FAEE8"/><stop offset=".45" stop-color="#E8F3FB"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#sdrm)"/>
  <path d="M0 100 V40 C10 30 20 32 30 40 C40 24 56 24 66 36 C76 22 92 24 100 36 C110 26 124 26 132 40 C146 34 160 40 170 52 C184 48 196 54 200 60 V100 Z" fill="#C9BFAE"/>
- <g fill="#A8A08E">${[20, 54, 92, 128].map((x) => `<ellipse cx="${x + 8}" cy="56" rx="10" ry="14"/>`).join('')}</g>
- <g fill="#8A8270">${[20, 54, 92, 128].map((x) => `<path d="M${x + 3} 52 h3 M${x + 10} 52 h3 M${x + 6} 62 h4"/><rect x="${x + 2}" y="51" width="4" height="2"/><rect x="${x + 10}" y="51" width="4" height="2"/>`).join('')}</g>`,
+ <g transform="translate(48.5 16) scale(.6 .7)"><g fill="#A8A08E">${[20, 54, 92, 128].map((x) => `<ellipse cx="${x + 8}" cy="56" rx="10" ry="14"/>`).join('')}</g>
+ <g fill="#8A8270">${[20, 54, 92, 128].map((x) => `<path d="M${x + 3} 52 h3 M${x + 10} 52 h3 M${x + 6} 62 h4"/><rect x="${x + 2}" y="51" width="4" height="2"/><rect x="${x + 10}" y="51" width="4" height="2"/>`).join('')}</g></g>`,
     'nd-bison': `<defs><linearGradient id="ndbs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EB8EA"/><stop offset=".5" stop-color="#F6E6C8"/><stop offset=".7" stop-color="#F0A64A"/><stop offset=".8" stop-color="#6A5A4A"/><stop offset="1" stop-color="#3A2E24"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#ndbs)"/>
  <path d="M146 84 C146 72 154 66 164 66 C168 60 176 58 182 62 C188 64 190 70 190 74 L194 76 L190 82 V90 H184 L182 84 H162 L160 90 H154 V84 Z" fill="#2A2018"/>`,
@@ -1285,8 +1285,8 @@ window.PLATE_MOTIFS = (() => {
     'mt-std': `<rect width="200" height="100" fill="#1B1F6E"/><rect x="3" y="3" width="194" height="94" rx="4" fill="none" stroke="#fff" stroke-width="1.4"/>
  <path d="M8 18 H60 L64 26 L70 30 L66 40 L74 50 L80 60 L90 66 L100 64 L104 72 L190 72 L190 90 L8 90 Z" fill="none" stroke="#fff" stroke-width="1.8"/>`,
     'wy-bison': `<rect width="200" height="100" fill="#fff"/><rect x="4" y="4" width="192" height="92" rx="5" fill="#1F2A5A" stroke="#C8202A" stroke-width="3"/><rect x="4" y="4" width="192" height="20" fill="#fff"/>
- <path d="M50 80 C50 56 70 40 100 40 C116 34 136 34 148 44 C158 50 162 62 160 72 L156 80 V92 H146 L144 80 H74 L72 92 H62 L60 80 Z" fill="#9AA3B0"/>
- <path d="M70 52 L78 46 L84 52 L80 60 L86 66 L80 72 L72 66 L66 70 L64 62 Z" fill="#fff"/>`,
+ <g transform="translate(31 18) scale(.65)"><path d="M50 80 C50 56 70 40 100 40 C116 34 136 34 148 44 C158 50 162 62 160 72 L156 80 V92 H146 L144 80 H74 L72 92 H62 L60 80 Z" fill="#9AA3B0"/>
+ <path d="M70 52 L78 46 L84 52 L80 60 L86 66 L80 72 L72 66 L66 70 L64 62 Z" fill="#fff"/></g>`,
     'co-green': `<rect width="200" height="100" fill="#fff"/>
  <path d="M0 26 L14 14 L24 20 L40 6 L56 18 L70 10 L84 20 L100 4 L116 18 L132 8 L150 20 L166 10 L182 18 L200 8 V30 H0 Z" fill="#1E6A3A"/>
  <path d="M34 10 l6 -4 l6 6 M94 10 l6 -6 l6 6 M126 12 l6 -4 l6 6" stroke="#fff" stroke-width="1.6" fill="none"/>`,
@@ -1316,7 +1316,7 @@ window.PLATE_MOTIFS = (() => {
     'ut-ski': `<defs><linearGradient id="utsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B5622A"/><stop offset=".22" stop-color="#C87A3A"/><stop offset=".23" stop-color="#fff"/><stop offset="1" stop-color="#DCEEFA"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#utsk)"/>
  <path d="M0 60 C40 50 70 62 110 56 C150 50 180 58 200 54" stroke="#BFD8EE" stroke-width="10" fill="none" opacity=".7"/>
- <g fill="#9CC8E8"><circle cx="118" cy="44" r="4"/><path d="M114 48 L106 62 L114 66 L118 78 L122 76 L120 64 L126 58 L120 48 Z"/></g><path d="M96 82 L136 74 M100 72 L92 56 M130 62 L140 72" stroke="#7AA8D0" stroke-width="1.4"/>`,
+ <g transform="translate(-14 0)"><g fill="#9CC8E8"><circle cx="118" cy="44" r="4"/><path d="M114 48 L106 62 L114 66 L118 78 L122 76 L120 64 L126 58 L120 48 Z"/></g><path d="M96 82 L136 74 M100 72 L92 56 M130 62 L140 72" stroke="#7AA8D0" stroke-width="1.4"/></g>`,
     'nv-mtn': `<rect width="200" height="100" fill="#BCC6D0"/>
  <path d="M0 100 V76 L20 66 L36 72 L56 60 L76 72 L100 62 L120 74 L140 60 L162 70 L182 58 L200 66 V100 Z" fill="#D9A25A"/>
  <path d="M20 66 L28 70 L36 72 M56 60 L64 66 M140 60 L148 66 M182 58 L188 62" stroke="#fff" stroke-width="3" fill="none"/>
@@ -1347,11 +1347,11 @@ window.PLATE_MOTIFS = (() => {
  <g transform="translate(64 26)" stroke="#4A3A2A" stroke-width="1.2"><path d="M8 34 C4 14 10 2 36 2 C62 2 68 14 64 34 Z" fill="#fff"/><path d="M20 4 V34 M36 2 V34 M52 4 V34" fill="none"/><rect x="4" y="34" width="64" height="5" fill="#8A6A3A"/><circle cx="14" cy="44" r="8" fill="none" stroke-width="2"/><circle cx="58" cy="44" r="8" fill="none" stroke-width="2"/><path d="M-16 38 H4"/></g>`,
     'or-salmon': `<rect width="200" height="100" fill="#fff"/><rect width="200" height="22" fill="#2EB8C8"/><rect y="80" width="200" height="20" fill="#2EB8C8"/>
  <defs><linearGradient id="orsm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2EB8C8"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect y="22" width="200" height="10" fill="url(#orsm)"/>
- <path d="M50 54 C70 40 110 38 140 46 L160 36 L156 54 L162 70 L140 60 C110 68 76 68 50 54 Z" fill="#E8D8D8" stroke="#B5A0A0" stroke-width=".8"/><path d="M60 54 C90 60 120 58 140 54" stroke="#E89AA0" stroke-width="3" fill="none"/><circle cx="60" cy="50" r="1.4" fill="#333"/>`,
+ <g transform="translate(26.5 16) scale(.7)"><path d="M50 54 C70 40 110 38 140 46 L160 36 L156 54 L162 70 L140 60 C110 68 76 68 50 54 Z" fill="#E8D8D8" stroke="#B5A0A0" stroke-width=".8"/><path d="M60 54 C90 60 120 58 140 54" stroke="#E89AA0" stroke-width="3" fill="none"/><circle cx="60" cy="50" r="1.4" fill="#333"/></g>`,
     'ca-std': `<rect width="200" height="100" fill="#fff"/>`,
     'ca-whale': `<defs><linearGradient id="cawh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8F3FB"/><stop offset=".4" stop-color="#7EB8EA"/><stop offset="1" stop-color="#2E6FC8"/></linearGradient></defs>
  <rect width="200" height="100" fill="url(#cawh)"/>
- <path d="M30 40 C50 36 70 44 84 56 C88 70 96 86 100 100 H120 C116 86 112 70 116 56 C130 44 150 36 170 40 C160 46 140 46 124 54 C114 46 86 46 76 54 C60 46 40 46 30 40 Z" fill="#3E7FC8"/>`,
+ <path d="M95 72 L98 100 H116 L112 72 Z" fill="#3E7FC8"/><path transform="translate(47 16) scale(.53 .62)" d="M30 40 C50 36 70 44 84 56 C88 70 96 86 100 100 H120 C116 86 112 70 116 56 C130 44 150 36 170 40 C160 46 140 46 124 54 C114 46 86 46 76 54 C60 46 40 46 30 40 Z" fill="#3E7FC8"/>`,
     'ca-black': `<rect width="200" height="100" fill="#111"/><rect x="4" y="4" width="192" height="92" rx="4" fill="none" stroke="#333" stroke-width="1"/>`,
     'ak-yellow': `<rect width="200" height="100" fill="#E2C81E"/><rect x="4" y="4" width="192" height="92" rx="4" fill="none" stroke="#1F2F8A" stroke-width="2"/>`,
     'ak-bear': `<defs><radialGradient id="akbr" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#F7A04A"/><stop offset=".5" stop-color="#FBE0C0"/><stop offset="1" stop-color="#BFE0F6"/></radialGradient></defs>
