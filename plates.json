@@ -347,6 +347,76 @@
      }
     },
     {
+     "id": "ma-pats",
+     "name": "Patriots",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "A white Massachusetts plate set up like the other team plates: a Patriots badge on the left, a stacked 'NE' before red numbers, and the Patriots Charitable Foundation along the bottom.",
+     "spot": "Look for the Patriots badge on the left and a tiny stacked NE.",
+     "art": {
+      "v": 2,
+      "bg": "linear-gradient(#F4F5F6,#E3E5E8)",
+      "scene": "ma-pats",
+      "shift": "right",
+      "month": {
+       "text": "FEB"
+      },
+      "corner": "dash",
+      "state": {
+       "text": "Massachusetts",
+       "style": "script",
+       "color": "#1F6FB8"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "prefix": "NE",
+       "color": "#C8202A",
+       "font": "tall",
+       "text": "HUDL"
+      },
+      "slogan": {
+       "text": "Patriots Charitable Foundation",
+       "style": "caps",
+       "color": "#0B2A5A"
+      }
+     }
+    },
+    {
+     "id": "ma-trout",
+     "name": "Fish & Wildlife",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "A white Massachusetts plate with blue fading in at the top and bottom, a brook trout leaping out of the water on the left, a stacked 'FW' before red numbers and 'Preserve the Trust' along the bottom. Money goes to brook trout streams.",
+     "spot": "Look for the jumping trout and splashes on the left, and a tiny stacked FW.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ma-trout",
+      "shift": "right",
+      "month": {
+       "text": "JUL"
+      },
+      "corner": "dash",
+      "state": {
+       "text": "Massachusetts",
+       "style": "script",
+       "color": "#5B2A86"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "prefix": "FW",
+       "color": "#C8202A",
+       "font": "tall",
+       "text": "FL0P"
+      },
+      "slogan": {
+       "text": "Preserve the Trust",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
      "id": "ma-ev",
      "name": "Electric Vehicle",
      "rarity": "uncommon",
@@ -564,6 +634,64 @@
      }
     },
     {
+     "id": "ct-purpleheart",
+     "name": "Combat Wounded",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "A Connecticut plate that fades from sky blue to white, with a Purple Heart medal on the right and COMBAT WOUNDED along the bottom. Only for Purple Heart recipients.",
+     "spot": "Look for the purple heart-shaped medal hanging on the right side.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ct-purpleheart",
+      "shift": "left",
+      "state": {
+       "text": "CONNECTICUT",
+       "style": "caps bold",
+       "color": "#16306E"
+      },
+      "serial": {
+       "pattern": "DLLLD",
+       "color": "#16306E",
+       "font": "tall sm"
+      },
+      "slogan": {
+       "text": "COMBAT WOUNDED",
+       "style": "caps",
+       "color": "#16306E"
+      }
+     }
+    },
+    {
+     "id": "ct-classic",
+     "name": "Classic Vehicle",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "A plain white Connecticut plate with navy letters, a tiny Connecticut shape at the top left and 'Classic Vehicle' along the bottom. For cars at least 20 years old.",
+     "spot": "Plain white with navy letters, a tiny state shape and 'Classic Vehicle'. Check old cars at car shows and ice cream stands.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ct-classic",
+      "state": {
+       "text": "CONNECTICUT",
+       "style": "caps bold",
+       "color": "#16306E"
+      },
+      "serial": {
+       "pattern": "DD·LLLL",
+       "color": "#16306E",
+       "font": "tall sm",
+       "text": "57·F1N5"
+      },
+      "slogan": {
+       "text": "Classic Vehicle",
+       "style": "serif",
+       "color": "#16306E"
+      }
+     }
+    },
+    {
      "id": "ct-pizza",
      "name": "The Pizza State",
      "years": "2025-now",
@@ -708,7 +836,12 @@
        "pattern": "LL LLL",
        "color": "#1E2F6E",
        "font": "tall sm",
-       "text": "CH0MP"
+       "text": "CH0MP",
+       "gap": {
+        "at": 2,
+        "x": 100,
+        "w": 82
+       }
       },
       "slogan": {
        "text": "Ocean State",
@@ -1206,7 +1339,11 @@
        "pattern": "DDDD",
        "color": "#111111",
        "font": "tall sm",
-       "text": "B3RRY"
+       "text": "B3RRY",
+       "lane": [
+        58,
+        164
+       ]
       },
       "slogan": {
        "text": "Support Local Agriculture",
@@ -1253,8 +1390,8 @@
      "name": "Red lobster",
      "years": "1987-1999",
      "rarity": "shiny",
-     "look": "The classic red lobster drawn right behind the numbers, 'MAINE' on top and 'VACATIONLAND' at the bottom. Nearly all retired.",
-     "spot": "A big red lobster right behind the numbers.",
+     "look": "The classic red lobster drawn right between the numbers, 'MAINE' on top and 'VACATIONLAND' at the bottom. Nearly all retired.",
+     "spot": "A big red lobster right between the numbers.",
      "art": {
       "v": 2,
       "bg": "#FFFFFF",
@@ -1268,7 +1405,12 @@
        "pattern": "DDD DDD",
        "color": "#1D2F5C",
        "font": "tall sm",
-       "text": "P1NCH"
+       "text": "P1NCH",
+       "gap": {
+        "at": 2,
+        "x": 100,
+        "w": 46
+       }
       },
       "slogan": {
        "text": "Vacationland",
@@ -1549,7 +1691,11 @@
        "pattern": "LLDDD",
        "color": "#111111",
        "font": "tall sm",
-       "text": "X1T14"
+       "text": "X1T14",
+       "lane": [
+        86,
+        192
+       ]
       },
       "slogan": {
        "text": "Liberty State Park",
@@ -1764,7 +1910,12 @@
        "pattern": "LLL-DDDD",
        "color": "#1B3F87",
        "font": "tall sm",
-       "text": "D0T-C0M"
+       "text": "D0TC0M",
+       "gap": {
+        "at": 3,
+        "x": 100,
+        "w": 22
+       }
       },
       "slogan": {
        "text": "www.state.pa.us",
@@ -1857,7 +2008,11 @@
        "pattern": "DDDD",
        "color": "#E9B93A",
        "font": "tall sm",
-       "text": "BLUH3N"
+       "text": "BLUH3N",
+       "lane": [
+        56,
+        190
+       ]
       },
       "slogan": {
        "text": "Delaware",
@@ -1981,7 +2136,11 @@
        "pattern": "DDDDDD",
        "color": "#111111",
        "font": "tall sm",
-       "text": "CR4BS"
+       "text": "CR4BS",
+       "lane": [
+        48,
+        192
+       ]
       },
       "slogan": {
        "text": "Protect the Chesapeake",
@@ -2011,7 +2170,12 @@
        "pattern": "DDD LLL",
        "color": "#1F3F7A",
        "font": "tall sm",
-       "text": "W4D3R"
+       "text": "W4D3R",
+       "gap": {
+        "at": 2,
+        "x": 100,
+        "w": 38
+       }
       },
       "slogan": {
        "text": "Treasure the Chesapeake",
@@ -2076,7 +2240,12 @@
        "pattern": "LL-DDDD",
        "color": "#1F3FA8",
        "font": "tall sm",
-       "text": "M3TR0"
+       "text": "M3TR0",
+       "gap": {
+        "at": 2,
+        "x": 100,
+        "w": 28
+       }
       },
       "slogan": {
        "text": "Washington, D.C.",
@@ -2448,7 +2617,11 @@
        "pattern": "LLL DDDD",
        "color": "#1F2A44",
        "font": "tall sm",
-       "text": "M1LE469"
+       "text": "M1LE469",
+       "lane": [
+        66,
+        190
+       ]
       },
       "slogan": {
        "text": "NORTH CAROLINA",
@@ -2463,7 +2636,7 @@
      "name": "Red-letter First in Flight",
      "rarity": "shiny",
      "specialty": false,
-     "look": "The First in Flight plate with a pale blue Wright Flyer behind RED letters. Only made from 2007 to 2009, then switched to blue because people said red was hard to read.",
+     "look": "The First in Flight plate with a pale blue Wright Flyer between RED letters. Only made from 2007 to 2009, then switched to blue because people said red was hard to read.",
      "spot": "Same as a normal NC plate, but the letters are red instead of blue.",
      "art": {
       "v": 2,
@@ -2478,7 +2651,12 @@
        "pattern": "LLL-DDDD",
        "color": "#C8202A",
        "font": "tall sm",
-       "text": "K1TTYHK"
+       "text": "K1TTYHK",
+       "gap": {
+        "at": 3,
+        "x": 100,
+        "w": 74
+       }
       },
       "slogan": {
        "text": "FIRST IN FLIGHT",
@@ -2499,7 +2677,7 @@
      "name": "Where the Revolutionary War Was Won",
      "rarity": "common",
      "years": "2026-now",
-     "look": "White plate with a red, white and blue poster-style picture on the left of Sgt. Jasper raising the blue Moultrie flag (white crescent, LIBERTY across it), 'Where the Revolutionary War Was Won' over a red line at the top, and big black numbers. New standard plate since January 2026 for SC's 250th.",
+     "look": "White plate with a red, white and blue poster-style picture of Sgt. Jasper raising the blue Moultrie flag (white crescent, LIBERTY across it) on the left, 'Where the Revolutionary War Was Won' over a red line at the top, and big black numbers. New standard plate since January 2026 for SC's 250th.",
      "spot": "A blue flag with a white crescent on the left and a red line under the words at the top.",
      "art": {
       "v": 2,
@@ -2544,7 +2722,12 @@
        "pattern": "LLL DDD",
        "color": "#1F3A6E",
        "font": "tall sm",
-       "text": "B01L3D"
+       "text": "B01L3D",
+       "gap": {
+        "at": 3,
+        "x": 101,
+        "w": 30
+       }
       },
       "slogan": {
        "text": "Travel2SC.com",
@@ -2573,7 +2756,12 @@
        "pattern": "LLL DDD",
        "color": "#1B2E6B",
        "font": "tall sm",
-       "text": "MYR BCH"
+       "text": "MYRBCH",
+       "gap": {
+        "at": 3,
+        "x": 101,
+        "w": 26
+       }
       },
       "slogan": {
        "text": "SOUTH CAROLINA",
@@ -2584,7 +2772,7 @@
     },
     {
      "id": "sc-smiling",
-     "name": "Smiling Faces, Beautiful Places",
+     "name": "Smiling Faces. Beautiful Places.",
      "rarity": "shiny",
      "years": "1998-2008",
      "look": "Blue sky at top and bottom with a green palmetto tree in the middle and 'Smiling Faces. Beautiful Places.' in script.",
@@ -2602,7 +2790,12 @@
        "pattern": "LLL DDD",
        "color": "#1F3A6E",
        "font": "tall sm",
-       "text": "Y4LL"
+       "text": "Y4LL",
+       "gap": {
+        "at": 2,
+        "x": 101,
+        "w": 28
+       }
       },
       "slogan": {
        "text": "South Carolina",
@@ -2681,7 +2874,7 @@
      "name": "Peach",
      "rarity": "common",
      "years": "2012-2023",
-     "look": "Plain white with 'GEORGIA' on top and a single orange peach behind the numbers.",
+     "look": "Plain white with 'GEORGIA' on top and a single orange peach between the numbers.",
      "spot": "White with one peach in the middle.",
      "art": {
       "v": 2,
@@ -2696,7 +2889,12 @@
        "pattern": "LLL DDDD",
        "color": "#111111",
        "font": "tall sm",
-       "text": "SW33T"
+       "text": "SW33T",
+       "gap": {
+        "at": 2,
+        "x": 101,
+        "w": 38
+       }
       },
       "slogan": {
        "text": "",
@@ -2755,7 +2953,12 @@
        "pattern": "LLL DDDD",
        "color": "#111111",
        "font": "tall sm",
-       "text": "H0TL4NT"
+       "text": "H0TL4NT",
+       "gap": {
+        "at": 3,
+        "x": 100,
+        "w": 40
+       }
       },
       "slogan": {
        "text": "",
@@ -2784,7 +2987,12 @@
        "pattern": "LLL DDDD",
        "color": "#1E1E1E",
        "font": "tall",
-       "text": "P3C4N"
+       "text": "P3C4N",
+       "gap": {
+        "at": 2,
+        "x": 100,
+        "w": 42
+       }
       },
       "slogan": {
        "text": "...on my mind",
@@ -2819,7 +3027,12 @@
        "pattern": "LLL DLL",
        "color": "#2E6A4A",
        "font": "tall sm",
-       "text": "M4N 1C"
+       "text": "M4N1C",
+       "gap": {
+        "at": 3,
+        "x": 99,
+        "w": 52
+       }
       },
       "slogan": {
        "text": "Sunshine State",
@@ -2848,7 +3061,12 @@
        "pattern": "DDDDDD",
        "color": "#111111",
        "font": "tall sm",
-       "text": "SL0W"
+       "text": "SL0W",
+       "gap": {
+        "at": 2,
+        "x": 106,
+        "w": 94
+       }
       },
       "slogan": {
        "text": "Save the Manatee",
@@ -2877,7 +3095,11 @@
        "pattern": "DDDDDD",
        "color": "#FFFFFF",
        "font": "tall sm",
-       "text": "P0UNC3"
+       "text": "P0UNC3",
+       "lane": [
+        68,
+        192
+       ]
       },
       "slogan": {
        "text": "Protect the Panther",
@@ -3004,7 +3226,12 @@
        "pattern": "DLLDDDD",
        "color": "#111111",
        "font": "tall sm",
-       "text": "R0LLT1D"
+       "text": "R0LLT1D",
+       "gap": {
+        "at": 4,
+        "x": 104,
+        "w": 24
+       }
       },
       "slogan": {
        "text": "alabama.travel",
@@ -3097,7 +3324,12 @@
        "pattern": "LLL DDDD",
        "color": "#1D2F5C",
        "font": "tall sm",
-       "text": "BLU3S"
+       "text": "BLU3S",
+       "gap": {
+        "at": 2,
+        "x": 100,
+        "w": 38
+       }
       },
       "slogan": {
        "text": "",
@@ -3222,7 +3454,12 @@
        "pattern": "LLL-DDD",
        "color": "#1D2F5C",
        "font": "tall sm",
-       "text": "H0TCH1K"
+       "text": "H0TCH1K",
+       "gap": {
+        "at": 3,
+        "x": 100,
+        "w": 40
+       }
       },
       "slogan": {
        "text": "tnvacation.com",
@@ -3251,7 +3488,12 @@
        "pattern": "DDD LLL",
        "color": "#1F3FA8",
        "font": "tall sm",
-       "text": "Y33H4W"
+       "text": "Y33H4W",
+       "gap": {
+        "at": 3,
+        "x": 99,
+        "w": 66
+       }
       },
       "slogan": {
        "text": "Volunteer State",
@@ -3280,7 +3522,12 @@
        "pattern": "DDD LLL",
        "color": "#1F3FA8",
        "font": "tall sm",
-       "text": "1796"
+       "text": "1796",
+       "gap": {
+        "at": 2,
+        "x": 100,
+        "w": 26
+       }
       },
       "slogan": {
        "text": "Volunteer State",
@@ -3345,7 +3592,12 @@
        "pattern": "DDD LLL",
        "color": "#1F3F8A",
        "font": "tall sm",
-       "text": "D3RBY"
+       "text": "D3RBY",
+       "gap": {
+        "at": 2,
+        "x": 99,
+        "w": 36
+       }
       },
       "slogan": {
        "text": "Unbridled Spirit",
@@ -3388,7 +3640,7 @@
      "name": "Smiling sun",
      "rarity": "shiny",
      "specialty": false,
-     "look": "A big yellow sun with a red smile on the left, a blue-to-pink sky over green hills, 'Kentucky' on top and \"It's that friendly.\" along the bottom. Only made 2003 to 2005.",
+     "look": "A big yellow sun with a red smile on the left, a blue-to-pink sky over green hills, 'Kentucky' on top and \"It's that friendly.\" along the bottom. Only made from 2003 to 2005.",
      "spot": "Look for the grinning sun on the left. You can't miss it.",
      "art": {
       "v": 2,
@@ -3424,7 +3676,7 @@
      "id": "ar-std",
      "name": "The Natural State",
      "rarity": "common",
-     "look": "White plate with 'Arkansas' on top, a faint diamond in the middle (from Crater of Diamonds State Park) and 'The Natural State' at the bottom. Drawn from memory.",
+     "look": "White plate with 'Arkansas' on top, a faint diamond in the middle (from Crater of Diamonds State Park) and 'The Natural State' at the bottom.",
      "spot": "White with a tiny diamond in the middle.",
      "art": {
       "v": 2,
@@ -3439,7 +3691,12 @@
        "pattern": "LLL DDD",
        "color": "#1F2F8A",
        "font": "tall sm",
-       "text": "W00 P1G"
+       "text": "W00P1G",
+       "gap": {
+        "at": 3,
+        "x": 100,
+        "w": 22
+       }
       },
       "slogan": {
        "text": "The Natural State",
@@ -3562,7 +3819,11 @@
        "pattern": "DDD LLL",
        "color": "#1F2F8A",
        "font": "tall sm",
-       "text": "B30UX"
+       "text": "B30UX",
+       "lane": [
+        8,
+        134
+       ]
       },
       "slogan": {
        "text": "Sportsman's Paradise",
@@ -3659,7 +3920,12 @@
        "pattern": "LLL DDDD",
        "color": "#1D2F5C",
        "font": "tall sm",
-       "text": "0H 10"
+       "text": "0H10",
+       "gap": {
+        "at": 2,
+        "x": 100,
+        "w": 44
+       }
       },
       "slogan": {
        "text": "Birthplace of Aviation",
@@ -3717,7 +3983,12 @@
        "pattern": "LLL DDDD",
        "color": "#1F3FA8",
        "font": "tall sm",
-       "text": "W4TCH"
+       "text": "W4TCH",
+       "gap": {
+        "at": 2,
+        "x": 92,
+        "w": 48
+       }
       },
       "slogan": {
        "text": "Birthplace of Aviation",
@@ -3746,7 +4017,12 @@
        "pattern": "LLL DDDD",
        "color": "#1F3FA8",
        "font": "tall sm",
-       "text": "SKYL1N3"
+       "text": "SKYL1N3",
+       "gap": {
+        "at": 3,
+        "x": 100,
+        "w": 44
+       }
       },
       "slogan": {
        "text": "Birthplace of Aviation",
@@ -3761,7 +4037,7 @@
      "rarity": "rare",
      "years": "2003-2004",
      "look": "Red top band reading '1803 Ohio Bicentennial 2003', the swooshy bicentennial 'Ohio' mark at left, and a blue band reading 'BIRTHPLACE OF AVIATION'.",
-     "spot": "A red-white-blue plate with 1803 and 2003 on top.",
+     "spot": "A red, white and blue plate with 1803 and 2003 on top.",
      "art": {
       "v": 2,
       "bg": "#FFFFFF",
@@ -3805,7 +4081,12 @@
        "pattern": "LLL DDD",
        "color": "#1F3FA8",
        "font": "tall sm",
-       "text": "CDR PT"
+       "text": "CDRPT",
+       "gap": {
+        "at": 3,
+        "x": 101,
+        "w": 24
+       }
       },
       "slogan": {
        "text": "the heart of it all!",
@@ -4011,22 +4292,27 @@
      "name": "Land of Lincoln",
      "rarity": "uncommon",
      "years": "2001-2017",
-     "look": "White fading to blue at the bottom, 'Illinois' in blue script and a soft blue portrait of Abraham Lincoln behind the numbers.",
-     "spot": "Lincoln's face behind the numbers.",
+     "look": "White fading to blue at the bottom, 'Illinois' in blue script and a soft blue portrait of Abraham Lincoln between the numbers.",
+     "spot": "Lincoln's face between the numbers.",
      "art": {
       "v": 2,
       "bg": "#FFFFFF",
       "scene": "il-lincoln",
       "state": {
        "text": "Illinois",
-       "style": "script",
+       "style": "cursive",
        "color": "#1F3FA8"
       },
       "serial": {
        "pattern": "LL DDDDD",
        "color": "#C8202A",
        "font": "tall sm",
-       "text": "W1NDY"
+       "text": "W1NDY",
+       "gap": {
+        "at": 2,
+        "x": 100,
+        "w": 36
+       }
       },
       "slogan": {
        "text": "Land of Lincoln",
@@ -4040,7 +4326,7 @@
      "name": "Land of Lincoln (blue)",
      "rarity": "shiny",
      "years": "1983-2001",
-     "look": "White plate with a light blue band on top, blue italic 'Illinois' and 'Land of Lincoln'. Red-white-blue classic from the 80s and 90s.",
+     "look": "White plate with a light blue band on top, blue italic 'Illinois' and 'Land of Lincoln'. A red, white and blue classic from the 80s and 90s.",
      "spot": "A light blue strip across the top.",
      "art": {
       "v": 2,
@@ -4149,7 +4435,11 @@
        "pattern": "LLL DDDD",
        "color": "#111111",
        "font": "tall sm",
-       "text": "F00DG3"
+       "text": "F00DG3",
+       "lane": [
+        53,
+        147
+       ]
       },
       "slogan": {
        "text": "The Mackinac Bridge",
@@ -4306,7 +4596,12 @@
        "pattern": "LLL-DDD",
        "color": "#1F3F8A",
        "font": "tall sm",
-       "text": "UFF DA"
+       "text": "UFFDA",
+       "gap": {
+        "at": 3,
+        "x": 94,
+        "w": 34
+       }
       },
       "slogan": {
        "text": "10,000 lakes",
@@ -4335,7 +4630,12 @@
        "pattern": "LLL-DDD",
        "color": "#FFFFFF",
        "font": "tall sm",
-       "text": "H0TD1SH"
+       "text": "H0TD1SH",
+       "gap": {
+        "at": 3,
+        "x": 100,
+        "w": 24
+       }
       },
       "slogan": {
        "text": "10,000 lakes",
@@ -4364,7 +4664,11 @@
        "pattern": "DDDDD",
        "color": "#111111",
        "font": "tall sm",
-       "text": "L00N3Y"
+       "text": "L00N3Y",
+       "lane": [
+        80,
+        192
+       ]
       },
       "slogan": {
        "text": "Critical Habitat",
@@ -4460,7 +4764,12 @@
        "pattern": "LLL DDD",
        "color": "#111111",
        "font": "tall sm",
-       "text": "F13LD"
+       "text": "F13LD",
+       "gap": {
+        "at": 2,
+        "x": 100,
+        "w": 62
+       }
       },
       "slogan": {
        "text": "",
@@ -4555,7 +4864,12 @@
        "pattern": "LLD LLD",
        "color": "#111111",
        "font": "tall sm",
-       "text": "SH0W M3"
+       "text": "SH0WM3",
+       "gap": {
+        "at": 4,
+        "x": 100,
+        "w": 56
+       }
       },
       "slogan": {
        "text": "Show-Me State",
@@ -4584,7 +4898,12 @@
        "pattern": "LLD LLD",
        "color": "#1F2F8A",
        "font": "tall sm",
-       "text": "T04ST"
+       "text": "T04ST",
+       "gap": {
+        "at": 3,
+        "x": 102,
+        "w": 70
+       }
       },
       "slogan": {
        "text": "Show-Me State",
@@ -4678,7 +4997,11 @@
        "pattern": "DDD LLL",
        "color": "#1F2F6A",
        "font": "tall sm",
-       "text": "TOTO"
+       "text": "TOTO",
+       "lane": [
+        8,
+        100
+       ]
       },
       "slogan": {
        "text": "",
@@ -4707,7 +5030,12 @@
        "pattern": "DDD LLL",
        "color": "#1F2F6A",
        "font": "tall sm",
-       "text": "WH34T"
+       "text": "WH34T",
+       "gap": {
+        "at": 2,
+        "x": 100,
+        "w": 40
+       }
       },
       "slogan": {
        "text": "",
@@ -4721,7 +5049,7 @@
      "name": "Wheat stalk",
      "rarity": "shiny",
      "specialty": false,
-     "look": "A sky-blue to white to pale yellow fade with one tall golden wheat stalk right behind the numbers and blue 'KANSAS' on top. The late-90s plate.",
+     "look": "A sky-blue to white to pale yellow fade with one tall golden wheat stalk right between the numbers and blue 'KANSAS' on top. The late-90s plate.",
      "spot": "Look for a single wheat stalk standing up the middle.",
      "art": {
       "v": 2,
@@ -4736,7 +5064,12 @@
        "pattern": "LLL DDD",
        "color": "#1D2F7A",
        "font": "tall",
-       "text": "FL4T"
+       "text": "FL4T",
+       "gap": {
+        "at": 2,
+        "x": 100,
+        "w": 26
+       }
       },
       "slogan": {
        "text": " ",
@@ -4758,7 +5091,7 @@
      "rarity": "common",
      "years": "2017-now",
      "look": "White plate with a navy band on top and gold 'NEBRASKA', a gray statue of the Sower in the middle and '1867 · 2017' at the bottom.",
-     "spot": "A gray statue of a man sowing seeds behind the numbers.",
+     "spot": "A gray statue of a man sowing seeds between the numbers.",
      "art": {
       "v": 2,
       "bg": "#FFFFFF",
@@ -4772,7 +5105,12 @@
        "pattern": "DD-LDDD",
        "color": "#111111",
        "font": "tall sm",
-       "text": "HUSK3R"
+       "text": "HUSK3R",
+       "gap": {
+        "at": 3,
+        "x": 100,
+        "w": 24
+       }
       },
       "slogan": {
        "text": "1867 · 2017",
@@ -4866,7 +5204,12 @@
        "pattern": "DLL DDD",
        "color": "#1F2F6A",
        "font": "tall sm",
-       "text": "4 F4C3S"
+       "text": "4F4C3S",
+       "gap": {
+        "at": 3,
+        "x": 100,
+        "w": 78
+       }
       },
       "slogan": {
        "text": "Great Faces. Great Places.",
@@ -4896,7 +5239,12 @@
        "pattern": "DLL DDD",
        "color": "#1F2F6A",
        "font": "tall sm",
-       "text": "W4LLDRG"
+       "text": "W4LLDRG",
+       "gap": {
+        "at": 3,
+        "x": 103,
+        "w": 72
+       }
       },
       "slogan": {
        "text": "Great Faces. Great Places.",
@@ -4925,7 +5273,12 @@
        "pattern": "DL LDDD",
        "color": "#1D2F6B",
        "font": "tall sm",
-       "text": "B4DL4ND"
+       "text": "B4DL4ND",
+       "gap": {
+        "at": 3,
+        "x": 98,
+        "w": 74
+       }
       },
       "slogan": {
        "text": "Great Faces. Great Places.",
@@ -4961,7 +5314,11 @@
        "pattern": "LLL DDD",
        "color": "#111111",
        "font": "tall sm",
-       "text": "Y3AH"
+       "text": "Y3AH",
+       "lane": [
+        8,
+        142
+       ]
       },
       "slogan": {
        "text": "Peace Garden State",
@@ -4990,7 +5347,11 @@
        "pattern": "DDD LLL",
        "color": "#1F2F6A",
        "font": "tall sm",
-       "text": "UFFDA"
+       "text": "N0DAK",
+       "lane": [
+        48,
+        192
+       ]
       },
       "slogan": {
        "text": "North Dakota",
@@ -5004,7 +5365,7 @@
      "name": "Centennial",
      "rarity": "shiny",
      "specialty": false,
-     "look": "A light blue to white to orange fade with a short black bar reading 'CENTENNIAL' on top and a long black bar reading '1889 NORTH DAKOTA 1989' under the numbers. Made 1989 to 1992.",
+     "look": "A light blue to white to orange fade with a short black bar reading 'CENTENNIAL' on top and a long black bar reading '1889 NORTH DAKOTA 1989' under the numbers. Made from 1989 to 1992.",
      "spot": "Look for the two black bars above and below the numbers.",
      "art": {
       "v": 2,
@@ -5055,7 +5416,12 @@
        "pattern": "LLL-DDDD",
        "color": "#111111",
        "font": "tall sm",
-       "text": "DNTM3SS"
+       "text": "DNTM3SS",
+       "gap": {
+        "at": 3,
+        "x": 101,
+        "w": 18
+       }
       },
       "slogan": {
        "text": "The Lone Star State",
@@ -5098,7 +5464,7 @@
      "name": "Space shuttle and cowboy",
      "rarity": "shiny",
      "years": "2000-2009",
-     "look": "White with a navy sky band showing a space shuttle and the moon, red 'TEXAS', a small red Texas, and a cowboy on horseback and oil derrick along the navy bottom.",
+     "look": "White with a navy sky band showing a space shuttle and the moon, red 'TEXAS', a small red Texas, and a cowboy on horseback and an oil derrick along the navy bottom.",
      "spot": "A shuttle in the top corner and a cowboy at the bottom.",
      "art": {
       "v": 2,
@@ -5113,7 +5479,12 @@
        "pattern": "LLL-DDD",
        "color": "#1F2F8A",
        "font": "tall sm",
-       "text": "H0WDY"
+       "text": "H0WDY",
+       "gap": {
+        "at": 3,
+        "x": 101,
+        "w": 18
+       }
       },
       "slogan": {
        "text": "The Lone Star State",
@@ -5179,7 +5550,12 @@
        "pattern": "LLL-DDD",
        "color": "#111111",
        "font": "tall sm",
-       "text": "S00N3R"
+       "text": "S00N3R",
+       "gap": {
+        "at": 3,
+        "x": 105,
+        "w": 26
+       }
       },
       "slogan": {
        "text": "travelok.com",
@@ -5238,7 +5614,11 @@
        "pattern": "DDDDD",
        "color": "#1F2F8A",
        "font": "tall sm",
-       "text": "B1S0N"
+       "text": "B1S0N",
+       "lane": [
+        8,
+        106
+       ]
       },
       "slogan": {
        "text": "Environmental Quality",
@@ -5268,7 +5648,12 @@
        "pattern": "LLL-DDD",
        "color": "#1D2F7A",
        "font": "tall sm",
-       "text": "TW1ST3R"
+       "text": "TW1ST3R",
+       "gap": {
+        "at": 3,
+        "x": 100,
+        "w": 48
+       }
       },
       "slogan": {
        "text": "NATIVE AMERICA",
@@ -5429,7 +5814,12 @@
        "pattern": "LLL-DDDD",
        "color": "#FFFFFF",
        "font": "tall sm",
-       "text": "SAGU4R0"
+       "text": "SAGU4R0",
+       "gap": {
+        "at": 3,
+        "x": 102,
+        "w": 26
+       }
       },
       "slogan": {
        "text": "Grand Canyon State",
@@ -5619,7 +6009,12 @@
        "pattern": "DD-DDDD",
        "color": "#FFFFFF",
        "font": "tall sm",
-       "text": "C0WB0Y"
+       "text": "C0WB0Y",
+       "gap": {
+        "at": 3,
+        "x": 100,
+        "w": 76
+       }
       },
       "slogan": {
        "text": "TravelWyoming.com",
@@ -5648,7 +6043,11 @@
        "pattern": "DD-DDDD",
        "color": "#2A2520",
        "font": "tall xs",
-       "text": "8SECNDS"
+       "text": "8SECNDS",
+       "lane": [
+        58,
+        192
+       ]
       },
       "slogan": {
        "text": "Rodeo",
@@ -5669,7 +6068,7 @@
      "id": "co-green",
      "name": "Green mountains",
      "rarity": "common",
-     "look": "White plate with a dark green row of snowy peaks across the top, white 'COLORADO' in the mountains and a dark green serial. Drawn from memory.",
+     "look": "White plate with a dark green row of snowy peaks across the top, white 'COLORADO' in the mountains and a dark green serial.",
      "spot": "White with a green mountain range across the top.",
      "art": {
       "v": 2,
@@ -5698,7 +6097,7 @@
      "name": "Black and white",
      "rarity": "uncommon",
      "specialty": true,
-     "look": "Colorado's retro black plate with white lettering, brought back as an option. Drawn from memory.",
+     "look": "Colorado's retro black plate with white lettering, brought back as an option.",
      "spot": "All-black with white letters.",
      "art": {
       "v": 2,
@@ -5759,7 +6158,7 @@
      "rarity": "shiny",
      "specialty": false,
      "look": "A blue jean plate: denim weave, gold stitching around the edge and even a little back pocket, with white numbers. An old Colorado option that's still renewed but almost never seen.",
-     "spot": "Look for the blue jeans texture and orange stitching.",
+     "spot": "Look for the blue jeans texture and gold stitching.",
      "art": {
       "v": 2,
       "bg": "#3D5E8C",
@@ -5809,7 +6208,12 @@
        "pattern": "LDD-DLL",
        "color": "#111111",
        "font": "tall sm",
-       "text": "J3LL0"
+       "text": "J3LL0",
+       "gap": {
+        "at": 2,
+        "x": 104,
+        "w": 70
+       }
       },
       "slogan": {
        "text": "Life Elevated",
@@ -5838,7 +6242,12 @@
        "pattern": "LDD-DLL",
        "color": "#1F2F6A",
        "font": "tall sm",
-       "text": "P0WDR"
+       "text": "P0WDR",
+       "gap": {
+        "at": 2,
+        "x": 101,
+        "w": 48
+       }
       },
       "slogan": {
        "text": "Greatest Snow on Earth",
@@ -5868,7 +6277,11 @@
        "pattern": "DDD LLL",
        "color": "#1D2F6B",
        "font": "tall sm",
-       "text": "FRYS4UC"
+       "text": "FRYS4UC",
+       "lane": [
+        54,
+        192
+       ]
       },
       "slogan": {
        "text": "Centennial 1896 · 1996",
@@ -5961,7 +6374,11 @@
        "pattern": "DL DDDD",
        "color": "#1D2F6B",
        "font": "tall sm",
-       "text": "H4SHBRN"
+       "text": "H4SHBRN",
+       "lane": [
+        8,
+        168
+       ]
       },
       "slogan": {
        "text": "FAMOUS POTATOES",
@@ -6135,7 +6552,7 @@
      "rarity": "uncommon",
      "specialty": true,
      "look": "A bull elk standing in front of snowy blue mountains, black 'WASHINGTON' on top and 'WASHINGTON'S WILDLIFE' along the bottom.",
-     "spot": "A big brown elk on the left with antlers.",
+     "spot": "A big brown elk with antlers on the left.",
      "art": {
       "v": 2,
       "bg": "#E3EBF3",
@@ -6149,7 +6566,11 @@
        "pattern": "LLLDDDD",
        "color": "#1F2A44",
        "font": "tall sm",
-       "text": "R00SVLT"
+       "text": "R00SVLT",
+       "lane": [
+        56,
+        192
+       ]
       },
       "slogan": {
        "text": "Washington's Wildlife",
@@ -6165,7 +6586,7 @@
      "rarity": "shiny",
      "specialty": true,
      "look": "Soft lavender watercolor sky and water with a white lighthouse and keeper's house on the left, black 'WASHINGTON' and 'Lighthouses' in serif.",
-     "spot": "A purple-ish watercolor with a little lighthouse.",
+     "spot": "A purplish watercolor with a little lighthouse.",
      "art": {
       "v": 2,
       "bg": "#F1EAF5",
@@ -6209,7 +6630,11 @@
        "pattern": "LLLDDDD",
        "color": "#1B2A5C",
        "font": "tall sm",
-       "text": "L0UD3ST"
+       "text": "L0UD3ST",
+       "lane": [
+        8,
+        124
+       ]
       },
       "slogan": {
        "text": "Go Hawks",
@@ -6244,7 +6669,12 @@
        "pattern": "DDD LLL",
        "color": "#1F2F6A",
        "font": "tall sm",
-       "text": "R41N"
+       "text": "R41N",
+       "gap": {
+        "at": 2,
+        "x": 100,
+        "w": 46
+       }
       },
       "slogan": {
        "text": "",
@@ -6273,7 +6703,12 @@
        "pattern": "DDD LLL",
        "color": "#1F2F6A",
        "font": "tall sm",
-       "text": "0X3N"
+       "text": "0X3N",
+       "gap": {
+        "at": 2,
+        "x": 100,
+        "w": 72
+       }
       },
       "slogan": {
        "text": "Trail",
@@ -6302,7 +6737,12 @@
        "pattern": "DDD LLL",
        "color": "#1F2F6A",
        "font": "tall sm",
-       "text": "SPAWN"
+       "text": "SPAWN",
+       "gap": {
+        "at": 2,
+        "x": 100,
+        "w": 82
+       }
       },
       "slogan": {
        "text": "Salmon",
@@ -6395,10 +6835,15 @@
        "pattern": "DLLLDDD",
        "color": "#FFFFFF",
        "font": "tall sm",
-       "text": "GN4RLY"
+       "text": "GN4RLY",
+       "gap": {
+        "at": 3,
+        "x": 100,
+        "w": 76
+       }
       },
       "slogan": {
-       "text": "Protect our Coast and Ocean",
+       "text": "Protect Our Coast and Ocean",
        "style": "caps xs",
        "color": "#FFFFFF"
       }
@@ -6453,7 +6898,11 @@
        "pattern": "DLLLDDD",
        "color": "#1F3F8A",
        "font": "tall sm",
-       "text": "GNARLY"
+       "text": "GNARLY",
+       "lane": [
+        50,
+        149
+       ]
       },
       "slogan": {
        "text": " ",
@@ -6512,7 +6961,11 @@
        "pattern": "DLLLDDD",
        "color": "#1F3F8A",
        "font": "tall sm",
-       "text": "4PR3SK1"
+       "text": "4PR3SK1",
+       "lane": [
+        30,
+        192
+       ]
       },
       "slogan": {
        "text": "Lake Tahoe",
@@ -6526,7 +6979,7 @@
      "name": "Blue and gold",
      "rarity": "shiny",
      "specialty": false,
-     "look": "The classic 1970s California plate: dark blue with gold letters and 'CALIFORNIA' across the top. Still legal on the car it came with, so they show up on old cars.",
+     "look": "The classic 1970s California plate: dark blue with gold letters and 'CALIFORNIA' across the top. Still legal on the car it came with, so it still shows up on old cars.",
      "spot": "Look for gold letters on dark blue, usually on a classic car.",
      "art": {
       "v": 2,
@@ -6605,7 +7058,12 @@
        "pattern": "LLL DDD",
        "color": "#1F2F8A",
        "font": "tall sm",
-       "text": "N0RTH"
+       "text": "N0RTH",
+       "gap": {
+        "at": 2,
+        "x": 100,
+        "w": 28
+       }
       },
       "slogan": {
        "text": "",
@@ -6634,7 +7092,12 @@
        "pattern": "LLL DDD",
        "color": "#1F2F8A",
        "font": "tall sm",
-       "text": "G0LD"
+       "text": "G0LD",
+       "gap": {
+        "at": 2,
+        "x": 104,
+        "w": 26
+       }
       },
       "slogan": {
        "text": "Gold Rush Centennial",
@@ -6709,7 +7172,7 @@
     },
     {
      "id": "hi-park",
-     "name": "Haleakala",
+     "name": "Haleakalā",
      "rarity": "uncommon",
      "specialty": true,
      "look": "A nēnē goose at left over Haleakalā crater at sunset in purples and oranges, white 'HAWAII' and 'ALOHA STATE · HALEAKALĀ NATIONAL PARK'.",

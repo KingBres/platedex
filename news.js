@@ -2,21 +2,51 @@
 // Add the newest day at the TOP. Keep items short and in plain words.
 // tag: new | plate | fix | tweak. href (optional) opens that page when tapped.
 (() => {
-  const NEWS = [
+  // A future day stays hidden until that day comes, so surprises can ship early.
+  const ALL_NEWS = [
+    {
+      day: '2026-12-31',
+      items: [
+        { tag: 'new', text: 'Platedex is dressed up for New Year\u2019s, on Dec 31 and Jan 1 only! Keep an eye on the ball at the top of the home screen. It drops a little lower all day until midnight.', href: '#/' },
+      ],
+    },
+    {
+      day: '2026-12-28',
+      items: [
+        { tag: 'new', text: 'Platedex just passed 100 updates! Thank you to everyone spotting, suggesting plates and reporting bugs. (If you saw a weird error window when you opened the app, that was a joke. Nothing broke.)' },
+      ],
+    },
+    {
+      day: '2026-12-27',
+      items: [
+        { tag: 'tweak', text: 'Plate pictures are easier to see! The letters now leave room for the art on 71 plates, like Lincoln on Illinois, the wagon on Oregon, and the lobster on Maine.', href: '#/' },
+        { tag: 'plate', text: 'New Connecticut plates: Combat Wounded (Purple Heart), found by Colin?, and Classic Vehicle, found by Lisa.', href: '#/state/CT' },
+        { tag: 'plate', text: 'New Massachusetts plates: Patriots, found by Lisa, and the leaping Fish & Wildlife trout, found by Autopilot Aly.', href: '#/state/MA' },
+      ],
+    },
+    {
+      day: '2026-12-23',
+      items: [
+        { tag: 'new', text: 'Find your next rival! \u201cPeople you might know\u201d now shows each player\u2019s points this week, and you can also find it under \u201c+\u00a0Add friends.\u201d Tap \u201cAsk\u201d to send a request, and if they say yes, you\u2019re in each other\u2019s crew. They can see your weekly points too, but never your plates or region.', href: '#/crew' },
+        { tag: 'tweak', text: 'Less clutter, more plates. Your states start higher on the home screen, the leaderboard is right at the top of Crew, and your friend code and QR code are now under \u201c+\u00a0Add friends.\u201d', href: '#/' },
+        { tag: 'tweak', text: 'The crew leaderboard now has two tabs: \u201cThis week\u201d (live points) and \u201cSeason\u201d (paid out every Sunday night).', href: '#/crew' },
+      ],
+    },
     {
       day: '2026-12-21',
       items: [
-        { tag: 'new', text: 'Display cases! Pick 3 badges or trophies on your Profile and they show under your name on the Crew tab. Win a season and the trophy goes in on its own.', href: '#/me' },
+        { tag: 'fix', text: 'The display case picker on your Profile fits the screen now, 3 to a row.', href: '#/me' },
+        { tag: 'new', text: 'Display cases! Pick 3 badges or trophies on your Profile, and they\u2019ll show under your name on the Crew tab. Win a season, and the trophy goes in on its own.', href: '#/me' },
         { tag: 'fix', text: 'Tapped the \u00d7 next to a friend by accident? \u201cTap again to remove\u201d now goes away if you tap anywhere else, switch tabs, or just wait a few seconds.' },
-        { tag: 'tweak', text: 'Crew seasons kick off today with a 2-week Preseason! Race through Jan 3 and the winner is crowned the first champ, with the trophy and the Champ cap. Then Season 1 starts Jan 4 and runs 8 weeks.', href: '#/crew' },
+        { tag: 'tweak', text: 'Crew seasons kick off today with a 2-week Preseason! Race through Jan 3, and the winner is crowned the first champ, with the trophy and the Champ cap. Then Season 1 starts Jan 4 and runs 8 weeks.', href: '#/crew' },
       ],
     },
     {
       day: '2026-12-20',
       items: [
-        { tag: 'tweak', text: 'Next up now changes each time you open the app, and sticks to states near your Home Region, so it\u2019s always something you could actually spot.' },
-        { tag: 'fix', text: 'Add to home screen is back in the \u2630 menu, with steps for iPhone and Android. It stays there even after you install, so you can show friends how.', href: '#/extras/install' },
-        { tag: 'fix', text: 'Next up no longer says a state can level up when you haven\u2019t spotted a plate there. Plate of the Day points only count while that plate is checked off.' },
+        { tag: 'tweak', text: '\u201cNext up\u201d now changes each time you open the app, and sticks to states near your Home Region, so it\u2019s always something you could actually spot.' },
+        { tag: 'fix', text: '\u201cAdd to home screen\u201d is back in the \u2630 menu, with steps for iPhone and Android. It stays there even after you install, so you can show friends how.', href: '#/extras/install' },
+        { tag: 'fix', text: '\u201cNext up\u201d no longer says a state can level up when you haven\u2019t spotted a plate there. Plate of the Day points only count while that plate is checked off.' },
         { tag: 'plate', text: 'New South Carolina plate: Nothing Could Be Finer, the one with green hills and marsh grass. Found by King Bres.', href: '#/state/SC' },
         { tag: 'new', text: 'Monday recap: open Platedex on a Monday to see last week\u2019s top 3 in your crew and your best plate.', href: '#/crew' },
         { tag: 'tweak', text: 'Season fine print: only one shiny a day counts toward the race, and week scores go back to zero every Monday, so new friends can win a week right away.', href: '#/crew' },
@@ -27,15 +57,15 @@
     {
       day: '2026-12-19',
       items: [
-        { tag: 'new', text: 'Secret badges! 10 dark \u201c?\u201d signs are hiding among your badges. Nobody tells you how to get them, you only get a clue. Can you find them all?', href: '#/extras/badges' },
+        { tag: 'new', text: 'Secret badges! 10 dark \u201c?\u201d signs are hiding among your badges. Nobody tells you how to get them; you only get a clue. Can you find them all?', href: '#/extras/badges' },
         { tag: 'new', text: 'New Play tab! Plate of the Day, bingo, road trips, badges and the Passport all live there now.', href: '#/play' },
         { tag: 'new', text: 'Your day at a glance on the home screen: Plate of the Day, your bingo card, a road trip button and your next goal.', href: '#/' },
-        { tag: 'tweak', text: 'The menu at the top right is now Settings: hints, the winter look, what\u2019s new and help. Shinies got their own button so you don\u2019t tap it by accident.' },
+        { tag: 'tweak', text: 'The menu at the top right is now Settings: hints, the winter look, what\u2019s new and help. Shinies now have their own button, so you won\u2019t tap it by accident.' },
         { tag: 'tweak', text: 'Faster! Platedex now opens instantly, even with one bar of signal, and the Crew tab is ready before you tap it.' },
         { tag: 'new', text: 'A red dot on the Crew tab means a friend request or new reactions are waiting for you.', href: '#/crew' },
         { tag: 'tweak', text: 'Shinies moved onto the States tab. Tap the \u2605 Shinies button next to A\u2013Z.', href: '#/' },
         { tag: 'tweak', text: 'A tidier Crew tab. Your license, closet, club and account moved to the new Profile tab. The honor code lives in the menu now.', href: '#/me' },
-        { tag: 'new', text: 'Crew seasons start Monday Dec 21! A fairer leaderboard: rarer plates score more, every week is a fresh race, and after 8 weeks the winner gets a trophy and the Champ cap. Your plates never reset.', href: '#/crew' },
+        { tag: 'new', text: 'Crew seasons start Monday, Dec 21! A fairer leaderboard: rarer plates score more, every week is a fresh race, and after 8 weeks the winner gets a trophy and the Champ cap. Your plates never reset.', href: '#/crew' },
         { tag: 'tweak', text: 'The beanie got cozier: ear flaps with braided tassels and a yarn tassel on top.', href: '#/me' },
         { tag: 'plate', text: 'New Massachusetts plate: State Police Association, the one with the trooper hat. Found by Lisa.', href: '#/state/MA' },
       ],
@@ -63,7 +93,7 @@
         { tag: 'tweak', text: 'Road trip quick spot lists states A to Z, so they stay in the same place every time.' },
         { tag: 'new', text: 'How to put Platedex on your home screen, for iPhone and Android. It\u2019s in the menu.', href: '#/extras/install' },
         { tag: 'plate', text: 'Two new Massachusetts plates: Bruins and Celtics, both found by Lisa.', href: '#/state/MA' },
-        { tag: 'plate', text: 'New Massachusetts plate: Dr. Seuss. Suggested by King Bres, our first plate found by a player.', href: '#/state/MA' },
+        { tag: 'plate', text: 'New Massachusetts plate: Dr. Seuss. Suggested by King Bres. It\u2019s our first plate found by a player.', href: '#/state/MA' },
         { tag: 'new', text: 'Missing a plate? Suggest it from the bottom of any state page. If it gets drawn, you get credit on the plate and the Finder tee.' },
         { tag: 'new', text: 'Passport: turn it on and get a stamp the first time you\u2019re in a new state. Only the state name is saved, never where you are.', href: '#/extras/passport' },
         { tag: 'new', text: 'Your progress now backs up to your account. New phone? Sign in and everything comes back.' },
@@ -84,6 +114,10 @@
       ],
     },
   ];
+
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const NEWS = ALL_NEWS.filter((e) => e.day <= today).sort((a, b) => (a.day < b.day ? 1 : -1));
 
   const TAGS = { new: 'New', plate: 'Plate', fix: 'Fixed', tweak: 'Tweak' };
   const P = () => window.Platedex;
@@ -140,7 +174,7 @@
       <div class="gift-photo">${window.Avatar.render(look, { size: 124, title: 'You in 2027 glasses' })}</div>
       <h2>Happy New Year!</h2>
       <p class="gift-big">You got the <b>2027 glasses</b>.</p>
-      <p class="gift-note">Thanks for play testing, smashing bugs and sending in plates. Platedex got a whole lot better this year because of you. See you on the road in 2027.</p>
+      <p class="gift-note">Thanks for playtesting, smashing bugs and sending in plates. Platedex got a whole lot better this year because of you. See you on the road in 2027.</p>
       <p class="gift-sign">&mdash; King Bres</p>
       <button class="btn primary gift-ok" id="gift-wear">Put them on</button>
       <button class="btn quiet gift-later" data-close>Maybe later</button>
@@ -187,7 +221,7 @@
       <h2>The leaderboard <span>just got fair</span></h2>
       <p class="ss-sub">Driving the most doesn&rsquo;t win anymore. Spotting the good stuff does.</p>
       <ul class="ss-points">
-        <li><span class="shield">1</span><span><b>Rare plates score big</b><small>Common 1, uncommon 3, rare 8, shiny 20. Each plate counts once a season, and one shiny a day.</small></span></li>
+        <li><span class="shield">1</span><span><b>Rare plates score big</b><small>Common 1, uncommon 3, rare 8, shiny 20. Each plate counts once a season, with a limit of one shiny a day.</small></span></li>
         <li><span class="shield">2</span><span><b>Every week is a fresh race</b><small>Top 3 in your crew earn 5, 3 and 1 season points. A slow week only costs you one week.</small></span></li>
         <li><span class="shield done">3</span><span><b>2-week Preseason. One champ.</b><small>Dec 21 to Jan 3. The winner gets the trophy and the Champ cap. Then Season 1 runs 8 weeks.</small></span></li>
       </ul>
@@ -254,9 +288,9 @@
           <span class="v100-num">100</span>
           <span class="v100-bot">THANK YOU</span>
         </div>
-        <p class="gift-kicker">Version 100</p>
+        <p class="gift-kicker">100 updates</p>
         <h2>Okay, nothing broke. <span>We just hit 100.</span></h2>
-        <p class="ss-sub">That was update number 100 since Platedex hit the road on Dec 15. Every plate you spot, every plate you suggest and every bug you report made it happen.</p>
+        <p class="ss-sub">Platedex just passed 100 updates since it hit the road on Dec 15. Every plate you spot, every plate you suggest and every bug you report made it happen.</p>
         ${mine}
         <p class="v100-sign">Thanks for riding along.<br><b>&mdash; King Bres</b></p>
         <button class="btn primary gift-ok" data-close>Keep spotting</button>

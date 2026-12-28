@@ -17,7 +17,7 @@ window.Badges = (() => {
     { id: 'st51', name: 'All 50 + DC', how: 'Spot a plate from every state and DC', shape: 'interstate', mark: '51', test: (s) => s.states >= 51 },
     { id: 'coasts', name: 'Sea to Shining Sea', how: 'Spot a West Coast and an East Coast plate', shape: 'rect', mark: '↔', test: (s) => s.west && s.east },
     { id: 'far', name: 'Long Haul', how: 'Spot a plate from Alaska or Hawaii', shape: 'diamond', mark: 'AK HI', test: (s) => s.far },
-    { id: 'ne', name: 'Yankee Sweep', how: 'Spot a plate from all 6 New England states', shape: 'circle', mark: 'NE', test: (s) => s.neStates >= 6 },
+    { id: 'ne', name: 'Yankee Sweep', how: 'Spot a plate from each of the 6 New England states', shape: 'circle', mark: 'NE', test: (s) => s.neStates >= 6 },
     { id: 'home', name: 'Home Turf', how: 'Spot every Massachusetts plate', shape: 'usroute', mark: 'MA', test: (s) => s.fullStates.includes('MA') },
     { id: 'full3', name: 'Completionist', how: 'Spot every plate in 3 states', shape: 'circle', mark: '3', test: (s) => s.fullStates.length >= 3 },
     { id: 'region', name: 'Regional Champ', how: 'Spot a plate from every state in one region', shape: 'rect', mark: '★', test: (s) => s.fullRegion },

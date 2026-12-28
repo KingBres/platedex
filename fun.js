@@ -83,7 +83,7 @@ window.Fun = (() => {
     const st = streak();
     return `
       <a class="fun-card daily${got ? ' done' : ''}" href="#/state/${esc(state.id)}">
-        <div class="fc-top"><span class="fc-k">Plate of the day</span>${st ? `<span class="fc-streak">${st} day streak</span>` : ''}</div>
+        <div class="fc-top"><span class="fc-k">Plate of the Day</span>${st ? `<span class="fc-streak">${st}-day streak</span>` : ''}</div>
         <div class="fc-plate">${P().plateArt(plate, state, { mask: !P().has(plate.id) })}</div>
         <div class="fc-txt"><b>${esc(state.name)} &middot; ${esc(plate.name)}</b>
         <span>${got ? `Got it today! +${DAILY_BONUS} points went to ${esc(state.name)}.` : (P().has(plate.id) ? `Spot it again today for +${DAILY_BONUS} level points.` : `Spot it today for +${DAILY_BONUS} level points.`)}</span></div>
@@ -118,7 +118,7 @@ window.Fun = (() => {
       { label: 'A specialty plate', help: 'Any specialty plate: charity, sports, wildlife or cause plates (the ones marked Specialty in a state). Not the standard plate.', test: (e, x) => Boolean(x.plate.specialty) },
       { label: 'A plate you’ve never had', help: 'Check off any plate that is new to your Platedex this week.', test: (e) => e.k === 'new' },
       { label: 'The same plate twice', help: 'Tap “+1 Saw it again” on a plate you already have.', test: (e) => e.k === 'again' },
-      { label: 'A rare or shiny', help: 'Any plate tagged RARE or SHINY. Older designs still hanging on.', test: (e, x) => ['rare', 'shiny'].includes(x.plate.rarity) },
+      { label: 'A rare or shiny plate', help: 'Any plate tagged RARE or SHINY: older designs still hanging on.', test: (e, x) => ['rare', 'shiny'].includes(x.plate.rarity) },
       { label: `Two ${home} states`, help: `Spot plates from two different ${home} states this week: ${homeStates.map((s) => s.name).join(', ')}.`, test: null, two: home },
       { label: 'An uncommon plate', help: 'Any plate tagged UNCOMMON, like a design being phased out.', test: (e, x) => x.plate.rarity === 'uncommon' },
     ];
@@ -167,7 +167,7 @@ window.Fun = (() => {
     return `
       <details class="region bingo" data-region="Bingo"${regionOpenDefault('Bingo') ? ' open' : ''}>
         <summary class="section-title"><span>Weekly bingo</span><span class="region-count">${hit.filter(Boolean).length}/9</span></summary>
-        <p class="lvl-hint" style="margin-top:0">New card every Monday. Spot plates to fill squares; get three in a row. Ends ${esc(end.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}.${wins ? ` Bingos so far: <b>${wins}</b>.` : ''}</p>
+        <p class="lvl-hint" style="margin-top:0">New card every Monday. Spot plates to fill squares and get three in a row. Ends ${esc(end.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}.${wins ? ` Bingos so far: <b>${wins}</b>.` : ''}</p>
         <div class="bingo-grid">${cells.map((c, i) => `<button type="button" class="bingo-cell${hit[i] ? ' hit' : ''}${inLine.has(i) ? ' line' : ''}${c.free ? ' free' : ''}" data-help="${esc((hit[i] && !c.free ? 'Done! ' : '') + c.help)}"><span>${esc(c.label)}</span></button>`).join('')}</div>
         <p class="bingo-help">Tap a square to see what counts.</p>
         <label class="home-region">Home region
