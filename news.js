@@ -14,6 +14,8 @@
       day: '2026-12-27',
       items: [
         { tag: 'tweak', text: 'Plate pictures are easier to see! The letters now leave room for the art on 71 plates, like Lincoln on Illinois, the wagon on Oregon, and the lobster on Maine.', href: '#/' },
+        { tag: 'plate', text: 'New Connecticut plates: Combat Wounded (Purple Heart), found by Colin?, and Classic Vehicle, found by Lisa.', href: '#/state/CT' },
+        { tag: 'plate', text: 'New Massachusetts plates: Patriots, found by Lisa, and the leaping Fish & Wildlife trout, found by Autopilot Aly.', href: '#/state/MA' },
       ],
     },
     {

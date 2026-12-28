@@ -1138,6 +1138,52 @@ window.PLATE_MOTIFS = (() => {
         <path d="M22 13 l2 4 4 .4 -3 2.6 1 4 -4 -2 -4 2 1 -4 -3 -2.6 4 -.4 Z" fill="#E2B43A" stroke-width="1.1"/>
       </g>`,
 
+    // CT Combat Wounded (Purple Heart): sky-blue fade, purple ribbon and gold-edged purple heart medal at right
+    'ct-purpleheart': `
+      <defs><linearGradient id="ctph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8EC3EA"/><stop offset=".75" stop-color="#FFFFFF"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#ctph)"/>
+      <g transform="translate(168 30) scale(.82)" stroke="#2A1A3A" stroke-width="1.6" stroke-linejoin="round">
+        <text x="0" y="5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="5" fill="#2A1A3A" stroke="none">PURPLE HEART</text>
+        <path d="M-9 8 H9 V30 H-9 Z" fill="#5B2A86"/><path d="M-9 8 H-6 V30 H-9 Z M6 8 H9 V30 H6 Z" fill="#FFFFFF" stroke-width="1"/>
+        <path d="M-5 30 H5 L4 35 H-4 Z" fill="#E2B43A"/>
+        <path d="M0 76 C-6 70 -18 60 -18 48 C-18 39 -9 35 0 42 C9 35 18 39 18 48 C18 60 6 70 0 76 Z" fill="#E2B43A"/>
+        <path d="M0 71 C-5 66 -14 58 -14 48.5 C-14 42 -8 39 0 45 C8 39 14 42 14 48.5 C14 58 5 66 0 71 Z" fill="#6A2C9A"/>
+        <ellipse cx="0" cy="52" rx="5.5" ry="7" fill="#E2B43A" stroke-width="1.2"/>
+        <path d="M-2 48 q2 -2 4 0 q1 3 -1 5 q2 1 1 4 h-5" fill="none" stroke="#8A6A1A" stroke-width="1"/>
+      </g>`,
+
+    // CT Classic Vehicle: plain white, a little navy CT shape at top left
+    'ct-classic': `
+      <rect width="200" height="100" fill="#FFFFFF"/>
+      <path d="M12 9 L33 7 L34 15 L33 19 L27 19 L20 22 L13 25 L11 20 Z" fill="#16306E" stroke="#16306E" stroke-width="1" stroke-linejoin="round"/>`,
+
+    // MA Patriots nod: navy/red/silver football with three stars and a speed swoosh (no real logo)
+    'ma-pats': `
+      <rect width="200" height="100" fill="#F4F5F6"/>
+      <g transform="translate(5 40) scale(.8)" stroke="#1E1E1E" stroke-width="2" stroke-linejoin="round">
+        <path d="M0 16 Q20 -6 46 4 Q50 12 46 20 Q20 34 0 16 Z" fill="#7A4A26"/>
+        <path d="M17 9 L32 6 M20 13 V7 M24 12 V6 M28 11 V5" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+        <path d="M-4 30 Q22 18 52 22 Q24 30 -4 36 Z" fill="#C8202A"/>
+        <path d="M-2 38 Q24 30 50 30 Q24 38 -2 42 Z" fill="#0B2A5A"/>
+      </g>
+      <g fill="#0B2A5A" transform="translate(-2 4) scale(.9)"><path d="M12 30 l1.8 4 4.3 .3 -3.3 2.8 1 4.2 -3.8 -2.3 -3.8 2.3 1 -4.2 -3.3 -2.8 4.3 -.3 Z"/><path d="M28 27 l1.8 4 4.3 .3 -3.3 2.8 1 4.2 -3.8 -2.3 -3.8 2.3 1 -4.2 -3.3 -2.8 4.3 -.3 Z" fill="#C8202A"/><path d="M44 30 l1.8 4 4.3 .3 -3.3 2.8 1 4.2 -3.8 -2.3 -3.8 2.3 1 -4.2 -3.3 -2.8 4.3 -.3 Z"/></g>`,
+
+    // MA Fish & Wildlife (1998): white plate, blue fades top and bottom, a brook trout leaping toward the numbers
+    'ma-trout': `
+      <defs><linearGradient id="matr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D6FB8"/><stop offset=".18" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#FFFFFF"/><stop offset="1" stop-color="#2D5DA8"/></linearGradient></defs>
+      <rect width="200" height="100" fill="url(#matr)"/>
+      <g transform="translate(1 32) scale(.88) rotate(-28 24 20)" stroke="#1E1E1E" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M44 20 L54 12 L52 20 L54 28 Z" fill="#6B7A3A"/>
+        <path d="M2 20 Q10 8 26 9 Q40 10 46 20 Q40 30 26 31 Q10 32 2 20 Z" fill="#7C8A44"/>
+        <path d="M5 23 Q16 31 30 30 Q40 29 45 21 Q36 26 24 26 Q12 26 5 23 Z" fill="#E8742C" stroke-width="1.2"/>
+        <path d="M18 29 L14 37 L23 31 Z M30 29 L30 36 L35 29 Z" fill="#E8742C"/>
+        <path d="M14 37 L16 35 M30 36 L32 34" stroke="#FFFFFF" stroke-width="1.4"/>
+        <circle cx="8" cy="18" r="1.4" fill="#1E1E1E"/>
+        <g stroke="#3D6FB8" stroke-width="1"><circle cx="16" cy="16" r="1.5" fill="#D8262A"/><circle cx="24" cy="20" r="1.5" fill="#D8262A"/><circle cx="31" cy="15" r="1.5" fill="#D8262A"/><circle cx="37" cy="20" r="1.5" fill="#D8262A"/></g>
+        <g fill="#E8E2A0" stroke="none"><circle cx="20" cy="13" r="1"/><circle cx="28" cy="12" r="1"/><circle cx="34" cy="13" r="1"/><circle cx="41" cy="16" r="1"/></g>
+      </g>
+      <g fill="none" stroke="#3D6FB8" stroke-width="1.8" stroke-linecap="round"><path d="M4 78 Q10 70 14 78 M16 80 Q20 72 26 79 M8 70 L6 64 M18 70 L20 63 M28 72 L32 66"/></g>`,
+
     'tn-blue': `<rect width="200" height="100" fill="#1B2A5C"/>
  <rect x="3" y="3" width="194" height="94" rx="6" fill="none" stroke="#fff" stroke-width="1.2"/>
  <path d="M60 7 H143 L141 10 L147 13 L144 26 H54 L57 18 L55 14 Z" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>

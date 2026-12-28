@@ -347,6 +347,76 @@
      }
     },
     {
+     "id": "ma-pats",
+     "name": "Patriots",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "A white Massachusetts plate set up like the other team plates: a Patriots badge on the left, a stacked 'NE' before red numbers, and the Patriots Charitable Foundation along the bottom.",
+     "spot": "Look for the Patriots badge on the left and a tiny stacked NE.",
+     "art": {
+      "v": 2,
+      "bg": "linear-gradient(#F4F5F6,#E3E5E8)",
+      "scene": "ma-pats",
+      "shift": "right",
+      "month": {
+       "text": "FEB"
+      },
+      "corner": "dash",
+      "state": {
+       "text": "Massachusetts",
+       "style": "script",
+       "color": "#1F6FB8"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "prefix": "NE",
+       "color": "#C8202A",
+       "font": "tall",
+       "text": "HUDL"
+      },
+      "slogan": {
+       "text": "Patriots Charitable Foundation",
+       "style": "caps",
+       "color": "#0B2A5A"
+      }
+     }
+    },
+    {
+     "id": "ma-trout",
+     "name": "Fish & Wildlife",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "A white Massachusetts plate with blue fading in at the top and bottom, a brook trout leaping out of the water on the left, a stacked 'FW' before red numbers and 'Preserve the Trust' along the bottom. Money goes to brook trout streams.",
+     "spot": "Look for the jumping trout and splashes on the left, and a tiny stacked FW.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ma-trout",
+      "shift": "right",
+      "month": {
+       "text": "JUL"
+      },
+      "corner": "dash",
+      "state": {
+       "text": "Massachusetts",
+       "style": "script",
+       "color": "#5B2A86"
+      },
+      "serial": {
+       "pattern": "DDDD",
+       "prefix": "FW",
+       "color": "#C8202A",
+       "font": "tall",
+       "text": "FL0P"
+      },
+      "slogan": {
+       "text": "Preserve the Trust",
+       "style": "caps",
+       "color": "#FFFFFF"
+      }
+     }
+    },
+    {
      "id": "ma-ev",
      "name": "Electric Vehicle",
      "rarity": "uncommon",
@@ -559,6 +629,64 @@
       "slogan": {
        "text": "Veteran",
        "style": "caps big",
+       "color": "#16306E"
+      }
+     }
+    },
+    {
+     "id": "ct-purpleheart",
+     "name": "Combat Wounded",
+     "rarity": "rare",
+     "specialty": true,
+     "look": "A Connecticut plate that fades from sky blue to white, with a Purple Heart medal on the right and COMBAT WOUNDED along the bottom. Only for Purple Heart recipients.",
+     "spot": "Look for the purple heart-shaped medal hanging on the right side.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ct-purpleheart",
+      "shift": "left",
+      "state": {
+       "text": "CONNECTICUT",
+       "style": "caps bold",
+       "color": "#16306E"
+      },
+      "serial": {
+       "pattern": "DLLLD",
+       "color": "#16306E",
+       "font": "tall sm"
+      },
+      "slogan": {
+       "text": "COMBAT WOUNDED",
+       "style": "caps",
+       "color": "#16306E"
+      }
+     }
+    },
+    {
+     "id": "ct-classic",
+     "name": "Classic Vehicle",
+     "rarity": "uncommon",
+     "specialty": true,
+     "look": "A plain white Connecticut plate with navy letters, a tiny Connecticut shape at the top left and 'Classic Vehicle' along the bottom. For cars at least 20 years old.",
+     "spot": "Plain white with navy letters, a tiny state shape and 'Classic Vehicle'. Check old cars at car shows and ice cream stands.",
+     "art": {
+      "v": 2,
+      "bg": "#FFFFFF",
+      "scene": "ct-classic",
+      "state": {
+       "text": "CONNECTICUT",
+       "style": "caps bold",
+       "color": "#16306E"
+      },
+      "serial": {
+       "pattern": "DD·LLLL",
+       "color": "#16306E",
+       "font": "tall sm",
+       "text": "57·F1N5"
+      },
+      "slogan": {
+       "text": "Classic Vehicle",
+       "style": "serif",
        "color": "#16306E"
       }
      }
@@ -5219,7 +5347,7 @@
        "pattern": "DDD LLL",
        "color": "#1F2F6A",
        "font": "tall sm",
-       "text": "UFFDA",
+       "text": "N0DAK",
        "lane": [
         48,
         192
